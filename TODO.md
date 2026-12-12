@@ -6,6 +6,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next version (2.0.1)
 
+- 2026-12-12: next version (2.0.2 or later): the wake reason "charger" (charger plugged in, out
+  of hibernation) reads as the power adapter, not keyboard, mouse or trackpad (branch
+  `wake-reason-charger`). A long hibernation on the MacBook (2 h 16 m, 13:35 to 15:51) was
+  otherwise consistent with `pmset -g log`; a journal copied in the 15 s after the wake does not
+  show the power log's dates and causes yet (expected).
 - 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Sparkle offered it to rc.3 on
   the MacBook and installed it; the daemon binary was the same as rc.3's (same cdhash), so no
   takeover. Its website job failed (environment `website` allowed `main` only, fixed with a `v*`

@@ -23,6 +23,8 @@ private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: In
         ("MTP.DOCK.CHANNELS.AP0.IRQ nub-spmi-a1.0x0B RTP.keyboard", "", .keyboard),
         ("smc.sysState.Wake(0x70070000) SMC.OutboxNotEmpty RTP.multi-touch", "", .trackpad),
         ("smc.sysState.Wake(0x70070000) acdetach ATC0.PMGRCIOWakeup", "", .powerAdapter),
+        // Out of hibernation, 2026-12-12: the charger wins over the wake's type.
+        ("charger IOPortFeatureLDCM.measurement", "UserActivity Assertion", .powerAdapter),
         ("smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty centauri-alpha E_RX_IP_PACKET ARPT", "", .network),
         ("NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc", "", .scheduled),
         ("something.new", "", .other),

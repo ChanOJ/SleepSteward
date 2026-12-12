@@ -46,7 +46,10 @@ Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
   Wake causes seen here: "smc.sysState.Wake(0x70070000) lid SMC.OutboxNotEmpty
   RTP.multi-touch/UserActivity Assertion" (lid opened) and "smc.sysState.Wake(0x70070000) pwrbtn
   SMC.OutboxNotEmpty/UserActivity Assertion" (Touch ID / power button, 2026-12-08); the IOKit
-  reason of the second says only "UserActivity", read as keyboard, mouse or trackpad.
+  reason of the second says only "UserActivity", read as keyboard, mouse or trackpad. Out of
+  hibernation with the charger plugged in as the lid opened (2026-12-12): "charger
+  IOPortFeatureLDCM.measurement/UserActivity Assertion", read as the power adapter (was keyboard,
+  mouse or trackpad in 2.0.1).
 - `sysctl kern.sleeptime` (readable by anyone) is the kernel's last sleep, updated at every
   sleep including the return to sleep after a dark wake: 23:40:00 here for a pmset "Sleep" line
   at 23:39:57. `kern.waketime` is the last wake, dark ones included.
