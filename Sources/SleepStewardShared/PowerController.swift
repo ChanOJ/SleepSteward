@@ -1031,9 +1031,17 @@ public final class PowerController {
         }
         effects.requestSleep(after: sleepDelay)
         let generation = sleepGeneration
-        effects.run(at: effects.now().addingTimeInterval(Self.hibernationTimeout)) { [weak self] in
+        let due = effects.now().addingTimeInterval(Self.hibernationTimeout)
+        effects.run(at: due) { [weak self] in
             guard let self, self.sleepGeneration == generation, self.state.phase == .hibernating else { return }
-            self.log("still awake \(Int(Self.hibernationTimeout)) s after requesting hibernation: restoring")
+            // Timers do not fire during sleep: a late one is the wake from hibernation, often
+            // before its wake notification (the sleep from a dark wake sends none; MacBook,
+            // 2026-12-12), not a hibernation that failed.
+            if self.effects.now().timeIntervalSince(due) > Self.wakeTolerance {
+                self.log("woke from hibernation (check after the sleep): restoring hibernatemode")
+            } else {
+                self.log("still awake \(Int(Self.hibernationTimeout)) s after requesting hibernation: restoring")
+            }
             self.restoreHibernateMode()
             self.update(phase: .idle, pendingWake: nil)
         }

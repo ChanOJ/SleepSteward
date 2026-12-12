@@ -42,6 +42,9 @@ everything:
   hibernation or at uninstall, which leaves a mode Sleep Steward did not change. When the current mode
   cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
   Sleep Steward never guesses a mode to put back.
+  A check 120 s after asking to hibernate (`hibernationTimeout`) puts the mode back if the Mac
+  never slept; timers do not fire during sleep, so a check that fires late is the wake from
+  hibernation, logged as such (it can come before the wake notification).
   When the service cannot restore the sleep settings at uninstall (not running, or the call fails), the app
   stops and says so: its Copy Command button copies the `--restore-defaults` command (user guide), and
   Uninstall Anyway leaves the clipboard alone (it may hold the user's own content). When the
