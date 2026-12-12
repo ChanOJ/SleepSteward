@@ -215,7 +215,9 @@ public enum WakeReason: String, Sendable, CaseIterable {
     /// Seen on an Intel Mac mini (`pmset -g log`, 2026-12-05): "EC.PowerButton/User",
     /// "EC.Bluetooth/UserActivity Assertion", "HID Activity", "EC.WoL/Network", "EC.RTC/Maintenance",
     /// "EC.Bluetooth/Maintenance", "EC.LidOpen/Lid Open". On a MacBook (2026-12-08), the power
-    /// button: "smc.sysState.Wake(0x70070000) pwrbtn SMC.OutboxNotEmpty/UserActivity Assertion".
+    /// button: "smc.sysState.Wake(0x70070000) pwrbtn SMC.OutboxNotEmpty/UserActivity Assertion"; the
+    /// charger plugged in, out of hibernation (2026-12-12): "charger IOPortFeatureLDCM.measurement/UserActivity
+    /// Assertion".
     public init(reason: String, type: String = "") {
         let words = Set(reason.split { $0 == " " || $0 == "/" }.map(String.init))
         let all = "\(reason) \(type)".lowercased()
@@ -227,7 +229,7 @@ public enum WakeReason: String, Sendable, CaseIterable {
             self = .keyboard
         } else if reason.contains("multi-touch") || reason.contains("trackpad") {
             self = .trackpad
-        } else if words.contains("acattach") || words.contains("acdetach") {
+        } else if words.contains("acattach") || words.contains("acdetach") || words.contains("charger") {
             self = .powerAdapter
         } else if words.contains("wifibt") || reason.contains("ARPT") || all.contains("ec.wol") || type == "Network" {
             self = .network

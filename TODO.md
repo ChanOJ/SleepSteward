@@ -6,6 +6,13 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next version (2.0.1)
 
+- 2026-12-12: next version (2.0.2 or later): the wake reason "charger" (charger plugged in, out
+  of hibernation) reads as the power adapter, not keyboard, mouse or trackpad (branch
+  `wake-reason-charger`); the hibernation check's timer, which fires at the wake from
+  hibernation, logs "woke from hibernation (check after the sleep)" rather than "still awake
+  120 s after requesting hibernation" (same branch). A long hibernation on the MacBook (2 h 16 m, 13:35 to 15:51) was
+  otherwise consistent with `pmset -g log`; a journal copied in the 15 s after the wake does not
+  show the power log's dates and causes yet (expected).
 - 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Sparkle offered it to rc.3 on
   the MacBook and installed it; the daemon binary was the same as rc.3's (same cdhash), so no
   takeover. Its website job failed (environment `website` allowed `main` only, fixed with a `v*`
@@ -91,10 +98,6 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-12: Sparkle's update window is too short for the 2.0.1 notes (the owner made it taller
   to read them all); see whether its height can be set, or keep the notes shorter.
 
-- 2026-12-12, MacBook rc.3: after a hibernation, the wake logs "still awake 120 s after
-  requesting hibernation: restoring" (the check's timer fires at the wake); harmless, as
-  `hibernatemode` is restored, but the message reads like a failure. Skip it when a sleep or a
-  wake came since the request.
 - 2026-12-12, owner's request: a website FAQ question (ChanOJ/SleepSteward-site, six languages,
   from `docs/brand.md`): why the battery can read higher after a sleep or a hibernation on battery
   (macOS recalibrates its percentage after a rest; facts in `docs/macos-behavior.md`).

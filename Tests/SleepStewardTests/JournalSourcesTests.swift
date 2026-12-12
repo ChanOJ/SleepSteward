@@ -104,6 +104,7 @@ private let macMiniLog = """
         // MacBook.
         ("lid IOPortFeatureLDCM.measurement/UserActivity Assertion", .lid),
         ("RTP.keyboard/UserActivity Assertion", .keyboard),
+        ("charger IOPortFeatureLDCM.measurement/UserActivity Assertion", .powerAdapter),
         ("NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance", .scheduled),
     ])
     func wakeCauses(cause: String, expected: WakeReason) {

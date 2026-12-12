@@ -163,6 +163,25 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(c.state == PersistedState())
     }
 
+    /// The check's timer fires at the wake from hibernation, long after its date: it says so
+    /// instead of reporting a hibernation that failed (MacBook, 2026-12-12).
+    @Test func lateHibernationCheckIsTheWake() {
+        var logs: [String] = []
+        let e = FakeEffects()
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 10), effects: e,
+                                store: MemoryStore()) { logs.append($0) }
+        c.start()
+        closeLidAndSleep(c, e)
+        e.advance(600)
+        c.systemDidWake()
+        #expect(e.hibernateMode == 25)
+        e.advance(3600)  // hibernated, then woke up: the timer fires late
+        #expect(e.hibernateMode == 3)
+        #expect(c.state == PersistedState())
+        #expect(logs.contains { $0.hasPrefix("woke from hibernation (check after the sleep)") })
+        #expect(!logs.contains { $0.hasPrefix("still awake") })
+    }
+
     @Test func keepsUserHibernateMode() {
         let (c, e, _) = makeController(delayMinutes: 10)
         e.hibernateMode = 0
