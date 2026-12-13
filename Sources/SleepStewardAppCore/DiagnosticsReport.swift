@@ -178,6 +178,7 @@ public struct DiagnosticsReport: Sendable {
         if let names = event.names { parts.append("names=\"\(names.joined(separator: ", "))\"") }
         if let fromDisk = event.fromDisk { parts.append("from=\(fromDisk ? "disk" : "memory")") }
         if let darkWakes = event.darkWakes { parts.append("darkWakes=\(darkWakes)") }
+        if let seconds = event.darkWakeSeconds { parts.append("darkWakeTime=\(seconds)s") }
         if let cause = event.sleepCause { parts.append("cause=\(cause)") }
         return parts.joined(separator: " ")
     }

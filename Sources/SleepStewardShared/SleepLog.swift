@@ -80,6 +80,9 @@ public struct SleepEvent: Codable, Equatable, Sendable {
     public var fromDisk: Bool?
     /// For a full wake: dark wakes since the Mac went to sleep (`pmset -g log`).
     public var darkWakes: Int?
+    /// For a full wake: seconds spent in those dark wakes, display off (`pmset -g log`); nil when
+    /// none or unknown.
+    public var darkWakeSeconds: Int?
     /// For a sleep: why macOS went to sleep (a `SleepCause`, from `pmset -g log` after the wake;
     /// for another app, `names` holds it).
     public var sleepCause: String?

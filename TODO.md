@@ -6,6 +6,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next version (2.0.1)
 
+- 2026-12-13: next version: no `disablesleep` during a dark wake, lid open too (a watched app
+  held a MacBook 5 h 30 in one, macOS ignored its thermal emergency); the sleep report no longer
+  counts long dark wakes as asleep ("… awake in the background"). Branch
+  `fix/no-keep-awake-in-dark-wake`.
 - 2026-12-12: next version (2.0.2 or later): the wake reason "charger" (charger plugged in, out
   of hibernation) reads as the power adapter, not keyboard, mouse or trackpad (branch
   `wake-reason-charger`); the hibernation check's timer, which fires at the wake from
@@ -145,6 +149,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
+- Added 2026-12-13, branch `fix/no-keep-awake-in-dark-wake`: on the MacBook, lid open on the
+  adapter, a watched app (Ollama) working through an idle sleep: in the maintenance dark wakes the
+  daemon logs no `disablesleep 1`, and the Mac returns to sleep within minutes; at the morning wake,
+  the sleep report names the background time when the dark wakes add up to 30 min or more.
+  Night of 2026-12-12 before the fix: 5 h 30 held in a dark wake, report "12 h 11 min asleep".
 - Next candidate (2.0.1-rc.2), added 2026-12-10, from the Mac mini's rc.1 report: with "Lock the
   screen when your Mac sleeps" on, Sleep Now journals "Sleep Now requested" before "Session
   locked", once; with the sleep report at 2 minutes, the notification's duration and times match

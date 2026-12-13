@@ -42,6 +42,8 @@ final class SystemPower: PowerEffects {
         return caps & 0x2 != 0
     }
 
+    func isDarkWake() -> Bool { !isFullWake }
+
     var wakeReason: WakeReason {
         WakeReason(reason: Self.rootDomainProperty("Wake Reason") as? String ?? "",
                    type: Self.rootDomainProperty("Wake Type") as? String ?? "")

@@ -27,6 +27,8 @@ final class FakeEffects: PowerEffects {
     var hasLid = true
     var publishedMode: Int?
     func publishedHibernateMode() -> Int? { publishedMode }
+    var darkWake = false
+    func isDarkWake() -> Bool { darkWake }
 
     func userIdleTime() -> TimeInterval? { idleTime }
     func systemIdleSleepDelay() -> TimeInterval? { idleSleepDelay }

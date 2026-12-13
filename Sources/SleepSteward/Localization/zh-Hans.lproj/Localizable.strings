@@ -1,6 +1,7 @@
 /* Simplified Chinese. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "睡眠 %@";
+"%@ awake in the background" = "后台唤醒 %@";
 "%@ tab" = "\"%@\"标签页";
 "%lld h" = "%lld小时";
 "%lld h %lld min" = "%lld小时%lld分钟";

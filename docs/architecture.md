@@ -73,7 +73,11 @@ everything:
   the app turns it on once on a desktop (`AppModel.turnOnWithoutLid`), since there is no lid
   setting to turn off.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
-  recorded in `PersistedState.sleepDisabledBySleepSteward`.
+  recorded in `PersistedState.sleepDisabledBySleepSteward`. Never taken during a dark wake
+  (`PowerEffects.isDarkWake`: "System Capabilities" without graphics), lid open or closed, for
+  agents, watched apps, sessions or rules alike: work that resumes in a maintenance wake was asleep
+  already, and a lid-open MacBook held there by a watched app stayed 5 h 30 in the dark wake while
+  macOS ignored its thermal emergency (2026-12-12). The next full wake takes it back.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
   watches that process (`DaemonService.appConnected`, `DispatchSource` exit), and
   `PowerController.appRunning` makes `decide` return `leaveAlone` while no app runs (also after a
@@ -341,7 +345,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
       the app of that process if it still runs;
     - for a full wake: the first "Wake from …" or "DarkWake to FullWake from …" line ("Hibernate"
       = disk; "Standby", logged by an Intel Mac mini for both, = unknown), the `DarkWake` lines
-      before it (a count, not one line each), and its "due to" text, which replaces the IOKit
+      before it (a count, not one line each) and the time spent in them (`darkWakeSeconds`: each
+      `DarkWake` line to the next "Entering Sleep state" line or to the wake; one with no sleep
+      line after it counts for nothing), and its "due to" text, which replaces the IOKit
       reason unless it says nothing: a mouse click on the Mac mini first makes a dark wake
       ("EC.Bluetooth/Maintenance", what IOKit still says), a second click the full wake
       ("HID Activity"). Keyboard, mouse and trackpad cannot be told apart there;
@@ -393,7 +399,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   sending (decided 2026-12-04).
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
-  once). On a desktop Mac (`Mac.hasLid` false: no internal battery) the report says
+  once). Dark wakes of 30 min or more in all are not counted as asleep: the report names them
+  ("8 h 15 min awake in the background"); macOS's own maintenance, seconds to minutes, is not
+  mentioned. On a desktop Mac (`Mac.hasLid` false: no internal battery) the report says
   neither the power adapter nor the battery: `SleepReport` takes the Mac's kind and leaves both
   out. Not while the screen is locked (macOS shows "Notification" without its text there and the
   banner went unseen on the Mac mini): the unlock (`com.apple.screenIsUnlocked`) reports it, within
