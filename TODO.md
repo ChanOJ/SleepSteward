@@ -145,11 +145,18 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
-- Next candidate (2.0.2-rc.1), added 2026-12-13 (#253): on the MacBook, lid open on the
-  adapter, a watched app (Ollama) working through an idle sleep: in the maintenance dark wakes the
-  daemon logs no `disablesleep 1`, and the Mac returns to sleep within minutes; at the morning wake,
-  the sleep report names the background time when the dark wakes add up to 30 min or more.
-  Night of 2026-12-12 before the fix: 5 h 30 held in a dark wake, report "12 h 11 min asleep".
+- Next candidate (2.0.2-rc.3; the daemon is the same since rc.1), added 2026-12-13 (#253): dark
+  wake test, about 35 min. On the MacBook, lid open on the adapter, a watched command busy (a
+  Python script named `darkwake-load` using most of a core and stopping by itself after 40 min,
+  added to the watched apps), then Sleep Now from Sleep Steward's menu: `pmset sleepnow` is refused
+  (`0xe00002e2`) while Sleep Steward holds `disablesleep` (tried 2026-12-13 on rc.2: the Mac never
+  slept). macOS makes a dark wake about 15 min after each sleep (night of 2026-12-12): in them the
+  daemon logs no `disablesleep 1` and the Mac returns to sleep within minutes. At the wake, the
+  sleep report names the background time only from 30 min of dark wakes. Night of 2026-12-12
+  before the fix: 5 h 30 held in a dark wake, report "12 h 11 min asleep".
+- Next candidate (2.0.2-rc.3), added 2026-12-13 (#256): with an app in full screen, Settings,
+  the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings checked with a
+  local build; rc.2 still opened it over the app).
 - Next candidate (2.0.1-rc.2), added 2026-12-10, from the Mac mini's rc.1 report: with "Lock the
   screen when your Mac sleeps" on, Sleep Now journals "Sleep Now requested" before "Session
   locked", once; with the sleep report at 2 minutes, the notification's duration and times match
