@@ -152,7 +152,8 @@ or deleted, nor a published release be changed: after a mistake, release the nex
 
 1. Before a version's first tag, write `docs/release-notes/<version>.md` (what changes for
    users, one short line per topic, no CI or docs work; also shown in Sparkle's update window) and
-   merge it. Then, from an up-to-date
+   merge it. Group the lines under `## New features`, `## Improvements` and `## Bug fixes`, in
+   that order, leaving out an empty section (from 2.0.2 on). Then, from an up-to-date
    `main`, create the tag:
 
    ```bash
