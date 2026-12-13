@@ -3,18 +3,27 @@ import Combine
 import SwiftUI
 
 extension NSWindow {
-    /// Show in front of the other apps' windows. `NSApp.activate()` alone is a request that macOS
-    /// can turn down, for instance the first time after the app was opened in the background: the
-    /// window then opened behind the app in use (seen 2026-11-28).
+    /// Show in front of the other apps' windows, as other menu bar apps do: over an app in full
+    /// screen, macOS moves to a desktop Space to show the window (seen 2026-12-13). A plain
+    /// `NSApp.activate()` and `orderFrontRegardless()` both put the window over the full-screen
+    /// app instead, where it stayed in front of that app even once it was active again.
+    /// `orderFrontRegardless()` remains the fallback when macOS turns the activation down, for
+    /// instance the first time after the app was opened in the background: the window then
+    /// opened behind the app in use (seen 2026-11-28).
     func showInFront() {
         // Development runs render out of sight and leave the focus alone.
         if let window = self as? OffScreenWindow {
             window.orderInOutOfSight()
             return
         }
-        NSApp.activate()
+        // Deprecated, but the only call that lets macOS switch Spaces (Hammerspoon and Hidden Bar
+        // use it too).
+        NSApp.activate(ignoringOtherApps: true)
         makeKeyAndOrderFront(nil)
-        orderFrontRegardless()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            guard let self, self.isVisible, !NSApp.isActive else { return }
+            self.orderFrontRegardless()
+        }
     }
 }
 
