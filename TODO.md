@@ -145,7 +145,7 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
-- Next candidate (2.0.2-rc.3; the daemon is the same since rc.1), added 2026-12-13 (#253): dark
+- On 2.0.2-rc.2 (installed on the MacBook; same daemon since rc.1), added 2026-12-13 (#253): dark
   wake test, about 35 min. On the MacBook, lid open on the adapter, a watched command busy (a
   Python script named `darkwake-load` using most of a core and stopping by itself after 40 min,
   added to the watched apps), then Sleep Now from Sleep Steward's menu: `pmset sleepnow` is refused
