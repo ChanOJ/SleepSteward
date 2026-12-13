@@ -222,6 +222,12 @@ wake) was not run (owner's choice). Logs of a previous boot need an administrato
 
 - `NSHostingController.view.fittingSize` stays zero on macOS 27.2: windows are sized with
   `sizeThatFits` (`FittedWindow`).
+- A window of an agent app (`LSUIElement`) shown with `NSApp.activate()` or
+  `orderFrontRegardless()` while another app is in full screen opens over that app and stays in
+  front of it, even once that app is active again. With `activate(ignoringOtherApps: true)` then
+  `makeKeyAndOrderFront` and no `orderFrontRegardless`, macOS moves to a desktop Space to show
+  it, as Hammerspoon and Hidden Bar do (test app, MacBook, macOS 27.2, 2026-12-13; checked with
+  `CGWindowListCopyWindowInfo`, not yet in Sleep Steward itself).
 - `screencapture` from a shell started by a coding agent returns a black image: the menu bar is
   checked by eye.
 - A SwiftUI `List` blocked VoiceOver, and section headers were read last (2026-11-28).

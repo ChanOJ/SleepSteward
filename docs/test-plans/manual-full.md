@@ -83,6 +83,10 @@ plugged in" chosen, and some audio playing (Music).
 
 ## C. Extra modules (only when the area changed)
 
+- **Windows over a full-screen app** (`Windows.swift` changed). Put another app in full screen,
+  then open Settings from the menu: macOS moves to a desktop Space and shows the window there.
+  Back in the full-screen app, the window is not in front of it. Same for the Sleep Journal and
+  "What Keeps My Mac Awake?"; then, out of full screen, Settings opens in front of the app in use.
 - **External disks and Hibernate Now** (`ExternalDisks`, `HibernateConfirm`, `DiskMount` changed;
   an external disk plugged in). Hibernate Now: the alert lists the disk, unmounted, then counts
   down (a click in the window, outside the buttons, pauses it, another resumes it); after wake
