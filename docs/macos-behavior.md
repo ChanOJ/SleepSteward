@@ -228,8 +228,8 @@ wake) was not run (owner's choice). Logs of a previous boot need an administrato
   the activation call, still did it. With `.fullScreenNone` in its collection behavior and
   `activate(ignoringOtherApps: true)` (or `activate(from:)` naming the front app), macOS moves to a
   desktop Space and shows it there, as Hammerspoon and Hidden Bar do; with a plain `activate()`,
-  turned down, the window goes to the desktop Space without moving there (test app, MacBook, macOS
-  27.2, 2026-12-13).
+  turned down, the window goes to the desktop Space without moving there (test app, then
+  Sleep Steward's Settings opened from the menu, MacBook, macOS 27.2, 2026-12-13).
 - `screencapture` from a shell started by a coding agent returns a black image: the menu bar is
   checked by eye.
 - A SwiftUI `List` blocked VoiceOver, and section headers were read last (2026-11-28).
