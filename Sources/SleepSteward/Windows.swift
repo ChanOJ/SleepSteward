@@ -4,9 +4,9 @@ import SwiftUI
 
 extension NSWindow {
     /// Show in front of the other apps' windows, as other menu bar apps do: over an app in full
-    /// screen, macOS moves to a desktop Space to show the window (seen 2026-12-13). A plain
-    /// `NSApp.activate()` and `orderFrontRegardless()` both put the window over the full-screen
-    /// app instead, where it stayed in front of that app even once it was active again.
+    /// screen, macOS moves to a desktop Space to show the window (seen 2026-12-13), thanks to
+    /// `.fullScreenNone` (`SettingsWindow.make`) and an activation that macOS grants; a plain
+    /// `NSApp.activate()` is turned down, and the window then stays on the desktop out of sight.
     /// `orderFrontRegardless()` remains the fallback when macOS turns the activation down, for
     /// instance the first time after the app was opened in the background: the window then
     /// opened behind the app in use (seen 2026-11-28).
@@ -94,8 +94,12 @@ class SettingsWindow: NSWindow {
 
     /// An `OffScreenWindow` in a development run.
     static func make(contentViewController: NSViewController) -> SettingsWindow {
-        Main.isDevelopmentRun ? OffScreenWindow(contentViewController: contentViewController)
-            : SettingsWindow(contentViewController: contentViewController)
+        if Main.isDevelopmentRun { return OffScreenWindow(contentViewController: contentViewController) }
+        let window = SettingsWindow(contentViewController: contentViewController)
+        // Without it, the window of an agent app joins the Space of an app in full screen, over
+        // that app; with it, macOS moves to a desktop Space to show it (see `showInFront`).
+        window.collectionBehavior.insert(.fullScreenNone)
+        return window
     }
 
     /// Key codes of 1 to 9 on the digit row. The position, not the character: on a French
