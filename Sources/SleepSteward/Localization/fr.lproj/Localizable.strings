@@ -1,6 +1,7 @@
 /* French. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "%@ en veille";
+"%@ awake in the background" = "%@ éveillé en arrière-plan";
 "%@ tab" = "Onglet %@";
 "%lld h" = "%lld h";
 "%lld h %lld min" = "%lld h %lld min";

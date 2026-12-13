@@ -57,8 +57,29 @@ private let macMiniLog = """
 
     @Test func mouseClickDarkWakeThenFullWake() {
         let wake = PowerLog.wake(after: date("2026-12-05 21:22:51 +0100"), in: lines(macMiniLog))
-        #expect(wake == PowerLog.Wake(fromDisk: nil, darkWakes: 1, cause: "HID Activity"))
+        #expect(wake == PowerLog.Wake(fromDisk: nil, darkWakes: 1, darkWakeSeconds: 7, cause: "HID Activity"))
         #expect(WakeReason(pmsetCause: "HID Activity") == .user)
+    }
+
+    @Test func timeInDarkWakes() {
+        // MacBook 2026-12-12: idle sleep at 21:24, maintenance dark wakes, one held for 5 h 55.
+        let log = """
+            2026-12-12 21:24:39 +0100 Sleep               \tEntering Sleep state due to 'Idle Sleep':TCPKeepAlive=active Using AC (Charge:80%) 900 secs
+            2026-12-12 21:39:39 +0100 DarkWake            \tDarkWake from Deep Idle [CDNPB] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance Using AC (Charge:80%) 10 secs
+            2026-12-12 21:39:49 +0100 Sleep               \tEntering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using AC (Charge:80%) 900 secs
+            2026-12-12 23:52:40 +0100 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance Using AC (Charge:80%)
+            2026-12-13 05:47:24 +0100 Sleep               \tEntering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using AC (Charge:80%) 920 secs
+            2026-12-13 08:25:01 +0100 DarkWake            \tDarkWake from Deep Idle [CDNPB] : due to smc.sysState.Wake(0x70070000) wifibt Using AC (Charge:80%)
+            2026-12-13 09:35:46 +0100 Wake                \tDarkWake to FullWake from Deep Idle [CDNVA] : due to HID Activity Using AC (Charge:80%) 2779 secs
+            """
+        let wake = PowerLog.wake(after: date("2026-12-12 21:24:34 +0100"), in: lines(log))
+        #expect(wake?.darkWakes == 3)
+        #expect(wake?.darkWakeSeconds == 10 + 21_284 + 4_245)
+    }
+
+    @Test func aDarkWakeWithoutSleepLineCountsForNothing() {
+        let wake = PowerLog.wake(after: date("2026-12-04 12:30:58 +0100"), in: lines(powerLog))
+        #expect(wake?.darkWakeSeconds == 11_109)  // only the last one, 12:37:48 to the wake
     }
 
     @Test func wakeNotLoggedYet() {

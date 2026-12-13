@@ -147,6 +147,13 @@ wake) was not run (owner's choice). Logs of a previous boot need an administrato
 - With `disablesleep 1`, macOS can still send "will sleep" (`kIOMessageSystemWillSleep`) and not
   sleep: seen 2026-12-04 on a Mac mini 2018 (macOS 15.8.3) each time the display turned off, with
   no Sleep or Wake line in `pmset -g log` (only the display and assertion lines).
+- `disablesleep 1` set during a dark wake keeps the Mac in it, display off, for as long as it
+  is held: MacBook Pro M5 Pro, macOS 27.2, lid open on the adapter, 2026-12-12. After an idle
+  sleep, Sleep Steward took it for Ollama at each maintenance dark wake; macOS ended five of them
+  with "Entering Sleep state due to 'Dark Wake Thermal Emergency'" (thermal level heavy within
+  2 min), then logged "Ignored DarkWake thermal emergency signal" at 23:57 and stayed in the dark
+  wake until `disablesleep 0` at 05:32. Only "DarkWake" and "Sleep" lines mark it in
+  `pmset -g log`; the daemon heard no `has powered on`, only clamshell messages (capabilities 9).
 - Under `disablesleep`, with the lid closed, macOS leaves the built-in panel lit (2026-11-28):
   Sleep Steward sets its brightness to 0 itself.
 

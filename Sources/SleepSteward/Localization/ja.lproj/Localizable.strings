@@ -1,6 +1,7 @@
 /* Japanese. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "スリープ %@";
+"%@ awake in the background" = "バックグラウンドで稼働 %@";
 "%@ tab" = "%@タブ";
 "%lld h" = "%lld時間";
 "%lld h %lld min" = "%lld時間%lld分";

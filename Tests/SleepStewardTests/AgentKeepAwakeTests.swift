@@ -47,6 +47,24 @@ import Testing
         #expect(c.keepingAwake)
     }
 
+    @Test func workDuringADarkWakeWithTheLidOpenLetsTheMacSleep() {
+        // MacBook 2026-12-12: idle sleep with the lid open on the adapter, then Ollama worked in
+        // each maintenance dark wake. `disablesleep` held the Mac there for 5 h 30, display off,
+        // and macOS ignored its dark wake thermal emergency.
+        let (c, e) = controller()
+        c.systemWillSleep()
+        e.darkWake = true
+        c.appsChanged(working: true)
+        c.agentsChanged(working: true)
+        #expect(!e.sleepDisabled)
+        #expect(!e.idleSleepPrevented)
+        // The person wakes the Mac: the work keeps it awake again.
+        e.darkWake = false
+        c.systemDidWake(fullWake: true)
+        #expect(e.sleepDisabled)
+        #expect(e.idleSleepPrevented)
+    }
+
     @Test func agentsDoneSleepsThenHibernationPathAsUsual() {
         let (c, e) = controller()
         c.agentsChanged(working: true)

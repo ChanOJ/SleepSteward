@@ -1,6 +1,7 @@
 /* Spanish. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "%@ en reposo";
+"%@ awake in the background" = "%@ activo en segundo plano";
 "%@ tab" = "Pestaña %@";
 "%lld h" = "%lld h";
 "%lld h %lld min" = "%lld h %lld min";

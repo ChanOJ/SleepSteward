@@ -94,6 +94,18 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         #expect(unknown.body == "5 h asleep · \(unknown.timeRange)")
     }
 
+    @Test func longDarkWakesAreNotCountedAsAsleep() throws {
+        // MacBook 2026-12-12: 12 h 11 min between the sleep and the wake, 7 h 35 min of it in dark wakes.
+        var wake = event(12 * hour + 11 * 60, .wake, 80, adapter: true, SleepLog.wakeLidOpen)
+        wake.darkWakeSeconds = 7 * Int(hour) + 35 * 60
+        let night = try #require(report([event(0, .sleep, 80, adapter: true), wake], at: 12 * hour + 11 * 60 + 10))
+        #expect(night.body == "4 h 36 min asleep · \(night.timeRange) · 7 h 35 min awake in the background · on power adapter, battery 80 %")
+        // macOS's own maintenance is not worth a mention.
+        wake.darkWakeSeconds = 20 * 60
+        let quiet = try #require(report([event(0, .sleep, 80, adapter: true), wake], at: 12 * hour + 11 * 60 + 10))
+        #expect(quiet.body == "12 h 11 min asleep · \(quiet.timeRange) · on power adapter, battery 80 %")
+    }
+
     @Test func onADesktopNeitherTheAdapterNorTheBatteryIsMentioned() throws {
         // A desktop Mac: always on power, and no battery to read a percentage from.
         let events = [event(0, .sleep, nil, adapter: true), event(8 * hour, .wake, nil, adapter: true,

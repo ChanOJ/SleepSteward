@@ -1,6 +1,7 @@
 /* German. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "%@ im Ruhezustand";
+"%@ awake in the background" = "%@ im Hintergrund wach";
 "%@ tab" = "Tab \"%@\"";
 "%lld h" = "%lld h";
 "%lld h %lld min" = "%lld h %lld min";

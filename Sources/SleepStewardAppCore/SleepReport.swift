@@ -14,14 +14,18 @@ public struct SleepReport: Equatable, Sendable {
     public var hibernated: Bool
     /// A portable Mac has a battery and a lid; a desktop's report says neither.
     public var portable: Bool
+    /// Time spent in dark wakes (display off, CPU on) during the sleep, in seconds.
+    public var darkWakeSeconds: TimeInterval = 0
 
     /// Shorter sleeps are not reported.
     public static let minimumSleep: TimeInterval = 4 * 3600
     /// A wake older than this is not news any more.
     public static let maximumAge: TimeInterval = 3600
+    /// Dark wakes are named from this much on: macOS's own maintenance takes seconds to minutes.
+    public static let darkWakeShown: TimeInterval = 30 * 60
 
     public init(start: Date, end: Date, batteryBefore: Int?, batteryAfter: Int?, onPowerAdapter: Bool,
-                hibernated: Bool, portable: Bool = true) {
+                hibernated: Bool, portable: Bool = true, darkWakeSeconds: TimeInterval = 0) {
         self.start = start
         self.end = end
         self.batteryBefore = batteryBefore
@@ -29,6 +33,7 @@ public struct SleepReport: Equatable, Sendable {
         self.onPowerAdapter = onPowerAdapter
         self.hibernated = hibernated
         self.portable = portable
+        self.darkWakeSeconds = darkWakeSeconds
     }
 
     /// The newest long sleep that ended recently and after `lastReported` (the end of the sleep
@@ -51,7 +56,8 @@ public struct SleepReport: Equatable, Sendable {
             return SleepReport(start: session.start, end: end, batteryBefore: asleep?.batteryPercent,
                                batteryAfter: awake?.batteryPercent,
                                onPowerAdapter: asleep?.onPowerAdapter == true && awake?.onPowerAdapter == true,
-                               hibernated: session.hibernated, portable: portable)
+                               hibernated: session.hibernated, portable: portable,
+                               darkWakeSeconds: TimeInterval(awake?.darkWakeSeconds ?? 0))
         }
         return nil
     }
@@ -74,13 +80,15 @@ public struct SleepReport: Equatable, Sendable {
     }
 
     /// "8 h 19 min asleep · 23:12-07:31 · battery 80 % → 78 % (-2 %) · hibernated". A desktop Mac has no battery:
-    /// neither the adapter nor the battery is mentioned there.
+    /// neither the adapter nor the battery is mentioned there. Long dark wakes are not counted as
+    /// asleep: "3 h 56 min asleep · 21:24-9:35 · 8 h 15 min awake in the background · …".
     public var body: String {
-        let minutes = Int(end.timeIntervalSince(start) / 60)
-        let duration = minutes < 60 ? String(localized: "\(minutes) min")
-            : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
-            : String(localized: "\(minutes / 60) h \(minutes % 60) min")
-        var parts = [String(localized: "\(duration) asleep"), timeRange]
+        let total = end.timeIntervalSince(start)
+        let background = darkWakeSeconds >= Self.darkWakeShown ? min(darkWakeSeconds, total) : 0
+        var parts = [String(localized: "\(Self.duration(total - background)) asleep"), timeRange]
+        if background > 0 {
+            parts.append(String(localized: "\(Self.duration(background)) awake in the background"))
+        }
         if onPowerAdapter, portable {
             parts.append(batteryAfter.map { String(localized: "on power adapter, battery \($0) %") }
                 ?? String(localized: "on power adapter"))
@@ -91,5 +99,13 @@ public struct SleepReport: Equatable, Sendable {
         }
         if hibernated { parts.append(String(localized: "hibernated")) }
         return parts.joined(separator: " · ")
+    }
+
+    /// "45 min", "8 h", "8 h 19 min".
+    static func duration(_ seconds: TimeInterval) -> String {
+        let minutes = Int(seconds / 60)
+        return minutes < 60 ? String(localized: "\(minutes) min")
+            : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
+            : String(localized: "\(minutes / 60) h \(minutes % 60) min")
     }
 }

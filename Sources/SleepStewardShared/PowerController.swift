@@ -41,6 +41,8 @@ public protocol PowerEffects: AnyObject {
     /// `hibernatemode` as macOS publishes it, read without running `pmset` (safe while the Mac
     /// goes to sleep); nil when unknown.
     func publishedHibernateMode() -> Int?
+    /// The Mac is in a dark wake: the CPU runs (maintenance, Power Nap) but there is no display.
+    func isDarkWake() -> Bool
 }
 
 public extension PowerEffects {
@@ -49,6 +51,7 @@ public extension PowerEffects {
     func othersPreventIdleSleep() -> Bool { false }
     var hasLid: Bool { true }
     func publishedHibernateMode() -> Int? { nil }
+    func isDarkWake() -> Bool { false }
 }
 
 /// Why an idle-sleep assertion is held; the raw value ends its name in `pmset -g assertions`.
@@ -549,10 +552,12 @@ public final class PowerController {
     /// closing the lid would keep the Mac awake: it must already be set when the lid closes, or a
     /// Mac without external display sleeps at once (clamshell sleep happens before Sleep Steward hears
     /// about the lid). A rule alone needs nothing with a screen and the power adapter: macOS then
-    /// stays awake by itself. Never taken during a dark wake with the lid closed.
+    /// stays awake by itself. Never taken during a dark wake: the work it would hold was asleep
+    /// already, and macOS keeps the fans quiet there (a watched app held a lid-open MacBook in a dark
+    /// wake for 5 h 30 and macOS ignored its thermal emergency, 2026-12-13).
     private func updateSleepPrevention() {
         var want = false
-        if state.phase == .idle, awake || !effects.isLidClosed(), decide() == .keepAwake {
+        if state.phase == .idle, awake || !effects.isLidClosed(), !effects.isDarkWake(), decide() == .keepAwake {
             let context = context()
             want = (settings.keepAwakeForAgents && agentsWorking) || appsWorking || session != nil
                 || !(context.externalDisplay && context.onPowerAdapter)

@@ -22,6 +22,9 @@ public enum PowerLog {
         public var fromDisk: Bool?
         /// Dark wakes between the sleep and this wake.
         public var darkWakes: Int
+        /// Seconds spent in those dark wakes: from each "DarkWake from" line to the next
+        /// "Entering Sleep state" line, or to this wake.
+        public var darkWakeSeconds: Int = 0
         /// The "due to" text of the full wake ("HID Activity", "EC.PowerButton/User").
         public var cause: String?
     }
@@ -55,14 +58,23 @@ public enum PowerLog {
     /// full wake ("HID Activity").
     public static func wake(after sleep: Date, in lines: [Line]) -> Wake? {
         let start = sleep.addingTimeInterval(-sleepSlack)
-        var darkWakes = 0
+        var darkWakes = 0, darkWakeSeconds: TimeInterval = 0
+        var darkWakeStart: Date?
         for line in lines where line.date >= start {
             if line.message.hasPrefix("DarkWake from") {
                 darkWakes += 1
+                // A dark wake with no sleep line after it counts for nothing: better too little than
+                // hours that did not happen.
+                darkWakeStart = line.date
+            } else if line.domain == "Sleep", line.message.hasPrefix("Entering Sleep state"), let begin = darkWakeStart {
+                darkWakeSeconds += line.date.timeIntervalSince(begin)
+                darkWakeStart = nil
             } else if line.domain == "Wake", line.message.hasPrefix("Wake from") || line.message.hasPrefix("DarkWake to FullWake") {
                 let fromDisk: Bool? = line.message.contains("from Hibernate") ? true
                     : line.message.contains("from Standby") ? nil : false
-                return Wake(fromDisk: fromDisk, darkWakes: darkWakes, cause: cause(of: line.message))
+                if let begin = darkWakeStart { darkWakeSeconds += line.date.timeIntervalSince(begin) }
+                return Wake(fromDisk: fromDisk, darkWakes: darkWakes, darkWakeSeconds: Int(darkWakeSeconds),
+                            cause: cause(of: line.message))
             }
         }
         return nil
@@ -186,6 +198,7 @@ public enum PowerLogAnnotation {
                 }
                 events[index].fromDisk = wake.fromDisk
                 events[index].darkWakes = wake.darkWakes
+                if wake.darkWakeSeconds > 0 { events[index].darkWakeSeconds = wake.darkWakeSeconds }
                 // The log's reason wins unless it says nothing (the IOKit reason can be the
                 // dark wake's, "Maintenance", when a click turned it into a full wake).
                 if let text = wake.cause {
