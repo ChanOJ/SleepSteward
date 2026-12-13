@@ -4,28 +4,24 @@ Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and th
 followed on 2026-12-10). Design notes per feature live in
 [docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
 
-## Next version (2.0.1)
+## Next version (2.0.2)
 
-- 2026-12-13: next version: no `disablesleep` during a dark wake, lid open too (a watched app
-  held a MacBook 5 h 30 in one, macOS ignored its thermal emergency); the sleep report no longer
-  counts long dark wakes as asleep ("… awake in the background"). Branch
-  `fix/no-keep-awake-in-dark-wake`.
-- 2026-12-12: next version (2.0.2 or later): the wake reason "charger" (charger plugged in, out
-  of hibernation) reads as the power adapter, not keyboard, mouse or trackpad (branch
-  `wake-reason-charger`); the hibernation check's timer, which fires at the wake from
-  hibernation, logs "woke from hibernation (check after the sleep)" rather than "still awake
-  120 s after requesting hibernation" (same branch). A long hibernation on the MacBook (2 h 16 m, 13:35 to 15:51) was
-  otherwise consistent with `pmset -g log`; a journal copied in the 15 s after the wake does not
-  show the power log's dates and causes yet (expected).
+- 2026-12-13: scope so far, merged on `main`, notes in `docs/release-notes/2.0.2.md` (fixes since
+  2.0.1, no new feature); first candidate `v2.0.2-rc.1` when the owner asks for it:
+  - no `disablesleep` during a dark wake, lid open too: a watched app (Ollama) held a MacBook
+    5 h 30 in one and macOS ignored its thermal emergency; the sleep report no longer counts long
+    dark wakes as asleep ("... awake in the background") (#253);
+  - the wake reason "charger" (charger plugged in, out of hibernation) reads as the power adapter,
+    not keyboard, mouse or trackpad; the hibernation check that fires at the wake from hibernation
+    logs "woke from hibernation (check after the sleep)", not "still awake 120 s after requesting
+    hibernation" (#251).
+  Before the final tag: the rc's night test with Ollama in "Tests not run yet" (2026-12-13).
 - 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Sparkle offered it to rc.3 on
   the MacBook and installed it; the daemon binary was the same as rc.3's (same cdhash), so no
   takeover. Its website job failed (environment `website` allowed `main` only, fixed with a `v*`
-  tag rule), then ran: the site shows 2.0.1. Move what is left below to the next version.
-- 2026-12-10: scope chosen by the owner: 2.0.1 (fixes since 2.0.0, no new feature), first
-  candidate `v2.0.1-rc.1`: the changes merged since 2.0.0, the daemon and hook tests, a README in
-  each language of the app (separate branch), notes in `docs/release-notes/2.0.1.md`. Before the
-  final tag: the checks of "Tests not run yet" marked "Next candidate", the Mac mini plan and the
-  power button wake below. Out of scope: "Later", ClamStop Lite.
+  tag rule), then ran: the site shows 2.0.1. A long hibernation on the MacBook (2 h 16 m, 13:35
+  to 15:51) was consistent with `pmset -g log`; a journal copied in the 15 s after the wake does
+  not show the power log's dates and causes yet (expected).
 - 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
   with Apple App Review support: 103036158995 (contact form
   <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
@@ -149,7 +145,7 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
-- Added 2026-12-13, branch `fix/no-keep-awake-in-dark-wake`: on the MacBook, lid open on the
+- Next candidate (2.0.2-rc.1), added 2026-12-13 (#253): on the MacBook, lid open on the
   adapter, a watched app (Ollama) working through an idle sleep: in the maintenance dark wakes the
   daemon logs no `disablesleep 1`, and the Mac returns to sleep within minutes; at the morning wake,
   the sleep report names the background time when the dark wakes add up to 30 min or more.
