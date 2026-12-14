@@ -25,6 +25,9 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
   with Apple App Review support: 103036158995 (contact form
   <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
+  2026-12-14: still "Waiting for Review" (the version history no longer shows dates), no reply to
+  that case; follow-up sent, new case 103042876467. App Compliance lists missing China mainland
+  items only (the country is excluded from availability). Do not cancel the submission.
 - 2026-12-08: renamed to **Sleep Steward** (code, identifiers, docs, website; #166, #167; SwiftPM
   targets and folders, Sparkle feed, release workflow paths, ClamStop warning in this change). The
   Mac App Store edition keeps the name ClamStop Lite until Apple approves it.
