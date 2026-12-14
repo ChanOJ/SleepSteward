@@ -181,7 +181,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
         if Edition.current == .full {
             menu.addItem(.separator())
-            menu.addItem(ActionMenuItem(String(localized: "Donate…")) {
+            menu.addItem(ActionMenuItem(String(localized: "Buy me a coffee…")) {
                 NSWorkspace.shared.open(Links.donation)
             })
         }

@@ -222,7 +222,7 @@ shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in e
   "Quit ClamStop Lite" [⌘Q].
 - **L-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
-- **L-MNU-3** MUST NOT: Hibernate Now, Donate…, Check for Updates… or Update Available…, AI agents
+- **L-MNU-3** MUST NOT: Hibernate Now, Buy me a coffee…, Check for Updates… or Update Available…, AI agents
   in the header, the name "Sleep Steward" without "Lite".
 - **L-MNU-4** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
   disabled.

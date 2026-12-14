@@ -181,7 +181,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | J3 | Menu bar icon styles (Sleep Steward app icon by default, laptop, clam) | F+S | M (exists) |
 | J4 | Languages: English, Simplified Chinese, Japanese, German, French, Spanish | F+S | 1 |
 | J5 | Automatic updates (Sparkle) | F | M |
-| J6 | "Buy me a coffee" link in the About tab and at the bottom of the first settings tab, "Donate…" in the menu bar menu; never a pop-up or a reminder. A donation gives nothing in return (no feature, no support priority, no listing) and no tax receipt: said next to the link in the app's windows (the menu item opens the donation page without it, decided 2026-11-27), and in full in the website's Support section and the user guide (`docs/user-guide.md`) | F | M |
+| J6 | "Buy me a coffee" link in the About tab and at the bottom of the first settings tab, "Buy me a coffee…" in the menu bar menu; never a pop-up or a reminder. A donation gives nothing in return (no feature, no support priority, no listing) and no tax receipt: said next to the link in the app's windows (the menu item opens the donation page without it, decided 2026-11-27), and in full in the website's Support section and the user guide (`docs/user-guide.md`) | F | M |
 | J7 | Uninstall from the app: restore all settings, remove the service and preferences | F | M (exists) |
 | J8 | Light and dark mode, VoiceOver labels on every control, full keyboard navigation | F+S | M |
 
@@ -226,7 +226,7 @@ there is no lid to ask about: the lid screen is skipped (2 screens in the full e
 ### Menu bar menu
 
 Status line, *Stay awake* submenu (Until I turn it off, 5, 10, 15, 30 min, 1, 2, 5, 8 h,
-Until..., While an app runs...), *Sleep now*, *What keeps my Mac awake...*, *Settings...*, *Donate...* (full edition),
+Until..., While an app runs...), *Sleep now*, *What keeps my Mac awake...*, *Settings...*, *Buy me a coffee...* (full edition),
 *Quit Sleep Steward*. Optional: left-click on the icon starts or stops a session with the default duration, as in KeepingYouAwake. Remaining time shown when a session
 runs. Quitting while a session or lid hold is active asks once and restores normal sleep.
 

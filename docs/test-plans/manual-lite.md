@@ -48,7 +48,7 @@ Start with the power adapter and the external screen plugged in.
 
 ## C. Extra modules (only when the area changed)
 
-- **Keyboard and menu**: ⌃⌘S from another app; menu without Hibernate Now, Donate… or Check for
+- **Keyboard and menu**: ⌃⌘S from another app; menu without Hibernate Now, Buy me a coffee… or Check for
   Updates…; icon in light and dark mode (by eye).
 - **Notifications** (allowed): session end reminder with "+30 min"; sleep report after 4 h or more.
 - **Open at login**: from an install in /Applications or TestFlight, not from `dist/`; restart.
