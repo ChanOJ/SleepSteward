@@ -131,6 +131,10 @@ CodeQL is not a required check.
   DarkWake state" in `pmset -g log`, the "Sleep/Wakes since boot" count unchanged), the daemon
   rightly leaves that sleep and wake out of the journal, and no wake test means anything (MacBook,
   2026-12-10). On battery the assertion does not hold.
+- An idle sleep test also needs the Claude desktop app's "Keep computer awake while Claude works"
+  (Settings > Code) turned off: while any Code session works, a background wait included, the app
+  holds a `NoIdleSleepAssertion` ("Electron") and the Mac never idle-sleeps (MacBook, 2026-12-13).
+  macOS's own assertions can delay it too ("Address Book Source Sync" held 30 min, 2026-12-14).
 - A Mac mini (Intel 2018, macOS 15.8.3, `hibernatemode` 25 by the owner's choice, standard
   non-admin account: `log show` is refused) covers desktop Macs and Intel. Its external
   disk "Photos CS" is the owner's: ask before any disk test. Apple menu Sleep stays greyed for
