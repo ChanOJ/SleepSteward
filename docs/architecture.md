@@ -519,7 +519,7 @@ hibernation (no battery wording, 5 minutes to 4 hours).
   in the current appearance and language.
 - Windows are sized with `NSHostingController.sizeThatFits` (`FittedWindow`).
 - Everything is free. Full edition: "Buy me a coffee" (`Links.donation`) in the About tab and at
-  the bottom of the App tab, "Donate…" in the menu; `Edition.current` turns it off in the Store
+  the bottom of the App tab, "Buy me a coffee…" in the menu; `Edition.current` turns it off in the Store
   edition.
 
 ## Updates

@@ -317,7 +317,7 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
 
 - **F-MNU-1** MUST: a bold header (sleep prevented, the working agent, the rule) then items in
   this order: Stay Awake (submenu: Until I Turn It Off, durations from 5 minutes to 8 hours,
-  Until…), Sleep Now [⌃⌘S], Hibernate Now [⌃⇧⌘S], Donate…, Settings… [⌘,], Check for Updates…,
+  Until…), Sleep Now [⌃⌘S], Hibernate Now [⌃⇧⌘S], Buy me a coffee…, Settings… [⌘,], Check for Updates…,
   "Quit Sleep Steward" [⌘Q].
 - **F-MNU-5** MUST (`menu-blockers`, other apps keep the Mac awake, no agent): header "Sleep
   prevented for 14 min", then "Kept awake by Time Machine backup and caffeinate" (service name
