@@ -16,6 +16,11 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     var openUntil: () -> Void = {}
     private var observers: [AnyCancellable] = []
     private var visibilityObservation: NSKeyValueObservation?
+    /// What the button shows now: it changes only when this does, since every new image or
+    /// accessibility value makes macOS redraw the menu bar item (`refreshButton` runs on every
+    /// model change, several times a minute at rest).
+    private var shown: (style: MenuBarIconStyle, state: MenuBarIconState, badgeOpacity: CGFloat)?
+    private var shownAccessibilityValue: String?
 
     init(model: AppModel) {
         self.model = model
@@ -50,11 +55,21 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         guard let button = statusItem.button else { return }
         let style = MenuBarIconStyle.current
         let badgeOpacity = BadgeAnimator.enabled ? BadgeAnimator.dimmedOpacity : 1
-        button.image = style.image(model.iconState, badgeOpacity: badgeOpacity)
+        let state = model.iconState
+        if shown.map({ $0.style != style || $0.state != state || $0.badgeOpacity != badgeOpacity }) ?? true {
+            shown = (style, state, badgeOpacity)
+            button.image = style.image(state, badgeOpacity: badgeOpacity)
+        }
         let timeLeft = defaults.bool(forKey: DefaultsKey.showTimeLeft) ? model.sessionTimeLeft : nil
-        if button.title != (timeLeft ?? "") { button.title = timeLeft.map { " " + $0 } ?? "" }
-        button.imagePosition = timeLeft == nil ? .imageOnly : .imageLeading
-        button.setAccessibilityValue(model.sessionLine ?? model.statusLine)
+        let title = timeLeft.map { " " + $0 } ?? ""
+        if button.title != title { button.title = title }
+        let position: NSControl.ImagePosition = timeLeft == nil ? .imageOnly : .imageLeading
+        if button.imagePosition != position { button.imagePosition = position }
+        let value = model.sessionLine ?? model.statusLine
+        if value != shownAccessibilityValue {
+            shownAccessibilityValue = value
+            button.setAccessibilityValue(value)
+        }
     }
 
     // MARK: Menu
