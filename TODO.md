@@ -16,6 +16,26 @@ followed on 2026-12-10). Design notes per feature live in
     logs "woke from hibernation (check after the sleep)", not "still awake 120 s after requesting
     hibernation" (#251).
   Before the final tag: the rc's night test with Ollama in "Tests not run yet" (2026-12-13).
+- 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
+  Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`; to investigate, not followed up):
+  - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,
+    against 21 MB right after a launch: probable leak or unbounded growth (one reading, to confirm
+    with `footprint` over hours; find what grows, e.g. with `leaks` or `vmmap`);
+  - idle CPU, app plus daemon, was 0.46 to 0.53 % on a fresh launch over two runs, against
+    under 0.05 % for KeepingYouAwake and Amphetamine: find what wakes up while nothing is
+    happening. Profiled 2026-12-15 (app only, 90 s, 412 ms of CPU; the daemon runs as root and
+    could not be sampled, about 0.1 % in `top`): a 10 ms burst every 5 s is `AppModel.refresh()`
+    (two `SMAppService.status` XPC calls to `smd` on the main thread, the assertion read, the hook
+    check, the daemon status request), about 45 %; four bursts of 2 s at 16 ms/s, about 35 %, show
+    `NSStatusItem _updateReplicants` and `refreshButton()` (cause not proven, other menu bar apps
+    may add to it). Probable cause, read in the code: `StatusMenu.swift` calls `refreshButton()` on
+    every `model.objectWillChange`, and `status`, `launchAtLogin` and `sleepBlockers` are assigned
+    every 5 s even when equal, so the icon image is rebuilt and macOS redraws the status item (the
+    `MenuBarIcon.swift` comment measured 4.5 % of a core for such swaps). Ideas, to try in this
+    order: set the button image only when the icon state or style changed; assign a `@Published`
+    only when the value differs; read `SMAppService.status` less often or off the main thread.
+    Check again with 5 min at rest (`footprint` and CPU) against KeepingYouAwake and Amphetamine.
+  Until the growth is explained, public text does not call Sleep Steward "lightweight".
 - 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Sparkle offered it to rc.3 on
   the MacBook and installed it; the daemon binary was the same as rc.3's (same cdhash), so no
   takeover. Its website job failed (environment `website` allowed `main` only, fixed with a `v*`
