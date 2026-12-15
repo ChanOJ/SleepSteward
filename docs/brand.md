@@ -27,6 +27,10 @@ closes, 3. spare the battery and stay safe.
 - No claim about macOS versions. The "Since macOS 26 Tahoe" sentence is retired: false as worded.
 - Staying awake with the lid closed is always bounded by safety guards (power adapter by default).
 - Neutral, inclusive wording; address the reader directly.
+- Say "notarized by Apple", never "approved" or "validated by Apple": notarization is an
+  automated malware check, not a review. Translations use Apple's support wording
+  (support.apple.com/102445): FR "authentifiée", DE "beglaubigt", ES "certificada ante notario",
+  JA "公証", ZH "公证" (2026-12-15). The Mac App Store edition is not notarized: never say it there.
 - Search words go in titles and descriptions (tab title, meta, guides: sections 1, 7 and 7b).
   The headlines that carry the why (slogan and rotating headlines, section 2) never change for
   search engines (owner's rule, 2026-12-12).
@@ -116,7 +120,8 @@ secteur et la batterie.
 
 ## 5b. Short summary (README)
 
-After the lead (3), with one paragraph on the offer (owner's request, 2026-12-09). German, Spanish,
+After the lead (3), with one paragraph on the offer (owner's request, 2026-12-09; notarization
+added 2026-12-15, also on the website's requirements line under the download button). German, Spanish,
 Japanese and Chinese added on 2026-12-10 for the translated READMEs (no native-speaker reading yet).
 
 ### English
@@ -127,6 +132,7 @@ and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (
 adapter, battery) handle the rest.
 
 One app for what usually takes several. Free, with every feature, and it will stay free.
+Notarized by Apple, which checks it for malicious software.
 
 ### French
 
@@ -137,7 +143,8 @@ hibernation pour préserver la batterie. Des règles et des protections (chaleur
 batterie) s'occupent du reste.
 
 Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions, et
-elle le restera.
+elle le restera. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
+malveillant.
 
 ### German
 
@@ -147,7 +154,7 @@ externem Bildschirm, und ein Mac im Ruhezustand kann in den Tiefschlaf wechseln,
 zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen den Rest.
 
 Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen, und das bleibt
-so.
+so. Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
 
 ### Spanish
 
@@ -157,19 +164,20 @@ incluso con una pantalla externa, y un Mac en reposo puede hibernar para ahorrar
 reglas y las protecciones (temperatura, adaptador de corriente, batería) se encargan del resto.
 
 Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones, y seguirá
-siendo gratis.
+siendo gratis. Certificada ante notario por Apple, que comprueba que no contiene software
+malicioso.
 
 ### Japanese
 
 AIエージェント、アプリ、コマンドが作業している間、または好きなだけMacのスリープを防ぎ、作業が終わったらスリープさせることができます。外部ディスプレイを接続していても、ふたを閉じたらスリープさせることができ、スリープ中のMacはハイバネーションしてバッテリーを節約できます。あとはルールと保護機能（温度、電源アダプタ、バッテリー）が引き受けます。
 
-ふだんは複数のアプリが必要なことを、ひとつのアプリで。すべての機能を無料で使えて、これからも無料です。
+ふだんは複数のアプリが必要なことを、ひとつのアプリで。すべての機能を無料で使えて、これからも無料です。Appleのノータリゼーション（公証）を受けており、悪質なソフトウェアが含まれていないことをAppleが確認しています。
 
 ### Simplified Chinese
 
 在 AI 代理、App 或命令工作时，或在你选择的时长内，你的 Mac 会保持唤醒，完成后可以进入睡眠。合上盖子可以让它进入睡眠，即使连接了外接显示器也一样；睡眠中的 Mac 还可以休眠，以节省电池。其余的交给规则和保护措施（温度、电源适配器、电池）处理。
 
-一个 App 就能做到通常要好几个 App 才能做的事。免费，包含全部功能，并将一直免费。
+一个 App 就能做到通常要好几个 App 才能做的事。免费，包含全部功能，并将一直免费。经过 Apple 公证：Apple 已检查其中不含恶意软件。
 
 ## 6. Description: summary, then features in this order
 

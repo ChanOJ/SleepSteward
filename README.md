@@ -24,6 +24,7 @@ and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (
 adapter, battery) handle the rest.
 
 One app for what usually takes several. Free, with every feature, and it will stay free.
+Notarized by Apple, which checks it for malicious software.
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 
