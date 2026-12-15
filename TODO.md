@@ -130,7 +130,23 @@ followed on 2026-12-10). Design notes per feature live in
   Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
   Continue CLI or Devin CLI runs it (no Claude Code process above it).
 - Mac App Store edition: next build with the description and keywords of
-  [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review).
+  [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review). Same pass: the
+  Lite subtitle (30 characters at most) should name both sides, e.g. "Awake or asleep, your
+  choice" / "Allumé ou en veille, au choix".
+- 2026-12-15: AlternativeTo listing, locked until AlternativeTo validates it. Then align it with
+  [docs/brand.md](docs/brand.md) section 7: add the tags `external-monitor` and `ai-agents`
+  (current tags: keep-mac-awake, hibernate, keep-awake, awake-when-lid-closed, Sleep Mode,
+  clamshell-mode, power-management, open source; features: Ad-free, Works Offline, Dark Mode, Sits
+  in the menu bar, Battery Saving; properties: Privacy focused, No registration required, No
+  Tracking) and tick the feature "Lightweight" if AlternativeTo offers it (not among the current ones;
+  only once 2.0.2 final is out). Add the listing to section 10 of brand.md (row "Directories").
+- 2026-12-15: brand.md changed (lead "sleeps or stays awake", "lightweight" in the README
+  summary, two lines, feature 9 and keywords; "and it will stay free" dropped; "let it sleep
+  afterwards" in the one line). To carry over, one pull request each: `README.md` and its five
+  translations (summary paragraph, "lightweight" with the 2.0.2 final: `TODO` says public text
+  must not call the app lightweight until then); the About tagline (`WelcomeView.swift`, every
+  language, full and Lite) and, through it, the website (rebuild at the next release tag);
+  Homebrew cask `desc` and GitHub description (one line, two lines).
 - 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
   reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
   the network).
