@@ -344,3 +344,33 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 | mach73.eu | page title (tab title (1) with "free Mac app"), card heading "Sleep Steward" then the slogan and rotating headlines (2), short summary with its offer paragraph (5b, owner's choice of 2026-12-12: half as long), features (card); two lines (meta description, structured data) |
 | Mac App Store | section 8 |
 | Directories, awesome lists | one line, two lines, keywords |
+| Website Support section, user guide "Support" | donations (11) |
+
+## 11. Donations (first person, owner's choice of 2026-12-15)
+
+Donation texts speak in the first person ("me", "my company"), as the app does ("Buy me a
+coffee", "thank me"). The developer is never named or gendered.
+
+**Invitation** (website `support.intro`, end of the sentence):
+
+- EN: If it is useful to you, you can buy me a coffee.
+- FR: S'il vous est utile, vous pouvez m'offrir un café.
+- DE: Wenn es dir nützt, kannst du mir einen Kaffee spendieren.
+- ES: Si te resulta útil, puedes invitarme a un café.
+- JA: 役に立ったら、コーヒーを一杯ごちそうしてください。
+- ZH: 如果它对你有用，可以请我喝杯咖啡。
+
+**Recipient** (website `support.terms.recipient`, user guide):
+
+- EN: Donations go to my company, MACH 73, for tax reasons: they help pay for the AI and Apple
+  Developer accounts, and thank me for the time (more than 100 hours) spent on the app.
+- FR: Les dons vont à ma société, MACH 73, pour des raisons fiscales : ils aident à financer les
+  comptes IA et Apple Developer, et me remercient pour le temps (plus de 100 heures) consacré à
+  l'app.
+- DE: Spenden gehen aus steuerlichen Gründen an mein Unternehmen MACH 73: Sie helfen, die KI- und
+  Apple-Developer-Accounts zu bezahlen, und danken mir für die Zeit (mehr als 100 Stunden), die in
+  die App geflossen ist.
+- ES: Las donaciones van a mi empresa, MACH 73, por motivos fiscales: ayudan a pagar las cuentas
+  de IA y de Apple Developer, y me agradecen el tiempo (más de 100 horas) dedicado a la app.
+- JA: 寄付は税務上の理由から私の会社MACH 73が受け取ります。AIとApple Developerのアカウント費用に充てられるほか、アプリに費やした時間（100時間以上）へのお礼にもなります。
+- ZH: 出于税务原因，捐款归我的公司 MACH 73 所有，用于支付 AI 和 Apple 开发者账户费用，也是对我为这个 App 投入的时间（超过 100 小时）的感谢。

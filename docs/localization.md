@@ -29,7 +29,8 @@ interface names keep the app's terms.
   apps, and the watched list also holds commands: use invariable wording, no gender agreement.
 - Journal events are dated events: noun phrases or a past form, the same within one language.
 - Interface names go between straight quotes (characters: global agent rules).
-- The maintainer is never named or gendered ("Buy me a coffee", thanks).
+- The maintainer is never named or gendered; donation texts speak in the first person ("Buy me a
+  coffee", "my company"; `docs/brand.md` section 11).
 - Local second opinions (Ollama) often contradict macOS's own wording: macOS's term wins.
 
 ## French (vous)
