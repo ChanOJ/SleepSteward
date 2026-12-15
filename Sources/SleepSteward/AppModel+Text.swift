@@ -19,7 +19,7 @@ extension AppModel {
         case .running:
             guard let status else { return String(localized: "Checking…") }
             if !status.settings.enabled, Mac.hasLid { return String(localized: "Off: macOS decides when you close the lid") }
-            if status.sleepDisabled && status.sleepDisabledBySleepSteward != true {
+            if sleepDisabledByOther {
                 return String(localized: "Sleep is disabled on this Mac (pmset disablesleep)")
             }
             // No lid: macOS sleeps a desktop when its screen turns off (Lock Screen settings), unless
@@ -307,7 +307,7 @@ extension AppModel {
     var statusLineSymbol: String? {
         guard serviceState == .running, let status else { return nil }
         if !status.settings.enabled, Mac.hasLid { return "laptopcomputer" }
-        if status.sleepDisabled && status.sleepDisabledBySleepSteward != true { return "exclamationmark.triangle.fill" }
+        if sleepDisabledByOther { return "exclamationmark.triangle.fill" }
         if !Mac.hasLid { return "display" }
         return status.lidPlan?.action == .stayAwake ? "list.bullet.rectangle" : "laptopcomputer"
     }

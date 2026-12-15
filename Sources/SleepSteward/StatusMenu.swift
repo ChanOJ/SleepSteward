@@ -177,7 +177,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
         let shortcuts = UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts)
         let sleep = ActionMenuItem(String(localized: "Sleep Now")) { [model] in model.sleepNow() }
-        sleep.isEnabled = model.serviceRunning
+        sleep.isEnabled = model.canSleepNow
         if shortcuts {
             sleep.keyEquivalent = "s"
             sleep.keyEquivalentModifierMask = [.control, .command]
@@ -187,7 +187,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             let hibernate = ActionMenuItem(String(localized: "Hibernate Now")) { [model] in
                 model.confirmHibernateNow()
             }
-            hibernate.isEnabled = model.serviceRunning
+            hibernate.isEnabled = model.canSleepNow
             if shortcuts {
                 hibernate.keyEquivalent = "s"
                 hibernate.keyEquivalentModifierMask = [.shift, .control, .command]

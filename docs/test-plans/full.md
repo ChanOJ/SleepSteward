@@ -332,7 +332,9 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
 - **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
-  disabled with the service running.
+  disabled with the service running, except in F-MNU-7.
+- **F-MNU-7** MUST (`--preview-settings --preview-disablesleep --dump-menu`): header "Sleep is
+  disabled on this Mac (pmset disablesleep)"; "Sleep Now" and "Hibernate Now" disabled.
 
 ## Desktop Mac (`--desktop`)
 

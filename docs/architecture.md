@@ -515,8 +515,10 @@ hibernation (no battery wording, 5 minutes to 4 hours).
   DigUp, MIT), rebuilt on each opening; the header is a SwiftUI view.
 - Menu bar icon: template images only (`MenuBarIconStyle`, `MenuBarIcon.swift`; default `appIcon`
   since 2026-11-30), so macOS tints them for every menu bar. The clam is drawn in code
-  (`ClamGlyph`, isometric line art). Crossed-out variants mean a service problem only; "Do what
-  macOS does" keeps the plain icon (user's choice, 2026-11-29).
+  (`ClamGlyph`, isometric line art). Crossed-out variants mean a service problem, or `pmset
+  disablesleep` set by another app or a command (`AppModel.sleepDisabledByOther`: macOS refuses
+  every sleep, so Sleep Now and Hibernate Now are dimmed and their shortcuts do nothing; owner's
+  choice, 2026-12-15); "Do what macOS does" keeps the plain icon (user's choice, 2026-11-29).
 - Badge (`AwakeReason`), first that applies: Stay Awake session (cup), AI agents (sparkles), a
   watched app (hourglass) while Sleep Steward holds sleep off, then any other app or service that
   keeps the Mac itself awake (raised hand, 2026-12-08). Left out: screen-only assertions and every
