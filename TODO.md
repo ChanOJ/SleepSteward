@@ -140,13 +140,14 @@ followed on 2026-12-10). Design notes per feature live in
   in the menu bar, Battery Saving; properties: Privacy focused, No registration required, No
   Tracking) and tick the feature "Lightweight" if AlternativeTo offers it (not among the current ones;
   only once 2.0.2 final is out). Add the listing to section 10 of brand.md (row "Directories").
-- 2026-12-15: brand.md changed (lead "sleeps or stays awake", "lightweight" in the README
-  summary, two lines, feature 9 and keywords; "and it will stay free" dropped; "let it sleep
-  afterwards" in the one line). To carry over, one pull request each: `README.md` and its five
-  translations (summary paragraph, "lightweight" with the 2.0.2 final: `TODO` says public text
-  must not call the app lightweight until then); the About tagline (`WelcomeView.swift`, every
-  language, full and Lite) and, through it, the website (rebuild at the next release tag);
-  Homebrew cask `desc` and GitHub description (one line, two lines).
+- 2026-12-15: brand.md changed (#270). Done in the pull request that follows: the lead "sleeps or
+  stays awake" in the About tagline (full edition, six languages) and the README lead, and "and it
+  will stay free" dropped from the README summaries. Left: "lightweight" in the README summaries
+  (with the 2.0.2 final: public text must not call the app lightweight until then); the Lite
+  About tagline and the Lite subtitle (with Apple's approval); the website, which picks the new
+  lead at the next release tag (rebuild ChanOJ/SleepSteward-site); the Homebrew cask `desc` and
+  the GitHub description (one line, two lines; "let it sleep afterwards", "lightweight" in the
+  two lines).
 - 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
   reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
   the network).

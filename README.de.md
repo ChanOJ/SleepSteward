@@ -14,16 +14,16 @@
   <a href="README.zh-Hans.md">简体中文</a>
 </p>
 
-Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt, einen
-externen Bildschirm anschließt oder lange Aufgaben laufen lässt.
+Lege genau fest, wie dein MacBook in den Ruhezustand wechselt oder wach bleibt, wenn du den
+Deckel schließt, einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.
 
 Dein Mac bleibt wach, solange KI-Agenten, Apps oder Befehle arbeiten, oder so lange du willst, und
 kann danach in den Ruhezustand wechseln. Beim Zuklappen kann er in den Ruhezustand gehen, auch mit
 externem Bildschirm, und ein Mac im Ruhezustand kann in den Tiefschlaf wechseln, um die Batterie
 zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen den Rest.
 
-Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen, und das bleibt
-so. Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
+Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen.
+Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
 
 Voraussetzung: macOS 14 Sonoma oder neuer (Apple Chip oder Intel).
 

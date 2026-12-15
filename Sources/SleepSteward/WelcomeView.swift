@@ -316,7 +316,7 @@ struct AboutTab: View {
             Group {
                 if Mac.hasLid || !Edition.current.hasBackgroundService {
                     Text(Edition.current.hasBackgroundService
-                         ? "Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running."
+                         ? "Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running."
                          : "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.")
                 } else {
                     Text("Fine-tune how your \(Mac.name) sleeps, hibernates, and stays awake while long tasks run.")

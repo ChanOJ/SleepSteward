@@ -517,7 +517,7 @@
 "The first rule that matches applies." = "La première règle qui correspond s'applique.";
 "Screen lock" = "Verrouillage de l'écran";
 "Lock the screen when your Mac sleeps" = "Verrouiller l'écran quand votre Mac se met en veille";
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.";
+"Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running." = "Réglez finement comment votre MacBook se met en veille ou reste allumé quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.";
 "Now" = "Maintenant";
 

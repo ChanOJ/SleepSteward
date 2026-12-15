@@ -15,15 +15,15 @@
 </p>
 
 <!-- The lead and the short summary of docs/brand.md (sections 3 and 5b): change them there first. -->
-Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave
-long tasks running.
+Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external
+screen, or leave long tasks running.
 
 Your Mac stays awake while AI agents, apps or commands work, or for as long as you choose, then
 can sleep once they are done. Closing the lid can put it to sleep, even with an external display,
 and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (heat, power
 adapter, battery) handle the rest.
 
-One app for what usually takes several. Free, with every feature, and it will stay free.
+One app for what usually takes several. Free, with every feature.
 Notarized by Apple, which checks it for malicious software.
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel).

@@ -507,7 +507,7 @@
 "Screen lock" = "屏幕锁定";
 "Lock the screen when your Mac sleeps" = "Mac 睡眠时锁定屏幕";
 /* \"合盖\" and \"连接\" as everywhere else in the app. */
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时的睡眠方式。";
+"Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running." = "精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时，是进入睡眠还是保持唤醒。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "精细调整 MacBook 在合盖或连接外接显示器时的睡眠方式。";
 "Now" = "现在";
 

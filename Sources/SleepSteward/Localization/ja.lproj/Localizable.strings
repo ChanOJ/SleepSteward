@@ -509,7 +509,7 @@
 "Screen lock" = "画面ロック";
 "Lock the screen when your Mac sleeps" = "Macがスリープするときに画面をロック";
 /* Apple-style \" \" quotes, as in every other string. \"復帰\", the app's term for waking. */
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。";
+"Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running." = "ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときに、MacBookをスリープさせるか、起動したままにするかを細かく設定できます。";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "ふたを閉じたときや外部ディスプレイを接続したときのMacBookのスリープ動作を細かく設定できます。";
 "Now" = "現在";
 
