@@ -26,6 +26,26 @@ followed on 2026-12-10). Design notes per feature live in
   - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,
     against 21 MB right after a launch: probable leak or unbounded growth (one reading, to confirm
     with `footprint` over hours; find what grows, e.g. with `leaks` or `vmmap`);
+  - follow-up 2026-12-15 (2.0.2, app launched 2 h before): no growth at rest. `footprint` and
+    `heap` every 10 min for 1 h stayed at 28 MB and 71,221 allocations; `leaks` found none. The
+    21 -> 28 MB of the first two hours is warm-up. **Growth found with the Settings window
+    open**: 28 -> 50 MB in about an hour, heap +166 KB per 2 min at rest (SwiftUI
+    `ObservationTracking` dictionaries, `Set<AnyKeyPath>`, closure contexts; reopening the
+    window adds CoreSVG symbol objects, ~30 KB each time). Probable cause: every 5 s refresh
+    published equal values (`status`, `serviceState`, `launchAtLogin`, `sleepBlockers`), so
+    SwiftUI re-evaluated the open window each time and kept tracking state. `perf/idle-cpu`
+    publishes only changes; check on a real Mac: Settings open for 1 h, `heap <pid>` every
+    10 min, then close it and see whether memory comes back. A preview run cannot show it (the
+    off-screen window is not redrawn).
+  - follow-up 2026-12-15: idle cost measured over 60 s was app 0.3 %, daemon 0.2 %, plus
+    `backgroundtaskmanagementd` 0.5 % and `smd` 0.1 % caused by the app: each
+    `SMAppService.status` (three every 5 s) makes BTM verify the app's signature again (log:
+    `effectiveItemDispositionWithAuditToken pid=<app>`, 12 in 20 s). Fixed on branch
+    `perf/idle-cpu`: registrations read every 60 s while the service answers, refresh timer at
+    5 s instead of 1 s at rest, `@Published` values and the menu bar image set only when they
+    change, AI apps folder scan every 5 min instead of 20 s. To check on a real Mac after
+    install: 5 min at rest, `top -stats pid,command,cpu,idlew` for the app, the daemon,
+    `backgroundtaskmanagementd` and `smd`, and BTM's log (one request per minute expected).
   - idle CPU, app plus daemon, was 0.46 to 0.53 % on a fresh launch over two runs, against
     under 0.05 % for KeepingYouAwake and Amphetamine: find what wakes up while nothing is
     happening. Profiled 2026-12-15 (app only, 90 s, 412 ms of CPU; the daemon runs as root and

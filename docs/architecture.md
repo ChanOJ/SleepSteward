@@ -149,7 +149,8 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   Awake tab opens; installed copy only, not during the uninstall).
   It also watches the AI apps with no hook that are on this Mac (`KnownApps` with `ai`: Aider,
   Ollama, LM Studio, OpenCode, Amp… list and reasons in
-  [research/ai-agents-2026-12.md](research/ai-agents-2026-12.md)), stored in `watchedApps` and listed with the agents; turning
+  [research/ai-agents-2026-12.md](research/ai-agents-2026-12.md)), stored in `watchedApps` and listed with the agents (one installed later is added within
+  `AppModel.aiAppCheckInterval`, 5 min, or when the Stay Awake tab opens); turning
   it off forgets them. No confirmation sheet: the ⓘ help says what the hooks send.
 - The app writes a hook into each agent's settings:
   `SleepSteward.app/Contents/MacOS/SleepSteward --agent-hook <agent> [event]` (entry point
@@ -460,7 +461,18 @@ The approval notice comes from the app's own view of the service.
 
 The app looks every second, posts the approval notification again after
 `ServiceWait.reminderDelay` (5 min) if the switch is still off, and after twice the delay looks
-every 5 s (every second again after "Open System Settings…").
+every 5 s (every second again after "Open System Settings…"). The refresh timer itself fires at
+that rhythm (`scheduleTick`), not every second at rest.
+
+Once the service answers, the 5 s refresh asks only the service: `SMAppService.status` (the
+daemon's and the app's own, for "Open at login") is read at most every
+`AppModel.registrationCheckInterval` (60 s), and on every explicit refresh (Settings opened,
+screen change, lid open). Each such read makes `backgroundtaskmanagementd` verify the app's
+signature again: three reads every 5 s cost it about 0.5 % of a core (measured 2026-12-15). A
+service switched off in System Settings stops answering, and the failed request reads the
+registration at once. Model values are published only when they change, and the menu bar
+button changes its image only when the icon state, style or badge opacity does: each publish
+ran `StatusMenuController.refreshButton()`, and each new image made macOS redraw the item.
 
 ### First run
 

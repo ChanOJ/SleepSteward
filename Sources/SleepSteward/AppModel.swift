@@ -193,9 +193,12 @@ final class AppModel: ObservableObject {
     /// The approval was awaited and the service has not answered since.
     private var awaitingFirstAnswer = false
     private var lastRefresh = Date.distantPast
+    private var registrationReadAt = Date.distantPast
     /// Agents' settings files are read every `agentHookCheckInterval`, and when the Stay Awake tab
     /// opens (`refreshAgentHooks`).
     var lastAgentHookCheck = Date.distantPast
+    /// See `aiAppCheckInterval`.
+    var lastAIAppCheck = Date.distantPast
     var installingMissingHooks = false
     /// The AI agents switch as last set, until the service's settings say the same: the periodic
     /// check must not put back the hooks just removed from the settings it still has.
@@ -258,10 +261,7 @@ final class AppModel: ObservableObject {
                                                             object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.checkSleepReport() }
         }
-        timer = Timer.scheduledTimer(withTimeInterval: ServiceWait.eagerInterval, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.tick() }
-        }
-        timer?.tolerance = 0.2
+        scheduleTick()
         startHeartbeat()
         journalObserver = JournalObserver { [client] in client.journal($0) }
         journalObserver?.start()
@@ -300,9 +300,22 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// The timer fires as often as `serviceWait` says: every second while waiting for the
+    /// service, every 5 s otherwise (a 1 s timer at rest woke the app for nothing).
+    private func scheduleTick() {
+        let interval = serviceWait.interval(now: Date())
+        guard timer?.timeInterval != interval else { return }
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
+        }
+        timer?.tolerance = interval / 5
+    }
+
     /// Look at the service as often as `serviceWait` says: every second just after it stopped
     /// answering, so that the switch turned on in System Settings shows at once.
     private func tick() {
+        defer { scheduleTick() }
         let now = Date()
         if serviceWait.reminderIsDue(switchOff: serviceState == .requiresApproval, now: now) {
             logger.notice("switch still off after \(Int(ServiceWait.reminderDelay)) s: reminding")
@@ -310,7 +323,7 @@ final class AppModel: ObservableObject {
         }
         // Half a second of slack, for the timer's tolerance.
         guard now.timeIntervalSince(lastRefresh) >= serviceWait.interval(now: now) - 0.5 else { return }
-        refresh()
+        refresh(registration: false)
     }
 
     /// Only an answer ends a wait: passing states (checking, not registered during a repair)
@@ -321,21 +334,40 @@ final class AppModel: ObservableObject {
         } else if serviceState == .requiresApproval || serviceState == .notResponding || awaitingFirstAnswer {
             serviceWait.update(waiting: true, now: Date())
         }
+        scheduleTick()
     }
 
     /// Read the other apps' power assertions, at most every 5 s (a few milliseconds each).
     private func refreshSleepBlockers() {
         guard Date().timeIntervalSince(sleepBlockersReadAt) >= 5 else { return }
         sleepBlockersReadAt = Date()
-        sleepBlockers = AssertionReader.awakeList(status: nil, sleepDisabled: nil).blockers
+        let blockers = AssertionReader.awakeList(status: nil, sleepDisabled: nil).blockers
+        if blockers != sleepBlockers { sleepBlockers = blockers }
     }
 
-    func refresh() {
+    /// While the service answers, how often macOS is asked about the registrations: each
+    /// `SMAppService.status` makes `backgroundtaskmanagementd` check the app's signature again
+    /// (about 0.5 % of a core when asked three times every 5 s, measured 2026-12-15). A service
+    /// switched off in System Settings stops answering, which brings the checks back at once.
+    static let registrationCheckInterval: TimeInterval = 60
+
+    /// - Parameter registration: ask macOS about the registrations even while the service
+    ///   answers (false: the periodic check, at most every `registrationCheckInterval` then).
+    func refresh(registration: Bool = true) {
         guard !Self.previewApproval, !Self.previewSettings else { return }
-        lastRefresh = Date()
+        let now = Date()
+        lastRefresh = now
         refreshAgentHooks()
         refreshSleepBlockers()
-        launchAtLogin = SMAppService.mainApp.status == .enabled
+        let readRegistration = registration || serviceState != .running || lastRegistration != .enabled
+            || now.timeIntervalSince(registrationReadAt) >= Self.registrationCheckInterval
+        guard readRegistration else {
+            askStatus()
+            return
+        }
+        registrationReadAt = now
+        let login = SMAppService.mainApp.status == .enabled
+        if login != launchAtLogin { launchAtLogin = login }
         // Turned on in System Settings while the app kept running (macOS does not always quit
         // it): nothing registers the daemon again, so retry while waiting (seen 2026-11-26).
         if registrationDenied, Date().timeIntervalSince(lastRegistrationRetry) >= 1 {
@@ -378,20 +410,26 @@ final class AppModel: ObservableObject {
     private func askStatus() {
         guard !statusRequestRunning else { return }
         statusRequestRunning = true
-        let timeout = serviceState == .running ? DaemonClient.timeout : DaemonClient.startingTimeout
+        let running = serviceState == .running
+        let timeout = running ? DaemonClient.timeout : DaemonClient.startingTimeout
         Task {
             defer { statusRequestRunning = false }
             do {
                 let answer = try await client.status(timeout: timeout)
-                // Switched off or unregistered meanwhile: this reply says nothing any more.
-                guard daemonService.status == .enabled else { return }
-                self.status = answer
+                // Switched off or unregistered meanwhile: this reply says nothing any more. A
+                // service that was already answering is not asked about (see
+                // `registrationCheckInterval`).
+                guard running || daemonService.status == .enabled else { return }
+                // Published only when it changed: each change redraws the menu bar icon.
+                if answer != self.status { self.status = answer }
                 self.noteCodexSessions(in: answer)
-                self.serviceState = .running
+                if self.serviceState != .running { self.serviceState = .running }
                 self.awaitingFirstAnswer = false
                 self.updateServiceWait()
                 self.applyPendingFirstRun()
             } catch {
+                // Whatever the reason, the next refresh asks macOS about the registrations.
+                registrationReadAt = .distantPast
                 guard daemonService.status == .enabled else { return }
                 self.status = nil
                 self.serviceState = .notResponding

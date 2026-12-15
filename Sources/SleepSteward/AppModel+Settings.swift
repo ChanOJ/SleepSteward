@@ -168,6 +168,9 @@ extension AppModel {
     // MARK: Agent hooks
 
     static let agentHookCheckInterval: TimeInterval = 20
+    /// The Applications folders are listed for new AI apps at most this often, unless forced
+    /// (`addMissingAIApps`): listing them every hook check cost a few milliseconds each time.
+    static let aiAppCheckInterval: TimeInterval = 5 * 60
 
     /// - Parameter force: now, rather than at most every `agentHookCheckInterval` (an agent
     ///   installed meanwhile gets its hook within that time).
@@ -182,13 +185,13 @@ extension AppModel {
             states[target.agent] = AgentHookInstaller.state(target)
         }
         if states != agentHookStates { agentHookStates = states }
-        installMissingAgentHooks(states)
+        installMissingAgentHooks(states, force: force)
     }
 
     /// While "Stay awake while AI agents work" is on, an agent installed later gets its hook too:
     /// the switch stands for the hooks (owner's design, 2026-12-08).
-    private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State]) {
-        addMissingAIApps()
+    private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State], force: Bool) {
+        addMissingAIApps(force: force)
         guard keepAwakeForAgentsNow, !uninstalling, !Self.previewSettings,
               !installingMissingHooks, mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
         // Once per check: a file that cannot be written is not retried in a loop.
@@ -199,10 +202,13 @@ extension AppModel {
 
     /// Likewise for the AI apps without a hook: one installed later, or found on a Mac where the
     /// switch was on before 2.0 (only turning it on added them), is watched too.
-    private func addMissingAIApps() {
+    private func addMissingAIApps(force: Bool) {
         // Not while the switch's own change is on its way: these settings would be the old ones.
         guard let status, keepAwakeForAgentsNow, requestedKeepAwakeForAgents == nil, !uninstalling,
               !Self.previewSettings, mayChangeAgentHooksAlone else { return }
+        let now = Date()
+        guard force || now.timeIntervalSince(lastAIAppCheck) >= Self.aiAppCheckInterval else { return }
+        lastAIAppCheck = now
         let missing = KnownApps.installed().filter(KnownApps.isAI).filter { app in
             !status.settings.watchedApps.contains { $0.watchesTheSame(as: app) }
         }
