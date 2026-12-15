@@ -1,13 +1,8 @@
 # Sleep Steward: brand messaging
 
-Validated on 2026-12-01. The single source for every public text about Sleep Steward: change it here
-first, then every surface that uses it (section 10). English is the source; French is the
-reference translation. Other languages follow [localization.md](localization.md).
-
-Not applied everywhere yet (2026-12-01). Aligned: the website's sources (published with 1.1.0),
-the README, the app's texts, the GitHub description and topics, the Homebrew tap, mach73.eu, and
-the App Store subtitle and promotional text. To do: the App Store description and keywords, with
-1.1.0. Remove this paragraph once every surface of section 10 is aligned.
+The single source for every public text about Sleep Steward: change it here first, then every
+surface that uses it (section 10). English is the source; French is the reference translation.
+Other languages follow [localization.md](localization.md).
 
 ## 0. Positioning
 
@@ -62,16 +57,16 @@ card show them in turn, with a fade, the slogan first):
 
 ## 3. Lead (approved, unchanged)
 
-- EN: Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or
-  leave long tasks running.
-- FR: Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un
-  écran externe ou laissez tourner de longues tâches.
-- DE: Lege genau fest, wie dein MacBook in den Ruhezustand wechselt, wenn du den Deckel schließt,
-  einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.
-- ES: Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una
-  pantalla externa o dejar tareas largas en marcha.
-- JA: ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときのMacBookのスリープ動作を細かく設定できます。
-- ZH: 精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时的睡眠方式。
+- EN: Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an
+  external screen, or leave long tasks running.
+- FR: Réglez finement comment votre MacBook se met en veille ou reste allumé quand vous fermez le
+  capot, branchez un écran externe ou laissez tourner de longues tâches.
+- DE: Lege genau fest, wie dein MacBook in den Ruhezustand wechselt oder wach bleibt, wenn du den
+  Deckel schließt, einen externen Bildschirm anschließt oder lange Aufgaben laufen lässt.
+- ES: Ajusta con precisión cómo entra en reposo tu MacBook o se mantiene activo al cerrar la
+  tapa, conectar una pantalla externa o dejar tareas largas en marcha.
+- JA: ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときに、MacBookをスリープさせるか、起動したままにするかを細かく設定できます。
+- ZH: 精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时，是进入睡眠还是保持唤醒。
 
 Every language is also the app's About tagline (`WelcomeView.swift`): change both together.
 
@@ -80,12 +75,12 @@ Every language is also the app's About tagline (`WelcomeView.swift`): change bot
 **One line** (80 characters at most: Homebrew, directories, lists; "MacBook", as Homebrew
 refuses "Mac" in a cask description):
 
-- EN: `Keep a MacBook awake while work runs, and put it to sleep afterwards`
-- FR: `Garde un MacBook allumé pendant le travail, puis le met en veille`
+- EN: `Keep a MacBook awake while work runs, and let it sleep afterwards`
+- FR: `Garde un MacBook allumé pendant le travail, puis le laisse se mettre en veille`
 
 **Two lines** (160 characters at most: meta description, GitHub description, link previews):
 
-- EN: `Free, open source Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.`
+- EN: `Free, open source, lightweight Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.`
 - FR: `App gratuite et open source : votre MacBook reste allumé pendant le travail, peut se mettre en veille capot fermé, et hiberner pour préserver la batterie.`
 
 ## 5. Summary
@@ -131,7 +126,7 @@ can sleep once they are done. Closing the lid can put it to sleep, even with an 
 and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (heat, power
 adapter, battery) handle the rest.
 
-One app for what usually takes several. Free, with every feature, and it will stay free.
+One app for what usually takes several. Lightweight, free with every feature.
 Notarized by Apple, which checks it for malicious software.
 
 ### French
@@ -142,8 +137,8 @@ capot peut le mettre en veille, même avec un écran externe, et un Mac en veill
 hibernation pour préserver la batterie. Des règles et des protections (chaleur, secteur,
 batterie) s'occupent du reste.
 
-Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions, et
-elle le restera. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
+Une seule app pour ce qui en demande d'habitude plusieurs. Légère, gratuite avec toutes ses
+fonctions. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
 malveillant.
 
 ### German
@@ -153,8 +148,8 @@ kann danach in den Ruhezustand wechseln. Beim Zuklappen kann er in den Ruhezusta
 externem Bildschirm, und ein Mac im Ruhezustand kann in den Tiefschlaf wechseln, um die Batterie
 zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen den Rest.
 
-Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen, und das bleibt
-so. Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
+Eine App für das, wofür es sonst mehrere braucht. Schlank, kostenlos mit allen Funktionen.
+Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
 
 ### Spanish
 
@@ -163,21 +158,21 @@ elijas, y luego puede entrar en reposo cuando terminan. Cerrar la tapa puede pon
 incluso con una pantalla externa, y un Mac en reposo puede hibernar para ahorrar batería. Las
 reglas y las protecciones (temperatura, adaptador de corriente, batería) se encargan del resto.
 
-Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones, y seguirá
-siendo gratis. Certificada ante notario por Apple, que comprueba que no contiene software
+Una sola app para lo que normalmente requiere varias. Ligera, gratis con todas sus funciones.
+Certificada ante notario por Apple, que comprueba que no contiene software
 malicioso.
 
 ### Japanese
 
 AIエージェント、アプリ、コマンドが作業している間、または好きなだけMacのスリープを防ぎ、作業が終わったらスリープさせることができます。外部ディスプレイを接続していても、ふたを閉じたらスリープさせることができ、スリープ中のMacはハイバネーションしてバッテリーを節約できます。あとはルールと保護機能（温度、電源アダプタ、バッテリー）が引き受けます。
 
-ふだんは複数のアプリが必要なことを、ひとつのアプリで。すべての機能を無料で使えて、これからも無料です。Appleのノータリゼーション（公証）を受けており、悪質なソフトウェアが含まれていないことをAppleが確認しています。
+ふだんは複数のアプリが必要なことを、ひとつのアプリで。軽量で、すべての機能を無料で使えます。Appleのノータリゼーション（公証）を受けており、悪質なソフトウェアが含まれていないことをAppleが確認しています。
 
 ### Simplified Chinese
 
 在 AI 代理、App 或命令工作时，或在你选择的时长内，你的 Mac 会保持唤醒，完成后可以进入睡眠。合上盖子可以让它进入睡眠，即使连接了外接显示器也一样；睡眠中的 Mac 还可以休眠，以节省电池。其余的交给规则和保护措施（温度、电源适配器、电池）处理。
 
-一个 App 就能做到通常要好几个 App 才能做的事。免费，包含全部功能，并将一直免费。经过 Apple 公证：Apple 已检查其中不含恶意软件。
+一个 App 就能做到通常要好几个 App 才能做的事。轻量，免费，包含全部功能。经过 Apple 公证：Apple 已检查其中不含恶意软件。
 
 ## 6. Description: summary, then features in this order
 
@@ -191,7 +186,7 @@ AIエージェント、アプリ、コマンドが作業している間、また
 | 6 | Safety guards | Protections | heat and longest time only; no screen lock |
 | 7 | Know what happened | Savoir ce qui s'est passé | yes |
 | 8 | At your fingertips | À portée de main | yes, without Hibernate Now |
-| 9 | Private and open | Privé et open source | private only |
+| 9 | Private, open and light on your Mac | Privé, open source et léger pour votre Mac | private only |
 
 The long text of each feature is the website's (ChanOJ/SleepSteward-site, `src/strings/`, keys `features.*`). In the
 AI agents one, drop "only Claude Code has been tested so far" (decided 2026-12-01): public texts
@@ -200,7 +195,7 @@ list the supported agents without a testing caveat.
 ## 7. Keywords (website, GitHub topics, directories)
 
 stay awake, keep awake, prevent sleep, sleep, lid, clamshell mode, external display,
-hibernation, battery, AI agents, menu bar, power management
+hibernation, battery, AI agents, menu bar, lightweight, power management
 
 **Search terms** (Google suggestions, 2026-12-10). Use these words in headings, questions and
 answers where they read naturally; never stack them.
@@ -211,6 +206,7 @@ answers where they read naturally; never stack them.
   when lid closed", "clamshell mode".
 - Battery: "MacBook battery drain while sleeping", "MacBook hibernate".
 - AI agents: "keep Mac awake for Claude Code".
+- Lightweight: "lightweight Mac menu bar app".
 - Say "external monitor" alongside "external display" or "screen": it is the most searched word.
 - Pair the name with "Mac" in links and listings: "Sleep Steward" alone finds sleep-tracking apps.
 
@@ -307,7 +303,7 @@ RÈGLES
 
 PROTECTIONS
 • Mise en veille quand le Mac chauffe beaucoup
-• Une durée maximale d'éveil
+• Une durée maximale pour rester allumé
 
 POUR COMPRENDRE CE QUI SE PASSE
 • Ce qui maintient votre Mac allumé, et depuis quand
@@ -336,7 +332,7 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 
 | Surface | Blocks |
 |---|---|
-| Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), social images (slogan), guides (7b) |
+| Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), keywords and search terms (7), social images (slogan), guides (7b) |
 | App | lead in About (already done), lid explanation in the ⓘ help (9) |
 | README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help. `README.<lang>.md`: the same blocks in that language, the website's FAQ translations |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
