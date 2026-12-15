@@ -21,6 +21,17 @@ followed on 2026-12-10). Design notes per feature live in
   the daemon, `backgroundtaskmanagementd` and `smd` (before: 0.3, 0.2, 0.5, 0.1 %); BTM's log
   shows about one request per minute from the app; Settings open for 1 h with `heap <pid>` every
   10 min stays flat. If the memory check fails, drop "and memory" from the release notes.
+  Done the same day on the MacBook (rc.3, build 248, installed from the DMG: Sparkle does not
+  offer candidates), with KeepingYouAwake, Amphetamine and the Adrafinil and goguma apps quit
+  (their background helpers still ran): over 3 min at rest, Settings open, app 0.04 %, daemon
+  0.11 %, `backgroundtaskmanagementd` and `smd` 0.0 %, about 0.15 % in all against 1.1 % on
+  2.0.2; 2 BTM requests a minute from the app (36 before); app wakeups 0.24/s (1.4 before).
+  Memory, Settings open 1 h: footprint 45 MB throughout, heap +130 KB (+5 MB/h on 2.0.2), no
+  more `ObservationTracking` growth. Fixed.
+- 2026-12-15: the menu bar icon is crossed out while another app holds `pmset disablesleep`
+  (`iconState` returns `.inactive`, menu "Sleep is disabled on this Mac"), seen with goguma
+  watching the same agent; the owner's rule is a crossed-out icon for a service problem only.
+  Decide whether that case keeps the plain icon.
 - 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
   Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`; to investigate, not followed up):
   - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,
