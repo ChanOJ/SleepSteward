@@ -30,6 +30,14 @@ refuses `ditto` ("Operation not permitted", the app stays intact; never ask to g
 Sleep Steward, `open` the DMG, ask the user to drag Sleep Steward to Applications > Replace, then
 `open /Applications/SleepSteward.app --args --reinstall-service`.
 
+A release candidate (Sparkle offers none): `gh release download v<version>-rc.N --pattern
+'SleepSteward-*.dmg*'`, compare the `.sha256`, `spctl -a -t open --context
+context:primary-signature -v` on the DMG, quit the app (`osascript -e 'tell application id
+"io.github.chanoj.sleepsteward" to quit'`), `open` the DMG, the user drags and replaces. When the
+daemon did not change, a plain `open /Applications/SleepSteward.app` is enough: the running
+daemon keeps its approval (2.0.2-rc.3 over 2.0.2, 2026-12-15). `open -a` on the running app shows
+Settings; agents cannot close it (no Accessibility access to the app), so ask the user.
+
 Check with `launchctl print system/io.github.chanoj.sleepsteward.daemon` and the log
 (`/usr/bin/log show --predicate 'subsystem == "io.github.chanoj.sleepsteward"'`; the app's `service`
 lines are `notice`, kept; `info` lines disappear within minutes). Do not run `sfltool dumpbtm`
