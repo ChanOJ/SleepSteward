@@ -28,10 +28,6 @@ followed on 2026-12-10). Design notes per feature live in
   2.0.2; 2 BTM requests a minute from the app (36 before); app wakeups 0.24/s (1.4 before).
   Memory, Settings open 1 h: footprint 45 MB throughout, heap +130 KB (+5 MB/h on 2.0.2), no
   more `ObservationTracking` growth. Fixed.
-- 2026-12-15: the menu bar icon is crossed out while another app holds `pmset disablesleep`
-  (`iconState` returns `.inactive`, menu "Sleep is disabled on this Mac"), seen with goguma
-  watching the same agent; the owner's rule is a crossed-out icon for a service problem only.
-  Decide whether that case keeps the plain icon.
 - 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
   Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`; to investigate, not followed up):
   - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,

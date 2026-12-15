@@ -149,5 +149,6 @@ Everything is free (no Pro tier, no license). Keep in mind when changing them:
 - Real-Mac tests: give the owner only what needs their eyes, ears or the lid (snapshots,
   `--dump-accessibility`, simulated hook events and the daemon log are yours). Machines:
   `docs/testing.md` "Test machines".
-- Sleep on heat from "very hot" only; a crossed-out menu bar icon means a service problem only
-  (owner's choices).
+- Sleep on heat from "very hot" only; a crossed-out menu bar icon means a service problem, or
+  another app holding `pmset disablesleep` (Sleep Now and Hibernate Now dimmed then) (owner's
+  choices).

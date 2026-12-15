@@ -39,6 +39,14 @@ extension AppModel {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })
         status.session = session
+        // `--preview-disablesleep`: another app or a command set `pmset disablesleep` (crossed-out
+        // icon, Sleep Now and Hibernate Now dimmed).
+        if CommandLine.arguments.contains("--preview-disablesleep") {
+            status.agents = []
+            status.apps = []
+            status.sleepDisabled = true
+            status.sleepDisabledBySleepSteward = false
+        }
         // `--preview-blockers`: no agent or watched app, but other apps keep the Mac awake.
         if CommandLine.arguments.contains("--preview-blockers") {
             status.agents = []

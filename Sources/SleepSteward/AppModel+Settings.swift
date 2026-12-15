@@ -9,6 +9,16 @@ extension AppModel {
     var settings: SleepStewardSettings { status?.settings ?? SleepStewardSettings() }
     var serviceRunning: Bool { serviceState == .running }
 
+    /// Another app or a command set `pmset disablesleep`: macOS refuses every sleep, so Sleep Now
+    /// and Hibernate Now are dimmed in the menu and their shortcuts do nothing.
+    var sleepDisabledByOther: Bool {
+        guard let status else { return false }
+        return status.sleepDisabled && status.sleepDisabledBySleepSteward != true
+    }
+
+    /// Sleep Now and Hibernate Now can work.
+    var canSleepNow: Bool { serviceRunning && !sleepDisabledByOther }
+
     /// Change some settings and send them all to the daemon.
     func changeSettings(_ change: (inout SleepStewardSettings) -> Void) {
         guard let current = status?.settings else { return }
@@ -65,6 +75,7 @@ extension AppModel {
     // MARK: Menu actions
 
     func sleepNow() {
+        guard canSleepNow else { return }
         // Dated when asked, before the screen locks (the daemon then does not journal it).
         if Edition.current == .full { client.journal(AppJournalEvent(kind: .sleepRequested, date: Date())) }
         lockFirstIfAsked(reason: "Sleep Now") { [self] in update { try await $0.sleepNow() } }
@@ -93,6 +104,7 @@ extension AppModel {
     /// "Hibernate Now" from the menu or ⇧⌃⌘S, after `HibernateConfirm`.
     func confirmHibernateNow() {
         guard !hibernateConfirmationShown else { return }  // the shortcut pressed again
+        guard canSleepNow else { return }
         hibernateConfirmationShown = true
         defer { hibernateConfirmationShown = false }
         // Dated when asked, not at the end of the countdown (the daemon then does not journal it).
