@@ -14,16 +14,16 @@
   <a href="README.zh-Hans.md">简体中文</a>
 </p>
 
-Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla
-externa o dejar tareas largas en marcha.
+Ajusta con precisión cómo entra en reposo tu MacBook o se mantiene activo al cerrar la tapa,
+conectar una pantalla externa o dejar tareas largas en marcha.
 
 Tu Mac sigue activo mientras trabajan agentes de IA, apps o comandos, o durante el tiempo que
 elijas, y luego puede entrar en reposo cuando terminan. Cerrar la tapa puede ponerlo en reposo,
 incluso con una pantalla externa, y un Mac en reposo puede hibernar para ahorrar batería. Las
 reglas y las protecciones (temperatura, adaptador de corriente, batería) se encargan del resto.
 
-Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones, y seguirá
-siendo gratis. Certificada ante notario por Apple, que comprueba que no contiene software
+Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones.
+Certificada ante notario por Apple, que comprueba que no contiene software
 malicioso.
 
 Requiere macOS 14 Sonoma o posterior (chip de Apple o Intel).

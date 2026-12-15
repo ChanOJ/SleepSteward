@@ -14,8 +14,8 @@
   <a href="README.zh-Hans.md">简体中文</a>
 </p>
 
-Réglez finement la mise en veille de votre MacBook quand vous fermez le capot, branchez un écran
-externe ou laissez tourner de longues tâches.
+Réglez finement comment votre MacBook se met en veille ou reste allumé quand vous fermez le
+capot, branchez un écran externe ou laissez tourner de longues tâches.
 
 Votre Mac reste allumé pendant que des agents IA, des apps ou des commandes travaillent, ou aussi
 longtemps que vous le choisissez, puis peut se mettre en veille quand tout est terminé. Fermer le
@@ -23,8 +23,8 @@ capot peut le mettre en veille, même avec un écran externe, et un Mac en veill
 hibernation pour préserver la batterie. Des règles et des protections (chaleur, secteur,
 batterie) s'occupent du reste.
 
-Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions, et
-elle le restera. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
+Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions.
+Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
 malveillant.
 
 Nécessite macOS 14 Sonoma ou version ultérieure (puce Apple ou Intel).

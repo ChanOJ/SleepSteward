@@ -520,7 +520,7 @@
 "Screen lock" = "Bloqueo de pantalla";
 "Lock the screen when your Mac sleeps" = "Bloquear la pantalla cuando el Mac entre en reposo";
 /* Quotes \" \" as in every other string. */
-"Fine-tune how your MacBook sleeps when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
+"Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook o se mantiene activo al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.";
 "Now" = "Ahora";
 
