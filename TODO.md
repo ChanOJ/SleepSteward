@@ -20,7 +20,7 @@ followed on 2026-12-10). Design notes per feature live in
   Sparkle installed it: 5 min at rest, `top -l 2 -s 60 -stats pid,command,cpu,idlew` for the app,
   the daemon, `backgroundtaskmanagementd` and `smd` (before: 0.3, 0.2, 0.5, 0.1 %); BTM's log
   shows about one request per minute from the app; Settings open for 1 h with `heap <pid>` every
-  10 min stays flat. If the memory check fails, drop the "Memory" line of the release notes.
+  10 min stays flat. If the memory check fails, drop "and memory" from the release notes.
 - 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
   Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`; to investigate, not followed up):
   - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,
