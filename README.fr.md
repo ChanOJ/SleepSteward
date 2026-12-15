@@ -24,7 +24,8 @@ hibernation pour préserver la batterie. Des règles et des protections (chaleur
 batterie) s'occupent du reste.
 
 Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions, et
-elle le restera.
+elle le restera. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
+malveillant.
 
 Nécessite macOS 14 Sonoma ou version ultérieure (puce Apple ou Intel).
 
@@ -49,7 +50,7 @@ Site web : <https://sleepsteward.mach73.eu/fr/>
 
 > **Téléchargements officiels** : uniquement les [versions publiées de ce dépôt](https://github.com/ChanOJ/SleepSteward/releases)
 > et le [tap Sleep Steward](https://github.com/ChanOJ/homebrew-tap) pour Homebrew. Les deux sont
-> signés et notarisés.
+> signés et authentifiés.
 
 ### Homebrew
 
@@ -81,7 +82,7 @@ Pour le compiler vous-même, voir [Build from source](docs/building.md) (en angl
 ### Premier lancement
 
 1. Ouvrez Sleep Steward depuis le dossier Applications. Les versions publiées sont signées et
-   notarisées, donc macOS les ouvre normalement ; pour une version compilée par vos soins, voir
+   authentifiées, donc macOS les ouvre normalement ; pour une version compilée par vos soins, voir
    [Opening an unsigned build](docs/building.md#opening-an-unsigned-build) (en anglais).
 2. [Autorisez le service en arrière-plan](#autoriser-le-service-en-arrière-plan).
 3. Activez **Ouvrir avec la session** (onglet **Application**) : Sleep Steward n'agit que tant que

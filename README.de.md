@@ -23,7 +23,7 @@ externem Bildschirm, und ein Mac im Ruhezustand kann in den Tiefschlaf wechseln,
 zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen den Rest.
 
 Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen, und das bleibt
-so.
+so. Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
 
 Voraussetzung: macOS 14 Sonoma oder neuer (Apple Chip oder Intel).
 
@@ -48,7 +48,7 @@ Website: <https://sleepsteward.mach73.eu/de/>
 
 > **Offizielle Downloads**: nur die [Versionen dieses Repositorys](https://github.com/ChanOJ/SleepSteward/releases)
 > und der [Sleep-Steward-Tap](https://github.com/ChanOJ/homebrew-tap) für Homebrew. Beide sind
-> signiert und notarisiert.
+> signiert und beglaubigt.
 
 ### Homebrew
 
@@ -78,7 +78,7 @@ Wenn du es selbst bauen willst, siehe [Build from source](docs/building.md) (Eng
 
 ### Erster Start
 
-1. Öffne Sleep Steward aus dem Ordner "Programme". Die Versionen sind signiert und notarisiert,
+1. Öffne Sleep Steward aus dem Ordner "Programme". Die Versionen sind signiert und beglaubigt,
    daher öffnet macOS sie ganz normal; für einen eigenen Build siehe
    [Opening an unsigned build](docs/building.md#opening-an-unsigned-build) (Englisch).
 2. [Erlaube den Hintergrunddienst](#hintergrunddienst-erlauben).

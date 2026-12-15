@@ -23,7 +23,8 @@ incluso con una pantalla externa, y un Mac en reposo puede hibernar para ahorrar
 reglas y las protecciones (temperatura, adaptador de corriente, batería) se encargan del resto.
 
 Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones, y seguirá
-siendo gratis.
+siendo gratis. Certificada ante notario por Apple, que comprueba que no contiene software
+malicioso.
 
 Requiere macOS 14 Sonoma o posterior (chip de Apple o Intel).
 
@@ -48,7 +49,7 @@ Sitio web: <https://sleepsteward.mach73.eu/es/>
 
 > **Descargas oficiales**: solo las [versiones de este repositorio](https://github.com/ChanOJ/SleepSteward/releases)
 > y el [tap de Sleep Steward](https://github.com/ChanOJ/homebrew-tap) para Homebrew. Ambos están
-> firmados y notarizados.
+> firmados y certificados ante notario.
 
 ### Homebrew
 
@@ -78,7 +79,7 @@ Para compilarlo por tu cuenta, consulta [Build from source](docs/building.md) (e
 
 ### Primera apertura
 
-1. Abre Sleep Steward desde la carpeta Aplicaciones. Las versiones están firmadas y notarizadas,
+1. Abre Sleep Steward desde la carpeta Aplicaciones. Las versiones están firmadas y certificadas ante notario,
    así que macOS las abre con normalidad; para una compilación propia, consulta
    [Opening an unsigned build](docs/building.md#opening-an-unsigned-build) (en inglés).
 2. [Permite el servicio en segundo plano](#permitir-el-servicio-en-segundo-plano).
