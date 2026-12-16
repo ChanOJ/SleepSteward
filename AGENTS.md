@@ -87,6 +87,8 @@ puts it back), or restore the file before committing.
   When a Developer ID release is installed, ask the owner before replacing it; a signed app cannot
   be overwritten from the agent's shell (never ask to grant App Management). End real-Mac tests
   with the noted `hibernatemode` and no stray Sleep Steward wake. Never run `sfltool dumpbtm`.
+- Never run the app's binary with an option it does not know (`--help` included): it starts a
+  second menu bar app.
 - Uninstall undoes only what Sleep Steward changed (`docs/architecture.md` "Defaults restored on
   uninstall").
 - Development runs start without a menu bar item: add new development flags to

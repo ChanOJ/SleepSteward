@@ -179,6 +179,9 @@ wake) was not run (owner's choice). Logs of a previous boot need an administrato
   2026-11-27).
 - Agents run by node are found by their script (`KERN_PROCARGS2`). The Claude desktop app
   ("Claude") hosts Code sessions and is always busy, like the Cursor and Antigravity apps.
+- The Claude desktop app holds an idle-sleep assertion ("Electron") with "Keep computer awake"
+  off: its remote tools take it for 5 min, about every 30 min (2026-12-16, its `main.log`,
+  `[keep-awake] claims=remote_tools`). The menu then says "Kept awake by Claude", correctly.
 
 ### GPU time per process (2026-12-08, MacBook, Apple silicon, macOS 27)
 
