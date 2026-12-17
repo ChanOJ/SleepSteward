@@ -1,0 +1,35 @@
+import SleepStewardShared
+
+/// What the first-run assistant's choices do to the settings, as one change: two changes built
+/// from the same settings (the service answers later) overwrote each other.
+public enum FirstRunSettings {
+    /// - Parameters:
+    ///   - aiApps: the AI apps found on this Mac (watched when the agents switch is on).
+    ///   - screenRule: stay awake with a screen, on battery too (the "screen" choice).
+    public static func apply(keepAwakeForAgents: Bool, enabled: Bool, hibernateDelayMinutes: Int,
+                             screenRule: Bool, aiApps: [WatchedApp], isAI: (WatchedApp) -> Bool,
+                             to settings: inout SleepStewardSettings) {
+        setKeepAwakeForAgents(keepAwakeForAgents, aiApps: aiApps, isAI: isAI, in: &settings)
+        settings.enabled = enabled
+        settings.hibernateDelayMinutes = hibernateDelayMinutes
+        if screenRule {
+            // Like most clamshell apps: awake with a screen, on battery too (within the battery
+            // floor and heat guards); the idle delay of macOS still applies.
+            settings.rules.append(Rule(display: .connected, action: .stayAwake))
+        }
+    }
+
+    /// "Stay awake while AI agents work": watches the AI apps that have no hook (Ollama, LM
+    /// Studio...) or forgets them.
+    public static func setKeepAwakeForAgents(_ on: Bool, aiApps: [WatchedApp], isAI: (WatchedApp) -> Bool,
+                                             in settings: inout SleepStewardSettings) {
+        settings.keepAwakeForAgents = on
+        if on {
+            for app in aiApps where !settings.watchedApps.contains(where: { $0.watchesTheSame(as: app) }) {
+                settings.watchedApps.append(app)
+            }
+        } else {
+            settings.watchedApps.removeAll(where: isAI)
+        }
+    }
+}

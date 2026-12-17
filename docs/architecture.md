@@ -481,7 +481,8 @@ ran `StatusMenuController.refreshButton()`, and each new image made macOS redraw
 ### First run
 
 `WelcomeView` opens at first launch; its choices reach the daemon once the service answers
-(`AppModel.applyPendingFirstRun`). The app tells a desktop Mac from a portable the same way the
+(`AppModel.applyPendingFirstRun`) in one settings change (`FirstRunSettings`, tested): the service's
+settings lag behind, so two changes made in a row would overwrite each other (fixed 2026-12-17). The app tells a desktop Mac from a portable the same way the
 daemon does, `HibernateMode.isPortable` (an internal battery in `IOPSCopyPowerSourcesList`),
 through `Mac.hasLid` (`Mac.swift`). The welcome has three screens on every Mac: on a desktop the
 first asks about AI agents instead of the lid (default: stay awake for them), then approval, then
