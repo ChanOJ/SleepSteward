@@ -99,11 +99,7 @@ final class SystemPower: PowerEffects {
     func currentHibernateMode() -> Int? {
         let (status, output) = Self.pmset(["-g"])
         guard status == 0 else { return nil }
-        for line in output.split(separator: "\n") {
-            let fields = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
-            if fields.count >= 2, fields[0] == "hibernatemode" { return Int(fields[1]) }
-        }
-        return nil
+        return PmsetOutput.integer("hibernatemode", in: output)
     }
 
     @discardableResult
@@ -157,14 +153,8 @@ final class SystemPower: PowerEffects {
     /// The `sleep` value (minutes, 0 = never) of the power source in use, as `pmset -g` shows it.
     func systemIdleSleepDelay() -> TimeInterval? {
         let (status, output) = Self.pmset(["-g"])
-        guard status == 0 else { return nil }
-        for line in output.split(separator: "\n") {
-            let fields = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
-            if fields.count >= 2, fields[0] == "sleep", let minutes = Int(fields[1]) {
-                return minutes > 0 ? TimeInterval(minutes * 60) : nil
-            }
-        }
-        return nil
+        guard status == 0, let minutes = PmsetOutput.integer("sleep", in: output), minutes > 0 else { return nil }
+        return TimeInterval(minutes * 60)
     }
 
     /// Read once: a Mac does not change kind.
