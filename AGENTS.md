@@ -81,6 +81,10 @@ Catalog either (see "Localization"). A plain `CLAMSTOP_EDITION=appstore swift bu
 `Package.resolved` without Sparkle: build the Store edition with `scripts/build-app.sh` (which
 puts it back), or restore the file before committing.
 
+TDD exception (granted 2026-12-17): a few-line change inside the `SleepSteward` executable target
+(`AppModel*`, views), which no test can reach, may be made without a test first; check it with
+the build and a reading. Anything with logic goes to `SleepStewardAppCore` and is tested first.
+
 ## Real Mac, uninstall and development runs
 
 - Installing a build on this Mac, the daemon comparison and the checks: `docs/dev-workflow.md`.

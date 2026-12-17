@@ -707,6 +707,9 @@ final class AppModel: ObservableObject {
             // Never leave hibernatemode 25 or disablesleep 1 behind without saying so.
             if !restored, Edition.current.hasBackgroundService {
                 guard anyway else {
+                    // Cancel in the alert does nothing: the app goes on, with its hooks and AI apps
+                    // checks (`turningOnWithoutLid` stays: the restore did turn Sleep Steward off).
+                    uninstalling = false
                     confirmUninstallWithoutRestore = true
                     return
                 }
