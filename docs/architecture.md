@@ -78,6 +78,10 @@ everything:
   agents, watched apps, sessions or rules alike: work that resumes in a maintenance wake was asleep
   already, and a lid-open MacBook held there by a watched app stayed 5 h 30 in the dark wake while
   macOS ignored its thermal emergency (2026-12-12). The next full wake takes it back.
+- **`pmset` calls** run on the daemon's main queue through `Subprocess.run`, killed after 10 s so
+  that a hung `pmset` cannot freeze the XPC server, the signals and the timers that release
+  `disablesleep`. A change `pmset` refused (non-zero exit) is not read back (`Subprocess.confirmed`);
+  one it accepted is read back up to 5 times 0.2 s apart, since macOS can lag (2026-11-26).
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
   watches that process (`DaemonService.appConnected`, `DispatchSource` exit), and
   `PowerController.appRunning` makes `decide` return `leaveAlone` while no app runs (also after a

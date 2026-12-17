@@ -113,12 +113,10 @@ final class SystemPower: PowerEffects {
         // the old value right after. Re-read for a moment, then set again once.
         for attempt in 1...2 {
             let (status, output) = Self.pmset(["-a", "hibernatemode", String(mode)])
-            for _ in 0..<5 {
-                if status == 0, currentHibernateMode() == mode {
-                    Log.info("hibernatemode set to \(mode)" + (attempt > 1 ? " (second attempt)" : ""))
-                    return true
-                }
-                usleep(200_000)
+            if Subprocess.confirmed(status: status, attempts: 5, pause: { usleep(200_000) },
+                                    { currentHibernateMode() == mode }) {
+                Log.info("hibernatemode set to \(mode)" + (attempt > 1 ? " (second attempt)" : ""))
+                return true
             }
             Log.error("pmset -a hibernatemode \(mode) not applied (attempt \(attempt)): exit=\(status) "
                       + "read back \(currentHibernateMode().map(String.init) ?? "nil") \(output)")
@@ -223,10 +221,8 @@ final class SystemPower: PowerEffects {
     @discardableResult
     func setSleepDisabled(_ disabled: Bool) -> Bool {
         let (status, output) = Self.pmset(["-a", "disablesleep", disabled ? "1" : "0"])
-        for _ in 0..<5 {
-            if status == 0, sleepDisabled == disabled { return true }
-            usleep(200_000)
-        }
+        if Subprocess.confirmed(status: status, attempts: 5, pause: { usleep(200_000) },
+                                { sleepDisabled == disabled }) { return true }
         Log.error("pmset -a disablesleep \(disabled ? 1 : 0): exit=\(status) \(output)")
         return false
     }
@@ -320,21 +316,7 @@ final class SystemPower: PowerEffects {
 
     @discardableResult
     static func pmset(_ arguments: [String], started: (Int32) -> Void = { _ in }) -> (Int32, String) {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
-        process.arguments = arguments
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = pipe
-        do {
-            try process.run()
-        } catch {
-            return (-1, "\(error)")
-        }
-        started(process.processIdentifier)
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return (process.terminationStatus, String(decoding: data, as: UTF8.self))
+        Subprocess.run("/usr/bin/pmset", arguments, started: started)
     }
 }
 
