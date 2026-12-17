@@ -238,15 +238,8 @@ extension AppModel {
         requestedKeepAwakeForAgents = on
         setAgentHooks(installed: on)
         let aiApps = on ? KnownApps.installed().filter(KnownApps.isAI) : []
-        changeSettings { settings in
-            settings.keepAwakeForAgents = on
-            if on {
-                for app in aiApps where !settings.watchedApps.contains(where: { $0.watchesTheSame(as: app) }) {
-                    settings.watchedApps.append(app)
-                }
-            } else {
-                settings.watchedApps.removeAll(where: KnownApps.isAI)
-            }
+        changeSettings {
+            FirstRunSettings.setKeepAwakeForAgents(on, aiApps: aiApps, isAI: KnownApps.isAI, in: &$0)
         }
     }
 
@@ -354,15 +347,16 @@ extension AppModel {
     func applyPendingFirstRun() {
         guard let result = pendingFirstRun, serviceRunning, status != nil else { return }
         pendingFirstRun = nil
-        setKeepAwakeForAgents(result.choice == .agents)
+        let agents = result.choice == .agents
+        requestedKeepAwakeForAgents = agents
+        setAgentHooks(installed: agents)
+        let aiApps = agents ? KnownApps.installed().filter(KnownApps.isAI) : []
+        // One change: the settings the service has now are the base of every change.
         changeSettings {
-            $0.enabled = result.choice != .macOS
-            $0.hibernateDelayMinutes = result.hibernateDelayMinutes
-            if result.choice == .screen {
-                // Like most clamshell apps: awake with a screen, on battery too (within the battery
-                // floor and heat guards); the idle delay of macOS still applies.
-                $0.rules.append(Rule(display: .connected, action: .stayAwake))
-            }
+            FirstRunSettings.apply(keepAwakeForAgents: agents, enabled: result.choice != .macOS,
+                                   hibernateDelayMinutes: result.hibernateDelayMinutes,
+                                   screenRule: result.choice == .screen, aiApps: aiApps,
+                                   isAI: KnownApps.isAI, to: &$0)
         }
     }
 }
