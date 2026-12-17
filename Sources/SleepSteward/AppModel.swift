@@ -698,7 +698,7 @@ final class AppModel: ObservableObject {
         Task {
             var restored = false
             if serviceState == .running {
-                restored = (try? await client.restoreDefaults()) != nil
+                restored = (try? await client.restoreDefaults()).map { !$0.restoreIncomplete } ?? false
             }
             // A daemon that never started changed nothing (Mac mini, 2026-12-09: launchd refused it).
             if !restored, !FileManager.default.fileExists(atPath: Self.daemonStateFolder) { restored = true }

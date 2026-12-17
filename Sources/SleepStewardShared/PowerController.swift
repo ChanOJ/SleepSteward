@@ -270,7 +270,10 @@ public final class PowerController {
 
     /// Uninstall: undo what Sleep Steward changed (its `hibernatemode`, wakes and `disablesleep`). A
     /// `hibernatemode` chosen by the person, or the Mac's own default, stays.
-    public func restoreDefaults() {
+    /// - Returns: false when macOS refused a change: what is left stays recorded, so that the files
+    ///   that say so must not be deleted.
+    @discardableResult
+    public func restoreDefaults() -> Bool {
         // Nothing may change the Mac again before the daemon is removed.
         settings.enabled = false
         settings.rules = []
@@ -285,7 +288,10 @@ public final class PowerController {
         endSession(reason: "defaults restored")
         releaseSleepPrevention()
         update(phase: .idle, pendingWake: nil)
-        log("defaults restored: changes undone, wakes cancelled")
+        let complete = state.savedHibernateMode == nil && state.sleepDisabledBySleepSteward == nil
+        log(complete ? "defaults restored: changes undone, wakes cancelled"
+            : "defaults only partly restored: what is left stays recorded")
+        return complete
     }
 
     public func apply(settings newSettings: SleepStewardSettings) {
