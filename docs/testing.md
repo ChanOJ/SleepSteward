@@ -25,8 +25,10 @@ checks has changed, so that merges do not wait for nothing.
 | App Store upload | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
 | Daemon or `SleepStewardShared` change | yes | next weekly run | — | lid, sleep, staying awake, updates |
 
-The plans were checked on 2026-11-30 against every settings control, menu item, notification and
-feature: each maps to a unit test, a UI check or a manual step. Check again when a feature is added.
+The plans were audited on 2026-11-30 against every settings control, menu item, notification and
+feature: each maps to a unit test, a UI check or a manual step. Every change to what an edition
+shows has updated its plan in the same pull request since (last: #268, 2026-12-15); audit again
+before a major release.
 
 ## Unit tests
 

@@ -23,8 +23,7 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 - Different settings on battery: sleep or not, and another delay.
 - The menu bar icon.
 
-While the Mac sleeps with hibernation planned, Sleep Steward pauses audio and video and resumes them
-on wake, so the short wake before hibernation stays silent.
+Playback pauses while the Mac sleeps for hibernation and resumes on wake.
 
 ### Stay Awake
 
