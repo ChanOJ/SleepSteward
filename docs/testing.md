@@ -20,7 +20,7 @@ checks has changed, so that merges do not wait for nothing.
 | Pull request changing nothing the app build uses | skipped (reported as passing) | no | — | — |
 | Push to `main` | yes, when the app changed | no | — | — |
 | Weekly (Monday) | — | yes | — | — |
-| Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, core run on the signed build |
+| Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, signed build: the assistant's checks, and the steps whose area changed since the last passing run ([test-plans/README.md](test-plans/README.md#run-only-what-changed)) |
 | Final release tag | yes | yes (findings read before approving the release) | if anything changed since the last candidate | changed areas only |
 | App Store upload | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
 | Daemon or `SleepStewardShared` change | yes | next weekly run | — | lid, sleep, staying awake, updates |

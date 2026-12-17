@@ -1,5 +1,9 @@
 # Manual tests: Sleep Steward (full edition)
 
+> **Run only what changed** since the last passing run on this machine, with the area-to-step
+> map in [README.md](README.md#run-only-what-changed). "Every release candidate" below means: the
+> steps its changes touch, not the whole plan again.
+
 What screenshots ([full.md](full.md)) and unit tests cannot check: the lid, sleep, hibernation,
 the background service, notifications, installs and updates. Built to take little of the
 tester's time: the assistant (the coding agent running the test with the tester) does everything

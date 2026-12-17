@@ -152,6 +152,9 @@ Everything is free (no Pro tier, no license). Keep in mind when changing them:
 - Features are voted on in GitHub Discussions "Ideas" (announcement 41; index in `TODO.md`): look
   at the votes before picking the next one. When one ships, edit or close its discussion only
   after showing the text to the owner (public; no date promised, no competing app named, English).
+- Manual test plans run only what changed since the last passing run on that machine (map in
+  `docs/test-plans/README.md` "Run only what changed"); never ask the owner to re-test an area the
+  diff did not touch (asked several times, written down 2026-12-17).
 - Real-Mac tests: give the owner only what needs their eyes, ears or the lid (snapshots,
   `--dump-accessibility`, simulated hook events and the daemon log are yours). Machines:
   `docs/testing.md` "Test machines".

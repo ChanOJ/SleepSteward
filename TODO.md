@@ -172,6 +172,12 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-17: Sleep report notification after a long sleep (idea from the Mac mini owner, "147 h 52 min
+  asleep · 9:20-13:12 · hibernated"): above 48 h show days and hours ("6 d 4 h"), and the start and
+  end days instead of bare clock times. Vote it in Discussions "Ideas" first.
+- 2026-12-17: the Mac mini ran a daemon of an earlier candidate (bundle 223) after the app was
+  updated to 2.0.2; `--reinstall-service` replaced it without a prompt. Check that an update always
+  restarts the daemon on its own build (daemon takeover, `docs/updates.md`) or say why it did not.
 - 2026-12-17, before the final 2.0.2 tag, on the Mac mini (Intel 2018, macOS 15.8.3, desktop,
   `hibernatemode` 25; session "Test Mac Mini"): install the candidate and check what changed since
   rc.3, none of it run on a desktop or Intel yet: the single reading of `pmset -g` (`PmsetOutput`)
