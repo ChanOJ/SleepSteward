@@ -172,6 +172,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-17: after updating to 2.0.2-rc.4, macOS asked "Sleep Steward.app would like to access files
+  on a removable volume" at the first Hibernate Now with an external disk (Mac mini). Check whether
+  every update resets that permission (the signature changed from rc.3 there); if so, one line in
+  `docs/updates.md` and the release notes.
 - 2026-12-17: Sleep report notification after a long sleep (idea from the Mac mini owner, "147 h 52 min
   asleep · 9:20-13:12 · hibernated"): above 48 h show days and hours ("6 d 4 h"), and the start and
   end days instead of bare clock times. Vote it in Discussions "Ideas" first.

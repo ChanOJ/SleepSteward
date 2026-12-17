@@ -74,8 +74,8 @@ plugged in" chosen, and some audio playing (Music).
    Checks: both shortcuts, the confirmation, "Wake from Hibernate", `hibernatemode 3` afterwards.
    Journal: the Sleep Now wake says "resumed from memory", the Hibernate Now wake "resumed from
    disk"; "Hibernate Now requested" is dated when the confirmation opened (changed 2026-12-08: a
-   first ⇧⌃⌘S cancelled shows "requested" then "Hibernation cancelled"). After each wake the assistant also reads `IOHibernateState` (2 seen after a wake from
-   disk; not yet read after one from memory), a possible source for Macs whose log says neither:
+   first ⇧⌃⌘S cancelled shows "requested" then "Hibernation cancelled"). After each wake the assistant also reads `IOHibernateState` (2 after a wake from disk, but
+   also 2 after one from memory on the Mac mini in mode 25, 2026-12-17: it does not tell them apart there):
    `ioreg -r -n IOPMrootDomain -l -d1 | grep -E "IOHibernateState|IOPMSystemSleepType"`
 5. **Lid hibernation.** With the delay set to "Immediately" by the assistant: close the lid 60 s,
    open.
