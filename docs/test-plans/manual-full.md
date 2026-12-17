@@ -32,7 +32,8 @@ pmset -g
 pmset -g sched
 ```
 
-End of every run: `hibernatemode 3`, `SleepDisabled 0`, no Sleep Steward wake in `pmset -g sched`,
+End of every run: `hibernatemode` back to the value noted before the install (3, or the person's own
+choice such as 25 on the Mac mini), `SleepDisabled 0`, no Sleep Steward wake in `pmset -g sched`,
 the person's settings back.
 
 ## A. The assistant alone (no hands)
