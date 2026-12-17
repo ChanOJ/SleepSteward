@@ -525,7 +525,7 @@ hibernation (no battery wording, 5 minutes to 4 hours).
   macOS service but Time Machine (`AwakeList.countedServices`; Handoff, Contacts sync,
   background downloads and powerd came and went all the time). A macOS helper working for an
   app counts as that app (`responsibility_get_pid_responsible_for_pid`, full edition: WebKit
-  playing a Safari web app's sound), and apps go by their Dock name. The app reads the assertions at most every 5 s on its status refresh. The menu header then says "Sleep
+  playing a Safari web app's sound), and apps go by their Dock name. The app reads the assertions at most every 5 s on its status refresh; the pulsing overlay redraws on a status, assertion or setting change (`BadgeRefresh`), so it cannot keep a raised hand after the other app stopped (fixed 2026-12-17). The menu header then says "Sleep
   prevented for …" (since the oldest assertion) and "Kept awake by …", whatever Sleep Steward
   does; on a desktop Mac that line replaces "Sleeps when its screen turns off". With the lid, the
   lid line stays: the lid still puts the Mac to sleep.
