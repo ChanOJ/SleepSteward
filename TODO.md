@@ -171,6 +171,15 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-17, planned for 2.1.x: several accounts on one Mac (the owner's family Mac mini): each
+  session with Sleep Steward running should be able to control sleep. To brainstorm first
+  (superpowers:brainstorming), with the open question whether settings are shared or per account.
+  Found by reading the code, not reproduced: the daemon follows a single app process
+  (`DaemonService.appConnected`), and the console user and the followed user both pass
+  `CallerPolicy.mayControl`, so two running apps may replace each other at every poll. Settings,
+  rules and watched apps are machine-wide; agent hooks are per account. Related vote: 145 (end Stay
+  Awake on fast user switching). This also settles what other accounts may read in the status
+  (watched apps, rules, apps, agents: today all of it, `XPCServer.getStatus` and `appStatus`).
 - 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
   Safety shots showed "Lock the screen when your Mac sleeps" on, the author's choice), and it
   writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).
