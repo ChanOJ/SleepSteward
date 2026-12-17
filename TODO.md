@@ -93,8 +93,17 @@ followed on 2026-12-10). Design notes per feature live in
     listing links to `ClamStop/help/` and `ClamStop/privacy/`); links updated in the app, the site,
     the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
   - Done 2026-12-10: Search Console (domain property `mach73.eu`: sitemap submitted, indexing
-    requested for `/` and `/fr/`) and Bing (same) for `https://sleepsteward.mach73.eu/`. Review
-    both on 2026-12-17 (sitemap read, pages indexed; scheduled reminder of that day).
+    requested for `/` and `/fr/`) and Bing (same) for `https://sleepsteward.mach73.eu/`.
+    Reviewed 2026-12-17: Google indexes 41 pages of the `mach73.eu` domain (1 redirect, 0 duplicate
+    canonical), the four guides are indexed; both sitemaps still showed "Couldn't fetch" with no
+    read date although they answer 200 in valid XML, so they were resubmitted (also
+    `chanoj.github.io/sitemap.xml`; `/ClamStop/sitemap.xml` removed). Bing read both sitemaps
+    (42 and 10 URLs, Success) and the four guides were submitted. Check the Search Console sitemap
+    status again at the 4-week review (2027-01-15).
+  - 2026-12-17: Keyword Planner volumes (private SEO plan, §6.1) postponed: creating a Google Ads
+    account from the owner's Google account goes through a Smart campaign tied to an unrelated
+    Business Profile, with no Expert Mode link. Retry from a Google account without a Business
+    Profile.
   - Left: `appstore-metadata.swift` once Lite is approved.
     Done 2026-12-10: local folder `~/Code/ClamStop` moved to `~/Code/SleepSteward` (worktrees
     repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
