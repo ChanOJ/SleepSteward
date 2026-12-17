@@ -92,10 +92,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         startScreenDimming()
         startNotifications()
-        // Status refresh, or a setting changed (animation, time left, icon style). After a short
-        // delay, so that the menu bar label has its new layout.
-        badgeObserver = model.$status.map { _ in () }
-            .merge(with: NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).map { _ in () })
+        // Status refresh, other apps holding the Mac awake, or a setting changed (animation, time
+        // left, icon style). After a short delay, so that the menu bar label has its new layout.
+        badgeObserver = BadgeRefresh.triggers(
+            status: model.$status, blockers: model.$sleepBlockers,
+            defaults: NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification))
             .sink { [weak self] _ in
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                     guard let self else { return }
