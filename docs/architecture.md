@@ -402,8 +402,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   prevented, `hibernatemode` changed by others, Lite unable to stay awake) or critical (🛑:
   unexpected shutdown, daemon or app crash, disk not ejected, "Mac very hot", app not
   responding). The report writes `severity=1|2` (user's request, 2026-12-04).
-  Volume, screen and app names go into the diagnostics report too: the person reads it before
-  sending (decided 2026-12-04).
+  Screen and app names go into the diagnostics report too: the person reads it before sending
+  (decided 2026-12-04). Volume names do not (`names="[volume]"`; owner, 2026-12-17): the report
+  goes to public tickets and a volume's name is the person's.
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
   once). Dark wakes of 30 min or more in all are not counted as asleep: the report names them

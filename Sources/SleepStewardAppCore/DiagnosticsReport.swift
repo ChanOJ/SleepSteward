@@ -175,7 +175,11 @@ public struct DiagnosticsReport: Sendable {
         if let detail = event.detail { parts.append("detail=\"\(detail)\"") }
         if let wake = event.wakeReason { parts.append("wake=\(wake)") }
         if let thermal = event.thermal { parts.append("thermal=\(thermal)") }
-        if let names = event.names { parts.append("names=\"\(names.joined(separator: ", "))\"") }
+        if let names = event.names {
+            // The report goes to a public ticket: a volume's name is the person's.
+            let isVolume = [.diskMounted, .diskUnmounted, .diskRemoved].contains(event.kind)
+            parts.append("names=\"\(isVolume ? "[volume]" : names.joined(separator: ", "))\"")
+        }
         if let fromDisk = event.fromDisk { parts.append("from=\(fromDisk ? "disk" : "memory")") }
         if let darkWakes = event.darkWakes { parts.append("darkWakes=\(darkWakes)") }
         if let seconds = event.darkWakeSeconds { parts.append("darkWakeTime=\(seconds)s") }
