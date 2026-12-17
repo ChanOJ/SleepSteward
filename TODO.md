@@ -172,6 +172,12 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
+  build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
+  other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
+  clean uninstall and clean reinstall. Not run (unchanged): welcome screens, windows and texts,
+  keychain warning, delayed hibernation. The next run there starts from this build
+  ([test-plans/README.md](docs/test-plans/README.md#run-only-what-changed)).
 - 2026-12-17: after updating to 2.0.2-rc.4, macOS asked "Sleep Steward.app would like to access files
   on a removable volume" at the first Hibernate Now with an external disk (Mac mini). Check whether
   every update resets that permission (the signature changed from rc.3 there); if so, one line in
