@@ -118,8 +118,12 @@ final class DaemonClient {
         try await call { $0.waiveBatteryFloor(reply: $1) }
     }
 
+    /// A long journal takes a while to encode, but a daemon that never answers must not leave "Copy
+    /// Diagnostics" spinning for good.
+    private static let sleepLogTimeout: TimeInterval = 30
+
     func sleepLog() async throws -> [SleepEvent] {
-        try await call(timeout: nil, decode: { try? JSONDecoder().decode([SleepEvent].self, from: $0) }) {
+        try await call(timeout: Self.sleepLogTimeout, decode: { try? JSONDecoder().decode([SleepEvent].self, from: $0) }) {
             $0.getSleepLog(reply: $1)
         }
     }
