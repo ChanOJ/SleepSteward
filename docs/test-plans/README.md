@@ -2,6 +2,31 @@
 
 When each test runs, unit tests, CI and code scanning: [../testing.md](../testing.md).
 
+## Run only what changed
+
+A manual run covers only what changed since the last passing run on the same machine, never the
+whole plan again. The owner has asked for this several times; do not ask them to re-test a step
+whose area was not touched.
+
+1. Find the last passing run of this plan on this machine (its record in `TODO.md` or the release
+   notes of the run; none found: ask the owner, do not assume a full run).
+2. List what changed since that build: `git diff --stat <that tag or commit> origin/main -- Sources scripts`.
+3. Run the steps whose area is listed below, plus any step the diff clearly touches. Say which
+   steps you skip and why (area untouched since the run of <date>, build <n>).
+4. Anything the assistant can read alone (signature, daemon, diagnostics, `pmset`, assertions,
+   journal) is run every time: it costs the owner nothing.
+
+| Area changed (files) | Steps to run |
+|---|---|
+| `SystemPower.swift`, `PmsetOutput`, `PowerAssertions`, `Subprocess` (pmset reads and writes) | Sleep Now and Hibernate Now, `hibernatemode` read back; Apple menu Sleep greyed |
+| `PowerController`, `DaemonService` restore, `AppModel.uninstall` | Uninstall (`pmset -g` as noted before the install) |
+| `SleepPolicy`, `PowerController` (lid, hibernation delay) | Lid steps (portable only), delayed hibernation |
+| `AgentHook*`, `AgentHookInstaller`, `AgentHookRetry` | AI agents switch; agent keeps the Mac awake |
+| `BadgeRefresh`, `SleepStewardApp`, `StatusMenu`, `BadgeAnimator` | Menu bar icon and badge (owner's eyes) |
+| `SettingsView`, `WelcomeView`, `FirstRunSettings`, texts | Windows and texts, first run (fresh install only) |
+| `Journal*`, `SleepReport*`, notifications | Journal and sleep report, notifications |
+| Updates (`SelfUpdate`, Sparkle, signing) | Install and update steps |
+
 ## UI test plans
 
 Screenshot-based checks of every window, one plan per edition:

@@ -1,5 +1,9 @@
 # Manual tests: desktop Mac (Mac mini 2018)
 
+> **Run only what changed** since the last passing run on this machine, with the area-to-step
+> map in [README.md](README.md#run-only-what-changed). "Every release candidate" below means: the
+> steps its changes touch, not the whole plan again.
+
 What screenshots ([full.md](full.md)) and unit tests cannot check on a Mac with no lid and no
 internal battery: the 2.0.0 desktop detection (`HibernateMode.isPortable`, an internal battery in
 `IOPSCopyPowerSourcesList`) that removes every lid wording and lid option. Machine: the Mac mini
