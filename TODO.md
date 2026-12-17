@@ -172,6 +172,18 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-17, planned for 2.1.0 (owner's decision): `hibernatemode 25` for the ordinary sleep of every
+  desktop Mac. Why: the owner's Mac mini cuts its power about 1 minute after it sleeps (low power
+  draw detection); at the default `hibernatemode 0` the memory is lost then, and the shortest
+  delay offered is 5 minutes (found 2026-12-17: "Immediately" is hidden on a desktop since #176,
+  whose comment assumed mode 25 was always set; the Mini is safe only because the owner set 25 by
+  hand). Design agreed so far: on a desktop Sleep Steward sets 25 when it takes over, notes the
+  previous value and restores it on uninstall (as `restoreDefaults`, #275); a portable is
+  unchanged; the Hibernate delay picker is replaced on a desktop by a fixed line ("Hibernates as
+  soon as it sleeps"); diagnostics stop flagging 25 and the "a mode the person chose is never a
+  fault" rule is revisited. Open: overwrite a mode the person chose on purpose (recommended, say
+  it in the release notes) or keep a "Never" choice. Design doc and TDD first
+  (`docs/architecture.md` desktop section, `DesktopMac`/`delayChoices`, `HibernateMode.default`).
 - 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
   other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
