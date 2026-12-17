@@ -162,6 +162,9 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   it passes the cdhash requirement.
 - The hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
   Claude Code, which adds a `UserPromptSubmit` hook's output to the conversation.
+  It prints that reply first, then reads the agent's event from standard input for 2 s at most: an
+  agent that leaves the input open is not waited for (the event is then dropped), and the daemon gets
+  2 s more (`AgentHook`, tested with an open input in `AgentHookExitTests`).
 - Claude Code waiting for the person (`AskUserQuestion`, `ExitPlanMode`): `PreToolUse` pauses
   the turn like `Stop`, `PostToolUse` resumes it. Permission prompts do not pause: measured
   2026-12-02, nothing fires between the approval and the end of the tool, so a long approved
