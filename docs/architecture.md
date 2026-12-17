@@ -204,6 +204,8 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   server (`kiro-cli/kas/`), never `kiro-cli`, whose interface uses the processor while idle. Not
   seen: the V2 engine, Kiro IDE; Sleep Steward's own hook not tried.
 - `AgentHookFile` writes through symbolic links and deletes its backup when the hook is removed.
+  An empty file counts as `{}`. A file it cannot change is not tried again by the 20 s check, nor
+  the error alert shown again, until it changes (`AgentHookRetry`); the person's own request always tries.
   Only a copy in an Applications folder repoints outdated hooks on its own.
 - `SleepSteward --get enabled|keep-awake-for-agents` (full edition, 2.0) prints `true` or `false`
   from the service's status and exits 0, without root and without starting the app; 1 when the

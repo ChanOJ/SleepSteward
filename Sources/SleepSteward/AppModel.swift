@@ -200,6 +200,8 @@ final class AppModel: ObservableObject {
     /// See `aiAppCheckInterval`.
     var lastAIAppCheck = Date.distantPast
     var installingMissingHooks = false
+    /// The settings files the automatic check could not change (not tried again until they change).
+    var agentHookRetry = AgentHookRetry()
     /// The AI agents switch as last set, until the service's settings say the same: the periodic
     /// check must not put back the hooks just removed from the settings it still has.
     var requestedKeepAwakeForAgents: Bool?
