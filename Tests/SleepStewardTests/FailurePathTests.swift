@@ -87,4 +87,32 @@ private func started(_ effects: FakeEffects, store: MemoryStore = MemoryStore(),
         #expect(!e.sleepDisabled)
         #expect(store.state.sleepDisabledBySleepSteward == nil)
     }
+
+    @Test func aRestoreThatCouldNotUndoEverythingSaysSo() {
+        let e = FakeEffects()
+        let store = MemoryStore()
+        let c = started(e, store: store)
+        c.startSession(until: nil)
+
+        e.setSleepDisabledFails = true
+        #expect(!c.restoreDefaults())
+        // Still recorded: the files must stay so that something can put it back.
+        #expect(store.state.sleepDisabledBySleepSteward == true)
+
+        e.setSleepDisabledFails = false
+        #expect(c.restoreDefaults())
+        #expect(store.state == PersistedState())
+    }
+
+    @Test func aStatusTellsWhatARestoreLeftBehind() {
+        func status(disablesleep: Bool?, mode: Int?) -> DaemonStatus {
+            DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
+                         lidClosed: false, sleepDisabled: false, hibernateMode: 3,
+                         sleepDisabledBySleepSteward: disablesleep, hibernateModeToRestore: mode)
+        }
+        #expect(!status(disablesleep: false, mode: nil).restoreIncomplete)
+        #expect(!status(disablesleep: nil, mode: nil).restoreIncomplete)
+        #expect(status(disablesleep: true, mode: nil).restoreIncomplete)
+        #expect(status(disablesleep: false, mode: 3).restoreIncomplete)
+    }
 }

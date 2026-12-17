@@ -236,6 +236,12 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     /// Sleep Steward has not changed it (a mode the person chose is theirs).
     public var hibernateModeToRestore: Int?
 
+    /// After a restore (uninstall): macOS refused a change, `disablesleep 1` or a `hibernatemode`
+    /// is still Sleep Steward's to put back.
+    public var restoreIncomplete: Bool {
+        sleepDisabledBySleepSteward == true || hibernateModeToRestore != nil
+    }
+
     public init(version: String, settings: SleepStewardSettings, phase: PowerPhase, pendingWake: Date?,
                 lidClosed: Bool, sleepDisabled: Bool, hibernateMode: Int?,
                 sleepDisabledBySleepSteward: Bool? = nil, agents: [AgentSessionInfo]? = nil,

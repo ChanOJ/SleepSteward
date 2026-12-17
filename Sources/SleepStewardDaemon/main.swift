@@ -326,8 +326,13 @@ final class DaemonService {
         agents.reset()
         controller.agentsChanged(working: false)
         apps.update(watched: [], active: false)
-        controller.restoreDefaults()
+        let complete = controller.restoreDefaults()
         settings = controller.settings
+        // Keep the files when macOS refused a change: they are all that remembers it.
+        guard complete else {
+            Log.error("restore incomplete: \(store.directory.path) kept")
+            return
+        }
         store.removeAll()
         Log.info("removed \(store.directory.path)")
     }
