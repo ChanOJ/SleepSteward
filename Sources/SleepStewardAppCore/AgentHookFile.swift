@@ -27,6 +27,12 @@ public enum AgentHookFile {
         }
     }
 
+    /// An empty file (or only white space): nothing to lose, taken for an empty object.
+    private static func isBlank(_ file: URL) -> Bool {
+        guard let text = readText(file) else { return false }
+        return text.allSatisfy(\.isWhitespace)
+    }
+
     /// nil when missing or not UTF-8 text.
     static func readText(_ file: URL) -> String? {
         guard let data = try? Data(contentsOf: file) else { return nil }
@@ -50,7 +56,7 @@ public enum AgentHookFile {
             return
         }
         let settings = read(real)
-        if exists, settings == nil { throw unreadable(file) }
+        if exists, settings == nil, !isBlank(real) { throw unreadable(file) }
         if exists { try backUp(real, to: backup(of: file)) }
         try write(AgentHookSettings.merging(into: settings ?? [:], layout: target.layout, events: target.events,
                                                   matches: target.matches) {

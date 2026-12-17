@@ -15,6 +15,9 @@ enum AgentHookInstaller {
         FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(path)
     }
 
+    /// The target's settings file.
+    static func file(_ target: AgentHookTarget) -> URL { url(target.file) }
+
     // MARK: Files
 
     static func state(_ target: AgentHookTarget) -> State {

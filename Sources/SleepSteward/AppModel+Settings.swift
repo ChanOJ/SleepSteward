@@ -209,7 +209,7 @@ extension AppModel {
         // Once per check: a file that cannot be written is not retried in a loop.
         installingMissingHooks = true
         defer { installingMissingHooks = false }
-        setAgentHooks(installed: true)
+        setAgentHooks(installed: true, automatic: true)
     }
 
     /// Likewise for the AI apps without a hook: one installed later, or found on a Mac where the
@@ -304,7 +304,9 @@ extension AppModel {
     }
 
     /// Add Sleep Steward's hook to every agent found on this Mac, or remove it from every agent.
-    func setAgentHooks(installed: Bool) {
+    /// - Parameter automatic: the periodic check, not the person: a file that failed is not tried
+    ///   again (nor the error shown again) until it changes.
+    func setAgentHooks(installed: Bool, automatic: Bool = false) {
         guard !Self.previewSettings else { return }
         AgentHookSuspension.forget(in: .standard)
         var failure: Error?
@@ -318,7 +320,15 @@ extension AppModel {
                 if !installed {
                     try AgentHookInstaller.uninstall(target)
                 } else if AgentHookInstaller.state(target) != .notFound {
-                    try AgentHookInstaller.install(target)
+                    let file = AgentHookInstaller.file(target)
+                    if automatic, !agentHookRetry.shouldTry(file) { continue }
+                    do {
+                        try AgentHookInstaller.install(target)
+                        agentHookRetry.succeeded(file)
+                    } catch {
+                        agentHookRetry.failed(file)
+                        throw error
+                    }
                 }
             } catch {
                 failure = error
