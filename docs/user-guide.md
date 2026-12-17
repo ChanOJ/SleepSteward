@@ -23,8 +23,7 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 - Different settings on battery: sleep or not, and another delay.
 - The menu bar icon.
 
-While the Mac sleeps with hibernation planned, Sleep Steward pauses audio and video and resumes them
-on wake, so the short wake before hibernation stays silent.
+Playback pauses while the Mac sleeps for hibernation and resumes on wake.
 
 ### Stay Awake
 
@@ -192,7 +191,7 @@ To report a problem:
 The diagnostics are plain text: versions, the Mac model, the checks, the settings (with the names
 of watched apps and commands), the apps keeping the Mac awake, the last 50 journal events and
 Sleep Steward's log of the last hour (readable by administrator accounts only). The home folder is
-written `~`. Sleep Steward sends nothing by itself: you read the report and send it.
+written `~` and the names of external volumes are left out. Sleep Steward sends nothing by itself: you read the report and send it.
 
 ### App and notifications
 

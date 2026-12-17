@@ -99,11 +99,7 @@ final class SystemPower: PowerEffects {
     func currentHibernateMode() -> Int? {
         let (status, output) = Self.pmset(["-g"])
         guard status == 0 else { return nil }
-        for line in output.split(separator: "\n") {
-            let fields = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
-            if fields.count >= 2, fields[0] == "hibernatemode" { return Int(fields[1]) }
-        }
-        return nil
+        return PmsetOutput.integer("hibernatemode", in: output)
     }
 
     @discardableResult
@@ -157,14 +153,8 @@ final class SystemPower: PowerEffects {
     /// The `sleep` value (minutes, 0 = never) of the power source in use, as `pmset -g` shows it.
     func systemIdleSleepDelay() -> TimeInterval? {
         let (status, output) = Self.pmset(["-g"])
-        guard status == 0 else { return nil }
-        for line in output.split(separator: "\n") {
-            let fields = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
-            if fields.count >= 2, fields[0] == "sleep", let minutes = Int(fields[1]) {
-                return minutes > 0 ? TimeInterval(minutes * 60) : nil
-            }
-        }
-        return nil
+        guard status == 0, let minutes = PmsetOutput.integer("sleep", in: output), minutes > 0 else { return nil }
+        return TimeInterval(minutes * 60)
     }
 
     /// Read once: a Mac does not change kind.
@@ -176,18 +166,15 @@ final class SystemPower: PowerEffects {
 
     /// An assertion of another process stops idle sleep (Sleep Steward's own are left out).
     func othersPreventIdleSleep() -> Bool {
+        guard let map = Self.assertionsByProcess() else { return false }
+        return PowerAssertions.othersPrevent(in: map, except: getpid())
+    }
+
+    /// What `IOPMCopyAssertionsByProcess` returns, nil when it fails.
+    private static func assertionsByProcess() -> [NSNumber: [[String: Any]]]? {
         var byProcess: Unmanaged<CFDictionary>?
-        guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess,
-              let map = byProcess?.takeRetainedValue() as? [NSNumber: [[String: Any]]] else { return false }
-        let own = getpid()
-        let types: Set<String> = [kIOPMAssertPreventUserIdleSystemSleep, kIOPMAssertionTypePreventSystemSleep,
-                                  kIOPMAssertionTypeNoIdleSleep]
-        return map.contains { pid, assertions in
-            pid.int32Value != own && assertions.contains {
-                ($0[kIOPMAssertionTypeKey] as? String).map(types.contains) == true
-                    && ($0[kIOPMAssertionLevelKey] as? Int ?? 255) != 0
-            }
-        }
+        guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess else { return nil }
+        return byProcess?.takeRetainedValue() as? [NSNumber: [[String: Any]]]
     }
 
     func setDisplaySleepPrevented(_ prevented: Bool) {
@@ -248,43 +235,20 @@ final class SystemPower: PowerEffects {
     /// Processes keeping the Mac from sleeping with a power assertion, their own or one held for
     /// them (coreaudiod holds one for each app playing sound).
     static func processesPreventingSleep() -> Set<Int32> {
-        var reference: Unmanaged<CFDictionary>?
-        guard IOPMCopyAssertionsByProcess(&reference) == kIOReturnSuccess,
-              let byProcess = reference?.takeRetainedValue() as? [NSNumber: [[String: Any]]] else { return [] }
-        let blocking: Set<String> = [kIOPMAssertPreventUserIdleSystemSleep, "PreventSystemSleep"]
-        var result: Set<Int32> = []
-        for (owner, assertions) in byProcess {
-            for assertion in assertions {
-                // The "true" type resolves legacy names (NoIdleSleepAssertion).
-                guard let type = (assertion["AssertionTrueType"] ?? assertion["AssertType"]) as? String,
-                      blocking.contains(type),
-                      (assertion["AssertLevel"] as? Int ?? 0) > 0 else { continue }
-                result.insert((assertion["AssertionOnBehalfOfPID"] as? NSNumber)?.int32Value ?? owner.int32Value)
-            }
-        }
-        return result
+        assertionsByProcess().map(PowerAssertions.subjects) ?? []
     }
 
     /// Apps whose power assertions stop macOS's idle sleep (Sleep Steward's own left out), by app
     /// name: assertion names can hold window titles or file names, so they are not kept.
     static func appsPreventingIdleSleep(except excluded: Set<Int32>) -> [String] {
-        var byProcess: Unmanaged<CFDictionary>?
-        guard IOPMCopyAssertionsByProcess(&byProcess) == kIOReturnSuccess,
-              let map = byProcess?.takeRetainedValue() as? [NSNumber: [[String: Any]]] else { return [] }
-        let types: Set<String> = [kIOPMAssertPreventUserIdleSystemSleep, kIOPMAssertionTypePreventSystemSleep,
-                                  kIOPMAssertionTypeNoIdleSleep]
+        guard let map = assertionsByProcess() else { return [] }
         var names: Set<String> = []
-        for (holder, assertions) in map where !excluded.contains(holder.int32Value) {
-            for assertion in assertions {
-                guard let type = (assertion["AssertionTrueType"] ?? assertion[kIOPMAssertionTypeKey]) as? String,
-                      types.contains(type), (assertion[kIOPMAssertionLevelKey] as? Int ?? 255) != 0 else { continue }
-                // Sound played for an app counts as that app's.
-                let onBehalf = (assertion["AssertionOnBehalfOfPID"] as? NSNumber)?.int32Value ?? 0
-                for pid in [onBehalf, holder.int32Value] where pid > 0 && !excluded.contains(pid) {
-                    if let path = processPath(pid), let name = ProcessNames.appName(path: path) {
-                        names.insert(name)
-                        break
-                    }
+        for blocker in PowerAssertions.blocking(in: map) where !excluded.contains(blocker.holder) {
+            // Sound played for an app counts as that app's.
+            for pid in [blocker.onBehalfOf ?? 0, blocker.holder] where pid > 0 && !excluded.contains(pid) {
+                if let path = processPath(pid), let name = ProcessNames.appName(path: path) {
+                    names.insert(name)
+                    break
                 }
             }
         }

@@ -29,7 +29,8 @@ followed on 2026-12-10). Design notes per feature live in
   Memory, Settings open 1 h: footprint 45 MB throughout, heap +130 KB (+5 MB/h on 2.0.2), no
   more `ObservationTracking` growth. Fixed.
 - 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
-  Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`; to investigate, not followed up):
+  Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`). Investigated and fixed in #265
+  (`v2.0.2-rc.3`, checked on the MacBook the same day, see above); the measurements stay as the record:
   - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,
     against 21 MB right after a launch: probable leak or unbounded growth (one reading, to confirm
     with `footprint` over hours; find what grows, e.g. with `leaks` or `vmmap`);
@@ -171,6 +172,23 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-17, before the final 2.0.2 tag, on the Mac mini (Intel 2018, macOS 15.8.3, desktop,
+  `hibernatemode` 25; session "Test Mac Mini"): install the candidate and check what changed since
+  rc.3, none of it run on a desktop or Intel yet: the single reading of `pmset -g` (`PmsetOutput`)
+  and of power assertions (`PowerAssertions`, with the Claude app's `NoIdleSleepAssertion` held:
+  the Mac must stay awake, then sleep once it is released); `pmset` killed after 10 s; Sleep Now
+  and an idle sleep; hibernation planned then restored to 25; uninstall puts `hibernatemode` back
+  to 25 (and keeps the daemon's files if `pmset` is refused); the first-run choices; an agent hook
+  from Claude Code counted.
+- 2026-12-17, planned for 2.1.x: several accounts on one Mac (the owner's family Mac mini): each
+  session with Sleep Steward running should be able to control sleep. To brainstorm first
+  (superpowers:brainstorming), with the open question whether settings are shared or per account.
+  Found by reading the code, not reproduced: the daemon follows a single app process
+  (`DaemonService.appConnected`), and the console user and the followed user both pass
+  `CallerPolicy.mayControl`, so two running apps may replace each other at every poll. Settings,
+  rules and watched apps are machine-wide; agent hooks are per account. Related vote: 145 (end Stay
+  Awake on fast user switching). This also settles what other accounts may read in the status
+  (watched apps, rules, apps, agents: today all of it, `XPCServer.getStatus` and `appStatus`).
 - 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
   Safety shots showed "Lock the screen when your Mac sleeps" on, the author's choice), and it
   writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).

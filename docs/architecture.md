@@ -82,6 +82,11 @@ everything:
   that a hung `pmset` cannot freeze the XPC server, the signals and the timers that release
   `disablesleep`. A change `pmset` refused (non-zero exit) is not read back (`Subprocess.confirmed`);
   one it accepted is read back up to 5 times 0.2 s apart, since macOS can lag (2026-11-26).
+- **Reading other processes' power assertions** goes through one place, `PowerAssertions.blocking`
+  (tested on a Mac mini capture, macOS 15.8.3): a type that stops idle sleep (`PreventUserIdleSystemSleep`,
+  `PreventSystemSleep`, the legacy `NoIdleSleepAssertion` that Electron apps still hold, resolved by
+  `AssertionTrueType`), not at level 0 (a missing level counts as on), counted for the process it is
+  held for when there is one. `pmset -g` is read by `PmsetOutput`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
   watches that process (`DaemonService.appConnected`, `DispatchSource` exit), and
   `PowerController.appRunning` makes `decide` return `leaveAlone` while no app runs (also after a
@@ -162,6 +167,9 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   it passes the cdhash requirement.
 - The hook always exits 0 and prints only what the agent expects (`hookReply`): nothing for
   Claude Code, which adds a `UserPromptSubmit` hook's output to the conversation.
+  It prints that reply first, then reads the agent's event from standard input for 2 s at most: an
+  agent that leaves the input open is not waited for (the event is then dropped), and the daemon gets
+  2 s more (`AgentHook`, tested with an open input in `AgentHookExitTests`).
 - Claude Code waiting for the person (`AskUserQuestion`, `ExitPlanMode`): `PreToolUse` pauses
   the turn like `Stop`, `PostToolUse` resumes it. Permission prompts do not pause: measured
   2026-12-02, nothing fires between the approval and the end of the tool, so a long approved
@@ -402,8 +410,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   prevented, `hibernatemode` changed by others, Lite unable to stay awake) or critical (🛑:
   unexpected shutdown, daemon or app crash, disk not ejected, "Mac very hot", app not
   responding). The report writes `severity=1|2` (user's request, 2026-12-04).
-  Volume, screen and app names go into the diagnostics report too: the person reads it before
-  sending (decided 2026-12-04).
+  Screen and app names go into the diagnostics report too: the person reads it before sending
+  (decided 2026-12-04). Volume names do not (`names="[volume]"`; owner, 2026-12-17): the report
+  goes to public tickets and a volume's name is the person's.
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
   `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
   once). Dark wakes of 30 min or more in all are not counted as asleep: the report names them

@@ -151,13 +151,29 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         let text = report.text(home: "/Users/someone")
         for part in ["Sleep Steward: 1.2.3 (45)", "## Health check", "OK service", "hibernatemode: 3",
                      "\"hibernateDelayMinutes\" : 60", "sleep battery=50", "second line",
-                     "wake battery=50 from=disk darkWakes=3", "diskRemoved severity=2 names=\"Backup\"",
+                     "wake battery=50 from=disk darkWakes=3", "diskRemoved severity=2 names=\"[volume]\"",
                      "Thermal level: trapping", "sleep thermal=heavy",
                      "Agents without hook: Codex, Cursor",
                      "Sleep Steward session for 10 min", "Sleep Steward agents Claude Code for 10 min",
                      "Sleep Steward watched apps HandBrake", "Sleep Steward rule", "disablesleep on"] {
             #expect(text.contains(part), "missing \(part)")
         }
+    }
+
+    /// The report goes to a public ticket: a volume's name is the person's (a name, a project), a
+    /// screen's is a model.
+    @Test func aVolumeNameIsLeftOutOfTheReport() {
+        let at = Date(timeIntervalSince1970: 1_800_000_000)
+        let events = [SleepEvent(date: at, kind: .diskMounted, names: ["Photos mariage"]),
+                      SleepEvent(date: at, kind: .diskUnmounted, names: ["Photos mariage"]),
+                      SleepEvent(date: at, kind: .diskRemoved, names: ["Photos mariage"]),
+                      SleepEvent(date: at, kind: .displayConnected, names: ["DELL U2720Q"]),
+                      SleepEvent(date: at, kind: .sleepPrevented, names: ["HandBrake"])]
+        let text = report(events: events).text(home: "/Users/someone")
+        #expect(!text.contains("Photos mariage"))
+        #expect(text.components(separatedBy: "names=\"[volume]\"").count - 1 == 3)
+        #expect(text.contains("names=\"DELL U2720Q\""))
+        #expect(text.contains("names=\"HandBrake\""))
     }
 
     /// A desktop: the Mac's name and kind in the head, no power adapter on journal lines.

@@ -70,4 +70,38 @@ struct AgentHookExitTests {
         // About 2 s at most each, all in parallel; a generous margin for a busy machine.
         #expect(Date().timeIntervalSince(started) < 12)
     }
+
+    /// An agent that writes its event but leaves standard input open must not hold the hook: it
+    /// gives up reading after `AgentHook.timeout`, prints its reply and exits 0.
+    @Test func aHookWhoseInputStaysOpenStillExitsZeroWithItsReply() throws {
+        let executable = try #require(Self.executable, "build the SleepSteward product first")
+        // All at once, standard input left open on every one.
+        var runs: [(agent: AgentKind, process: Process, input: Pipe, output: Pipe)] = []
+        for agent in AgentKind.allCases {
+            let process = Process()
+            process.executableURL = executable
+            process.arguments = ["--agent-hook", agent.rawValue]
+            let input = Pipe()
+            let output = Pipe()
+            process.standardInput = input
+            process.standardOutput = output
+            process.standardError = Pipe()
+            try process.run()
+            input.fileHandleForWriting.write(Data(#"{"hook_event_name":"SessionEnd","session_id":"sleepsteward-test-open"}"#.utf8))
+            runs.append((agent, process, input, output))
+        }
+        let deadline = Date().addingTimeInterval(8)
+        for run in runs {
+            while run.process.isRunning, Date() < deadline { Thread.sleep(forTimeInterval: 0.05) }
+            let ended = !run.process.isRunning
+            if !ended { run.process.terminate() }
+            run.process.waitUntilExit()
+            try? run.input.fileHandleForWriting.close()
+            let name = run.agent.rawValue
+            #expect(ended, "\(name): still waiting for its input")
+            #expect(run.process.terminationStatus == 0, "\(name)")
+            let printed = String(decoding: run.output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+            #expect(printed == (AgentHookMessage.hookReply(agent: run.agent, event: nil) ?? ""), "\(name)")
+        }
+    }
 }
