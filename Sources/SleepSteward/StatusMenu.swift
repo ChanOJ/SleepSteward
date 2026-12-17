@@ -31,7 +31,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         statusItem.menu = menu
         // ⌘-drag out of the menu bar turns "Show in the menu bar" off, as MenuBarExtra did.
         statusItem.behavior = .removalAllowed
-        statusItem.button?.setAccessibilityLabel("Sleep Steward")
+        statusItem.button?.setAccessibilityLabel(Edition.current.appName)
         observers.append(model.objectWillChange.map { _ in () }
             .merge(with: NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).map { _ in () })
             .prepend(())

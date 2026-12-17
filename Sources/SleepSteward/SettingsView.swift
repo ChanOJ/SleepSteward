@@ -442,7 +442,7 @@ private struct SuggestionSection: View {
                         var mail = URLComponents()
                         mail.scheme = "mailto"
                         mail.path = Links.reportEmail
-                        mail.queryItems = [URLQueryItem(name: "subject", value: "Sleep Steward: an idea")]
+                        mail.queryItems = [URLQueryItem(name: "subject", value: "\(Edition.current.appName): an idea")]
                         if let url = mail.url { NSWorkspace.shared.open(url) }
                     }
                 }
