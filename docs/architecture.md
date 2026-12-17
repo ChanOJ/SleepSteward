@@ -82,6 +82,11 @@ everything:
   that a hung `pmset` cannot freeze the XPC server, the signals and the timers that release
   `disablesleep`. A change `pmset` refused (non-zero exit) is not read back (`Subprocess.confirmed`);
   one it accepted is read back up to 5 times 0.2 s apart, since macOS can lag (2026-11-26).
+- **Reading other processes' power assertions** goes through one place, `PowerAssertions.blocking`
+  (tested on a Mac mini capture, macOS 15.8.3): a type that stops idle sleep (`PreventUserIdleSystemSleep`,
+  `PreventSystemSleep`, the legacy `NoIdleSleepAssertion` that Electron apps still hold, resolved by
+  `AssertionTrueType`), not at level 0 (a missing level counts as on), counted for the process it is
+  held for when there is one. `pmset -g` is read by `PmsetOutput`.
 - **Inactive without the app**: the app's status poll is the XPC call `appStatus`; the daemon
   watches that process (`DaemonService.appConnected`, `DispatchSource` exit), and
   `PowerController.appRunning` makes `decide` return `leaveAlone` while no app runs (also after a
