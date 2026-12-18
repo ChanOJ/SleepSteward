@@ -133,7 +133,7 @@
 - [ ] **Step 2:** `scripts/test.sh` - expected: fail.
 - [ ] **Step 3:** Implement `HybridSleep`.
 - [ ] **Step 4:** UI (executable target, few-line changes):
-  - Settings > General, desktop with hybrid available: a `ToggleRow` "Hybrid sleep" bound to `isChosen`, set through `model.setDelay(minutes: HybridSleep.settingsDelay(on:))`, note "Your \(Mac.name) also saves its memory to disk as it goes to sleep, so your work survives a power cut.", disabled while the service does not run. Otherwise (portable, or desktop without an original) the Hibernate picker stays as today.
+  - Settings > General, desktop with hybrid available: a `ToggleRow` "Hybrid sleep" with `recommended: true` (the existing "Recommended" tag, owner's request 2026-12-18) bound to `isChosen`, set through `model.setDelay(minutes: HybridSleep.settingsDelay(on:))`, note "Your \(Mac.name) also saves its memory to disk as it goes to sleep, so your work survives a power cut.", disabled while the service does not run. Otherwise (portable, or desktop without an original) the Hibernate picker stays as today.
   - `model.summary` on a desktop with hybrid available: chosen -> "Your \(Mac.name) sleeps when its screen turns off. With hybrid sleep, it also saves its memory to disk, so your work survives a power cut. While AI agents or your chosen apps work, it stays awake."; off -> the same without the middle sentence.
   - `menuDetail` on a desktop: `isActive` -> "Hybrid sleep: survives a power cut"; available but not active -> nil; without hybrid: as today.
   - Hibernate Now menu item and ⇧⌃⌘S not added when `isChosen`; the shortcuts note then reads "⌃⌘S: Sleep Now. In every app." Hot keys re-registered when the setting changes.
