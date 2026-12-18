@@ -168,6 +168,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-18, owner's idea (Mac mini test): Sleep Steward's "Lock the screen when your Mac sleeps"
+  duplicates the macOS setting "Require password after screen saver begins or display is turned
+  off" (System Settings > Lock Screen) and can conflict with it; consider showing the macOS setting
+  instead of offering a toggle. Not decided.
 - 2026-12-17, planned for 2.1.0 (owner's decision): `hibernatemode 25` for the ordinary sleep of every
   desktop Mac. Why: the owner's Mac mini cuts its power about 1 minute after it sleeps (low power
   draw detection); at the default `hibernatemode 0` the memory is lost then, and the shortest

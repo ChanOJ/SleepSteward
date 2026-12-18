@@ -22,6 +22,12 @@ because the owner set `hibernatemode 25` by hand.
   hybrid sleep, not as the laptop hibernation (which powers off and wakes slowly).
 - In every mode `pmset sleepnow` turns the display off at once and enters sleep about 15 s later;
   a key press in that window cancels the sleep. Not a cost of mode 25.
+- Second run, mode 25, FileVault on, macOS lock after 5 s: without a cut, only the macOS lock
+  password (no pre-boot unlock), WakeTime 1.6 s. After a 30 s cut: Apple logo 2-3 s, no chime, the
+  FileVault pre-boot password (which also unlocks the session), windows restored, WakeTime 4.9 s.
+  No log line tells the two apart: both read "Wake from Standby", `IOHibernateState` is 2 in both,
+  `isWakingFromHibernate` is 1 in both, `kern.boottime` and `ShutdownCause` do not change. So the
+  journal cannot show a resume after a power cut.
 - Not checked: Apple silicon desktops (a test script was handed to someone with one; results to
   be added to `docs/macos-behavior.md`), sleeps of several hours, FileVault off.
 
@@ -121,9 +127,8 @@ hidden there before release.
   the recorded original.
 - Journal and sleep report: a sleep in hybrid sleep is a sleep, not a hibernation (check the
   wording that reads "hibernated" from `pmset -g log` on a desktop in mode 25: "Wake from Standby"
-  must not read as hibernated). No new journal event for a resume after a power cut: on a desktop
-  in mode 25 it reads as a wake from sleep (my call; a "resumed after a power cut" entry can come
-  later).
+  must not read as hibernated). No journal event for a resume after a power cut: nothing in the logs
+  tells it from a plain wake (second Mac mini run); it reads as a wake from sleep.
 
 ### Texts that must stay in step
 
