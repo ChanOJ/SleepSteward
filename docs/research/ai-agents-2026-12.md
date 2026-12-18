@@ -46,10 +46,27 @@ Asked by the owner; read from each project's README and install docs.
 | Strata | `Strata.app` | `strata` (`~/.local/bin`) | Apple silicon, macOS 15+; engine `strata`, `strata-vision` |
 | BigMoeOnEdge | `BigMoeOnEdge.app` | `bmoe-server`, `bmoe-cli` (`~/.local/bin`) | llama.cpp based; the app starts `bmoe-server` from its bundle |
 
-Not confirmed: the exact process names in Activity Monitor (none of the docs gives them), and the
-exact bundle names of Unsloth Desktop and Strata (only "drag Unsloth / Strata to Applications").
-Unsloth and oMLX run Python servers: when started from the command line, the working process may
-be `python`, which the command name does not match (the app bundle path still does).
+Seen on an M5 Pro (macOS 27.3) on 2026-12-18, latest releases:
+
+- Unsloth 0.1.934-beta (cask): `Unsloth.app` (`unsloth-studio`) starts the Studio server, Python
+  running `~/.unsloth/studio/unsloth_studio/bin/unsloth` (port 8888); the model runs in a
+  `multiprocessing` child of it. Seen through the app (descendants) and through the script name.
+- oMLX 0.8.6: the server is the bundle's own Python (`oMLX.app/Contents/Resources/Python/...`)
+  that renames itself `omlx-server` (its arguments read `omlx-server`): seen through the bundle;
+  a Homebrew install runs Homebrew's Python, hence `omlx-server` in `ProcessTable.processTitles`.
+  96 % of a core while answering (Qwen3 0.6B).
+- Strata 0.2.34: `Strata.app` (`strata-desktop`) starts Node, then Python; on first launch it
+  copies its engine to `~/.local/share/strata/components/engine/<version>/strata` (also in the
+  bundle). The Mac is found as having Strata from that folder, not from a `strata` command (other
+  tools ship one). No model run: the smallest model it offers is about 20 GB.
+- BigMoeOnEdge 0.57.1: ad hoc signed, not notarized; not run. `bmoe-server` is in
+  `BigMoeOnEdge.app/Contents/MacOS`.
+
+Hooks: none of the four runs a command on request start or end (READMEs, docs and source read
+2026-12-18). Each has a local busy signal a later version could poll, often behind an API key:
+oMLX `GET /api/status` (`active_requests`), Strata and BigMoeOnEdge `GET /slots` (`is_processing`,
+llama.cpp's shape; BigMoeOnEdge also `GET /api/events`, SSE), Unsloth
+`GET /api/inference/monitor` (`status: "generating"`). Watching the process is enough for now.
 
 ## Left out
 

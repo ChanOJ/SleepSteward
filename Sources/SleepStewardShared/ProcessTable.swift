@@ -73,8 +73,9 @@ public enum ProcessTable {
         return ["node", "bun", "deno"].contains(name) || name.hasPrefix("python")
     }
 
-    /// Programs that replace their interpreter and script by their own name (seen 2026-12-01).
-    private static let processTitles: Set<String> = ["vibe-app-server"]
+    /// Programs that replace their interpreter and script by their own name (Vibe seen
+    /// 2026-12-01, oMLX's server 2026-12-18).
+    private static let processTitles: Set<String> = ["vibe-app-server", "omlx-server"]
 
     /// The script (or Python module) in an interpreter's arguments, the first one being the
     /// interpreter itself, or the title it gave itself; nil for inline code or an interactive

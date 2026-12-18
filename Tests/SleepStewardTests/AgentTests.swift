@@ -266,6 +266,8 @@ struct HookInput: Sendable, CustomTestStringConvertible {
         #expect(ProcessTable.script(inArguments: ["node"]) == nil)
         // Vibe's server rewrites its arguments with its own name.
         #expect(ProcessTable.script(inArguments: ["vibe-app-server", ""]) == "vibe-app-server")
+        // So does oMLX's Python server (seen 2026-12-18, padded with spaces).
+        #expect(ProcessTable.script(inArguments: ["omlx-server       "]) == "omlx-server")
     }
 
     @Test func argumentsOfARealProcess() throws {

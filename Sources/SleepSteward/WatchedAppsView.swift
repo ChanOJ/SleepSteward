@@ -174,11 +174,16 @@ enum KnownApps {
         ai("Osaurus", app: "Osaurus", command: "osaurus"),
         ai("Msty Studio", app: "Msty"),
         ai("AnythingLLM", app: "AnythingLLM"),
-        // Research of 2026-12-18 (docs/research/ai-agents-2026-12.md): "Unsloth" also matches
-        // "Unsloth Studio.app"; BigMoeOnEdge's app starts `bmoe-server` from its own bundle.
+        // Checked on a Mac on 2026-12-18 (docs/research/ai-agents-2026-12.md): "Unsloth" also
+        // matches "Unsloth Studio.app"; oMLX's server calls itself `omlx-server`; BigMoeOnEdge's
+        // app starts `bmoe-server` from its own bundle.
         ai("Unsloth", app: "Unsloth", command: "unsloth"),
-        ai("oMLX", app: "oMLX", command: "omlx", folder: ".omlx/bin"),
-        ai("Strata", app: "Strata", command: "strata"),
+        Candidate(name: "oMLX", appName: "oMLX", executables: ["omlx", "omlx-server"],
+                  commandFiles: commands("omlx", folder: ".omlx/bin"), ai: true),
+        // Strata's engine is a binary named `strata`, a name other tools use too: found only from
+        // Strata's own engine folder, not from a `strata` command.
+        Candidate(name: "Strata", appName: "Strata", executables: ["strata"],
+                  commandFiles: [NSHomeDirectory() + "/.local/share/strata/components/engine"], ai: true),
         Candidate(name: "BigMoeOnEdge", appName: "BigMoeOnEdge", executables: ["bmoe-server", "bmoe-cli"],
                   commandFiles: commands("bmoe-server"), ai: true),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
