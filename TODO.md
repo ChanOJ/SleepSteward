@@ -8,13 +8,19 @@ followed on 2026-12-10). Design notes per feature live in
 
 - 2026-12-13: scope so far, merged on `main`, notes in `docs/release-notes/2.0.2.md` (fixes since
   2.0.1, no new feature); first candidate `v2.0.2-rc.1` when the owner asks for it:
-  - no `disablesleep` during a dark wake, lid open too: a watched app (Ollama) held a MacBook
-    5 h 30 in one and macOS ignored its thermal emergency; the sleep report no longer counts long
-    dark wakes as asleep ("... awake in the background") (#253);
+  - the sleep report no longer counts long dark wakes as asleep ("... awake in the background")
+    (#253). The same change refused `disablesleep` in a dark wake: reverted 2026-12-18 (rc.5), see
+    below;
   - the wake reason "charger" (charger plugged in, out of hibernation) reads as the power adapter,
     not keyboard, mouse or trackpad; the hibernation check that fires at the wake from hibernation
     logs "woke from hibernation (check after the sleep)", not "still awake 120 s after requesting
     hibernation" (#251).
+  2026-12-18, `v2.0.2-rc.5`: a watched app or agent that works in a dark wake (lid open) holds
+  `disablesleep` again. rc.4 did not: the night of 2026-12-17 to 18 (ModelsBenchmarks, Ollama)
+  ran in dark wake cycles, 900 to 1830 s per answer, and was void. To check on the MacBook before
+  the final tag: a night with a long Ollama run (idle sleep first, then work resuming): in the
+  daemon log `disablesleep 1 (apps working)` appears at the first dark wake with work, no
+  "Dark Wake Thermal Emergency" cut, answers at normal speed, and `pmset -g sched` clean.
   Before the final tag: the rc's night test with Ollama in "Tests not run yet" (2026-12-13).
   2026-12-15: `v2.0.2-rc.3` adds the idle CPU and memory fixes (#265). On the MacBook, once
   Sparkle installed it: 5 min at rest, `top -l 2 -s 60 -stats pid,command,cpu,idlew` for the app,
