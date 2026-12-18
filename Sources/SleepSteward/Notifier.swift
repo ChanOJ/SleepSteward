@@ -28,6 +28,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     private nonisolated static let extendActionID = "extend"
     private nonisolated static let batteryWarningID = "battery-warning"
     private nonisolated static let dontSleepActionID = "dont-sleep"
+    private nonisolated static let formerLockID = "former-lock"
     /// The end of the session already reminded of.
     private var remindedEnd: Date?
 
@@ -137,6 +138,13 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
              body: String(localized: "Click to open Disk Utility and mount \(names.formatted(.list(type: .and))). For an encrypted disk, macOS may ask your login password."))
     }
 
+    /// "Lock the screen when your Mac sleeps" was on before 2.1.0 and macOS does not ask for the
+    /// password soon after sleep (`FormerLockMigration`). Once; a click opens Lock Screen settings.
+    func formerLockUnprotected() {
+        post(id: Self.formerLockID, title: String(localized: "Your Mac no longer locks on its own when it sleeps"),
+             body: String(localized: "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings."))
+    }
+
     private func post(id: String, title: String, body: String, category: String? = nil) {
         guard available else { return }
         let content = UNMutableNotificationContent()
@@ -208,6 +216,10 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
                 #endif
             case Self.sleepReportID:
                 self.onOpenJournal()
+            case Self.formerLockID:
+                if let url = URL(string: "x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension") {
+                    NSWorkspace.shared.open(url)
+                }
             case Self.sessionEndingID:
                 if action == Self.extendActionID { self.onExtendSession() }
             case Self.batteryWarningID:

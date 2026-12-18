@@ -23,7 +23,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let badgeAnimator = BadgeAnimator()
     #if !APPSTORE
     private let audioPauser = AudioPauser()
-    private let sleepLock = SleepLock()
     #endif
     private let lidMonitor = LidMonitor()
     private var screenObserver: AnyCancellable?
@@ -90,8 +89,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             model.serviceState == .running && model.enabled && model.delayMinutes != SleepStewardSettings.never
         }
         audioPauser.start()
-        sleepLock.isEnabled = { UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) }
-        sleepLock.start()
+        Task { await FormerLockMigration.run(notifier: notifier) }
         #endif
         startScreenDimming()
         startNotifications()

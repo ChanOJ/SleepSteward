@@ -520,7 +520,6 @@
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Les règles choisissent ce qui se passe quand vous fermez le capot dans une situation donnée : avec un écran branché, sur batterie ou à certaines heures.";
 "The first rule that matches applies." = "La première règle qui correspond s'applique.";
 "Screen lock" = "Verrouillage de l'écran";
-"Lock the screen when your Mac sleeps" = "Verrouiller l'écran quand votre Mac se met en veille";
 "Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running." = "Réglez finement comment votre MacBook se met en veille ou reste allumé quand vous fermez le capot, branchez un écran externe ou laissez tourner de longues tâches.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Réglez finement la mise en veille de votre MacBook quand vous fermez le capot ou branchez un écran externe.";
 "Now" = "Maintenant";
@@ -644,7 +643,6 @@
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Cliquez sur \"Ouvrir les Réglages Système\", puis sous \"Activité des apps en arrière-plan\", activez Sleep Steward :";
 "Welcome to Sleep Steward %@" = "Bienvenue dans Sleep Steward %@";
 "Change…" = "Modifier…";
-"Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Votre %@ vous demandera de vous identifier au réveil. L'écran de verrouillage s'affiche d'abord une seconde avant la mise en veille.";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward consulte GitHub une fois par semaine. Aucune information sur ce Mac n'est envoyée.";
 "Uninstall…" = "Désinstaller…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Supprime Sleep Steward et tout ce qu'il a ajouté à votre Mac, puis rétablit les réglages de veille par défaut. Placer l'app dans la Corbeille ne suffit pas : son service en arrière-plan resterait.";
@@ -661,3 +659,10 @@
 "Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "Votre %@ enregistre aussi sa mémoire sur le disque en se mettant en veille, pour que votre travail survive à une coupure de courant.";
 "With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "Avec la veille hybride, il enregistre aussi sa mémoire sur le disque, pour que votre travail survive à une coupure de courant.";
 "Hybrid sleep: survives a power cut" = "Veille hybride : résiste à une coupure de courant";
+
+/* Lock Screen setting row and its one-time notification (2.1.0) */
+"Require password after screen sleep" = "Exiger le mot de passe après la mise en veille de l'écran";
+"As set in Lock Screen settings: \"Require password after screen saver begins or display is turned off\"." = "Selon les réglages Écran verrouillé : \"Exiger un mot de passe après le lancement de l'économiseur d'écran ou l'extinction de l'écran\".";
+"After %@" = "Après %@";
+"Your Mac no longer locks on its own when it sleeps" = "Votre Mac ne se verrouille plus de lui-même en veille";
+"Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward suit désormais le réglage macOS \"Exiger un mot de passe après le lancement de l'économiseur d'écran ou l'extinction de l'écran\". Cliquez pour le définir dans les réglages Écran verrouillé.";

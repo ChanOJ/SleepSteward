@@ -1,5 +1,6 @@
 import SwiftUI
 import SleepStewardShared
+import SleepStewardAppCore
 
 // The settings tabs after General (spec section 5). Each tab only shows settings that already
 // work; the others arrive with their features.
@@ -148,7 +149,7 @@ struct SafetyTab: View {
             if Edition.current.hasBackgroundService { BatteryLevelSection(model: model) }
             if Edition.current == .full {
                 Section {
-                    LockBeforeSleepRow()
+                    ScreenLockRow(model: model)
                     ToggleRow(title: "Lock the screen when the lid closes",
                               note: "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.",
                               isOn: warnsAboutKeychain($lockOnLidClose))
@@ -373,15 +374,38 @@ struct AgentIcon: View {
     }
 }
 
-/// "Lock the screen when your Mac sleeps", shown in General on a desktop Mac and in Safety on a
-/// laptop: one view, so both tabs keep the same text and the same stored value.
-struct LockBeforeSleepRow: View {
-    @AppStorage(DefaultsKey.lockBeforeSleep) private var lockBeforeSleep = false
+/// macOS's "Require password after screen saver begins or display is turned off", shown in General
+/// on a desktop Mac and in Safety on a laptop (full edition). Until 2.1.0 a switch here locked the
+/// screen itself on every sleep; macOS's setting does it, so Sleep Steward shows it instead.
+struct ScreenLockRow: View {
+    @ObservedObject var model: AppModel
 
     var body: some View {
-        ToggleRow(title: "Lock the screen when your Mac sleeps",
-                  note: "Your \(Mac.name) asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps.",
-                  isOn: warnsAboutKeychain($lockBeforeSleep))
+        OptionRow(title: "Require password after screen sleep",
+                  note: "As set in Lock Screen settings: \"Require password after screen saver begins or display is turned off\".") {
+            HStack(spacing: 10) {
+                if let delay = model.healthFacts.system?.screenLock, let value = Self.value(delay) {
+                    Text(value).foregroundStyle(.secondary)
+                }
+                Button("Change…") { model.openLockScreenSettings() }
+                    .help(String(localized: "Open Lock Screen Settings"))
+            }
+        }
+    }
+
+    /// "Immediately", "After 5 seconds", "Never"; nothing when unknown.
+    static func value(_ delay: ScreenLockDelay) -> String? {
+        switch delay {
+        case .immediate: return String(localized: "Immediately")
+        case .off: return String(localized: "Never")
+        case .unknown: return nil
+        case .after(let seconds):
+            let formatter = DateComponentsFormatter()
+            formatter.unitsStyle = .full
+            formatter.allowedUnits = [.hour, .minute, .second]
+            let duration = formatter.string(from: TimeInterval(seconds)) ?? "\(seconds)"
+            return String(localized: "After \(duration)")
+        }
     }
 }
 

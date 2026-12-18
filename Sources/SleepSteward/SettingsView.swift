@@ -283,7 +283,7 @@ struct GeneralTab: View {
                     .disabled(!model.serviceRunning || (Mac.hasLid && !settings.enabled))
                 }
                 if Edition.current == .full, !Mac.hasLid {
-                    LockBeforeSleepRow()
+                    ScreenLockRow(model: model)
                 }
             }
 

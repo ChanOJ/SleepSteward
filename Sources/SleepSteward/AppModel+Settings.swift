@@ -78,28 +78,12 @@ extension AppModel {
         guard canSleepNow else { return }
         // Dated when asked, before the screen locks (the daemon then does not journal it).
         if Edition.current == .full { client.journal(AppJournalEvent(kind: .sleepRequested, date: Date())) }
-        lockFirstIfAsked(reason: "Sleep Now") { [self] in update { try await $0.sleepNow() } }
+        update { try await $0.sleepNow() }
     }
 
     func hibernateNow() {
-        lockFirstIfAsked(reason: "Hibernate Now") { [self] in update { try await $0.hibernateNow() } }
+        update { try await $0.hibernateNow() }
     }
-
-    /// "Lock the screen when your Mac sleeps" (full edition): for Sleep Now and Hibernate Now the
-    /// lock screen shows for a second first, so the Mac is seen locked before it sleeps (other
-    /// sleeps lock in `SleepLock`, just before them).
-    private func lockFirstIfAsked(reason: String, then sleep: @escaping @MainActor () -> Void) {
-        guard Edition.current == .full, UserDefaults.standard.bool(forKey: DefaultsKey.lockBeforeSleep) else {
-            sleep()
-            return
-        }
-        ScreenLocker.lock(reason: reason)
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.lockBeforeSleepDelay) {
-            MainActor.assumeIsolated { sleep() }
-        }
-    }
-
-    static let lockBeforeSleepDelay: TimeInterval = 1
 
     /// "Hibernate Now" from the menu or ⇧⌃⌘S, after `HibernateConfirm`.
     func confirmHibernateNow() {

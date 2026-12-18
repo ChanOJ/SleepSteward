@@ -44,7 +44,7 @@ enum DefaultsKey {
     static let sleepReportMinimumMinutes = "sleepReportMinimumMinutes"
     /// "Lock the screen when the lid closes" is on (off by default).
     static let lockOnLidClose = "lockOnLidClose"
-    /// "Lock the screen when your Mac sleeps" (every sleep; off by default).
+    /// "Lock the screen when your Mac sleeps", removed in 2.1.0: read once by `FormerLockMigration`.
     static let lockBeforeSleep = "lockBeforeSleep"
     /// A Codex session was reported since its hook was installed: Codex trusts it.
     static let heardFromCodex = "heardFromCodex"
@@ -62,7 +62,7 @@ enum DefaultsKey {
                       heardFromCodex, suspendedAgentHooks, keychainWarningShown, AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
-                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep,
+                              animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose,
                               keyboardShortcuts, AppLanguage.key]
 }
 
