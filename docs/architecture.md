@@ -447,8 +447,9 @@ macOS greys out the Sleep item of the Apple menu: the window says so under the "
 section, and the menu header carries the same line (after the Apple logo) - use Sleep Now in the
 Sleep Steward menu. Each grey line of the menu header starts with a monochrome SF Symbol: the
 menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and, for the
-hibernation line, the battery on a MacBook or a snowflake on a desktop Mac (`MenuHeaderView.Line`,
-owner's choices 2026-12-09).
+hibernation line, the battery on a MacBook, a shield (`bolt.shield`) for hybrid sleep on a desktop
+Mac, or a snowflake for delayed hibernation on a desktop where hybrid sleep is unavailable
+(`MenuHeaderView.Line`, owner's choices 2026-12-09; shield 2026-12-18).
 
 ### Diagnostics and problem reports (spec H4)
 
@@ -529,8 +530,9 @@ sleep is on from the takeover, and the welcome leaves the daemon's choice in pla
   `displaysleep`. The About tagline
   uses it on a desktop; the website and the App Store stay generic.
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
-  lid closed), the lid picker, the battery section, the journal's Battery column.
-  "Lock the screen when your Mac sleeps" moves to General.
+  lid closed), the lid picker, the battery section, the journal's Battery column, and
+  "Immediately" among the delays of the hibernation picker shown when hybrid sleep is unavailable
+  (`delayChoices`). "Lock the screen when your Mac sleeps" moves to General.
 - **Hybrid sleep** (2.1.0, spec `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`):
   a Mac mini loses power about 1 minute after it sleeps, and at the macOS desktop default
   (`hibernatemode 0`) its memory is lost then. General has a "Hybrid sleep" switch (tag

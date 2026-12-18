@@ -243,10 +243,11 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     /// takeover and from older daemons. Hybrid sleep is available on a desktop when it is set.
     public var desktopOriginalHibernateMode: Int?
 
-    /// After a restore (uninstall): macOS refused a change, `disablesleep 1` or a `hibernatemode`
-    /// is still Sleep Steward's to put back.
+    /// After a restore (uninstall): macOS refused a change, `disablesleep 1`, a `hibernatemode` or
+    /// a desktop's original `hibernatemode` is still Sleep Steward's to put back.
     public var restoreIncomplete: Bool {
         sleepDisabledBySleepSteward == true || hibernateModeToRestore != nil
+            || desktopOriginalHibernateMode != nil
     }
 
     public init(version: String, settings: SleepStewardSettings, phase: PowerPhase, pendingWake: Date?,

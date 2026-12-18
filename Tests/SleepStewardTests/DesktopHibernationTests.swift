@@ -326,4 +326,54 @@ import Testing
         #expect(c.state.desktopOriginalHibernateMode == 3)
         #expect(s.state.desktopOriginalHibernateMode == 3)
     }
+
+    /// The app must not remove the daemon while the original is still to put back.
+    @Test func aStatusAfterARefusedOriginalIsIncomplete() {
+        let (c, e, _) = adopted(mode: 3)
+        e.setModeFails = true
+        #expect(!c.restoreDefaults())
+        let status = DaemonStatus(version: "1", settings: c.settings, phase: c.state.phase, pendingWake: nil,
+                                  lidClosed: false, sleepDisabled: false, hibernateMode: e.hibernateMode,
+                                  sleepDisabledBySleepSteward: c.state.sleepDisabledBySleepSteward == true,
+                                  hibernateModeToRestore: c.state.savedHibernateMode,
+                                  desktopOriginalHibernateMode: c.state.desktopOriginalHibernateMode)
+        #expect(status.restoreIncomplete)
+    }
+
+    /// The original supersedes a hibernation's saved mode: once it is in place, nothing may
+    /// later write the saved mode over it.
+    @Test func theOriginalSupersedesAStuckSavedMode() {
+        let (c, e, s) = adopted(delayMinutes: SleepStewardSettings.never, mode: 3)
+        #expect(e.hibernateMode == 0)
+        c.hibernateNow()
+        #expect(c.state.savedHibernateMode == 0)
+        e.hibernateMode = 3  // already the original; putting back 0 is refused
+        e.setModeFails = true
+        #expect(c.restoreDefaults())
+        #expect(c.state.savedHibernateMode == nil)
+        #expect(s.state.savedHibernateMode == nil)
+        e.setModeFails = false
+        c.start()
+        #expect(c.restoreDefaults())
+        #expect(e.hibernateMode == 3)
+    }
+
+    /// The recorded original is kept on purpose: not a leftover to clean up.
+    @Test func anAdoptedStartLogsNoCleanup() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        effects.hibernateMode = HibernateMode.hibernate
+        let store = MemoryStore()
+        store.state.desktopOriginalHibernateMode = 3
+        var lines: [String] = []
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 0),
+                                effects: effects, store: store, log: { lines.append($0) })
+        c.start()
+        #expect(!lines.contains { $0.contains("cleaning up previous state") })
+        store.state.savedHibernateMode = 0
+        let d = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 0),
+                                effects: effects, store: store, log: { lines.append($0) })
+        d.start()
+        #expect(lines.contains { $0.contains("cleaning up previous state") })
+    }
 }

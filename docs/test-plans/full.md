@@ -357,15 +357,16 @@ the shot without the suffix. The Mac is named "Mac mini" in the texts.
 - **F-DSK-7** MUST (`general-desktop`, `general`): "Sleep when inactive" with its value ("10
   minutes" in previews) and "Change…" (help: "Open Lock Screen Settings"); first row of the section
   on every Mac; on a desktop its note quotes "Turn display off when inactive".
-- **F-DSK-6** MUST (`menu-desktop`): header line "Hybrid sleep: survives a power cut", no lid or
-  battery line, no "Hibernate Now" item.
+- **F-DSK-6** MUST (`menu-desktop`): header line "Hybrid sleep: survives a power cut" (shield
+  symbol, not a snowflake), no lid or battery line, no "Hibernate Now" item.
 
 ### F-WDK: `welcome-1-desktop`
 
 - **F-WDK-1** MUST: "Step 1 of 2"; "Should your Mac mini stay awake while AI agents work?"; two
   choices, the agents one selected; "Continue".
 - **F-WDK-2** MUST (development run `--desktop --welcome 2`): "Step 2 of 2" on the approval screen,
-  with "Back" and "Done" (no hibernation screen; the welcome ends there).
+  with "Back" and "Done" (no hibernation screen; the welcome ends there). Its text says "to sleep
+  and keep your work through a power cut", never "hibernate".
 
 ## Manual checklist (not covered by screenshots)
 

@@ -169,6 +169,7 @@
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward hat \"hibernatemode\" für den Tiefschlaf geändert und konnte ihn nicht wiederherstellen. Stelle ihn im Terminal wieder her: %@";
 "The hibernation mode was changed by another app or tool" = "Die Tiefschlafeinstellung wurde von einer anderen App oder einem anderen Tool geändert";
 "Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward hat \"hibernatemode\" für den hybriden Ruhezustand auf %lld gesetzt, wie in Allgemein gewählt. Um es erneut zu setzen, schalte \"Hybrid-Ruhezustand\" aus und wieder ein, oder führe im Terminal aus: %@";
+"Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: %@" = "Sleep Steward hat \"hibernatemode\" auf 0 gesetzt, weil der Hybrid-Ruhezustand in Allgemein aus ist. Um es erneut zu setzen, schalte \"Hybrid-Ruhezustand\" ein und wieder aus, oder führe im Terminal aus: %@";
 "Immediately" = "Sofort";
 "Install Hooks" = "Hooks installieren";
 "Installing it again often helps." = "Eine Neuinstallation hilft oft.";
@@ -617,7 +618,7 @@
 "Journal copied" = "Protokoll kopiert";
 "Should your %@ stay awake while AI agents work?" = "Soll dein %@ wach bleiben, während KI-Agenten arbeiten?";
 "Sleep as usual" = "Ruhezustand wie gewohnt";
-"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Um deinen %@ in den Ruhezustand und den Tiefschlaf zu versetzen, nutzt Sleep Steward einen kleinen Hintergrunddienst. macOS fragt dich einmal, ob du ihn erlaubst.";
+"To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Um deinen %@ in den Ruhezustand zu versetzen und deine Arbeit bei einem Stromausfall zu bewahren, nutzt Sleep Steward einen kleinen Hintergrunddienst. macOS fragt dich einmal, ob du ihn erlaubst.";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Bis du Sleep Steward wieder öffnest, richtet sich der Ruhezustand deines %@ nach macOS: kein Tiefschlaf, kein Wachbleiben für KI-Agenten oder Apps.";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Während ein KI-Agent arbeitet, bleibt dein %@ wach, bis die Aufgabe erledigt ist, und wechselt dann wie gewohnt in den Ruhezustand.";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Solange eine davon beschäftigt ist, bleibt dein Mac wach. Etwa %lld Sekunden, nachdem alle fertig sind, wechselt er wie gewohnt in den Ruhezustand, falls eine noch einmal loslegt.";

@@ -166,6 +166,7 @@
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward cambió \"hibernatemode\" para hibernar y no pudo restaurarlo. Restáuralo en Terminal: %@";
 "The hibernation mode was changed by another app or tool" = "Otra app o herramienta cambió el modo de hibernación";
 "Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward puso \"hibernatemode\" en %lld para el reposo híbrido, como elegiste en General. Para volver a ponerlo, desactiva y vuelve a activar \"Reposo híbrido\", o ejecuta en Terminal: %@";
+"Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: %@" = "Sleep Steward puso \"hibernatemode\" en 0 porque el reposo híbrido está desactivado en General. Para volver a ponerlo, activa y vuelve a desactivar \"Reposo híbrido\", o ejecuta en Terminal: %@";
 "Immediately" = "Inmediatamente";
 "Install Hooks" = "Instalar hooks";
 "Installing it again often helps." = "Instalarlo de nuevo suele ayudar.";
@@ -622,7 +623,7 @@
 "Journal copied" = "Registro copiado";
 "Should your %@ stay awake while AI agents work?" = "¿Debe tu %@ mantenerse activo mientras trabajan los agentes de IA?";
 "Sleep as usual" = "Reposo como siempre";
-"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Para poner tu %@ en reposo e hibernarlo, Sleep Steward usa un pequeño servicio en segundo plano. macOS te pide permiso una sola vez.";
+"To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Para poner tu %@ en reposo y conservar tu trabajo si se corta la luz, Sleep Steward usa un pequeño servicio en segundo plano. macOS te pide permiso una sola vez.";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Hasta que vuelvas a abrir Sleep Steward, tu %@ entra en reposo según macOS: sin hibernación y sin mantenerse activo para agentes de IA o apps.";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Mientras trabaja un agente de IA, tu %@ se mantiene activo hasta que termina la tarea y después entra en reposo como siempre.";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo. Entra en reposo como siempre unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";

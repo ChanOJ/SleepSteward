@@ -164,6 +164,7 @@
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Stewardはハイバネーションのために\"hibernatemode\"を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
 "The hibernation mode was changed by another app or tool" = "別のAppまたはツールがハイバネーションモードを変更しました";
 "Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Stewardは「一般」での選択に従い、ハイブリッドスリープのために\"hibernatemode\"を%lldに設定しました。もう一度設定するには、「ハイブリッドスリープ」をオフにしてからオンにするか、ターミナルで次を実行してください: %@";
+"Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: %@" = "Sleep Stewardは「一般」でハイブリッドスリープがオフのため、\"hibernatemode\"を0に設定しました。もう一度設定するには、「ハイブリッドスリープ」をオンにしてからオフにするか、ターミナルで次を実行してください: %@";
 "Immediately" = "すぐに";
 "Install Hooks" = "フックをインストール";
 "Installing it again often helps." = "再インストールで解決することがよくあります。";
@@ -612,7 +613,7 @@
 "Journal copied" = "履歴をコピーしました";
 "Should your %@ stay awake while AI agents work?" = "AIエージェントの作業中、%@をスリープさせないようにしますか？";
 "Sleep as usual" = "通常どおりスリープ";
-"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "%@をスリープさせてハイバネーションするために、Sleep Stewardは小さなバックグラウンドサービスを使います。macOSが一度だけ許可を求めます。";
+"To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "%@をスリープさせ、停電しても作業内容を保持するために、Sleep Stewardは小さなバックグラウンドサービスを使います。macOSが一度だけ許可を求めます。";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Sleep Stewardをもう一度開くまで、%@のスリープはmacOSに従います。ハイバネーションも、AIエージェントやアプリのためのスリープ防止も行われません。";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AIエージェントの作業中は、タスクが終わるまで%@はスリープせず、終わると通常どおりスリープします。";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、Macはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";

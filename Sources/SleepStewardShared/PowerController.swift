@@ -239,7 +239,10 @@ public final class PowerController {
     public func start() {
         lastLidClosed = effects.isLidClosed()
         awake = true
-        if state != PersistedState() {
+        // A desktop's recorded original is kept on purpose: not a leftover.
+        var leftover = state
+        leftover.desktopOriginalHibernateMode = nil
+        if leftover != PersistedState() {
             log("start: cleaning up previous state \(state)")
         }
         effects.cancelAllOwnWakes()
@@ -266,7 +269,8 @@ public final class PowerController {
     }
 
     /// Uninstall: undo what Sleep Steward changed (its `hibernatemode`, wakes and `disablesleep`). A
-    /// `hibernatemode` chosen by the person, or the Mac's own default, stays.
+    /// `hibernatemode` chosen by the person, or the Mac's own default, stays. On a desktop Mac, the
+    /// `hibernatemode` recorded at takeover is put back; it supersedes a hibernation's saved mode.
     /// - Returns: false when macOS refused a change: what is left stays recorded, so that the files
     ///   that say so must not be deleted.
     @discardableResult
@@ -1168,6 +1172,9 @@ public final class PowerController {
             log("original hibernatemode \(original) put back")
         }
         state.desktopOriginalHibernateMode = nil
+        // The original supersedes a hibernation's saved mode (left when its restore was refused):
+        // a later restore or start must not write that one over the original.
+        state.savedHibernateMode = nil
         store.save(state)
     }
 

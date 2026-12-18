@@ -130,7 +130,8 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
 
 4. Settings > Diagnostics: while idle with hybrid sleep on and `hibernatemode 25`, the "Hibernation
    mode" row is OK. Hybrid sleep off with mode 0 is OK too; any other mode (change it by hand to
-   test, then put it back) makes the row warn "changed by something else", and Sleep Steward
+   test, then put it back) makes the row warn "changed by something else" (its explanation says
+   "for hybrid sleep" with the switch on, "because hybrid sleep is off" with it off), and Sleep Steward
    does not set it back (2026-12-18). The report's `hibernatemode:` line reads
    `M (expected E, original O)`. Whenever that row shows its
    fix, the Copy Command on this Mac proposes the
@@ -142,7 +143,7 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
    hibernation delay picker (a "Hybrid sleep" switch with the "Recommended" tag instead, and its
    note about a power cut), and "Lock the screen when your Mac sleeps" is in General; the menu
    header says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces
-   that line) and "Hybrid sleep: survives a power cut" (no "Hibernates after …"), no lid or
+   that line) and "Hybrid sleep: survives a power cut" (shield symbol; no "Hibernates after …"), no lid or
    battery line, and no "Hibernate Now" item; About's tagline and every text name the
    "Mac mini", never "Macmini8,1". General's "Sleep when inactive" is the section's first row,
    shows the "Turn display off when inactive" value (as `pmset -g` `displaysleep`, "Never" for 0),

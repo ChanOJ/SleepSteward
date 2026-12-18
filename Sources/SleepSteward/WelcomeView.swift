@@ -171,7 +171,7 @@ struct WelcomeView: View {
                         detail: "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once.")
             } else {
                 heading("Allow Sleep Steward in System Settings",
-                        detail: "To put your \(Mac.name) to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once.")
+                        detail: "To put your \(Mac.name) to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once.")
             }
             if model.oldCopyInTrash, !model.serviceRunning {
                 // Two steps: the old copy first, then the approval (owner's mockup, 2026-12-09).

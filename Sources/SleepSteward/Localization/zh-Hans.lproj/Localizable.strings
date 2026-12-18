@@ -163,6 +163,7 @@
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward 为进入休眠更改了\"hibernatemode\"，但未能将其恢复。请在终端中恢复：%@";
 "The hibernation mode was changed by another app or tool" = "其他 App 或工具更改了休眠模式";
 "Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward 已按“通用”中的选择，为混合睡眠将\"hibernatemode\"设为 %lld。要重新设置，请先关闭再打开“混合睡眠”，或在终端中运行：%@";
+"Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: %@" = "由于“通用”中的混合睡眠已关闭，Sleep Steward 将\"hibernatemode\"设为 0。要重新设置，请先打开再关闭“混合睡眠”，或在终端中运行：%@";
 "Immediately" = "立即";
 "Install Hooks" = "安装钩子";
 "Installing it again often helps." = "重新安装通常能解决问题。";
@@ -610,7 +611,7 @@
 "Journal copied" = "日志已拷贝";
 "Should your %@ stay awake while AI agents work?" = "AI 代理工作时，你的 %@ 是否应保持唤醒？";
 "Sleep as usual" = "照常睡眠";
-"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "为了让你的 %@ 睡眠并休眠，Sleep Steward 使用一个小型后台服务。macOS 只会请你允许一次。";
+"To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "为了让你的 %@ 睡眠并在断电时保留工作，Sleep Steward 使用一个小型后台服务。macOS 只会请你允许一次。";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "在你重新打开 Sleep Steward 之前，你的 %@ 按 macOS 默认方式睡眠：不休眠，也不会为 AI 代理或 App 保持唤醒。";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时，你的 %@ 会保持唤醒直到任务结束，然后照常睡眠。";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，你的 Mac 就保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";

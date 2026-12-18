@@ -319,8 +319,12 @@ extension AppModel {
         return status.lidPlan?.action == .stayAwake ? "list.bullet.rectangle" : "laptopcomputer"
     }
 
-    /// Hibernation: a battery on a portable ("Stops using the battery…"), sleep on a desktop.
-    var menuDetailSymbol: String { Mac.hasLid ? "battery.75percent" : "snowflake" }
+    /// Hibernation: a battery on a portable ("Stops using the battery…"); on a desktop, a shield
+    /// for hybrid sleep, a snowflake for delayed hibernation (no hybrid sleep available).
+    var menuDetailSymbol: String {
+        if Mac.hasLid { return "battery.75percent" }
+        return hybridSleepAvailable ? "bolt.shield" : "snowflake"
+    }
 
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {

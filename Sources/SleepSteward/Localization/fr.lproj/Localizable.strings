@@ -168,7 +168,8 @@
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "Si Sleep Steward se ferme lorsque vous l'activez, rouvrez-le depuis le dossier Applications.";
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward a changé \"hibernatemode\" pour hiberner et n'a pas pu le rétablir. Rétablissez-le dans Terminal : %@";
 "The hibernation mode was changed by another app or tool" = "Une autre app ou un autre outil a changé le mode d'hibernation";
-"Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward a réglé \"hibernatemode\" sur %lld pour la veille hybride, comme choisi dans Général. Pour le régler à nouveau, désactivez puis réactivez \"Veille hybride\", ou exécutez dans Terminal : %@";
+"Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward a réglé \"hibernatemode\" sur %lld pour la veille hybride, comme choisi dans Général. Pour le régler à nouveau, désactivez puis réactivez \"Veille hybride\", ou exécutez dans Terminal : %@";
+"Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: %@" = "Sleep Steward a réglé \"hibernatemode\" sur 0 car la veille hybride est désactivée dans Général. Pour le régler à nouveau, activez puis désactivez \"Veille hybride\", ou exécutez dans Terminal : %@";
 "Immediately" = "Immédiatement";
 "Install Hooks" = "Installer les hooks";
 "Installing it again often helps." = "Le réinstaller aide souvent.";
@@ -620,7 +621,7 @@
 "Journal copied" = "Journal copié";
 "Should your %@ stay awake while AI agents work?" = "Votre %@ doit-il rester en éveil pendant que des agents IA travaillent ?";
 "Sleep as usual" = "Veille habituelle";
-"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Pour mettre votre %@ en veille et en hibernation, Sleep Steward utilise un petit service en arrière-plan. macOS vous demande une fois de l'autoriser.";
+"To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Pour mettre votre %@ en veille et préserver votre travail en cas de coupure de courant, Sleep Steward utilise un petit service en arrière-plan. macOS vous demande une fois de l'autoriser.";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Tant que Sleep Steward n'est pas rouvert, votre %@ se met en veille selon macOS : pas d'hibernation, pas de maintien en éveil pour les agents IA ou les apps.";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Pendant qu'un agent IA travaille, votre %@ reste en éveil jusqu'à la fin de la tâche, puis se met en veille comme d'habitude.";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Tant que l'une d'elles est occupée, votre Mac reste en éveil. Il se met en veille comme d'habitude environ %lld secondes après qu'elles ont toutes terminé, au cas où l'une d'elles reprendrait.";
@@ -659,4 +660,4 @@
 "Hybrid sleep" = "Veille hybride";
 "Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "Votre %@ enregistre aussi sa mémoire sur le disque en se mettant en veille, pour que votre travail survive à une coupure de courant.";
 "With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "Avec la veille hybride, il enregistre aussi sa mémoire sur le disque, pour que votre travail survive à une coupure de courant.";
-"Hybrid sleep: survives a power cut" = "Veille hybride : résiste à une coupure de courant";
+"Hybrid sleep: survives a power cut" = "Veille hybride : résiste à une coupure de courant";

@@ -19,7 +19,8 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 ### Lid and hibernation (General)
 
 - What happens when you close the lid: sleep, or do what macOS does.
-- The hibernation delay: immediately, after 5 minutes to 4 hours, or never.
+- The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook, and on a
+  desktop Mac where hybrid sleep is unavailable).
 - Different settings on battery: sleep or not, and another delay.
 - The menu bar icon.
 
@@ -49,7 +50,8 @@ screen is switched off (zero brightness; macOS would leave it lit) and comes bac
 when you open the lid. This uses a private macOS function, so it exists only in this edition.
 
 The menu also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S (App
-tab: Keyboard shortcuts, on by default).
+tab: Keyboard shortcuts, on by default). On a desktop Mac, Hibernate Now and ⇧⌃⌘S are hidden while
+hybrid sleep is on.
 
 ### AI agents
 

@@ -270,7 +270,9 @@ private struct HealthRow: View {
             return String(localized: "\"disablesleep\" is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
             if let mode = model.healthFacts.expectedHibernateMode {
-                return String(localized: "Sleep Steward set \"hibernatemode\" to \(mode) for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: \(hibernateCommand)")
+                return mode == 0
+                    ? String(localized: "Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: \(hibernateCommand)")
+                    : String(localized: "Sleep Steward set \"hibernatemode\" to \(mode) for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: \(hibernateCommand)")
             }
             return String(localized: "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:
