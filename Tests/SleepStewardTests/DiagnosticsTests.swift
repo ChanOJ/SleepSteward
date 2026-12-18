@@ -5,10 +5,12 @@ import Testing
 
 private func status(phase: PowerPhase = .idle, pendingWake: Date? = nil, sleepDisabled: Bool = false,
                     bySleepSteward: Bool = false, hibernateMode: Int = 3, toRestore: Int? = nil,
-                    appRunning: Bool = true, settings: SleepStewardSettings = SleepStewardSettings()) -> DaemonStatus {
+                    appRunning: Bool = true, settings: SleepStewardSettings = SleepStewardSettings(),
+                    original: Int? = nil) -> DaemonStatus {
     DaemonStatus(version: "0.1.0", settings: settings, phase: phase, pendingWake: pendingWake, lidClosed: false,
                  sleepDisabled: sleepDisabled, hibernateMode: hibernateMode, sleepDisabledBySleepSteward: bySleepSteward,
-                 onPowerAdapter: true, batteryPercent: 80, appRunning: appRunning, hibernateModeToRestore: toRestore)
+                 onPowerAdapter: true, batteryPercent: 80, appRunning: appRunning, hibernateModeToRestore: toRestore,
+                 desktopOriginalHibernateMode: original)
 }
 
 private func facts(service: ServiceHealth = .running, status answer: DaemonStatus? = status(),
@@ -24,7 +26,34 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
     HealthCheck.evaluate(facts).first { $0.kind == kind }?.level
 }
 
+private var desktopSettings: SleepStewardSettings {
+    var settings = SleepStewardSettings()
+    settings.hibernateDelayMinutes = 0
+    return settings
+}
+
 @Suite struct HealthCheckTests {
+    private func desktopFacts(phase: PowerPhase = .idle, mode: Int, original: Int? = 0) -> HealthFacts {
+        facts(status: status(phase: phase, hibernateMode: mode, settings: desktopSettings, original: original),
+              system: SystemSleepState(sleepDisabled: false, hibernateMode: mode, portable: false))
+    }
+
+    @Test func desktopModeOtherThanExpectedWarns() {
+        #expect(level(.hibernateMode, desktopFacts(mode: 0)) == .warning)
+        #expect(level(.hibernateMode, desktopFacts(mode: 25)) == .ok)
+        #expect(desktopFacts(mode: 0).expectedHibernateMode == 25)
+    }
+
+    @Test func desktopWarnsOnlyAtRest() {
+        #expect(level(.hibernateMode, desktopFacts(phase: .hibernating, mode: 0)) == .ok)
+    }
+
+    @Test func desktopBeforeTakeoverKeepsTheOldRule() {
+        let before = desktopFacts(mode: 25, original: nil)
+        #expect(level(.hibernateMode, before) == .ok)
+        #expect(before.expectedHibernateMode == nil)
+    }
+
     @Test func everythingWorks() {
         let checks = HealthCheck.evaluate(facts())
         #expect(checks.allSatisfy { $0.level == .ok })
@@ -187,6 +216,15 @@ private func level(_ kind: HealthCheck.Kind, _ facts: HealthFacts) -> HealthChec
         #expect(text.contains("Mac: Mac17,1 (Mac mini, desktop)"))
         #expect(!text.contains("adapter=true"))
         #expect(report(events: [event]).text(home: "/Users/someone").contains("sleep adapter=true"))
+    }
+
+    /// Head line of a desktop where the service recorded the original mode.
+    @Test func reportNamesExpectedAndOriginalModes() {
+        var desktop = report(facts: facts(status: status(hibernateMode: 0, settings: desktopSettings, original: 3),
+                                          system: SystemSleepState(sleepDisabled: false, hibernateMode: 0, portable: false)))
+        desktop.portable = false
+        #expect(desktop.text(home: "/Users/someone").contains("hibernatemode: 0 (expected 25, original 3)\n"))
+        #expect(report().text(home: "/Users/someone").contains("hibernatemode: 3\n"))
     }
 
     @Test func unavailableParts() {

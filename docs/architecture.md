@@ -64,14 +64,16 @@ everything:
   app changes agent hooks by itself only once the welcome is closed and its choice applied
   (`mayChangeAgentHooksAlone`).
 - **Desktop Mac** (`PowerEffects.hasLid` false, from `HibernateMode.isPortable`: no internal
-  battery; there is no lid, `AppleClamshellState` stays false): delayed hibernation follows any
-  sleep, not a lid-close one, with `SleepStewardSettings.hibernateDelay` (no lid plan). A full
-  wake before the deadline cancels the plan (on a laptop, only opening the lid does); a dark wake
-  keeps it. When the published mode (`Hibernate Mode` in SCDynamicStore, no `pmset` call while
-  going to sleep) is already 25, no wake is scheduled: the Mac would be restored from disk only to
-  hibernate again (ClamStop 1.x on the Mac mini left mode 25). The master switch still applies;
-  the app turns it on once on a desktop (`AppModel.turnOnWithoutLid`), since there is no lid
-  setting to turn off.
+  battery; there is no lid, `AppleClamshellState` stays false): hybrid sleep, see "Desktop Mac"
+  below. Once the daemon has taken the Mac over (recorded the original `hibernatemode`), no
+  delayed hibernation is scheduled on a desktop any more (`desktopHibernationDelay` returns nil).
+  Only when `hibernatemode` cannot be read or set (some Apple silicon Mac minis) is the 2.0.x
+  behavior kept: delayed hibernation follows any sleep, not a lid-close one, with
+  `SleepStewardSettings.hibernateDelay` (no lid plan); a full wake before the deadline cancels the
+  plan (on a laptop, only opening the lid does), a dark wake keeps it, and when the published mode
+  (`Hibernate Mode` in SCDynamicStore, no `pmset` call while going to sleep) is already 25, no
+  wake is scheduled. The master switch still applies; the app turns it on once on a desktop
+  (`AppModel.turnOnWithoutLid`), since there is no lid setting to turn off.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledBySleepSteward`. Taken in a dark wake too (display off,
   CPU on: the controller sees no difference from a full wake) when the lid is open:
@@ -111,7 +113,10 @@ everything:
 ### Defaults restored on uninstall
 
 Undo only what Sleep Steward changed: the saved `hibernatemode`
-(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), cancel any wake the daemon scheduled, `disablesleep 0` only if Sleep Steward set it
+(`PersistedState.savedHibernateMode`; a desktop Mac or the person may use another than 3), on a
+desktop Mac the original `hibernatemode` recorded at takeover
+(`PersistedState.desktopOriginalHibernateMode`, any value from 0 to 25; kept recorded when the
+`pmset` call fails, so the next attempt tries again), cancel any wake the daemon scheduled, `disablesleep 0` only if Sleep Steward set it
 (`PersistedState.sleepDisabledBySleepSteward`), and remove the agent hooks from every file of
 `AgentHookTarget.all` (done by the app). Do not write `standbydelay*` (no effect on Apple silicon);
 on Intel Macs restore `standbydelayhigh 86400`, `standbydelaylow 10800`.
@@ -339,10 +344,11 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   `hibernationTimeout`, with no wake, cancel or other hibernation between) reads "Hibernated", and
   its session counts as hibernated, Hibernate Now included (the owner's request, 2026-12-09). A
   hibernation with no such sleep keeps its own "Hibernated" line.
-  In `hibernatemode 25` (the person's choice), macOS hibernates at every sleep: the daemon then
-  journals `.hibernate` just before each `.sleep` it did not ask to hibernate, so those sleeps
-  read "Hibernated" too (Mac mini, 2026-12-10: the sleep report said "asleep" for a night in
-  hibernation). A session also counts as hibernated when its closing wake resumed from disk
+  In `hibernatemode 25` on a portable (the person's choice), macOS hibernates at every sleep: the
+  daemon then journals `.hibernate` just before each `.sleep` it did not ask to hibernate, so those
+  sleeps read "Hibernated" too (Mac mini, 2026-12-10: the sleep report said "asleep" for a night in
+  hibernation). Not on a desktop Mac any more: there mode 25 is hybrid sleep (the Mac wakes from
+  memory when the power was not cut), so its sleeps stay sleeps (`systemWillSleep`, 2.1.0). A session also counts as hibernated when its closing wake resumed from disk
   (`fromDisk`, from `pmset -g log`; macOS standby).
   At most 5 000 events, 30 days.
 - Since 1.1.0 (`SleepEvent.Kind`, pure logic in `JournalSources.swift`), only what macOS reports
@@ -441,8 +447,9 @@ macOS greys out the Sleep item of the Apple menu: the window says so under the "
 section, and the menu header carries the same line (after the Apple logo) - use Sleep Now in the
 Sleep Steward menu. Each grey line of the menu header starts with a monochrome SF Symbol: the
 menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and, for the
-hibernation line, the battery on a MacBook or a snowflake on a desktop Mac (`MenuHeaderView.Line`,
-owner's choices 2026-12-09).
+hibernation line, the battery on a MacBook, a shield (`bolt.shield`) for hybrid sleep on a desktop
+Mac, or a snowflake for delayed hibernation on a desktop where hybrid sleep is unavailable
+(`MenuHeaderView.Line`, owner's choices 2026-12-09; shield 2026-12-18).
 
 ### Diagnostics and problem reports (spec H4)
 
@@ -458,10 +465,14 @@ The badge on the Diagnostics tab and the symbols of its rows take the level colo
 `Contrast.swift`: at least 4.5:1 against the settings window's background in both appearances
 (WCAG AA), the selected tab's fill included; `LevelColorTests` pins the values.
 
-The `hibernatemode` check warns only when the daemon still has a mode to put back
+On a portable, the `hibernatemode` check warns only when the daemon still has a mode to put back
 (`DaemonStatus.hibernateModeToRestore`, the saved `PersistedState.savedHibernateMode`) while idle:
 a mode the person or another tool chose is never a fault, whatever the macOS default (3 on
-portables, 0 on desktops; decided 2026-12-04 after the Mac mini test).
+portables, 0 on desktops; decided 2026-12-04 after the Mac mini test). On a desktop Mac the daemon
+has taken over (it recorded the original mode), the check also warns, while idle, when the mode
+differs from the expected one (`HealthFacts.expectedHibernateMode`: 25 with hybrid sleep on, 0
+with it off): "changed by something else", never undone (2.1.0). The report prints
+`hibernatemode: M (expected E, original O)` there.
 
 ClamStop 1.x installed too (`FormerApp`, full edition only): Sleep Steward is a separate app, not
 its update (decided 2026-12-08), so both could run, each with its own root daemon acting on every
@@ -499,9 +510,11 @@ ran `StatusMenuController.refreshButton()`, and each new image made macOS redraw
 (`AppModel.applyPendingFirstRun`) in one settings change (`FirstRunSettings`, tested): the service's
 settings lag behind, so two changes made in a row would overwrite each other (fixed 2026-12-17). The app tells a desktop Mac from a portable the same way the
 daemon does, `HibernateMode.isPortable` (an internal battery in `IOPSCopyPowerSourcesList`),
-through `Mac.hasLid` (`Mac.swift`). The welcome has three screens on every Mac: on a desktop the
-first asks about AI agents instead of the lid (default: stay awake for them), then approval, then
-hibernation (no battery wording, 5 minutes to 4 hours).
+through `Mac.hasLid` (`Mac.swift`). The welcome has three screens on a portable. On a desktop it has
+two: the first asks about AI agents instead of the lid (default: stay awake for them), then
+approval (one screen when the service is already allowed). It has no hibernation step: hybrid
+sleep is on from the takeover, and the welcome leaves the daemon's choice in place
+(`FirstRunSettings.apply(hibernateDelayMinutes: nil)`; owner's decision 2026-12-18).
 
 ### Desktop Mac (Mac mini, Mac Studio, iMac, Mac Pro)
 
@@ -517,9 +530,34 @@ hibernation (no battery wording, 5 minutes to 4 hours).
   `displaysleep`. The About tagline
   uses it on a desktop; the website and the App Store stay generic.
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
-  lid closed), the lid picker, the battery section, "Immediately" among the hibernation delays,
-  the journal's Battery column. "Lock the screen when your Mac sleeps" moves to General.
-- Menu header: "Sleeps when its screen turns off" and "Hibernates after …".
+  lid closed), the lid picker, the battery section, the journal's Battery column, and
+  "Immediately" among the delays of the hibernation picker shown when hybrid sleep is unavailable
+  (`delayChoices`). "Lock the screen when your Mac sleeps" moves to General.
+- **Hybrid sleep** (2.1.0, spec `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`):
+  a Mac mini loses power about 1 minute after it sleeps, and at the macOS desktop default
+  (`hibernatemode 0`) its memory is lost then. General has a "Hybrid sleep" switch (tag
+  "Recommended"; no delay picker), on by default: `hibernatemode 25` (on) or 0 (off), set by the
+  daemon, never called "hibernation" in the interface (the Mac wakes from memory, or from the disk
+  copy after a power cut).
+  - No new setting: `hibernateDelayMinutes` stores the switch, 0 = on, `never` = off; a delay from
+    5 to 240 minutes (2.0.x) is saved as 0.
+  - Takeover (first start with no original recorded: fresh install or update from 2.0.x): the
+    daemon reads `hibernatemode` twice, records it as `PersistedState.desktopOriginalHibernateMode`
+    (saved at once), then turns hybrid sleep on, unless the delay was `never` and the mode was not
+    25 (then 0). `hibernatemode` unreadable or not settable: nothing is recorded or changed, the
+    app keeps the 2.0.x desktop settings (the "Hibernate" delay picker) and delayed hibernation,
+    and the daemon tries again at the next start. `DaemonStatus.desktopOriginalHibernateMode` tells
+    the app hybrid sleep is available (`HybridSleep`).
+  - The mode is set at takeover and when the switch changes, never on a wake or on another
+    settings change: a mode another tool set is reported by Diagnostics, not fought. The master
+    switch does not change it.
+  - Hibernate Now and ⇧⌃⌘S are hidden (not dimmed) while the switch is on; with it off, Hibernate
+    Now sets a temporary 25 that the next wake puts back (`savedHibernateMode`).
+  - Uninstall puts back the original mode ("Defaults restored on uninstall").
+- Menu header: "Sleeps when its screen turns off" and "Hybrid sleep: survives a power cut" (it
+  follows the real mode, `DaemonStatus.hibernateMode` 25, so it never claims a protection another
+  tool removed), and no such line with the switch off. Where hybrid sleep is not available
+  (`hibernatemode` unreadable): "Hibernates after …" as in 2.0.x.
 - Development runs: `--desktop` shows the desktop variant (name "Mac mini"); other previews show a
   laptop ("MacBook"). `--export-diagnostics` reads the real Mac.
 - Not done yet: ClamStop Lite on a desktop (after Apple approves Lite).

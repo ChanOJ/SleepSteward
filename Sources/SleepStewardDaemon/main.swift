@@ -313,10 +313,21 @@ final class DaemonService {
 
     func apply(_ newSettings: SleepStewardSettings) {
         guard newSettings != settings else { return }
+        controller.apply(settings: newSettings)
+        // The controller may normalize them (a desktop's delay is stored as its hybrid sleep switch).
+        save(controller.settings)
+        updateApps()
+    }
+
+    /// The desktop takeover (hybrid sleep), after `controller.start()`.
+    func adoptDesktopHibernateMode() {
+        guard let adopted = controller.adoptDesktopHibernateMode() else { return }
+        save(adopted)
+    }
+
+    private func save(_ newSettings: SleepStewardSettings) {
         settings = newSettings
         store.saveSettings(newSettings)
-        controller.apply(settings: newSettings)
-        updateApps()
         Log.info("settings: \(newSettings.logDescription)")
     }
 
@@ -351,7 +362,8 @@ final class DaemonService {
             lastLidDecision: controller.lastLidDecision, appRunning: controller.appRunning, session: controller.session,
             notices: controller.notices, lidPlan: controller.currentPlan, apps: apps.tracker.activity,
             idleSleepPrevented: controller.idleSleepPrevented,
-            hibernateModeToRestore: controller.state.savedHibernateMode)
+            hibernateModeToRestore: controller.state.savedHibernateMode,
+            desktopOriginalHibernateMode: controller.state.desktopOriginalHibernateMode)
     }
 }
 
@@ -395,6 +407,7 @@ if service.power.sleepDisabled {
 
 service.journalBoot()
 service.controller.start()
+service.adoptDesktopHibernateMode()
 // Inactive until the app connects (in the foreground test mode there is no app).
 if foreground {
     service.updateApps()

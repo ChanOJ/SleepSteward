@@ -17,7 +17,8 @@ from `pmset`, the app's journal and the diagnostics report), see "Test machines"
 Do one step at a time; after each, the assistant reads the evidence and says pass or fail. The
 external disk "Photos CS" is the owner's: ask before any step that touches a disk. Before
 starting, note the current state (a desktop's `hibernatemode` is the owner's choice, 25 here, not
-the portable default 3):
+the portable default 3; Sleep Steward 2.1.0 records it as the original at its takeover and puts it
+back at uninstall):
 
 ```bash
 pmset -g
@@ -88,16 +89,15 @@ launchctl print system/io.github.chanoj.sleepsteward.daemon | grep -E "state|las
 
 The welcome opens at the first launch of the fresh install.
 
-1. Walk it: three screens on every Mac. On a desktop, screen 1 asks "Should your Mac mini stay
+1. Walk it: two screens on a desktop (three on a portable). Screen 1 asks "Should your Mac mini stay
    awake while AI agents work?" (choices: stay awake while they work, or sleep as usual), screen
-   2 is the approval ("Allow Sleep Steward in System Settings", or "already allowed"), screen 3
-   the hibernation ("When your Mac mini has been asleep for a while, should it turn itself
-   off?"). Screen 1's "Sleep as usual" says "sleeps when its screen turns off, unless an app
-   prevents it". When the service already runs, the approval screen is skipped ("Step 1 of 2", then
-   "Step 2 of 2").
-2. Checks: no screen mentions the lid, a bag, clamshell mode or a battery; "Back" works on
-   every screen after the first and keeps the choice made; the hibernation note says "from 5 minutes to
-   4 hours". Choose a hibernation delay (or "Never") and click Done.
+   2 is the approval ("Allow Sleep Steward in System Settings", or "already allowed"). There is no
+   hibernation screen: hybrid sleep is on from the takeover. Screen 1's "Sleep as usual" says
+   "sleeps when its screen turns off, unless an app prevents it". When the service already runs,
+   the approval screen is skipped (one screen, "Step 1 of 1").
+2. Checks: no screen mentions the lid, a bag, clamshell mode, a battery or hibernation; "Back" works
+   on every screen after the first and keeps the choice made. Click Done, then check Settings >
+   General: "Hybrid sleep" is on, and `pmset -g | grep hibernatemode` says 25.
 
 ## 3. Windows and texts on a desktop
 
@@ -128,17 +128,23 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
 /Applications/SleepSteward.app/Contents/MacOS/SleepSteward --export-diagnostics /tmp/sleepsteward-diagnostics.txt
 ```
 
-4. Settings > Diagnostics: while idle with the owner's `hibernatemode 25`, the "Hibernation mode"
-   row is OK — a mode the person chose is never a fault (2026-12-04). Whenever that row shows its
-   fix (a mode Sleep Steward could not put back), the Copy Command on this Mac proposes the
+4. Settings > Diagnostics: while idle with hybrid sleep on and `hibernatemode 25`, the "Hibernation
+   mode" row is OK. Hybrid sleep off with mode 0 is OK too; any other mode (change it by hand to
+   test, then put it back) makes the row warn "changed by something else" (its explanation says
+   "for hybrid sleep" with the switch on, "because hybrid sleep is off" with it off), and Sleep Steward
+   does not set it back (2026-12-18). The report's `hibernatemode:` line reads
+   `M (expected E, original O)`. Whenever that row shows its
+   fix, the Copy Command on this Mac proposes the
    desktop value `sudo pmset -a hibernatemode 0` (3 on a portable; pinned by the unit test
    `theFixProposesTheHibernatemodeOfThisMacKind`). The "disablesleep" row's message, when it
    appears, says "your Mac cannot sleep" with no lid mention.
 5. Walk every settings tab and the menu bar menu. Expected on a desktop: five tabs (no Rules, no
    Safety); General has no lid picker and no battery section, "Immediately" is not among the
-   hibernation delays, and "Lock the screen when your Mac sleeps" is in General; the menu header
-   says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces that
-   line) and "Hibernates after …", no lid or battery line; About's tagline and every text name the
+   hibernation delay picker (a "Hybrid sleep" switch with the "Recommended" tag instead, and its
+   note about a power cut), and "Lock the screen when your Mac sleeps" is in General; the menu
+   header says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces
+   that line) and "Hybrid sleep: survives a power cut" (shield symbol; no "Hibernates after …"), no lid or
+   battery line, and no "Hibernate Now" item; About's tagline and every text name the
    "Mac mini", never "Macmini8,1". General's "Sleep when inactive" is the section's first row,
    shows the "Turn display off when inactive" value (as `pmset -g` `displaysleep`, "Never" for 0),
    and its "Change…" button opens System Settings > Lock Screen; back from there, a changed value
@@ -198,8 +204,9 @@ defaults read io.github.chanoj.sleepsteward keychainWarningShown
 
 1. Sleep Now (⌃⌘S), then wake with a key (a first mouse click after a Bluetooth dark wake can
    start a dark wake only: use a key).
-2. Hibernate Now (⇧⌃⌘S), confirm. In `hibernatemode 25` the power light goes off more than 20 s
-   after the sleep (the image is being written). Wake with a key.
+2. With hybrid sleep off (Settings > General), Hibernate Now (⇧⌃⌘S), confirm: it sets a temporary
+   25. The power light goes off more than 20 s after the sleep (the image is being written). Wake
+   with a key. With hybrid sleep on, the menu has no Hibernate Now and ⇧⌃⌘S does nothing.
 3. Settings > Diagnostics > Sleep journal > Show. Checks on a desktop: no Battery column; the
    "Copy" button at the bottom copies the shown days as text (paste it in TextEdit); no lid-opened or
    lid-closed lines ever; wake lines carry no lid detail and no "lid" reason; after Hibernate Now,
@@ -208,7 +215,8 @@ defaults read io.github.chanoj.sleepsteward keychainWarningShown
    says "Asked by Sleep Steward" after Sleep Now and Hibernate Now, "Apple menu" after Apple menu >
    Sleep, "Inactivity" after the idle delay; `pmset -g log` says "Wake from Standby" for both
    wakes on this Intel Mac (memory and disk alike), so the journal says neither "resumed from
-   memory" nor "resumed from disk"; no lid-restore wording anywhere.
+   memory" nor "resumed from disk"; no lid-restore wording anywhere. With hybrid sleep on, Sleep
+   Now reads "Went to sleep", never "Hibernated" (2026-12-18).
 4. After the wake:
 
 ```bash
@@ -219,31 +227,29 @@ pmset -g | grep hibernatemode
 pmset -g sched
 ```
 
-   `hibernatemode` back to the noted value (25), no Sleep Steward wake left.
+   `hibernatemode` is 0 again after the Hibernate Now of a hybrid sleep off run (25 with it on),
+   no Sleep Steward wake left.
 
-## 6b. Delayed hibernation after any sleep
+## 6b. Hybrid sleep (2.1.0)
 
-A desktop hibernates after the General tab's delay following any sleep (Sleep Now, Apple menu,
-inactivity), not only a lid close.
+No delayed hibernation on a desktop any more: Sleep Steward schedules no wake after a sleep (only
+where `hibernatemode` cannot be read or set, as on some Apple silicon Mac minis, the 2.0.x delay
+picker and delayed hibernation stay).
 
-1. With the owner's `hibernatemode 25`, macOS already writes memory to disk at every sleep: Sleep
-   Steward schedules no wake. Sleep Now, wait 1 minute, wake with a key, then `pmset -g sched`
-   shows no Sleep Steward wake and the journal no "Hibernated".
-2. Only if the owner agrees to switch to `hibernatemode 3` for the test (administrator password,
-   typed by the owner; put 25 back at the end):
-
-```bash
-sudo pmset -a hibernatemode 3
-```
-
-   Set the delay to 5 minutes (General), Sleep Now, and leave the Mac asleep 7 minutes. Expected:
-   a dark wake about 5 minutes in, then sleep again in `hibernatemode 25` (power light off after
-   the image is written); wake with a key: the journal says "Hibernated" and `pmset -g` is back to
-   3. A key press before the 5 minutes cancels the plan (no wake left in `pmset -g sched`).
-
-```bash
-sudo pmset -a hibernatemode 25
-```
+1. Right after the first launch of the new build (record the mode before it with `pmset -g`): the
+   mode is 25 and General shows "Hybrid sleep" on, unless the mode was not 25 and the delay was
+   "Never" (then 0, switch off). `pmset -g | grep hibernatemode` and Diagnostics agree.
+2. Sleep Now, wait 1 minute, wake with a key: back at once (about 2 s), no progress bar,
+   `pmset -g sched` shows no Sleep Steward wake, the journal says "Went to sleep", never
+   "Hibernated".
+3. Turn the switch off: the mode is 0 at once. Turn it on: 25. Change another setting with the
+   switch untouched, then set the mode by hand with `sudo pmset -a hibernatemode 3`: nothing sets it
+   back (not at the setting change, not at a wake); Diagnostics warns "changed by something else"
+   and the menu header no longer says "Hybrid sleep: survives a power cut". Turning the switch off
+   and on again sets 25.
+4. Power cut (only with the owner's agreement; once, 30 s, with a document open): the same session
+   comes back after the FileVault password, in about 5 s, windows restored. Journal: no resume
+   line (nothing in the logs tells it from a plain wake).
 
 ## 7. Clean uninstall
 
@@ -259,7 +265,8 @@ sudo pmset -a hibernatemode 25
 pmset -g
 ```
 
-   `hibernatemode` as noted before the install (25), no `SleepDisabled`.
+   `hibernatemode` as noted before the install (the original recorded at the takeover, even if it
+   was not 25), no `SleepDisabled`.
 
 ```bash
 pmset -g sched

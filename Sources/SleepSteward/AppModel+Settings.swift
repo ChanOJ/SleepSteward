@@ -391,5 +391,6 @@ enum FirstRunChoice {
 /// (`AppModel.pendingFirstRun`).
 struct FirstRunResult {
     var choice: FirstRunChoice
-    var hibernateDelayMinutes: Int
+    /// nil on a desktop Mac: the service chose hybrid sleep at takeover.
+    var hibernateDelayMinutes: Int?
 }

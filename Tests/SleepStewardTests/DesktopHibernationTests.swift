@@ -41,9 +41,20 @@ import Testing
         #expect(e.scheduled.isEmpty)
     }
 
-    /// The journal and the sleep report say "hibernated" (Mac mini, 2026-12-10).
-    @Test func aSleepInHibernateMode25IsJournaledAsAHibernation() {
+    /// On a desktop, mode 25 is hybrid sleep: journaled as a sleep.
+    @Test func aHybridSleepIsJournaledAsASleep() {
         let (c, e, _) = desktop()
+        var kinds: [SleepEvent.Kind] = []
+        c.record = { kind, _ in kinds.append(kind) }
+        e.publishedMode = HibernateMode.hibernate
+        c.systemWillSleep()
+        #expect(kinds == [.sleep])
+    }
+
+    /// The journal and the sleep report say "hibernated" for a portable in mode 25.
+    @Test func aPortableIn25IsJournaledAsAHibernation() {
+        let (c, e, _) = desktop()
+        e.hasLid = true
         var kinds: [SleepEvent.Kind] = []
         c.record = { kind, _ in kinds.append(kind) }
         e.publishedMode = HibernateMode.hibernate
@@ -96,5 +107,273 @@ import Testing
         c.systemDidWake(fullWake: false)
         e.advance(600)  // the timer armed by the schedule fires
         #expect(c.state.phase == .hibernating)
+    }
+
+    // MARK: Hybrid sleep (hibernatemode 25 or 0, original recorded at takeover)
+
+    /// A desktop set up for hybrid sleep: `mode` before the takeover.
+    private func adopted(delayMinutes: Int = 10, mode: Int = 0)
+        -> (PowerController, FakeEffects, MemoryStore) {
+        let (c, e, s) = desktop(delayMinutes: delayMinutes)
+        e.hibernateMode = mode
+        _ = c.adoptDesktopHibernateMode()
+        return (c, e, s)
+    }
+
+    @Test func freshInstallTurnsHybridSleepOn() {
+        let (c, e, s) = desktop(delayMinutes: SleepStewardSettings().hibernateDelayMinutes)
+        #expect(c.settings.hibernateDelayMinutes == 60)
+        let settings = c.adoptDesktopHibernateMode()
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        #expect(c.state.desktopOriginalHibernateMode == 0)
+        #expect(s.state.desktopOriginalHibernateMode == 0)  // saved at once: survives a restart
+        #expect(settings?.hibernateDelayMinutes == 0)
+        #expect(c.settings.hibernateDelayMinutes == 0)
+    }
+
+    @Test func neverKeepsSleepOnly() {
+        let (c, e, s) = desktop(delayMinutes: SleepStewardSettings.never)
+        e.hibernateMode = 3
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(e.hibernateMode == 0)
+        #expect(c.state.desktopOriginalHibernateMode == 3)
+        #expect(s.state.desktopOriginalHibernateMode == 3)
+        #expect(c.settings.hibernateDelayMinutes == SleepStewardSettings.never)
+    }
+
+    @Test func neverAt25TurnsHybridSleepOn() {
+        let (c, e, _) = desktop(delayMinutes: SleepStewardSettings.never)
+        e.hibernateMode = HibernateMode.hibernate
+        let settings = c.adoptDesktopHibernateMode()
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        #expect(settings?.hibernateDelayMinutes == 0)
+        #expect(c.state.desktopOriginalHibernateMode == HibernateMode.hibernate)
+    }
+
+    @Test func takeoverRunsOnce() {
+        let (c, e, _) = adopted(mode: 3)
+        e.hibernateMode = 1  // changed by hand
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(e.hibernateMode == 1)
+        #expect(c.state.desktopOriginalHibernateMode == 3)
+    }
+
+    @Test func takeoverRunsOnceAcrossARestart() {
+        let (_, e, s) = adopted(mode: 3)
+        e.hibernateMode = 1
+        let restarted = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 0),
+                                        effects: e, store: s)
+        restarted.start()
+        #expect(restarted.adoptDesktopHibernateMode() == nil)
+        #expect(e.hibernateMode == 1)
+        #expect(restarted.state.desktopOriginalHibernateMode == 3)
+    }
+
+    @Test func takeoverWithUnreadableModeChangesNothing() {
+        let (c, e, s) = desktop()
+        e.hibernateMode = 3
+        e.hibernateModeReadFails = true
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(c.state.desktopOriginalHibernateMode == nil)
+        #expect(s.state.desktopOriginalHibernateMode == nil)
+        #expect(e.hibernateMode == 3)
+        #expect(c.settings.hibernateDelayMinutes == 10)
+        e.hibernateModeReadFails = false  // the next start
+        #expect(c.adoptDesktopHibernateMode()?.hibernateDelayMinutes == 0)
+        #expect(c.state.desktopOriginalHibernateMode == 3)
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+    }
+
+    @Test func takeoverWithUnsettableModeChangesNothing() {
+        let (c, e, s) = desktop()
+        e.hibernateMode = 3
+        e.setModeFails = true
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(c.state.desktopOriginalHibernateMode == nil)
+        #expect(s.state.desktopOriginalHibernateMode == nil)
+        #expect(e.hibernateMode == 3)
+        #expect(c.settings.hibernateDelayMinutes == 10)
+    }
+
+    @Test func portableNeverAdopts() {
+        let (c, e, _) = desktop()
+        e.hasLid = true
+        e.hibernateMode = 3
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(c.state.desktopOriginalHibernateMode == nil)
+        #expect(e.hibernateMode == 3)
+    }
+
+    @Test func switchingHybridSleepSetsTheMode() {
+        let (c, e, _) = adopted()
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
+        #expect(e.hibernateMode == 0)
+        #expect(c.settings.hibernateDelayMinutes == SleepStewardSettings.never)
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 0))
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 60))
+        #expect(c.settings.hibernateDelayMinutes == 0)
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+
+        // Nothing set on a portable...
+        let (portable, pe, _) = desktop()
+        pe.hasLid = true
+        pe.hibernateMode = 3
+        portable.apply(settings: SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
+        portable.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 0))
+        #expect(pe.hibernateMode == 3)
+        #expect(portable.settings.hibernateDelayMinutes == 0)
+        portable.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 60))
+        #expect(portable.settings.hibernateDelayMinutes == 60)
+
+        // ... nor before the takeover.
+        let (before, be, _) = desktop()
+        be.hibernateMode = 3
+        before.apply(settings: SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
+        before.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 0))
+        before.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 60))
+        #expect(be.hibernateMode == 3)
+        #expect(before.settings.hibernateDelayMinutes == 60)
+    }
+
+    @Test func unrelatedSettingsChangeKeepsAForeignMode() {
+        let (c, e, _) = adopted(delayMinutes: 0)
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        e.hibernateMode = 0  // another tool
+        var changed = c.settings
+        changed.keepAwakeForAgents.toggle()
+        c.apply(settings: changed)
+        #expect(e.hibernateMode == 0)
+    }
+
+    @Test func takeoverWaitsForAPendingHibernationRestore() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        effects.hibernateMode = HibernateMode.hibernate  // Sleep Steward's own, not restored
+        effects.setModeFails = true
+        let store = MemoryStore()
+        store.state.savedHibernateMode = 3
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 10),
+                                effects: effects, store: store)
+        c.start()
+        effects.setModeFails = false
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(c.state.desktopOriginalHibernateMode == nil)
+        #expect(store.state.desktopOriginalHibernateMode == nil)
+        #expect(effects.hibernateMode == HibernateMode.hibernate)
+        #expect(c.settings.hibernateDelayMinutes == 10)
+    }
+
+    @Test func masterSwitchKeepsTheMode() {
+        let (c, e, _) = adopted(delayMinutes: 0)
+        c.apply(settings: SleepStewardSettings(enabled: false, hibernateDelayMinutes: 0))
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+    }
+
+    @Test func noHibernationWakeOnAnAdoptedDesktop() {
+        let (c, e, _) = adopted(delayMinutes: SleepStewardSettings.never)
+        #expect(e.hibernateMode == 0)
+        e.publishedMode = 0
+        c.systemWillSleep()
+        #expect(e.scheduled.isEmpty)
+        #expect(c.state.phase == .idle)
+        // Not even with a delay set before the takeover reached the app.
+        let (d, de, _) = adopted(delayMinutes: 10)
+        de.hibernateMode = 0
+        de.publishedMode = 0
+        d.systemWillSleep()
+        #expect(de.scheduled.isEmpty)
+    }
+
+    @Test func aWakeNeverSetsTheExpectedMode() {
+        let (c, e, _) = adopted(delayMinutes: 0)
+        e.hibernateMode = 0  // another tool
+        e.publishedMode = 0
+        c.systemWillSleep()
+        e.advance(3600)
+        c.systemDidWake()
+        #expect(e.hibernateMode == 0)
+    }
+
+    @Test func hibernateNowRestoresZero() {
+        let (c, e, _) = adopted(delayMinutes: SleepStewardSettings.never)
+        #expect(e.hibernateMode == 0)
+        c.hibernateNow()
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        c.systemWillSleep()
+        e.advance(3600)
+        c.systemDidWake()
+        #expect(e.hibernateMode == 0)
+        #expect(c.state.desktopOriginalHibernateMode == 0)
+    }
+
+    @Test func restoreDefaultsPutsBackTheOriginal() {
+        let (c, e, s) = adopted(mode: 3)
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        #expect(c.restoreDefaults())
+        #expect(e.hibernateMode == 3)
+        #expect(c.state.desktopOriginalHibernateMode == nil)
+        #expect(s.state.desktopOriginalHibernateMode == nil)
+    }
+
+    @Test func restoreDefaultsKeepsTheOriginalWhenRefused() {
+        let (c, e, s) = adopted(mode: 3)
+        e.setModeFails = true
+        #expect(!c.restoreDefaults())
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        #expect(c.state.desktopOriginalHibernateMode == 3)
+        #expect(s.state.desktopOriginalHibernateMode == 3)
+    }
+
+    /// The app must not remove the daemon while the original is still to put back.
+    @Test func aStatusAfterARefusedOriginalIsIncomplete() {
+        let (c, e, _) = adopted(mode: 3)
+        e.setModeFails = true
+        #expect(!c.restoreDefaults())
+        let status = DaemonStatus(version: "1", settings: c.settings, phase: c.state.phase, pendingWake: nil,
+                                  lidClosed: false, sleepDisabled: false, hibernateMode: e.hibernateMode,
+                                  sleepDisabledBySleepSteward: c.state.sleepDisabledBySleepSteward == true,
+                                  hibernateModeToRestore: c.state.savedHibernateMode,
+                                  desktopOriginalHibernateMode: c.state.desktopOriginalHibernateMode)
+        #expect(status.restoreIncomplete)
+    }
+
+    /// The original supersedes a hibernation's saved mode: once it is in place, nothing may
+    /// later write the saved mode over it.
+    @Test func theOriginalSupersedesAStuckSavedMode() {
+        let (c, e, s) = adopted(delayMinutes: SleepStewardSettings.never, mode: 3)
+        #expect(e.hibernateMode == 0)
+        c.hibernateNow()
+        #expect(c.state.savedHibernateMode == 0)
+        e.hibernateMode = 3  // already the original; putting back 0 is refused
+        e.setModeFails = true
+        #expect(c.restoreDefaults())
+        #expect(c.state.savedHibernateMode == nil)
+        #expect(s.state.savedHibernateMode == nil)
+        e.setModeFails = false
+        c.start()
+        #expect(c.restoreDefaults())
+        #expect(e.hibernateMode == 3)
+    }
+
+    /// The recorded original is kept on purpose: not a leftover to clean up.
+    @Test func anAdoptedStartLogsNoCleanup() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        effects.hibernateMode = HibernateMode.hibernate
+        let store = MemoryStore()
+        store.state.desktopOriginalHibernateMode = 3
+        var lines: [String] = []
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 0),
+                                effects: effects, store: store, log: { lines.append($0) })
+        c.start()
+        #expect(!lines.contains { $0.contains("cleaning up previous state") })
+        store.state.savedHibernateMode = 0
+        let d = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 0),
+                                effects: effects, store: store, log: { lines.append($0) })
+        d.start()
+        #expect(lines.contains { $0.contains("cleaning up previous state") })
     }
 }

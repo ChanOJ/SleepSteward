@@ -12,4 +12,15 @@ import Testing
         let empty = PowerContext(onPowerAdapter: false, batteryPercent: 1)
         #expect(SleepPolicy.decide(settings: off, context: empty, agentsWorking: true) == .keepAwake)
     }
+
+    @Test func desktopModeIsZeroOnlyForSleepOnly() {
+        let never = SleepStewardSettings.never
+        #expect(HibernateMode.desktopMode(delayMinutes: never) == 0)
+        for minutes in [0, 5, 60, 240] {
+            #expect(HibernateMode.desktopMode(delayMinutes: minutes) == 25)
+        }
+        #expect(HibernateMode.hybridSleepDelay(60) == 0)
+        #expect(HibernateMode.hybridSleepDelay(0) == 0)
+        #expect(HibernateMode.hybridSleepDelay(never) == never)
+    }
 }

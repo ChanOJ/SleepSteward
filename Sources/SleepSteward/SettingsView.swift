@@ -258,7 +258,14 @@ struct GeneralTab: View {
                     }
                     .disabled(!model.serviceRunning)
                 }
-                if Edition.current.hasBackgroundService {
+                if Edition.current.hasBackgroundService, model.hybridSleepAvailable {
+                    ToggleRow(title: "Hybrid sleep",
+                              note: "Your \(Mac.name) also saves its memory to disk as it goes to sleep, so your work survives a power cut.",
+                              recommended: true,
+                              isOn: Binding(get: { model.hybridSleepChosen },
+                                            set: { model.setDelay(minutes: HybridSleep.settingsDelay(on: $0)) }))
+                        .disabled(!model.serviceRunning)
+                } else if Edition.current.hasBackgroundService {
                     VStack(alignment: .leading, spacing: 4) {
                         Picker(hibernateTitle, selection: Binding(
                             get: { model.delayMinutes },
@@ -375,7 +382,7 @@ struct AppTab: View {
                     }
                 }
                 ToggleRow(title: "Keyboard shortcuts",
-                          note: Edition.current.hasBackgroundService
+                          note: Edition.current.hasBackgroundService && !model.hybridSleepChosen
                               ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
                               : "⌃⌘S: Sleep Now. In every app.",
                           isOn: $keyboardShortcuts)

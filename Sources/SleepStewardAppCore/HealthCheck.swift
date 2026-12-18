@@ -85,6 +85,13 @@ public struct HealthFacts: Sendable {
         self.appVersion = appVersion
         self.formerAppInstalled = formerAppInstalled
     }
+
+    /// The `hibernatemode` Sleep Steward keeps on a desktop Mac once the service took it over
+    /// (it recorded the original mode); nil on a portable and before the takeover.
+    public var expectedHibernateMode: Int? {
+        guard let status, status.desktopOriginalHibernateMode != nil else { return nil }
+        return HibernateMode.desktopMode(delayMinutes: status.settings.hibernateDelayMinutes)
+    }
 }
 
 public struct HealthCheck: Equatable, Sendable, Identifiable {
@@ -148,7 +155,13 @@ public struct HealthCheck: Equatable, Sendable, Identifiable {
         // Only a mode Sleep Steward changed and did not put back: a mode the person (or another tool)
         // chose is not a fault, whatever the macOS default.
         if let mode = status?.hibernateMode ?? facts.system?.hibernateMode {
-            let left = status?.hibernateModeToRestore.map { $0 != mode } ?? false
+            let left: Bool
+            if let expected = facts.expectedHibernateMode {
+                // Set only at takeover and when the setting changes: another tool changed it since.
+                left = expected != mode
+            } else {
+                left = status?.hibernateModeToRestore.map { $0 != mode } ?? false
+            }
             checks.append(HealthCheck(.hibernateMode, left && atRest ? .warning : .ok))
         }
         if let system = facts.system {

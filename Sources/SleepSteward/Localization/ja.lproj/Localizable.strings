@@ -162,6 +162,9 @@
 "Idle" = "待機中";
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "オンにしたときにSleep Stewardが終了した場合は、\"アプリケーション\"フォルダからもう一度開いてください。";
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Stewardはハイバネーションのために\"hibernatemode\"を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
+"The hibernation mode was changed by another app or tool" = "別のAppまたはツールがハイバネーションモードを変更しました";
+"Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Stewardは「一般」での選択に従い、ハイブリッドスリープのために\"hibernatemode\"を%lldに設定しました。もう一度設定するには、「ハイブリッドスリープ」をオフにしてからオンにするか、ターミナルで次を実行してください: %@";
+"Sleep Steward set \"hibernatemode\" to 0 because hybrid sleep is off in General. To set it again, turn Hybrid sleep on and off, or run in Terminal: %@" = "Sleep Stewardは「一般」でハイブリッドスリープがオフのため、\"hibernatemode\"を0に設定しました。もう一度設定するには、「ハイブリッドスリープ」をオンにしてからオフにするか、ターミナルで次を実行してください: %@";
 "Immediately" = "すぐに";
 "Install Hooks" = "フックをインストール";
 "Installing it again often helps." = "再インストールで解決することがよくあります。";
@@ -608,16 +611,11 @@
 "Hibernates after %lld minutes asleep" = "スリープから%lld分後にハイバネーション";
 "Hibernates after 1 hour asleep" = "スリープから1時間後にハイバネーション";
 "Journal copied" = "履歴をコピーしました";
-"Quick wake-ups during the day, no power used overnight." = "日中はすばやく復帰し、夜間は電力を使いません。";
 "Should your %@ stay awake while AI agents work?" = "AIエージェントの作業中、%@をスリープさせないようにしますか？";
 "Sleep as usual" = "通常どおりスリープ";
-"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "そのために、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。電力を使わず、停電しても作業内容は失われません。そのぶん、復帰には数秒長くかかります。";
-"To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "%@をスリープさせてハイバネーションするために、Sleep Stewardは小さなバックグラウンドサービスを使います。macOSが一度だけ許可を求めます。";
+"To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "%@をスリープさせ、停電しても作業内容を保持するために、Sleep Stewardは小さなバックグラウンドサービスを使います。macOSが一度だけ許可を求めます。";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Sleep Stewardをもう一度開くまで、%@のスリープはmacOSに従います。ハイバネーションも、AIエージェントやアプリのためのスリープ防止も行われません。";
-"When your %@ has been asleep for a while, should it turn itself off?" = "%@がしばらくスリープしたら、電源を切りますか？";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AIエージェントの作業中は、タスクが終わるまで%@はスリープせず、終わると通常どおりスリープします。";
-"You can choose another delay in Settings, from 5 minutes to 4 hours." = "\"設定\"では、5分から4時間まで、ほかの時間も選べます。";
-"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "%@はスリープするだけです。すぐに復帰しますが、少し電力を使い続けます。";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、Macはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";
 
 /* Desktop Mac fixes (2.0.0-adhoc.4) */
@@ -649,3 +647,9 @@
 "GitHub needs an account, and its discussions are public." = "GitHubにはアカウントが必要で、ディスカッションは公開されます。";
 "Suggest on GitHub…" = "GitHubで提案…";
 "Suggest by Email…" = "メールで提案…";
+
+/* Hybrid sleep on desktop Macs */
+"Hybrid sleep" = "ハイブリッドスリープ";
+"Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "%@はスリープに入るときにメモリの内容もディスクに保存するので、停電しても作業内容が失われません。";
+"With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "ハイブリッドスリープでは、メモリの内容もディスクに保存するので、停電しても作業内容が失われません。";
+"Hybrid sleep: survives a power cut" = "ハイブリッドスリープ：停電しても作業内容を保持";

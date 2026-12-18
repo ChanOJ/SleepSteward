@@ -169,7 +169,7 @@ und stellt beim Deinstallieren die Einstellungen wieder her, die es geändert ha
 
 Ja, auf jedem Mac mit Apple Chip oder Intel-Prozessor und macOS 14 Sonoma oder neuer. Ein Mac
 mini, iMac, Mac Studio oder Mac Pro hat keinen Deckel: Das Wachbleiben funktioniert genauso, und
-ein Mac im Ruhezustand wechselt nach der gewählten Verzögerung in den Tiefschlaf.
+der hybride Ruhezustand bewahrt deine Arbeit bei einem Stromausfall.
 
 Weitere Antworten in den [FAQ der Website](https://sleepsteward.mach73.eu/de/#faq).
 

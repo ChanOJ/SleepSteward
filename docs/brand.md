@@ -133,6 +133,8 @@ adapter, battery) handle the rest.
 One app for what usually takes several. Lightweight, free with every feature.
 Notarized by Apple, which checks it for malicious software.
 
+On a Mac mini, Mac Studio or iMac, hybrid sleep keeps your work through a power cut.
+
 ### French
 
 Votre Mac reste allumé pendant que des agents IA, des apps ou des commandes travaillent, ou aussi
@@ -144,6 +146,9 @@ batterie) s'occupent du reste.
 Une seule app pour ce qui en demande d'habitude plusieurs. Légère, gratuite avec toutes ses
 fonctions. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
 malveillant.
+
+Sur un Mac mini, un Mac Studio ou un iMac, la veille hybride conserve votre travail en cas de
+coupure de courant.
 
 ### German
 

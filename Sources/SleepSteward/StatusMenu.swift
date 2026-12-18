@@ -183,7 +183,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             sleep.keyEquivalentModifierMask = [.control, .command]
         }
         menu.addItem(sleep)
-        if Edition.current.hasBackgroundService {
+        // Hybrid sleep already saves the memory at each sleep: no Hibernate Now (spec).
+        if Edition.current.hasBackgroundService, !model.hybridSleepChosen {
             let hibernate = ActionMenuItem(String(localized: "Hibernate Now")) { [model] in
                 model.confirmHibernateNow()
             }

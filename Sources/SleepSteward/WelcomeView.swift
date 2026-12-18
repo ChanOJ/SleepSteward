@@ -2,7 +2,7 @@ import SwiftUI
 import SleepStewardShared
 
 /// First-run assistant (spec section 5): what the lid does (on a desktop Mac: whether AI agents
-/// keep it awake), the background service approval, then hibernation. Only choices that already
+/// keep it awake), the background service approval, then (portable Macs) hibernation. Only choices that already
 /// work are offered.
 struct WelcomeView: View {
     @ObservedObject var model: AppModel
@@ -35,7 +35,8 @@ struct WelcomeView: View {
     private var skipsApproval: Bool {
         model.firstRunStep == 1 ? model.serviceRunning : model.firstRunSkipsApproval
     }
-    private var stepCount: Int { skipsApproval ? 2 : 3 }
+    /// A desktop Mac has no hibernation screen: its welcome ends after the approval.
+    private var stepCount: Int { (Self.portable ? 3 : 2) - (skipsApproval ? 1 : 0) }
     private var stepNumber: Int {
         skipsApproval && model.firstRunStep == 3 ? 2 : model.firstRunStep
     }
@@ -77,11 +78,20 @@ struct WelcomeView: View {
     private var screenOneContinue: some View {
         HStack {
             Spacer()
-            Button("Continue") {
-                model.firstRunSkipsApproval = model.serviceRunning
-                model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
+            if !Self.portable && model.serviceRunning {
+                // A desktop Mac has no step after the approval: nothing to approve, so this ends.
+                Button("Done") {
+                    model.firstRunSkipsApproval = true
+                    finish()
+                }
+                .keyboardShortcut(.defaultAction)
+            } else {
+                Button("Continue") {
+                    model.firstRunSkipsApproval = model.serviceRunning
+                    model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
+                }
+                .keyboardShortcut(.defaultAction)
             }
-            .keyboardShortcut(.defaultAction)
         }
     }
 
@@ -143,7 +153,7 @@ struct WelcomeView: View {
 
     private func finish() {
         model.pendingFirstRun = FirstRunResult(choice: model.firstRunChoice,
-                                               hibernateDelayMinutes: model.firstRunDelay)
+                                               hibernateDelayMinutes: Self.portable ? model.firstRunDelay : nil)
         model.applyPendingFirstRun()
         close()
     }
@@ -161,7 +171,7 @@ struct WelcomeView: View {
                         detail: "To put your Mac to sleep and stop it using the battery, Sleep Steward uses a small background service. macOS asks you to allow it once.")
             } else {
                 heading("Allow Sleep Steward in System Settings",
-                        detail: "To put your \(Mac.name) to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once.")
+                        detail: "To put your \(Mac.name) to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once.")
             }
             if model.oldCopyInTrash, !model.serviceRunning {
                 // Two steps: the old copy first, then the approval (owner's mockup, 2026-12-09).
@@ -200,9 +210,15 @@ struct WelcomeView: View {
             HStack {
                 Button("Back") { model.firstRunStep = 1 }
                 Spacer()
-                Button("Continue") { model.firstRunStep = 3 }
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(!model.serviceRunning)
+                if Self.portable {
+                    Button("Continue") { model.firstRunStep = 3 }
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(!model.serviceRunning)
+                } else {
+                    Button("Done") { finish() }
+                        .keyboardShortcut(.defaultAction)
+                        .disabled(!model.serviceRunning)
+                }
             }
         }
         // VoiceOver hears the wait end, as the screen shows it.
@@ -214,11 +230,7 @@ struct WelcomeView: View {
 
     // MARK: Screen 3
 
-    @ViewBuilder private var hibernationStep: some View {
-        if Self.portable { portableHibernationStep } else { desktopHibernationStep }
-    }
-
-    private var portableHibernationStep: some View {
+    private var hibernationStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             heading("When your Mac has been asleep for a while, should it stop using the battery completely?",
                     detail: "To do this, it saves its memory to disk and turns itself off (this is called hibernation), so the battery is still charged days later. Waking up then takes a few seconds longer.")
@@ -237,32 +249,6 @@ struct WelcomeView: View {
                 ) { model.firstRunDelay = SleepStewardSettings.never }
             }
             Text("You can choose another delay in Settings, from immediately to 4 hours.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            hibernationButtons
-        }
-    }
-
-    /// No battery: hibernation saves power and survives a power cut.
-    private var desktopHibernationStep: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            heading("When your \(Mac.name) has been asleep for a while, should it turn itself off?",
-                    detail: "To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer.")
-            VStack(spacing: 10) {
-                ChoiceCard(
-                    symbol: "powerplug",
-                    title: "After 1 hour",
-                    detail: "Quick wake-ups during the day, no power used overnight.",
-                    isSelected: model.firstRunDelay == SleepStewardSettings.defaultDelayMinutes
-                ) { model.firstRunDelay = SleepStewardSettings.defaultDelayMinutes }
-                ChoiceCard(
-                    symbol: "moon",
-                    title: "Never",
-                    detail: "Your \(Mac.name) only sleeps. It wakes up at once, but keeps drawing a little power.",
-                    isSelected: model.firstRunDelay == SleepStewardSettings.never
-                ) { model.firstRunDelay = SleepStewardSettings.never }
-            }
-            Text("You can choose another delay in Settings, from 5 minutes to 4 hours.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             hibernationButtons

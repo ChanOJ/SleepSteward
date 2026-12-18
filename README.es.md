@@ -169,8 +169,8 @@ hibernación, y restablece los ajustes que cambió cuando lo desinstalas.
 ### ¿Funciona en MacBook Air, MacBook Pro y Mac de escritorio?
 
 Sí, en cualquier Mac con chip de Apple o procesador Intel y macOS 14 Sonoma o posterior. Un Mac
-mini, iMac, Mac Studio o Mac Pro no tiene tapa: mantenerlo activo funciona igual, y un Mac en
-reposo hiberna tras el tiempo que elijas.
+mini, iMac, Mac Studio o Mac Pro no tiene tapa: mantenerlo activo funciona igual, y el reposo
+híbrido conserva tu trabajo si se corta la corriente.
 
 Más respuestas en las [preguntas frecuentes del sitio web](https://sleepsteward.mach73.eu/es/#faq).
 

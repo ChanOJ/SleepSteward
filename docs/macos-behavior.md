@@ -120,6 +120,31 @@ normally. Not proven to be macOS alone: the control test (Apple menu > Sleep in 
 wake) was not run (owner's choice). Logs of a previous boot need an administrator:
 `sudo log show --start ... --end ...`.
 
+## Hybrid sleep on the Intel Mac mini (2026-12-18)
+
+Mac mini 2018 (Intel), macOS 15.8.4, FileVault on. The Mac cuts its power about 1 minute after it
+sleeps (low power draw detection), so at `hibernatemode 0` the memory is lost then. Two runs, the
+second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`.
+
+- **`hibernatemode 3` writes no image.** The kernel logs `PMRD: hibernateMode 0x0`. A power cut
+  during sleep gives a cold boot (startup chime, FileVault password, boot progress bar), session
+  lost. `man pmset` says mode 3 copies the memory to disk: wrong on this Mac.
+- **`hibernatemode 25` writes the image at sleep entry** (`hibernate_setup`, under 2 s) and behaves
+  as a hybrid sleep, not as the laptop hibernation (which powers off and wakes slowly):
+  - without a power cut the Mac wakes in about 1.6 s ("Wake from Standby", no progress bar); "Hibernate
+    read took" is logged at every wake (0.2 s): it restores from the image each time, only fast;
+  - after a 30 s power cut it resumes the same session in about 5 s: Apple logo 2-3 s, no chime,
+    the FileVault pre-boot password (which also unlocks the session), windows restored, WakeTime
+    4.9 s. Without a cut, only the macOS lock password (no pre-boot unlock), WakeTime 1.6 s.
+- **No log line tells the two wakes apart**: both read "Wake from Standby", `IOHibernateState` is 2
+  and `isWakingFromHibernate` is 1 in both, `kern.boottime` and `ShutdownCause` do not change. The
+  journal cannot show a resume after a power cut.
+- In every mode `pmset sleepnow` turns the display off at once and enters sleep about 15 s later; a
+  key press in that window cancels the sleep. Not a cost of mode 25.
+- Not checked: Apple silicon desktops (some report `pmset -g` listing no `hibernatemode`, and not
+  settable; a test script was handed to someone with one, results to be added here), sleeps of
+  several hours, FileVault off. Apple silicon laptops in mode 25 wake from disk in about 18 s.
+
 ## External disks and hibernation
 
 1. **Hibernation cuts the power of the ports, sleep does not.** A volume still mounted when the
@@ -137,7 +162,9 @@ wake) was not run (owner's choice). Logs of a previous boot need an administrato
    from hibernation, without a dialog).
 5. **A desktop Mac in `hibernatemode 25` wakes from memory when the power was not cut** (Mac mini
    2018, macOS 15.8.3): the disk keeps its power, and `pmset -g log` says "Wake from Standby"
-   both ways.
+   both ways. 2026-12-18 (macOS 15.8.4): not quite from memory: the kernel's "Hibernate read took"
+   line appears at every wake, so the Mac restores from the image each time, only fast (see "Hybrid
+   sleep on the Intel Mac mini" above).
 
 ## Staying awake with the lid closed
 
