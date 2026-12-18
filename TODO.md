@@ -192,6 +192,10 @@ followed on 2026-12-10). Design notes per feature live in
   `docs/test-plans/manual-desktop-mac-mini.md`; `docs/functional-spec.md` could say the desktop
   welcome shows "Step 1 of 1" when the service is already allowed; `docs/brand.md` has the desktop
   hybrid sleep line in English and French only (the other READMEs carry their own wording).
+- 2026-12-18, next after PR 289 (owner's decision): find every desktop app of `KnownApps` by its
+  bundle identifier (prefix match), with a name fallback for the identifiers not confirmed; the
+  identifiers and their sources are in `docs/research/app-bundle-ids-2026-12.md`. A name alone
+  takes other apps (Amphetamine was taken for Amp until 2026-12-18).
 - 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
   other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
