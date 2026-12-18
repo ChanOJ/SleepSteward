@@ -148,15 +148,16 @@ A value type with no system calls, so that it can be tested:
 - So turning the switch off in one account removes the hooks of each other account the next time
   its app checks.
 
-### App in a background session (builder's call)
+### App Nap (already handled)
 
-- macOS may slow down an app whose session is not at the screen (App Nap). A slowed app misses its
-  heartbeats, and the daemon would think it hung.
-- So, while an agent or a watched app works, the app holds a `ProcessInfo.beginActivity` (user
-  initiated, idle system sleep allowed) so that macOS does not slow it down. It ends the activity
-  when nothing works.
+- macOS may slow down an app with no visible window (App Nap), so a slowed app would miss its
+  heartbeats. `AppModel.beat()` already holds a `ProcessInfo.beginActivity` (idle system sleep
+  allowed) while the status says Sleep Steward keeps the Mac awake. The status is common, so every
+  app, in every session, holds it while any agent or watched app works. No change.
+- It is also needed in the session at the screen: a menu bar app with no window open can be
+  slowed down there too.
 
-### Hook removal guard (builder's call)
+### Agent hook removal guard (builder's call)
 
 - An app removes its account's hooks only after the daemon status answered with the switch off,
   and no `requestedKeepAwakeForAgents` is pending.
