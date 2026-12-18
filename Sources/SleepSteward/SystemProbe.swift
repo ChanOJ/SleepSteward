@@ -33,8 +33,17 @@ enum SystemProbe {
         let events = IOPMCopyScheduledPowerEvents()?.takeRetainedValue() as? [[String: Any]] ?? []
         let wakes = events.filter { $0["scheduledby"] as? String == SleepStewardID.daemonLabel }
             .compactMap { $0["time"] as? Date }
-        return SystemSleepState(pmsetOutput: (try? output.get()) ?? "", scheduledWakes: wakes,
-                                portable: Mac.hasLid)
+        var state = SystemSleepState(pmsetOutput: (try? output.get()) ?? "", scheduledWakes: wakes,
+                                     portable: Mac.hasLid)
+        state.screenLock = await screenLockDelay()
+        return state
+    }
+
+    /// "Require password after screen saver begins or display is turned off" (Lock Screen
+    /// settings). `sysadminctl` answers on standard error, without an administrator.
+    static func screenLockDelay() async -> ScreenLockDelay {
+        let output = await run("/usr/sbin/sysadminctl", ["-screenLock", "status"], timeout: 10, captureErrors: true)
+        return ScreenLockDelay(sysadminctlOutput: (try? output.get()) ?? "")
     }
 
     /// Sleep Steward's lines of the unified log. Only administrator accounts can read it.
@@ -59,9 +68,9 @@ enum SystemProbe {
     }
 
     #if !APPSTORE
-    /// Standard output of a command, stopped after `timeout`.
-    static func run(_ path: String, _ arguments: [String],
-                            timeout: TimeInterval) async -> Result<String, DiagnosticsReport.LogUnavailable> {
+    /// Standard output of a command (standard error with `captureErrors`), stopped after `timeout`.
+    static func run(_ path: String, _ arguments: [String], timeout: TimeInterval,
+                    captureErrors: Bool = false) async -> Result<String, DiagnosticsReport.LogUnavailable> {
         await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
                 let process = Process()
@@ -85,7 +94,7 @@ enum SystemProbe {
                 process.waitUntilExit()
                 stop.cancel()
                 if process.terminationReason == .exit, process.terminationStatus == 0 {
-                    continuation.resume(returning: .success(String(decoding: data, as: UTF8.self)))
+                    continuation.resume(returning: .success(String(decoding: captureErrors ? message : data, as: UTF8.self)))
                 } else {
                     let first = String(decoding: message, as: UTF8.self).split(separator: "\n").first.map(String.init)
                     let reason = process.terminationReason == .exit

@@ -113,6 +113,12 @@ private var desktopSettings: SleepStewardSettings {
         #expect(desktop.defaultHibernateMode == 0)
     }
 
+    /// The screen lock delay comes from `sysadminctl`, not `pmset -g`: nil until read.
+    @Test func systemStateKeepsScreenLock() {
+        #expect(SystemSleepState(screenLock: .off).screenLock == .off)
+        #expect(SystemSleepState(pmsetOutput: "displaysleep 10").screenLock == nil)
+    }
+
     @Test func leftoversOnlyAtRest() {
         let wake = SystemSleepState(sleepDisabled: false, hibernateMode: 25, scheduledWakes: [Date()])
         let idle = facts(status: status(hibernateMode: 25, toRestore: 3), system: wake)
