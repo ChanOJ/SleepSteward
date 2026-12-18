@@ -147,6 +147,11 @@ final class DaemonClient {
         try await call { $0.restoreDefaults(reply: $1) }
     }
 
+    /// Before an uninstall: the apps of the other sessions close (the daemon waits for them).
+    func closeOtherApps() async throws -> DaemonStatus {
+        try await call(timeout: CloseOtherApps.limit + 5) { $0.closeOtherApps(reply: $1) }
+    }
+
     func invalidate() {
         connection?.invalidate()
         connection = nil

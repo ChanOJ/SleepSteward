@@ -102,6 +102,7 @@
 /* Journal event with Sleep Steward as the subject. */
 "Sleep Steward quit" = "Sleep Steward se cerró";
 "Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward restaura los ajustes de reposo por omisión, elimina su servicio en segundo plano y su ítem de inicio, y después se traslada a la Papelera y se cierra.";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.\n\nSleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Steward restaura los ajustes de reposo por omisión, elimina su servicio en segundo plano y su ítem de inicio, y después se traslada a la Papelera y se cierra.\n\nSleep Steward también está abierto en otra cuenta de este Mac. También se cerrará allí.";
 "Sleep Steward stopped responding" = "Sleep Steward dejó de responder";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward funciona mientras está abierto: busca su icono en la barra de menús.";
 "Sleep Steward's background service is not responding." = "El servicio en segundo plano de Sleep Steward no responde.";

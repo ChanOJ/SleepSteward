@@ -102,6 +102,33 @@ final class DaemonService {
         restartIfUpdated()
     }
 
+    /// An uninstall from `pid`: the other apps see `closingAppsExcept` in their status, remove
+    /// their account's traces and quit. Those still running after `CloseOtherApps.limit` are ended.
+    func closeOtherApps(except pid: pid_t, done: @escaping () -> Void) {
+        let others = sessions.startClosing(except: pid)
+        guard !others.isEmpty else {
+            sessions.finishClosing()
+            done()
+            return
+        }
+        Log.info("uninstall from app process \(pid): closing \(others.count) other app(s)")
+        let deadline = Date().addingTimeInterval(CloseOtherApps.limit)
+        func check() {
+            let left = others.filter { sessions.contains(pid: $0) }
+            if left.isEmpty || Date() >= deadline {
+                for other in left {
+                    Log.info("app process \(other) did not quit: ending it")
+                    kill(other, SIGTERM)
+                }
+                sessions.finishClosing()
+                done()
+                return
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { check() }
+        }
+        check()
+    }
+
     /// An app process ended: Sleep Steward becomes inactive when it was the last one.
     private func appEnded(pid: pid_t) {
         appWatchers.removeValue(forKey: pid)?.cancel()
@@ -365,7 +392,8 @@ final class DaemonService {
             notices: controller.notices, lidPlan: controller.currentPlan, apps: apps.tracker.activity,
             idleSleepPrevented: controller.idleSleepPrevented,
             hibernateModeToRestore: controller.state.savedHibernateMode,
-            desktopOriginalHibernateMode: controller.state.desktopOriginalHibernateMode)
+            desktopOriginalHibernateMode: controller.state.desktopOriginalHibernateMode,
+            appCount: sessions.count, closingAppsExcept: sessions.closingExcept)
     }
 }
 

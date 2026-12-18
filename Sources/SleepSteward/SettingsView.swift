@@ -31,7 +31,11 @@ struct SettingsRootView: View {
         .confirmationDialog("Uninstall Sleep Steward?", isPresented: $model.confirmUninstall) {
             Button("Uninstall", role: .destructive) { model.uninstall() }
         } message: {
-            Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
+            if model.status?.hasOtherApps == true {
+                Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.\n\nSleep Steward is also open for another account on this Mac. It will close there too.")
+            } else {
+                Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
+            }
         }
         .alert("Sleep Steward could not restore the sleep settings", isPresented: $model.confirmUninstallWithoutRestore) {
             Button("Copy Command") { model.copyRestoreDefaultsCommand() }

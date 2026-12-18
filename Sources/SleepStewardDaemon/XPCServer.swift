@@ -191,6 +191,19 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
         control(reply: reply) { self.service.controller.waiveBatteryFloor() }
     }
 
+    func closeOtherApps(reply: @escaping (Data) -> Void) {
+        let pid = NSXPCConnection.current()?.processIdentifier ?? 0
+        let caller = Self.callerUID()
+        DispatchQueue.main.async {
+            guard self.service.mayControl(caller), pid > 0 else {
+                Log.error("closeOtherApps: refused for user \(caller)")
+                reply(self.service.status().encoded())
+                return
+            }
+            self.service.closeOtherApps(except: pid) { reply(self.service.status().encoded()) }
+        }
+    }
+
     func restoreDefaults(reply: @escaping (Data) -> Void) {
         control(reply: reply) { self.service.restoreDefaults() }
     }

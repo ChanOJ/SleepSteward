@@ -117,6 +117,9 @@ final class DaemonClient {
         return snapshot()
     }
 
+    /// One app per session, no daemon: nothing to close.
+    func closeOtherApps() async throws -> DaemonStatus { snapshot() }
+
     func invalidate() {}
 
     @discardableResult

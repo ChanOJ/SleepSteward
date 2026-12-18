@@ -68,6 +68,28 @@ import Testing
         #expect(DaemonStatus.decode(status.encoded())?.desktopOriginalHibernateMode == 0)
     }
 
+    /// A daemon before 2.1 says nothing about the apps: no other app to close.
+    @Test func statusWithoutAppFieldsDecodes() throws {
+        let old = Data(#"{"version":"2.0.0","settings":{},"phase":"idle","lidClosed":false,"sleepDisabled":false}"#.utf8)
+        let status = try #require(DaemonStatus.decode(old))
+        #expect(status.appCount == nil)
+        #expect(status.closingAppsExcept == nil)
+        #expect(!status.hasOtherApps)
+        #expect(!status.asksToClose(pid: 5))
+    }
+
+    @Test func closingAsksEveryOtherApp() throws {
+        let status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
+                                  lidClosed: false, sleepDisabled: false, hibernateMode: 3,
+                                  appCount: 2, closingAppsExcept: 10)
+        let decoded = try #require(DaemonStatus.decode(status.encoded()))
+        #expect(decoded.asksToClose(pid: 11))
+        #expect(!decoded.asksToClose(pid: 10))
+        #expect(decoded.hasOtherApps)
+        #expect(!DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
+                              lidClosed: false, sleepDisabled: false, hibernateMode: 3, appCount: 1).hasOtherApps)
+    }
+
     /// A status from an older daemon, and journal entries written before a field existed.
     @Test func olderStatusAndJournalEntriesDecode() throws {
         let oldStatus = Data(#"{"version":"0.1.0","settings":{"enabled":true,"hibernateDelayMinutes":10},"phase":"idle","lidClosed":false,"sleepDisabled":false}"#.utf8)
