@@ -255,6 +255,13 @@ the gaps between a runner's requests and its model reloads). Same keep-awake pat
 agents. The AI apps of `KnownApps` are not offered under "Add App…" nor listed there: the agents
 switch adds and lists them.
 
+Known apps on this Mac: `KnownApps.installed()` looks in `/Applications` and `~/Applications` (one
+folder deep) for each app's bundle identifier, a version after it allowed (`KnownAppBundle`):
+a name alone takes other apps (Amphetamine for Amp, Strata Design 3D for Strata). Identifiers not
+checked on a real app also accept the bundle name when no bundle has one, so a wrong identifier
+loses nothing. Identifiers and their sources:
+[research/app-bundle-ids-2026-12.md](research/app-bundle-ids-2026-12.md).
+
 GPU time: GPU runners (Ollama, LM Studio) use 1-3 % of a core while they generate, so the CPU
 alone misses them ([research/watched-apps-gpu.md](research/watched-apps-gpu.md)). `GPUUsage` reads,
 for each user client of each `IOAccelerator`, its creator PID and the sum of `accumulatedGPUTime`
