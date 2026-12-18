@@ -272,12 +272,13 @@ The full texts are the website's (ChanOJ/SleepSteward-site, `src/strings/`, keys
 Derived from the above by removing what Lite does not have: AI agents, watched apps and commands,
 hibernation, staying awake with the lid closed on battery or without a screen, screen lock,
 battery guard. App Review rules: no mention of the full edition, donations, source code or other
-platforms; no Apple trademark in the keywords.
+platforms; no Apple trademark in the subtitle
+or the keywords ("Mac" in the subtitle was refused under guideline 5.2.5, 2026-12-18).
 
 ### Subtitle (30 characters)
 
-- EN: `Fine-tune how your Mac sleeps`
-- FR: `Réglez la veille de votre Mac`
+- EN: `Awake or asleep, your choice`
+- FR: `Allumé ou en veille, au choix`
 
 ### Promotional text (170 characters)
 

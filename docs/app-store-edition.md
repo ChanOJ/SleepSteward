@@ -312,7 +312,7 @@ The app is sandboxed with no other entitlement, runs as the logged-in user, inst
 | 2.3.10, 3.1.1 | None | No donation, download, source code or other-edition mention in app or metadata. Keep it so in the web pages |
 | 4.2 minimum functionality | Low | Settings, rules, sessions, journal, diagnostics |
 | 5.1.1 privacy | None | Policy link in About and in App Store Connect; "Data Not Collected" |
-| 5.2.5 Apple trademarks | Low | "Mac" only in descriptive text, not in name or keywords |
+| 5.2.5 Apple trademarks | **Refused once** | "Mac" in the subtitle was refused on 2026-12-18. Only in descriptive text (description, promotional text, "What's New"), never in the name, subtitle or keywords; `scripts/appstore-metadata.swift` checks the subtitle and keywords |
 
 A refusal is answered in **App Review** (Resolution Center), with the test steps above.
 

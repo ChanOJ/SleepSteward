@@ -3,13 +3,14 @@
 Texts for App Store Connect ([app-store-edition.md](app-store-edition.md), step 6). Limits: name
 and subtitle 30 characters, promotional text 170, keywords 100 bytes, description and "What's New" 4000. The name
 is `Sleep Steward Lite` in every language. Say nothing about the full edition, donations, source code or
-other platforms, and put no Apple trademark in the keywords. To be read by someone who speaks each
+other platforms, and put no Apple trademark in the name, the subtitle or the keywords: App Review
+refused "Mac" in the subtitle (guideline 5.2.5, 2026-12-18), and the page script refuses it too. To be read by someone who speaks each
 language before submission. Subtitle and promotional text say what the app does in a few words, without repeating each
 other (the subtitle shows under the name, the promotional text above the description).
 
 ## English (U.S.)
 
-Subtitle: `Fine-tune how your Mac sleeps`
+Subtitle: `Awake or asleep, your choice`
 
 Promotional text: `Choose what your MacBook does when you close the lid or plug in an external screen.`
 
@@ -62,7 +63,7 @@ IMPROVED
 
 ## French
 
-Subtitle: `Réglez la veille de votre Mac`
+Subtitle: `Allumé ou en veille, au choix`
 
 Promotional text: `Choisissez ce que fait votre MacBook quand vous fermez le capot ou branchez un écran externe.`
 
@@ -168,7 +169,7 @@ VERBESSERT
 
 ## Spanish (Spain)
 
-Subtitle: `Ajusta el reposo de tu Mac`
+Subtitle: `Activo o en reposo, tú decides`
 
 Promotional text: `Elige qué hace tu MacBook al cerrar la tapa o conectar una pantalla externa.`
 
@@ -221,7 +222,7 @@ MEJORAS
 
 ## Japanese
 
-Subtitle: `Macのスリープを細かく調整`
+Subtitle: `スリープ防止もスリープも思いのまま`
 
 Promotional text: `ふたを閉じたときや外部ディスプレイを接続したときのMacBookの動作を選べます。`
 
@@ -274,7 +275,7 @@ What's New:
 
 ## Chinese (Simplified)
 
-Subtitle: `精细调整 Mac 的睡眠方式`
+Subtitle: `保持唤醒或进入睡眠，由你决定`
 
 Promotional text: `选择合盖或连接外接显示器时 MacBook 的行为。`
 
