@@ -23,6 +23,14 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 - Different settings on battery: sleep or not, and another delay.
 - The menu bar icon.
 
+On a Mac mini, Mac Studio, iMac or Mac Pro (no lid), General has a **Hybrid sleep** switch instead
+of the hibernation delay, on by default (Recommended). On, your Mac also saves its memory to disk as
+it goes to sleep, so your work survives a power cut, and it wakes as fast as from a normal sleep.
+Off, it only sleeps. Hibernate Now and ⇧⌃⌘S are hidden while the switch is on. After an update from
+2.0.x, it is on unless you had chosen "Never" for hibernation. Uninstalling Sleep Steward puts back
+the `hibernatemode` your Mac had before. If something else changes `hibernatemode`, Diagnostics
+says so and Sleep Steward does not change it back.
+
 Playback pauses while the Mac sleeps for hibernation and resumes on wake.
 
 ### Stay Awake
@@ -228,7 +236,8 @@ The background service has one command of its own, run with `sudo`:
 sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-defaults
 ```
 
-It puts back the hibernation mode Sleep Steward changed, cancels the wakes it scheduled and deletes
+It puts back the hibernation mode Sleep Steward changed (on a desktop Mac, the one it had before
+hybrid sleep), cancels the wakes it scheduled and deletes
 the service's files ([Uninstall](#uninstall)).
 
 ## Uninstall
@@ -275,6 +284,9 @@ sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-
    ```bash
    sudo pmset -a hibernatemode 3
    ```
+
+   On a Mac mini, Mac Studio, iMac or Mac Pro, put back the value you had before Sleep Steward
+   instead (0, macOS's default there, if you never changed it).
 
 3. If AI agents were kept awake, make sure sleep is not left disabled: if `pmset -g` lists
    `SleepDisabled 1`, run:

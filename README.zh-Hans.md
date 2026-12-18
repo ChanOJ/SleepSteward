@@ -126,7 +126,7 @@ MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤�
 
 ### 它适用于 MacBook Air、MacBook Pro 和台式 Mac 吗？
 
-适用。支持搭载 Apple 芯片或 Intel 处理器、运行 macOS 14 Sonoma 或更高版本的 Mac。Mac mini、iMac、Mac Studio 和 Mac Pro 没有盖子：保持唤醒的用法相同，睡眠中的 Mac 会在你选择的延迟后休眠。
+适用。支持搭载 Apple 芯片或 Intel 处理器、运行 macOS 14 Sonoma 或更高版本的 Mac。Mac mini、iMac、Mac Studio 和 Mac Pro 没有盖子：保持唤醒的用法相同，混合睡眠可让你的工作在断电后依然保留。
 
 更多解答请见[网站的常见问题](https://sleepsteward.mach73.eu/zh-Hans/#faq)。
 

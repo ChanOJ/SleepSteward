@@ -126,7 +126,7 @@ Sleep Stewardメニューの**スリープ防止**で必要な時間を選ぶか
 
 ### MacBook Air、MacBook Pro、デスクトップMacで使えますか？
 
-はい。AppleシリコンまたはIntelプロセッサを搭載し、macOS 14 Sonoma以降を実行しているMacで使えます。Mac mini、iMac、Mac Studio、Mac Proにはふたがありませんが、スリープ防止は同じように使え、スリープ中のMacは選んだ時間が過ぎるとハイバネーションします。
+はい。AppleシリコンまたはIntelプロセッサを搭載し、macOS 14 Sonoma以降を実行しているMacで使えます。Mac mini、iMac、Mac Studio、Mac Proにはふたがありませんが、スリープ防止は同じように使え、ハイブリッドスリープなら停電しても作業内容が失われません。
 
 ほかの質問と回答は[WebサイトのFAQ](https://sleepsteward.mach73.eu/ja/#faq)にあります。
 

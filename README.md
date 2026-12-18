@@ -165,8 +165,8 @@ settings it changed when you uninstall it.
 ### Does it work on MacBook Air, MacBook Pro and desktop Macs?
 
 Yes, on any Mac with Apple silicon or an Intel processor and macOS 14 Sonoma or later. A Mac mini,
-iMac, Mac Studio or Mac Pro has no lid: staying awake works the same, and a sleeping Mac
-hibernates after the delay you choose.
+iMac, Mac Studio or Mac Pro has no lid: staying awake works the same, and hybrid sleep keeps your
+work through a power cut.
 
 More answers on the [website's FAQ](https://sleepsteward.mach73.eu/#faq).
 

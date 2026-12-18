@@ -92,7 +92,8 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
-| B1 | Hibernate after a delay while asleep: never, 5 min to 4 h, custom; default 1 h | F | M (exists) | Scheduled wake + `hibernatemode 25` (root). Unique on Apple Silicon, where `standbydelay` is ignored | none (Keyboard Maestro macro on MacPowerUsers) |
+| B1 | Hibernate after a delay while asleep: never, 5 min to 4 h, custom; default 1 h. Portables only: a desktop Mac has no delayed hibernation, see B1b | F | M (exists) | Scheduled wake + `hibernatemode 25` (root). Unique on Apple Silicon, where `standbydelay` is ignored | none (Keyboard Maestro macro on MacPowerUsers) |
+| B1b | Hybrid sleep on desktop Macs: one switch, on by default (Recommended); on, the Mac also saves its memory to disk as it goes to sleep, so the session survives a power cut. The original `hibernatemode` comes back at uninstall | F | 2.1.0 | `hibernatemode 25` (on) or 0 (off), set by the daemon at takeover and when the switch changes | none |
 | B2 | Hibernate immediately on lid close | F | M (exists) | `hibernatemode 25` before sleep | HsOjo SleeperX (Hackintosh) |
 | B3 | Hibernate (or sleep) when the battery falls below a level | F | M | Battery level on wakes | SleeperX, Sleepless, double-shot |
 | B4 | Separate settings on power and on battery (lid action, hibernation delay) | F+S | M | | MacMiniMode, turnintoserver, Clapet, mac-lid-mode-adjuster |
@@ -191,7 +192,9 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 
 Most tools on the market solve the opposite need (stay awake with the lid closed), so the first
 screen offers both directions instead of assuming one. On a desktop Mac (no internal battery)
-there is no lid to ask about: the lid screen is skipped (2 screens in the full edition).
+there is no lid to ask about: the lid screen is skipped, and so is the hibernation screen (step 3
+below): 2 screens in the full edition, 1 when the service is already allowed. A desktop's hybrid
+sleep (B1b) is on from the start, with no question.
 
 1. "What should happen when you close the lid?" Large choices, each with one line of
    explanation:
@@ -209,14 +212,17 @@ there is no lid to ask about: the lid screen is skipped (2 screens in the full e
    background service).
 3. "When the Mac has been asleep for a while, should it save everything to disk to keep the
    battery full?" Choices: *After 1 hour*, *Never*. **Full edition only**
-   (hibernation needs the background service). Done.
+   (hibernation needs the background service). Done. Portables only.
 
 ### Main window
 
 - Top: one sentence that says what will happen now, for example "When you close the lid, your Mac
-  goes to sleep. After 1 hour it hibernates." Updated live when rules or sessions apply.
+  goes to sleep. After 1 hour it hibernates." Updated live when rules or sessions apply. On a
+  desktop Mac: "With hybrid sleep, it also saves its memory to disk, so your work survives a power
+  cut."
 - **Simple settings** (always visible): *When I close the lid* (picker), *Hibernate*
-  (picker), *Show in the menu bar*, *Open at login*.
+  (picker; on a desktop Mac, the *Hybrid sleep* switch instead), *Show in the menu bar*, *Open at
+  login*.
 - **More options** (tabs): Sessions (with the agent hooks, shortcuts and automation), Rules and
   presets, Safety (with the low battery action), Diagnostics (health check, sleep journal, problem
   reports). Full edition: a discreet "Buy me a coffee" link at the bottom of

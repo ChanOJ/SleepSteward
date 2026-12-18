@@ -172,8 +172,8 @@ le capot et l'hibernation, et rétablit les réglages qu'il a modifiés quand vo
 
 Oui, sur tout Mac avec puce Apple ou processeur Intel et macOS 14 Sonoma ou version ultérieure.
 Un Mac mini, un iMac, un Mac Studio ou un Mac Pro n'a pas de capot : le maintien en éveil
-fonctionne de la même façon, et un Mac en veille passe en hibernation après le délai de votre
-choix.
+fonctionne de la même façon, et la veille hybride conserve votre travail en cas de coupure de
+courant.
 
 D'autres réponses dans la [FAQ du site](https://sleepsteward.mach73.eu/fr/#faq).
 

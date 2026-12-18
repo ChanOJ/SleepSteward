@@ -173,18 +173,14 @@ followed on 2026-12-10). Design notes per feature live in
   begins or display is turned off" (System Settings > Lock Screen) and can conflict with it.
   Replace the toggle with a button that opens that macOS setting, using its wording, like "Sleep
   when inactive" in General. Brainstorm first (what happens to people who turned the toggle on).
-- 2026-12-17, planned for 2.1.0 (owner's decision): `hibernatemode 25` for the ordinary sleep of every
-  desktop Mac. Why: the owner's Mac mini cuts its power about 1 minute after it sleeps (low power
-  draw detection); at the default `hibernatemode 0` the memory is lost then, and the shortest
-  delay offered is 5 minutes (found 2026-12-17: "Immediately" is hidden on a desktop since #176,
-  whose comment assumed mode 25 was always set; the Mini is safe only because the owner set 25 by
-  hand). Design agreed so far: on a desktop Sleep Steward sets 25 when it takes over, notes the
-  previous value and restores it on uninstall (as `restoreDefaults`, #275); a portable is
-  unchanged; the Hibernate delay picker is replaced on a desktop by a fixed line ("Hibernates as
-  soon as it sleeps"); diagnostics stop flagging 25 and the "a mode the person chose is never a
-  fault" rule is revisited. Open: overwrite a mode the person chose on purpose (recommended, say
-  it in the release notes) or keep a "Never" choice. Design doc and TDD first
-  (`docs/architecture.md` desktop section, `DesktopMac`/`delayChoices`, `HibernateMode.default`).
+- 2026-12-18, before 2.1.0: check hybrid sleep on an Apple silicon desktop (Mac mini, Mac Studio).
+  The owner handed a test script (`hybrid-sleep-test.sh`; results come back as
+  `hybrid-sleep-report.txt`) to someone with one. Read the report for: whether `pmset -g` lists
+  and can set `hibernatemode` (otherwise the 2.0.x desktop settings stay there by design), and the
+  wake time without a power cut. If it wakes from disk slowly every time (laptops: about 18 s,
+  password instead of Touch ID), hide hybrid sleep on Apple silicon desktops before the release.
+  Add the results to `docs/macos-behavior.md` ("Hybrid sleep on the Intel Mac mini" and a new
+  Apple silicon section). Design: `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`.
 - 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
   other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
