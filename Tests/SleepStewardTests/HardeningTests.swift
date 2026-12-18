@@ -4,12 +4,14 @@ import Security
 import Testing
 
 @Suite struct CallerTests {
-    @Test func onlyRootTheConsoleUserAndTheAppUserControl() {
-        #expect(CallerPolicy.mayControl(caller: 0, consoleUser: nil, appUser: nil))
-        #expect(CallerPolicy.mayControl(caller: 501, consoleUser: 501, appUser: nil))
-        #expect(CallerPolicy.mayControl(caller: 501, consoleUser: 502, appUser: 501))
-        #expect(!CallerPolicy.mayControl(caller: 503, consoleUser: 502, appUser: 501))
-        #expect(!CallerPolicy.mayControl(caller: 501, consoleUser: nil, appUser: nil))
+    @Test func onlyRootTheConsoleUserAndUsersWithAnAppControl() {
+        var sessions = AppSessions()
+        #expect(sessions.mayControl(caller: 0, consoleUser: nil))
+        #expect(sessions.mayControl(caller: 501, consoleUser: 501))
+        #expect(!sessions.mayControl(caller: 501, consoleUser: nil))
+        _ = sessions.connect(pid: 10, user: 501)
+        #expect(sessions.mayControl(caller: 501, consoleUser: 502))
+        #expect(!sessions.mayControl(caller: 503, consoleUser: 502))
     }
 
     @Test func requirementsCompile() {

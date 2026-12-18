@@ -26,9 +26,6 @@ final class DaemonService {
     private var journalState: JournalState
     private var hibernateModes = HibernateModeWatch()
     private var lastOnPowerAdapter: Bool?
-    /// The app process that said it was quitting (`appEvent`), so that its end is not journaled as
-    /// unexpected.
-    private var appQuitting: pid_t = 0
     /// A `sleepPrevented` event was written for the current idle stretch.
     private var sleepPreventedNoted = false
     /// A `pmset -g log` read is planned (`readPowerLog`).
@@ -62,14 +59,18 @@ final class DaemonService {
         apps.update(watched: settings.watchedApps, active: settings.enabled && controller.appRunning)
     }
 
-    private var appWatcher: DispatchSourceProcess?
-    private var appPID: pid_t = 0
-    /// The user the watched app runs as.
-    private var appUser: UInt32?
+    /// The running apps, one per account session that runs Sleep Steward (`AppSessions`).
+    private(set) var sessions = AppSessions()
+    private var appWatchers: [pid_t: DispatchSourceProcess] = [:]
 
-    /// See `CallerPolicy`.
+    /// See `AppSessions.mayControl`.
     func mayControl(_ caller: UInt32) -> Bool {
-        CallerPolicy.mayControl(caller: caller, consoleUser: Self.consoleUser(), appUser: appUser)
+        sessions.mayControl(caller: caller, consoleUser: Self.consoleUser())
+    }
+
+    /// The caller is the user at the screen (its app sees the real screens).
+    func isConsoleUser(_ caller: UInt32) -> Bool {
+        Self.consoleUser() == caller
     }
 
     /// The user at the screen, nil at the login window.
@@ -80,44 +81,40 @@ final class DaemonService {
         return uid
     }
 
-    /// The app polls its status: watch its process, and stay inactive once it ends.
+    /// An app polls its status: watch its process. Sleep Steward stays active while any app runs,
+    /// in any session.
     func appConnected(pid: pid_t, user: UInt32) {
-        if pid == appPID, appWatcher != nil {
-            return
-        }
-        appWatcher?.cancel()
-        appPID = pid
-        appUser = user
+        let connected = sessions.connect(pid: pid, user: user)
+        guard connected.isNew else { return }
         let source = DispatchSource.makeProcessSource(identifier: pid, eventMask: .exit, queue: .main)
-        source.setEventHandler { [weak self] in
-            guard let self, self.appPID == pid else { return }
-            Log.info("app process \(pid) ended")
-            self.record(.appQuit, self.appQuitting == pid ? nil : SleepLog.unexpected)
-            self.appQuitting = 0
-            self.appWatcher?.cancel()
-            self.appWatcher = nil
-            self.appPID = 0
-            self.appUser = nil
-            self.controller.setAppRunning(false)
-            self.updateApps()
-        }
+        source.setEventHandler { [weak self] in self?.appEnded(pid: pid) }
         source.resume()
-        appWatcher = source
+        appWatchers[pid] = source
         // The process may have ended before the watch started.
         if kill(pid, 0) != 0, errno == ESRCH {
-            source.cancel()
-            appWatcher = nil
-            appPID = 0
-            appUser = nil
-            controller.setAppRunning(false)
-            updateApps()
+            appEnded(pid: pid)
             return
         }
-        Log.info("app process \(pid) connected")
-        appStarted(pid: pid)
-        controller.setAppRunning(true)
+        Log.info("app process \(pid) of user \(user) connected, \(sessions.count) running")
+        appStarted(pid: pid, wasEmpty: connected.wasEmpty)
+        if connected.wasEmpty { controller.setAppRunning(true) }
         updateApps()
         restartIfUpdated()
+    }
+
+    /// An app process ended: Sleep Steward becomes inactive when it was the last one.
+    private func appEnded(pid: pid_t) {
+        appWatchers.removeValue(forKey: pid)?.cancel()
+        let ended = sessions.ended(pid: pid)
+        guard ended.wasFollowed else { return }
+        if ended.isLast {
+            Log.info("app process \(pid) ended")
+            record(.appQuit, ended.announced ? nil : SleepLog.unexpected)
+            controller.setAppRunning(false)
+        } else {
+            Log.info("app process \(pid) ended, \(sessions.count) left")
+        }
+        updateApps()
     }
 
     /// A new app process may come from an update: when a newer daemon of the same team is on
@@ -142,9 +139,10 @@ final class DaemonService {
         }
     }
 
-    /// Only the watched app counts. A stuck app that reports again makes Sleep Steward active.
+    /// Only apps in the set count; any of them keeps the watchdog satisfied. A stuck app that
+    /// reports again makes Sleep Steward active.
     func appHeartbeat(pid: pid_t) {
-        guard pid > 0, pid == appPID else { return }
+        guard pid > 0, sessions.contains(pid: pid) else { return }
         let wasRunning = controller.appRunning
         controller.appHeartbeat()
         if controller.appRunning != wasRunning { updateApps() }
@@ -208,10 +206,12 @@ final class DaemonService {
         store.saveJournalState(journalState)
     }
 
-    /// A new app process: journal its start, and an update when its version changed.
-    private func appStarted(pid: pid_t) {
-        guard journalState.appPID != pid else { return }
+    /// A new app process: journal the start of the first one, and an update when the version changed.
+    private func appStarted(pid: pid_t, wasEmpty: Bool) {
         let version = Self.appVersion()
+        guard AppSessions.shouldJournalLaunch(wasEmpty: wasEmpty, pid: pid, journaledPID: journalState.appPID,
+                                              version: version, journaledVersion: journalState.appVersion)
+        else { return }
         let updated = version != nil && journalState.appVersion != nil && version != journalState.appVersion
         record(.appLaunched, updated ? SleepLog.updated : nil, names: version.map { [$0] })
         journalState.appPID = pid
@@ -226,12 +226,14 @@ final class DaemonService {
         return info["CFBundleShortVersionString"] as? String
     }
 
-    /// What the app saw (screens, lock), or that it quits.
-    func appEvent(_ event: AppJournalEvent, pid: pid_t) {
+    /// What the app saw (screens, lock), or that it quits. Screens and lock only from the console
+    /// user's app: a background session sees no real screens.
+    func appEvent(_ event: AppJournalEvent, pid: pid_t, user: UInt32) {
         if event.kind == .appQuit {
-            appQuitting = pid
+            sessions.announceQuit(pid: pid)
             return
         }
+        guard isConsoleUser(user) else { return }
         guard SleepEvent.appJournalKinds.contains(event.kind) else {
             Log.error("app event \(event.kind.rawValue) refused")
             return
@@ -279,7 +281,7 @@ final class DaemonService {
         guard !sleepPreventedNoted, idle >= delay + 60, controller.appRunning, !power.isLidClosed(),
               !controller.idleSleepPrevented, !controller.keepingAwake,
               controller.state.sleepDisabledBySleepSteward != true else { return }
-        let apps = SystemPower.appsPreventingIdleSleep(except: [getpid(), appPID])
+        let apps = SystemPower.appsPreventingIdleSleep(except: sessions.pids.union([getpid()]))
         guard !apps.isEmpty else { return }
         sleepPreventedNoted = true
         record(.sleepPrevented, nil, names: apps)

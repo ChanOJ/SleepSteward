@@ -57,7 +57,7 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
         NSXPCConnection.current()?.effectiveUserIdentifier ?? UInt32.max
     }
 
-    /// Run `body` for a caller allowed to control the daemon (`CallerPolicy`), then reply with
+    /// Run `body` for a caller allowed to control the daemon (`AppSessions.mayControl`), then reply with
     /// the status.
     private func control(_ name: String = #function, reply: @escaping (Data) -> Void,
                          _ body: @escaping () -> Void) {
@@ -76,14 +76,13 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
         let pid = NSXPCConnection.current()?.processIdentifier ?? 0
         let caller = Self.callerUID()
         DispatchQueue.main.async {
-            // The app of another account only reads the status (polled: nothing logged).
-            if self.service.mayControl(caller) {
-                // First, so that the app connecting sees the right screens.
-                self.service.externalDisplayChanged(externalDisplay)
-                if pid > 0 {
-                    self.service.appConnected(pid: pid, user: caller)
-                    self.service.appHeartbeat(pid: pid)
-                }
+            // Any Sleep Steward app joins the set, whatever its account (the connection checked its
+            // signature): everything is common to the Mac. Only the console user's app sees the
+            // real screens; first, so that the app connecting sees them.
+            if self.service.isConsoleUser(caller) { self.service.externalDisplayChanged(externalDisplay) }
+            if pid > 0 {
+                self.service.appConnected(pid: pid, user: caller)
+                self.service.appHeartbeat(pid: pid)
             }
             reply(self.service.status().encoded())
         }
@@ -95,14 +94,14 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
         DispatchQueue.main.async {
             if self.service.mayControl(caller), data.count <= Self.maxAgentEventSize,
                let event = try? JSONDecoder().decode(AppJournalEvent.self, from: data) {
-                self.service.appEvent(event, pid: pid)
+                self.service.appEvent(event, pid: pid, user: caller)
             }
             reply(Data())
         }
     }
 
     func appHeartbeat() {
-        // Only the followed process counts (`DaemonService.appHeartbeat`).
+        // Only apps in the set count (`DaemonService.appHeartbeat`).
         let pid = NSXPCConnection.current()?.processIdentifier ?? 0
         DispatchQueue.main.async { self.service.appHeartbeat(pid: pid) }
     }
@@ -152,7 +151,8 @@ final class XPCServer: NSObject, NSXPCListenerDelegate, SleepStewardDaemonXPC {
     func getSleepLog(reply: @escaping (Data) -> Void) {
         let caller = Self.callerUID()
         DispatchQueue.main.async {
-            // The journal tells when the Mac was used: the app of another account gets an empty one.
+            // The journal tells when the Mac was used: only callers that may control read it (any
+            // account whose app runs).
             let events = self.service.mayControl(caller) ? self.service.sleepLog : []
             reply((try? JSONEncoder().encode(events)) ?? Data())
         }

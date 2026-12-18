@@ -82,4 +82,13 @@ import Testing
         // Not followed either: the screens it reports are not taken.
         #expect(!service.power.externalDisplay)
     }
+
+    /// Screens and lock come only from the console user's app: a background session sees no
+    /// real screens.
+    @Test func screenEventsOfAnotherAccountAreNotJournaled() throws {
+        let (_, service, folder) = try server()
+        defer { try? fm.removeItem(at: folder) }
+        service.appEvent(AppJournalEvent(kind: .displaysOff), pid: 1, user: UInt32.max - 1)
+        #expect(service.sleepLog.isEmpty)
+    }
 }
