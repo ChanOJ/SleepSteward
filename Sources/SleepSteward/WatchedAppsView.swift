@@ -94,8 +94,11 @@ enum KnownApps {
         var appName: String?
         /// A longer bundle name that belongs to another candidate (Lightroom Classic for Lightroom).
         var notAppName: String?
-        /// When set, only a bundle with one of these identifiers is the app (a shared name).
+        /// The app's bundle identifiers (`docs/research/app-bundle-ids-2026-12.md`): they decide
+        /// over the name, which other apps share (Amphetamine for Amp).
         var bundleIDs: [String] = []
+        /// The identifiers are not confirmed on a real app: the name decides when no bundle has one.
+        var nameFallback = false
         var executables: [String] = []
         /// Files whose presence shows the commands are installed.
         var commandFiles: [String] = []
@@ -112,85 +115,86 @@ enum KnownApps {
 
     /// An AI coding agent or model runner without a hook Sleep Steward can use (yet): watched like
     /// an app (research of 2026-12-08, `docs/research/ai-agents-2026-12.md`).
-    private static func ai(_ name: String, app: String? = nil, command: String? = nil, folder: String? = nil) -> Candidate {
-        Candidate(name: name, appName: app, executables: command.map { [$0] } ?? [],
+    private static func ai(_ name: String, app: String? = nil, bundleIDs: [String] = [], nameFallback: Bool = false,
+                           command: String? = nil, folder: String? = nil) -> Candidate {
+        Candidate(name: name, appName: app, bundleIDs: bundleIDs, nameFallback: nameFallback, executables: command.map { [$0] } ?? [],
                   commandFiles: command.map { commands($0, folder: folder) } ?? [], ai: true)
     }
 
     private static let candidates: [Candidate] = [
-        Candidate(name: "HandBrake", appName: "HandBrake", executables: ["HandBrakeCLI"],
+        Candidate(name: "HandBrake", appName: "HandBrake", bundleIDs: ["fr.handbrake.HandBrake"], executables: ["HandBrakeCLI"],
                   commandFiles: commands("HandBrakeCLI")),
-        Candidate(name: "Final Cut Pro", appName: "Final Cut Pro"),
-        Candidate(name: "Compressor", appName: "Compressor"),
-        Candidate(name: "DaVinci Resolve", appName: "DaVinci Resolve"),
-        Candidate(name: "Premiere Pro", appName: "Adobe Premiere Pro"),
-        Candidate(name: "Blender", appName: "Blender"),
-        Candidate(name: "Capture One", appName: "Capture One"),
-        Candidate(name: "Lightroom Classic", appName: "Adobe Lightroom Classic"),
-        Candidate(name: "Lightroom", appName: "Adobe Lightroom", notAppName: "Adobe Lightroom Classic"),
+        Candidate(name: "Final Cut Pro", appName: "Final Cut Pro", bundleIDs: ["com.apple.FinalCut", "com.apple.FinalCutTrial"], nameFallback: true),
+        Candidate(name: "Compressor", appName: "Compressor", bundleIDs: ["com.apple.Compressor", "com.apple.CompressorApp"], nameFallback: true),
+        Candidate(name: "DaVinci Resolve", appName: "DaVinci Resolve", bundleIDs: ["com.blackmagic-design.DaVinciResolve", "com.blackmagic-design.DaVinciResolveStudio"], nameFallback: true),
+        Candidate(name: "Premiere Pro", appName: "Adobe Premiere Pro", bundleIDs: ["com.adobe.PremierePro"], nameFallback: true),
+        Candidate(name: "Blender", appName: "Blender", bundleIDs: ["org.blenderfoundation.blender"]),
+        Candidate(name: "Capture One", appName: "Capture One", bundleIDs: ["com.captureone.captureone", "com.phaseone.captureone"], nameFallback: true),
+        Candidate(name: "Lightroom Classic", appName: "Adobe Lightroom Classic", bundleIDs: ["com.adobe.LightroomClassicCC7"], nameFallback: true),
+        Candidate(name: "Lightroom", appName: "Adobe Lightroom", notAppName: "Adobe Lightroom Classic", bundleIDs: ["com.adobe.lightroomCC"], nameFallback: true),
         // Long jobs of popular apps (research of 2026-12-09): Adobe apps carry the year in their
         // folder and bundle names, Capture One and MATLAB their version.
-        Candidate(name: "Media Encoder", appName: "Adobe Media Encoder"),
-        Candidate(name: "After Effects", appName: "Adobe After Effects", executables: ["aerender"]),
-        Candidate(name: "Photoshop", appName: "Adobe Photoshop"),
-        Candidate(name: "Cinema 4D", appName: "Cinema 4D"),
-        Candidate(name: "Shutter Encoder", appName: "Shutter Encoder"),
-        Candidate(name: "DxO PhotoLab", appName: "DxO PhotoLab"),
-        Candidate(name: "Logic Pro", appName: "Logic Pro"),
-        Candidate(name: "MakeMKV", appName: "MakeMKV", executables: ["makemkvcon"]),
-        Candidate(name: "Carbon Copy Cloner", appName: "Carbon Copy Cloner"),
-        Candidate(name: "SuperDuper!", appName: "SuperDuper!"),
-        Candidate(name: "Arq", appName: "Arq", executables: ["arqc"]),
-        Candidate(name: "Backblaze", appName: "Backblaze"),
-        Candidate(name: "Dropbox", appName: "Dropbox"),
-        Candidate(name: "Google Drive", appName: "Google Drive"),
-        Candidate(name: "OneDrive", appName: "OneDrive"),
-        Candidate(name: "Android Studio", appName: "Android Studio"),
-        Candidate(name: "Docker", appName: "Docker"),
+        Candidate(name: "Media Encoder", appName: "Adobe Media Encoder", bundleIDs: ["com.adobe.ame.application"], nameFallback: true),
+        Candidate(name: "After Effects", appName: "Adobe After Effects", bundleIDs: ["com.adobe.AfterEffects"], nameFallback: true, executables: ["aerender"]),
+        Candidate(name: "Photoshop", appName: "Adobe Photoshop", bundleIDs: ["com.adobe.Photoshop"], nameFallback: true),
+        Candidate(name: "Cinema 4D", appName: "Cinema 4D", bundleIDs: ["net.maxon.cinema4d"], nameFallback: true),
+        Candidate(name: "Shutter Encoder", appName: "Shutter Encoder", bundleIDs: ["com.paulpacifico.shutterencoder"]),
+        Candidate(name: "DxO PhotoLab", appName: "DxO PhotoLab", bundleIDs: ["com.dxo.PhotoLab"], nameFallback: true),
+        Candidate(name: "Logic Pro", appName: "Logic Pro", bundleIDs: ["com.apple.logic10"], nameFallback: true),
+        Candidate(name: "MakeMKV", appName: "MakeMKV", bundleIDs: ["com.makemkv.MakeMKV"], executables: ["makemkvcon"]),
+        Candidate(name: "Carbon Copy Cloner", appName: "Carbon Copy Cloner", bundleIDs: ["com.bombich.ccc"]),
+        Candidate(name: "SuperDuper!", appName: "SuperDuper!", bundleIDs: ["com.shirtpocket.SuperDuper"]),
+        Candidate(name: "Arq", appName: "Arq", bundleIDs: ["com.haystacksoftware.Arq"], executables: ["arqc"]),
+        Candidate(name: "Backblaze", appName: "Backblaze", bundleIDs: ["com.backblaze.bzbmenu"], nameFallback: true),
+        Candidate(name: "Dropbox", appName: "Dropbox", bundleIDs: ["com.getdropbox.dropbox"]),
+        Candidate(name: "Google Drive", appName: "Google Drive", bundleIDs: ["com.google.drivefs"]),
+        Candidate(name: "OneDrive", appName: "OneDrive", bundleIDs: ["com.microsoft.OneDrive", "com.microsoft.OneDrive-mac"]),
+        Candidate(name: "Android Studio", appName: "Android Studio", bundleIDs: ["com.google.android.studio", "com.google.android.studio-EAP"]),
+        Candidate(name: "Docker", appName: "Docker", bundleIDs: ["com.docker.docker"]),
         // The editors live deeper, in /Applications/Unity/Hub/Editor/<version>.
-        Candidate(name: "Unity", appName: "Unity Hub", executables: ["Unity"]),
-        Candidate(name: "MATLAB", appName: "MATLAB"),
-        Candidate(name: "Parallels Desktop", appName: "Parallels Desktop"),
-        Candidate(name: "UTM", appName: "UTM"),
-        Candidate(name: "VMware Fusion", appName: "VMware Fusion"),
-        Candidate(name: "Steam", appName: "Steam"),
-        Candidate(name: "Transmission", appName: "Transmission"),
-        Candidate(name: "qBittorrent", appName: "qBittorrent"),
+        Candidate(name: "Unity", appName: "Unity Hub", bundleIDs: ["com.unity3d.unityhub"], executables: ["Unity"]),
+        Candidate(name: "MATLAB", appName: "MATLAB", bundleIDs: ["com.mathworks.matlab"], nameFallback: true),
+        Candidate(name: "Parallels Desktop", appName: "Parallels Desktop", bundleIDs: ["com.parallels.desktop.console"], nameFallback: true),
+        Candidate(name: "UTM", appName: "UTM", bundleIDs: ["com.utmapp.UTM"]),
+        Candidate(name: "VMware Fusion", appName: "VMware Fusion", bundleIDs: ["com.vmware.fusion"], nameFallback: true),
+        Candidate(name: "Steam", appName: "Steam", bundleIDs: ["com.valvesoftware.steam"]),
+        Candidate(name: "Transmission", appName: "Transmission", bundleIDs: ["org.m0k.transmission"]),
+        Candidate(name: "qBittorrent", appName: "qBittorrent", bundleIDs: ["org.qbittorrent.qBittorrent"]),
         // AI agents and model runners without a hook for the start of a task: followed like any
         // app. GPU runners barely use the processor (docs/research/watched-apps-gpu.md).
         Candidate(name: "Aider", executables: ["aider"], commandFiles: commands("aider"), ai: true),
-        Candidate(name: "Ollama", appName: "Ollama", executables: ["ollama"], commandFiles: commands("ollama"), ai: true),
-        Candidate(name: "LM Studio", appName: "LM Studio", ai: true),
-        Candidate(name: "Jan", appName: "Jan", ai: true),
+        Candidate(name: "Ollama", appName: "Ollama", bundleIDs: ["com.electron.ollama"], executables: ["ollama"], commandFiles: commands("ollama"), ai: true),
+        Candidate(name: "LM Studio", appName: "LM Studio", bundleIDs: ["ai.elementlabs.lmstudio"], ai: true),
+        Candidate(name: "Jan", appName: "Jan", bundleIDs: ["jan.ai.app"], ai: true),
         Candidate(name: "llama.cpp", executables: ["llama-server", "llama-cli"], commandFiles: commands("llama-server"), ai: true),
-        ai("OpenCode", app: "OpenCode", command: "opencode", folder: ".opencode/bin"),
-        // "Amp" also begins Amphetamine, a keep-awake app.
-        Candidate(name: "Amp", appName: "Amp", notAppName: "Amphetamine", executables: ["amp"],
+        ai("OpenCode", app: "OpenCode", bundleIDs: ["ai.opencode.desktop"], command: "opencode", folder: ".opencode/bin"),
+        // "Amp" also begins Amphetamine, a keep-awake app: found by its identifier.
+        Candidate(name: "Amp", appName: "Amp", bundleIDs: ["com.ampcode.amp.macos"], executables: ["amp"],
                   commandFiles: commands("amp", folder: ".amp/bin"), ai: true),
         // The app only: a `goose` command can be the Go database migration tool.
-        ai("goose", app: "Goose"),
+        ai("goose", app: "Goose", bundleIDs: ["com.electron.goose"]),
         ai("Cline", command: "cline"),
         ai("Crush", command: "crush"),
         ai("Factory Droid", command: "droid"),
         ai("Qwen Code", command: "qwen"),
         ai("Auggie", command: "auggie"),
-        ai("Devin", app: "Devin", command: "devin"),
+        ai("Devin", app: "Devin", bundleIDs: ["com.exafunction.windsurf"], command: "devin"),
         ai("MLX LM", command: "mlx_lm.server"),
-        ai("Osaurus", app: "Osaurus", command: "osaurus"),
-        ai("Msty Studio", app: "Msty"),
-        ai("AnythingLLM", app: "AnythingLLM"),
+        ai("Osaurus", app: "Osaurus", bundleIDs: ["com.dinoki.osaurus"], command: "osaurus"),
+        ai("Msty Studio", app: "Msty", bundleIDs: ["com.MstyStudio.app", "app.msty.app"]),
+        ai("AnythingLLM", app: "AnythingLLM", bundleIDs: ["com.anythingllm"]),
         // Checked on a Mac on 2026-12-18 (docs/research/ai-agents-2026-12.md): "Unsloth" also
         // matches "Unsloth Studio.app"; oMLX's server calls itself `omlx-server`; BigMoeOnEdge's
         // app starts `bmoe-server` from its own bundle.
-        ai("Unsloth", app: "Unsloth", command: "unsloth"),
-        Candidate(name: "oMLX", appName: "oMLX", executables: ["omlx", "omlx-server"],
+        ai("Unsloth", app: "Unsloth", bundleIDs: ["ai.unsloth.studio"], nameFallback: true, command: "unsloth"),
+        Candidate(name: "oMLX", appName: "oMLX", bundleIDs: ["app.omlx"], executables: ["omlx", "omlx-server"],
                   commandFiles: commands("omlx", folder: ".omlx/bin"), ai: true),
         // "Strata" is also Strata Design 3D, and a `strata` command can be another tool: the app by
         // its identifier (its processes and engines run from its bundle), the command-line install
         // by its folder and its Python module `strata_control` (the engine runs below it).
         Candidate(name: "Strata", appName: "Strata", bundleIDs: ["ai.strata.desktop"], executables: ["strata_control"],
                   commandFiles: [NSHomeDirectory() + "/.local/share/strata/terminal"], ai: true),
-        Candidate(name: "BigMoeOnEdge", appName: "BigMoeOnEdge", executables: ["bmoe-server", "bmoe-cli"],
+        Candidate(name: "BigMoeOnEdge", appName: "BigMoeOnEdge", bundleIDs: ["io.bigmoeonedge.desktop"], executables: ["bmoe-server", "bmoe-cli"],
                   commandFiles: commands("bmoe-server"), ai: true),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
         Candidate(name: "yt-dlp", executables: ["yt-dlp"], commandFiles: commands("yt-dlp")),
@@ -221,14 +225,15 @@ enum KnownApps {
                 }
             }
         }
+        let found = bundles.map {
+            KnownAppBundle.Found(name: $0.deletingPathExtension().lastPathComponent,
+                                 identifier: Bundle(url: $0)?.bundleIdentifier)
+        }
         return candidates.compactMap { candidate in
             let bundle = candidate.appName.flatMap { name in
-                bundles.first {
-                    KnownAppBundle.matches(name: $0.deletingPathExtension().lastPathComponent,
-                                           identifier: candidate.bundleIDs.isEmpty ? nil : Bundle(url: $0)?.bundleIdentifier,
-                                           appName: name, notAppName: candidate.notAppName,
-                                           identifiers: candidate.bundleIDs)
-                }
+                KnownAppBundle.find(in: found, appName: name, notAppName: candidate.notAppName,
+                                    identifiers: candidate.bundleIDs, nameFallback: candidate.nameFallback)
+                    .map { bundles[$0] }
             }
             guard bundle != nil || candidate.commandFiles.contains(where: fm.fileExists) else { return nil }
             return WatchedApp(name: candidate.name, bundlePath: bundle?.path, executables: candidate.executables)

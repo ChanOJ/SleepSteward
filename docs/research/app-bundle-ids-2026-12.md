@@ -17,7 +17,7 @@ lists only, not confirmed.
 |---|---|---|---|
 | AnythingLLM | `com.anythingllm` | read | no |
 | Amp | `com.ampcode.amp.macos` | cask | no |
-| Android Studio | `com.google.android.studio` | cask | no |
+| Android Studio | `com.google.android.studio` (previews `...studio-EAP`) | cask | no |
 | Arq | `com.haystacksoftware.Arq` | read | no |
 | Backblaze | `com.backblaze.bzbmenu` (menu bar app; the installer fetches the client) | read (installer's launchd file) | yes |
 | BigMoeOnEdge | `io.bigmoeonedge.desktop` | repo (`packaging/macos/make-app.sh`) | no |
@@ -25,8 +25,8 @@ lists only, not confirmed.
 | Capture One | `com.captureone.captureone` (+ version; older `com.phaseone.captureone`) | read (`...captureone16`) | yes |
 | Carbon Copy Cloner | `com.bombich.ccc` | cask | no |
 | Cinema 4D | `net.maxon.cinema4d` | web | yes |
-| Compressor | `com.apple.CompressorApp` | web, uncertain | yes |
-| DaVinci Resolve | `com.blackmagic-design.DaVinciResolve` (Studio: `...DaVinciResolveStudio`, same prefix) | web | yes |
+| Compressor | `com.apple.Compressor` or `com.apple.CompressorApp` | web, uncertain | yes |
+| DaVinci Resolve | `com.blackmagic-design.DaVinciResolve`, Studio `...DaVinciResolveStudio` (its folder also holds other apps whose names begin the same way) | web | yes |
 | Devin | `com.exafunction.windsurf` | cask | no |
 | Docker | `com.docker.docker` | cask | no |
 | Dropbox | `com.getdropbox.dropbox` | cask | no |
@@ -56,10 +56,10 @@ lists only, not confirmed.
 | Shutter Encoder | `com.paulpacifico.shutterencoder` | read | no |
 | Steam | `com.valvesoftware.steam` | cask | no |
 | Strata | `ai.strata.desktop` | repo (`tauri.conf.json`) | no |
-| SuperDuper! | `com.shirtpocket.SuperDuper4` | read | no |
+| SuperDuper! | `com.shirtpocket.SuperDuper` (+ major version: `...SuperDuper4`) | read | no |
 | Transmission | `org.m0k.transmission` | read | no |
 | Unity Hub | `com.unity3d.unityhub` | cask | no |
-| Unsloth | `ai.unsloth.studio` | repo (`studio/src-tauri/tauri.conf.json`) | no |
+| Unsloth | `ai.unsloth.studio` | repo (`studio/src-tauri/tauri.conf.json`); the "Unsloth Studio.app" that `unsloth studio` installs was not read | yes |
 | UTM | `com.utmapp.UTM` | cask | no |
 | VMware Fusion | `com.vmware.fusion` | web, uncertain | yes |
 | After Effects | `com.adobe.AfterEffects` | web | yes |
