@@ -286,8 +286,15 @@ uninstall or next launch.
 
 ### Locking (spec F2)
 
-`LidLock` (lock on lid close) and `SleepLock` (lock when the Mac sleeps, `IORegisterForSystemPower`:
-locks before every sleep and holds it 0.5 s; Sleep Now and Hibernate Now lock 1 s before asking).
+`LidLock` locks on lid close. Locking on every sleep is macOS's own "Require password after screen
+saver begins or display is turned off" (Lock Screen settings): `ScreenLockRow` (General on a desktop
+Mac, Safety on a laptop, full edition) shows its value, read with `sysadminctl -screenLock status`
+(`ScreenLockDelay`, with the health facts), and opens Lock Screen settings. Until 2.1.0 a switch,
+"Lock the screen when your Mac sleeps" (`SleepLock`), locked before every sleep itself and could
+conflict with that setting (owner's decision, 2026-12-18). Its key `lockBeforeSleep` is read once
+at launch by `FormerLockMigration`, then removed: when it was on and macOS does not ask for the
+password within a minute (off, unknown, or a longer delay), one notification opens Lock Screen
+settings.
 
 Hibernation cuts the ports' power, so an external disk comes back "not ejected properly" (seen
 2026-12-02). "Hibernate Now" unmounts external volumes first (`ExternalDisks`, DiskArbitration,
@@ -539,7 +546,7 @@ sleep is on from the takeover, and the welcome leaves the daemon's choice in pla
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
   lid closed), the lid picker, the battery section, the journal's Battery column, and
   "Immediately" among the delays of the hibernation picker shown when hybrid sleep is unavailable
-  (`delayChoices`). "Lock the screen when your Mac sleeps" moves to General.
+  (`delayChoices`). "Require password after screen sleep" moves to General.
 - **Hybrid sleep** (2.1.0, spec `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`):
   a Mac mini loses power about 1 minute after it sleeps, and at the macOS desktop default
   (`hibernatemode 0`) its memory is lost then. General has a "Hybrid sleep" switch (tag

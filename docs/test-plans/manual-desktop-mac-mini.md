@@ -141,7 +141,7 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
 5. Walk every settings tab and the menu bar menu. Expected on a desktop: five tabs (no Rules, no
    Safety); General has no lid picker and no battery section, "Immediately" is not among the
    hibernation delay picker (a "Hybrid sleep" switch with the "Recommended" tag instead, and its
-   note about a power cut), and "Lock the screen when your Mac sleeps" is in General; the menu
+   note about a power cut), and "Require password after screen sleep" is in General; the menu
    header says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces
    that line) and "Hybrid sleep: survives a power cut" (shield symbol; no "Hibernates after …"), no lid or
    battery line, and no "Hibernate Now" item; About's tagline and every text name the
@@ -186,19 +186,23 @@ pmset -g | grep SleepDisabled
 
 ## 5. Keychain warning before the first "Always Allow" dialog
 
-1. Settings > General > turn on "Lock the screen when your Mac sleeps". At once, a one-time
-   notification arrives: "macOS will ask for your keychain", telling to click "Always Allow" so
-   macOS never asks again (2.0.0-rc.2 warned at the lock, unseen since the Mac sleeps at once).
-2. Sleep Now (⌃⌘S). If the keychain dialog comes, click "Always Allow".
-3. The warning was recorded (shown once ever):
+Since 2.1.0 a desktop Mac has no screen lock switch left to show this warning ("Lock the screen
+when your Mac sleeps" became "Require password after screen sleep", the macOS setting). The disk
+variant of the dialog (Hibernate Now with the encrypted "Photos CS" plugged in, hybrid sleep off)
+touches the owner's disk: ask first. The lock variant is checked on a portable (lid lock).
 
-```bash
-defaults read io.github.chanoj.sleepsteward keychainWarningShown
-```
+## 5b. Former "Lock the screen when your Mac sleeps" users (2.1.0)
 
-   `1`. Turn the switch off and on again: no second notification.
-   The disk variant of the dialog (Hibernate Now with the encrypted "Photos CS" plugged in)
-   touches the owner's disk: ask first.
+Only on the update from 2.0.x, and only if that switch was on (`defaults read
+io.github.chanoj.sleepsteward lockBeforeSleep` prints `1` before the update).
+
+1. Note `sysadminctl -screenLock status` (the assistant reads it).
+2. Update to 2.1.0. If macOS's delay is off or longer than a minute, one notification arrives:
+   "Your Mac no longer locks on its own when it sleeps"; a click opens Lock Screen settings. With
+   "Immediately" or up to a minute, none.
+3. The key is gone (`defaults read ... lockBeforeSleep` fails); at the next launch, no notification.
+4. Settings > General: "Require password after screen sleep" shows the same value as Lock Screen
+   settings.
 
 ## 6. Sleep journal and hibernation on a desktop
 
