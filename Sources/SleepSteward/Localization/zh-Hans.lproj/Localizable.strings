@@ -161,6 +161,8 @@
 "Idle" = "空闲";
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "如果打开开关时 Sleep Steward 退出，请从\"应用程序\"文件夹重新打开。";
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward 为进入休眠更改了\"hibernatemode\"，但未能将其恢复。请在终端中恢复：%@";
+"The hibernation mode was changed by another app or tool" = "其他 App 或工具更改了休眠模式";
+"Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward 已按“通用”中的选择，为混合睡眠将\"hibernatemode\"设为 %lld。要重新设置，请先关闭再打开“混合睡眠”，或在终端中运行：%@";
 "Immediately" = "立即";
 "Install Hooks" = "安装钩子";
 "Installing it again often helps." = "重新安装通常能解决问题。";

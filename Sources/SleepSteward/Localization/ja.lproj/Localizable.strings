@@ -162,6 +162,8 @@
 "Idle" = "待機中";
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "オンにしたときにSleep Stewardが終了した場合は、\"アプリケーション\"フォルダからもう一度開いてください。";
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Stewardはハイバネーションのために\"hibernatemode\"を変更し、元に戻せませんでした。ターミナルで元に戻してください: %@";
+"The hibernation mode was changed by another app or tool" = "別のAppまたはツールがハイバネーションモードを変更しました";
+"Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Stewardは「一般」での選択に従い、ハイブリッドスリープのために\"hibernatemode\"を%lldに設定しました。もう一度設定するには、「ハイブリッドスリープ」をオフにしてからオンにするか、ターミナルで次を実行してください: %@";
 "Immediately" = "すぐに";
 "Install Hooks" = "フックをインストール";
 "Installing it again often helps." = "再インストールで解決することがよくあります。";

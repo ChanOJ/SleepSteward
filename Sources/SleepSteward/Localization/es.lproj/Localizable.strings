@@ -164,6 +164,8 @@
 "Idle" = "Sin actividad";
 "If Sleep Steward quits when you turn it on, open it again from the Applications folder." = "Si Sleep Steward se cierra al activarlo, vuelve a abrirlo desde la carpeta Aplicaciones.";
 "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: %@" = "Sleep Steward cambió \"hibernatemode\" para hibernar y no pudo restaurarlo. Restáuralo en Terminal: %@";
+"The hibernation mode was changed by another app or tool" = "Otra app o herramienta cambió el modo de hibernación";
+"Sleep Steward set \"hibernatemode\" to %lld for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: %@" = "Sleep Steward puso \"hibernatemode\" en %lld para la suspensión híbrida, como elegiste en General. Para volver a ponerlo, desactiva y vuelve a activar \"Suspensión híbrida\", o ejecuta en Terminal: %@";
 "Immediately" = "Inmediatamente";
 "Install Hooks" = "Instalar hooks";
 "Installing it again often helps." = "Instalarlo de nuevo suele ayudar.";

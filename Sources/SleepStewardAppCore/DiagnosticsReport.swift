@@ -72,7 +72,11 @@ public struct DiagnosticsReport: Sendable {
         head += ["", "## macOS sleep"]
         if let system = facts.system {
             head.append("SleepDisabled: \(system.sleepDisabled.map(String.init) ?? "unknown")")
-            head.append("hibernatemode: \(system.hibernateMode.map(String.init) ?? "unknown")")
+            var mode = "hibernatemode: \(system.hibernateMode.map(String.init) ?? "unknown")"
+            if let expected = facts.expectedHibernateMode, let original = facts.status?.desktopOriginalHibernateMode {
+                mode += " (expected \(expected), original \(original))"
+            }
+            head.append(mode)
             head.append("\(appName) wakes: \(system.scheduledWakes.map(Self.format).joined(separator: ", ").orNone)")
         } else {
             head.append("not read")

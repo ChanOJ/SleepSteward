@@ -219,6 +219,8 @@ private struct HealthRow: View {
                 : String(localized: "A setting stops your Mac from sleeping")
         case .hibernateMode:
             return ok ? String(localized: "Hibernation mode as expected")
+                : model.healthFacts.expectedHibernateMode != nil
+                ? String(localized: "The hibernation mode was changed by another app or tool")
                 : String(localized: "Sleep Steward did not put the hibernation mode back")
         case .scheduledWake:
             return ok ? String(localized: "No leftover wake-up")
@@ -267,6 +269,9 @@ private struct HealthRow: View {
             }
             return String(localized: "\"disablesleep\" is on: your Mac cannot sleep. If no other tool needs it, turn it off in Terminal: \(Self.enableSleepCommand)")
         case .hibernateMode:
+            if let mode = model.healthFacts.expectedHibernateMode {
+                return String(localized: "Sleep Steward set \"hibernatemode\" to \(mode) for hybrid sleep, as chosen in General. To set it again, turn Hybrid sleep off and on, or run in Terminal: \(hibernateCommand)")
+            }
             return String(localized: "Sleep Steward changed \"hibernatemode\" to hibernate and could not put it back. Restore it in Terminal: \(hibernateCommand)")
         case .scheduledWake:
             return String(localized: "The background service removes it when it starts.")
@@ -284,7 +289,8 @@ private struct HealthRow: View {
 
     private static let enableSleepCommand = "sudo pmset -a disablesleep 0"
     private var hibernateCommand: String {
-        let mode = model.healthFacts.status?.hibernateModeToRestore
+        let mode = model.healthFacts.expectedHibernateMode
+            ?? model.healthFacts.status?.hibernateModeToRestore
             ?? model.healthFacts.system?.defaultHibernateMode ?? HibernateMode.default()
         return "sudo pmset -a hibernatemode \(mode)"
     }
