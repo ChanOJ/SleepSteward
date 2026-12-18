@@ -167,6 +167,9 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
+  24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
+  18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).
 - 2026-12-18, bug seen on 2.0.2 (owner): in Sparkle's "You're up to date!" window, Version
   History opens the latest release's page instead of the list of every release.
   `scripts/make-appcast.sh` writes `sparkle:fullReleaseNotesLink` as
