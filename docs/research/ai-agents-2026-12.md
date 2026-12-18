@@ -59,8 +59,14 @@ Seen on an M5 Pro (macOS 27.3) on 2026-12-18, latest releases:
   copies its engine to `~/.local/share/strata/components/engine/<version>/strata` (also in the
   bundle). The Mac is found as having Strata from that folder, not from a `strata` command (other
   tools ship one). No model run: the smallest model it offers is about 20 GB.
-- BigMoeOnEdge 0.57.1: ad hoc signed, not notarized; not run. `bmoe-server` is in
-  `BigMoeOnEdge.app/Contents/MacOS`.
+- BigMoeOnEdge 0.57.1: ad hoc signed, not notarized. `bmoe-server` is in
+  `BigMoeOnEdge.app/Contents/MacOS`; run with Qwen3 0.6B (GGUF), it used about 25 % of a core
+  plus the GPU while answering, and `GET /slots` said `is_processing: true`.
+- Unsloth Studio from the command line (`unsloth studio`, installed by the app's `install.sh`):
+  Python running the script `~/.local/bin/unsloth`, seen through the script name.
+- oMLX from Homebrew (`jundot/omlx`, a tap Homebrew asks to trust): the server runs Homebrew's
+  Python (`.../Python.app/Contents/MacOS/Python`), its arguments rewritten to `omlx-server` and
+  empty ones; 95 % of a core while answering.
 
 Hooks: none of the four runs a command on request start or end (READMEs, docs and source read
 2026-12-18). Each has a local busy signal a later version could poll, often behind an API key:

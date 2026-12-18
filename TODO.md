@@ -192,10 +192,9 @@ followed on 2026-12-10). Design notes per feature live in
   `docs/test-plans/manual-desktop-mac-mini.md`; `docs/functional-spec.md` could say the desktop
   welcome shows "Step 1 of 1" when the service is already allowed; `docs/brand.md` has the desktop
   hybrid sleep line in English and French only (the other READMEs carry their own wording).
-- 2026-12-18, before 2.1.0, watched AI apps not run on 2026-12-18 (`docs/research/ai-agents-2026-12.md`,
-  "Model runners added on 2026-12-18"): BigMoeOnEdge (not notarized; check that `bmoe-server` is
-  seen while it answers), Unsloth Studio started from the command line (`unsloth studio`), oMLX
-  installed with Homebrew (`omlx-server` title), Strata with a model (about 20 GB at least).
+- 2026-12-18, watched AI apps: Strata answering with a model is not checked (its smallest model is
+  about 20 GB); its app starts the engine as a descendant, so it should be seen
+  (`docs/research/ai-agents-2026-12.md`, "Model runners added on 2026-12-18").
 - 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
   other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
