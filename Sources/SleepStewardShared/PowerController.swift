@@ -339,6 +339,7 @@ public final class PowerController {
     }
 
     public func apply(settings newSettings: SleepStewardSettings) {
+        let oldDesktopMode = HibernateMode.desktopMode(delayMinutes: settings.hibernateDelayMinutes)
         settings = newSettings
         if hybridSleepAdopted {
             settings.hibernateDelayMinutes = HibernateMode.hybridSleepDelay(newSettings.hibernateDelayMinutes)
@@ -349,10 +350,11 @@ public final class PowerController {
             restoreHibernateMode()
             update(phase: .idle, pendingWake: nil)
         }
-        // Only here and at takeover, never on a wake: a mode another tool sets is not fought.
+        // Only when the hybrid sleep switch changes (and at takeover), never on a wake or another
+        // setting's change: a mode another tool sets is not fought.
         if hybridSleepAdopted {
             let target = HibernateMode.desktopMode(delayMinutes: settings.hibernateDelayMinutes)
-            if effects.currentHibernateMode() != target {
+            if target != oldDesktopMode, effects.currentHibernateMode() != target {
                 if effects.setHibernateMode(target) {
                     log("hybrid sleep \(target == HibernateMode.hibernate ? "on" : "off"): hibernatemode \(target)")
                 } else {

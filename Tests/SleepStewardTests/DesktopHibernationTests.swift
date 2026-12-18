@@ -238,6 +238,34 @@ import Testing
         #expect(before.settings.hibernateDelayMinutes == 60)
     }
 
+    @Test func unrelatedSettingsChangeKeepsAForeignMode() {
+        let (c, e, _) = adopted(delayMinutes: 0)
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        e.hibernateMode = 0  // another tool
+        var changed = c.settings
+        changed.keepAwakeForAgents.toggle()
+        c.apply(settings: changed)
+        #expect(e.hibernateMode == 0)
+    }
+
+    @Test func takeoverWaitsForAPendingHibernationRestore() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        effects.hibernateMode = HibernateMode.hibernate  // Sleep Steward's own, not restored
+        effects.setModeFails = true
+        let store = MemoryStore()
+        store.state.savedHibernateMode = 3
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 10),
+                                effects: effects, store: store)
+        c.start()
+        effects.setModeFails = false
+        #expect(c.adoptDesktopHibernateMode() == nil)
+        #expect(c.state.desktopOriginalHibernateMode == nil)
+        #expect(store.state.desktopOriginalHibernateMode == nil)
+        #expect(effects.hibernateMode == HibernateMode.hibernate)
+        #expect(c.settings.hibernateDelayMinutes == 10)
+    }
+
     @Test func masterSwitchKeepsTheMode() {
         let (c, e, _) = adopted(delayMinutes: 0)
         c.apply(settings: SleepStewardSettings(enabled: false, hibernateDelayMinutes: 0))
