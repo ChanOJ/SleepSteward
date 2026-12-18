@@ -651,3 +651,9 @@
 "GitHub needs an account, and its discussions are public." = "GitHubにはアカウントが必要で、ディスカッションは公開されます。";
 "Suggest on GitHub…" = "GitHubで提案…";
 "Suggest by Email…" = "メールで提案…";
+
+/* Hybrid sleep on desktop Macs */
+"Hybrid sleep" = "ハイブリッドスリープ";
+"Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "%@はスリープに入るときにメモリの内容もディスクに保存するので、停電しても作業内容が失われません。";
+"With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "ハイブリッドスリープでは、メモリの内容もディスクに保存するので、停電しても作業内容が失われません。";
+"Hybrid sleep: survives a power cut" = "ハイブリッドスリープ：停電しても作業内容を保持";

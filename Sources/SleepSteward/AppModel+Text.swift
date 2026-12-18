@@ -1,4 +1,5 @@
 import Foundation
+import SleepStewardAppCore
 import SleepStewardShared
 
 /// The plain-words sentences of the menu, the menu bar icon and the settings window.
@@ -274,13 +275,19 @@ extension AppModel {
     /// `summary` on a desktop Mac: no lid, no battery, no rules.
     private func desktopSummary(_ s: SleepStewardSettings) -> String {
         var parts = [String(localized: "Your \(Mac.name) sleeps when its screen turns off.")]
-        switch s.hibernateDelayMinutes {
-        case ...0: break
-        case 60: parts.append(String(localized: "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)."))
-        case let m where m % 60 == 0:
-            parts.append(String(localized: "After \(m / 60) hours asleep, it saves its memory to disk and turns itself off (hibernation)."))
-        case let m:
-            parts.append(String(localized: "After \(m) minutes asleep, it saves its memory to disk and turns itself off (hibernation)."))
+        if hybridSleepAvailable {
+            if hybridSleepChosen {
+                parts.append(String(localized: "With hybrid sleep, it also saves its memory to disk, so your work survives a power cut."))
+            }
+        } else {
+            switch s.hibernateDelayMinutes {
+            case ...0: break
+            case 60: parts.append(String(localized: "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)."))
+            case let m where m % 60 == 0:
+                parts.append(String(localized: "After \(m / 60) hours asleep, it saves its memory to disk and turns itself off (hibernation)."))
+            case let m:
+                parts.append(String(localized: "After \(m) minutes asleep, it saves its memory to disk and turns itself off (hibernation)."))
+            }
         }
         if let sentence = workSentence(s, adapterOnly: false) { parts.append(sentence) }
         return Self.joinedSentences(parts)
@@ -319,6 +326,11 @@ extension AppModel {
     var menuDetail: String? {
         guard serviceRunning, let s = status?.settings, s.enabled else { return nil }
         if !Mac.hasLid {
+            if hybridSleepAvailable {
+                // The real mode, not only the switch: another tool may have changed it.
+                return HybridSleep.isActive(hasLid: Mac.hasLid, status: status)
+                    ? String(localized: "Hybrid sleep: survives a power cut") : nil
+            }
             switch s.hibernateDelayMinutes {
             case ...0: return nil
             case 60: return String(localized: "Hibernates after 1 hour asleep")

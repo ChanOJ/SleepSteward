@@ -39,6 +39,12 @@ extension AppModel {
                 WatchedAppActivity(id: $0.id, name: $0.name, state: $1)
             })
         status.session = session
+        // `--desktop`: a Mac mini the daemon took over, with hybrid sleep on (switch, summary, menu).
+        if !Mac.hasLid {
+            status.settings.hibernateDelayMinutes = HybridSleep.settingsDelay(on: true)
+            status.hibernateMode = HibernateMode.hibernate
+            status.desktopOriginalHibernateMode = 0
+        }
         // `--preview-disablesleep`: another app or a command set `pmset disablesleep` (crossed-out
         // icon, Sleep Now and Hibernate Now dimmed).
         if CommandLine.arguments.contains("--preview-disablesleep") {

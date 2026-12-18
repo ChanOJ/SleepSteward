@@ -226,6 +226,10 @@ final class AppModel: ObservableObject {
 
     var enabled: Bool { status?.settings.enabled ?? false }
     var delayMinutes: Int { status?.settings.hibernateDelayMinutes ?? SleepStewardSettings.defaultDelayMinutes }
+    /// Desktop Mac with the "Hybrid sleep" switch (the daemon recorded its original mode).
+    var hybridSleepAvailable: Bool { HybridSleep.isAvailable(hasLid: Mac.hasLid, status: status) }
+    /// The switch is on: Hibernate Now and its shortcut go away.
+    var hybridSleepChosen: Bool { HybridSleep.isChosen(hasLid: Mac.hasLid, status: status) }
 
     /// Development aid (`--preview-approval`, with `--snapshot`): show the approval state
     /// without touching the real registration.

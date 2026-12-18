@@ -649,3 +649,9 @@
 "GitHub needs an account, and its discussions are public." = "GitHub 需要账户，且其讨论是公开的。";
 "Suggest on GitHub…" = "在 GitHub 上建议…";
 "Suggest by Email…" = "通过电子邮件建议…";
+
+/* Hybrid sleep on desktop Macs */
+"Hybrid sleep" = "混合睡眠";
+"Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "你的 %@ 在进入睡眠时也会将内存存储到磁盘，这样即使断电，你的工作也不会丢失。";
+"With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "开启混合睡眠后，它也会将内存存储到磁盘，这样即使断电，你的工作也不会丢失。";
+"Hybrid sleep: survives a power cut" = "混合睡眠：断电也不会丢失工作";

@@ -4,7 +4,7 @@ import Carbon.HIToolbox
 /// ⌃⌘S (Sleep Now) and ⇧⌃⌘S (Hibernate Now, full edition) from any app. Carbon hot keys need
 /// no Accessibility permission and work in the sandbox. Key codes, not characters, so the S key
 /// is the same on every keyboard layout. Neither shortcut is used by macOS or by common apps
-/// (checked 2026-11-29); the General tab can turn them off.
+/// (checked 2026-11-29); the General tab can turn them off. No ⇧⌃⌘S with hybrid sleep on.
 @MainActor
 final class GlobalHotKeys {
     static let shared = GlobalHotKeys()
@@ -16,13 +16,13 @@ final class GlobalHotKeys {
     private var handler: EventHandlerRef?
     private static let signature: OSType = 0x434C_5354  // "CLST"
 
-    func update(enabled: Bool) {
+    func update(enabled: Bool, hibernate: Bool) {
         hotKeys.forEach { UnregisterEventHotKey($0) }
         hotKeys = []
         guard enabled else { return }
         installHandler()
         register(id: 1, modifiers: controlKey | cmdKey)
-        if Edition.current.hasBackgroundService {
+        if Edition.current.hasBackgroundService, hibernate {
             register(id: 2, modifiers: shiftKey | controlKey | cmdKey)
         }
     }

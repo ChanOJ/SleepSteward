@@ -656,3 +656,9 @@
 "GitHub needs an account, and its discussions are public." = "Für GitHub brauchst du einen Account, und die Diskussionen dort sind öffentlich.";
 "Suggest on GitHub…" = "Auf GitHub vorschlagen …";
 "Suggest by Email…" = "Per E-Mail vorschlagen …";
+
+/* Hybrid sleep on desktop Macs */
+"Hybrid sleep" = "Hybrid-Ruhezustand";
+"Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "Dein %@ sichert beim Wechsel in den Ruhezustand auch seinen Arbeitsspeicher auf dem Datenträger, damit deine Arbeit einen Stromausfall übersteht.";
+"With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "Mit dem Hybrid-Ruhezustand sichert er auch seinen Arbeitsspeicher auf dem Datenträger, damit deine Arbeit einen Stromausfall übersteht.";
+"Hybrid sleep: survives a power cut" = "Hybrid-Ruhezustand: übersteht einen Stromausfall";

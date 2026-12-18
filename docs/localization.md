@@ -40,6 +40,7 @@ interface names keep the app's terms.
 | Sleep | Veille, mettre en veille | |
 | Sleep Now | Suspendre l'activité | Mettre en veille (to check against the Apple menu: "Suspendre d'activité"?) |
 | Hibernate | Hibernation | |
+| Hybrid sleep (desktop switch, `hibernatemode` 25) | Veille hybride | hibernation |
 | Stay awake | Rester / maintenir en éveil in the app's interface; allumé in marketing texts (`brand.md`) | éveillé (agrees in gender) |
 | Lid | Capot | |
 | On power adapter | Sur secteur | |
@@ -61,6 +62,7 @@ interface names keep the app's terms.
 |---|---|---|
 | Sleep | Ruhezustand | ruhen, ruhte (literary) |
 | Hibernate | Tiefschlaf | Ruhezustand (collides with Sleep) |
+| Hybrid sleep (desktop switch, `hibernatemode` 25) | Hybrid-Ruhezustand | Tiefschlaf |
 | Sleep journal | Ruheprotokoll | Schlafprotokoll |
 | Battery | Batterie, Batteriebetrieb | Akku (except the website's hibernation guide title, link and meta description: the search term) |
 | External monitor (website titles, h1) | externer Monitor; zugeklappt for lid closed | |
@@ -85,6 +87,7 @@ interface names keep the app's terms.
 | Concept | Use | Avoid |
 |---|---|---|
 | Sleep | Reposo, entrar en reposo | No reposar (reads as an order) |
+| Hybrid sleep (desktop switch, `hibernatemode` 25) | Reposo híbrido | Suspensión híbrida, hibernación |
 | Stay Awake | Mantener activo | Mantener despierto |
 | Awake in marketing text (website meta) | encendido, beside activo | |
 | External monitor (website titles, h1) | monitor externo; pantalla externa in body text and UI names | |
@@ -110,6 +113,7 @@ interface names keep the app's terms.
 |---|---|---|
 | Sleep | スリープ | |
 | Hibernate | ハイバネーション | 休止状態 |
+| Hybrid sleep (desktop switch, `hibernatemode` 25) | ハイブリッドスリープ | ハイバネーション |
 | Stay Awake | スリープ防止 | 起きたまま |
 | Wake | 復帰 | スリープ解除 |
 | Lid | ふた | 蓋 |
@@ -131,6 +135,7 @@ interface names keep the app's terms.
 | Concept | Use | Avoid |
 |---|---|---|
 | Sleep / Hibernate | 睡眠 / 休眠 | |
+| Hybrid sleep (desktop switch, `hibernatemode` 25) | 混合睡眠 | 休眠 |
 | App | App | 应用 |
 | Copy / Save / OK | 拷贝 / 存储 / 好 | 复制 / 保存 |
 | Screen plugged in | 连接了显示器 | 接有显示器, 接入显示器 |
