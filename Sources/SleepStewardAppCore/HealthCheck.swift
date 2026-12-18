@@ -25,10 +25,13 @@ public struct SystemSleepState: Equatable, Sendable {
     public var portable: Bool
     /// "Turn display off when inactive" for the power source in use, in minutes; 0 is never.
     public var displaySleepMinutes: Int?
+    /// "Require password after screen saver begins or display is turned off"; nil until read.
+    public var screenLock: ScreenLockDelay?
 
     public init(sleepDisabled: Bool? = nil, hibernateMode: Int? = nil, scheduledWakes: [Date] = [],
-                portable: Bool = true, displaySleepMinutes: Int? = nil) {
+                portable: Bool = true, displaySleepMinutes: Int? = nil, screenLock: ScreenLockDelay? = nil) {
         self.sleepDisabled = sleepDisabled
+        self.screenLock = screenLock
         self.hibernateMode = hibernateMode
         self.displaySleepMinutes = displaySleepMinutes
         self.scheduledWakes = scheduledWakes

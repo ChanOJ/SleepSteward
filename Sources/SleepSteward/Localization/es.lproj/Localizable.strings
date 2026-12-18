@@ -521,7 +521,6 @@
 "Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day." = "Las reglas eligen qué pasa al cerrar la tapa en una situación concreta: con una pantalla conectada, con batería o a ciertas horas del día.";
 "The first rule that matches applies." = "Se aplica la primera regla que coincida.";
 "Screen lock" = "Bloqueo de pantalla";
-"Lock the screen when your Mac sleeps" = "Bloquear la pantalla cuando el Mac entre en reposo";
 /* Quotes \" \" as in every other string. */
 "Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running." = "Ajusta con precisión cómo entra en reposo tu MacBook o se mantiene activo al cerrar la tapa, conectar una pantalla externa o dejar tareas largas en marcha.";
 "Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen." = "Ajusta con precisión cómo entra en reposo tu MacBook al cerrar la tapa o conectar una pantalla externa.";
@@ -646,7 +645,6 @@
 "Click Open System Settings, then under Background App Activity, turn on Sleep Steward:" = "Haz clic en \"Abrir Ajustes del Sistema\" y, en \"Actividad de apps en segundo plano\", activa Sleep Steward:";
 "Welcome to Sleep Steward %@" = "Te damos la bienvenida a Sleep Steward %@";
 "Change…" = "Cambiar…";
-"Your %@ asks you to identify yourself when it wakes. The lock screen first shows for a second before it sleeps." = "Tu %@ te pedirá que te identifiques al activarse. La pantalla de bloqueo aparece primero un segundo antes del reposo.";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward consulta GitHub una vez a la semana. No se envía nada sobre este Mac.";
 "Uninstall…" = "Desinstalar…";
 "Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Elimina Sleep Steward y todo lo que añadió a tu Mac, y restaura los ajustes de reposo por omisión. Si solo mueves la app a la Papelera, su servicio en segundo plano se queda.";
@@ -663,3 +661,10 @@
 "Your %@ also saves its memory to disk as it goes to sleep, so your work survives a power cut." = "Tu %@ también guarda la memoria en el disco al entrar en reposo, para que tu trabajo sobreviva a un corte de luz.";
 "With hybrid sleep, it also saves its memory to disk, so your work survives a power cut." = "Con el reposo híbrido, también guarda la memoria en el disco, para que tu trabajo sobreviva a un corte de luz.";
 "Hybrid sleep: survives a power cut" = "Reposo híbrido: sobrevive a un corte de luz";
+
+/* Lock Screen setting row and its one-time notification (2.1.0) */
+"Require password after screen sleep" = "Solicitar la contraseña tras apagarse la pantalla";
+"As set in Lock Screen settings: \"Require password after screen saver begins or display is turned off\"." = "Según los ajustes de Pantalla de bloqueo: \"Solicitar la contraseña después de que se inicie el salvapantallas o se apague la pantalla\".";
+"After %@" = "Después de %@";
+"Your Mac no longer locks on its own when it sleeps" = "Tu Mac ya no se bloquea solo al entrar en reposo";
+"Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward ahora sigue el ajuste de macOS \"Solicitar la contraseña después de que se inicie el salvapantallas o se apague la pantalla\". Haz clic para configurarlo en los ajustes de Pantalla de bloqueo.";

@@ -353,7 +353,7 @@ private let macMiniLog = """
         #expect(!SleepLog.requestPending(.hibernateRequested, in: [SleepEvent(date: now - 30, kind: .wake)], now: now))
     }
 
-    /// Sleep Now with "Lock the screen when your Mac sleeps": the app journals the request at the
+    /// Sleep Now (and, until 2.1.0, "Lock the screen when your Mac sleeps"): the app journals the request at the
     /// press, so it comes before "Session locked" (Mac mini, 2.0.1-rc.1), and the daemon does not
     /// journal it again when the call arrives a second later.
     @Test func sleepRequestedByTheAppIsNotJournaledTwice() {

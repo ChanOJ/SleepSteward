@@ -168,11 +168,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
-- 2026-12-18, planned for 2.1.0 after hybrid sleep (owner's decision): Sleep Steward's "Lock the
-  screen when your Mac sleeps" duplicates the macOS setting "Require password after screen saver
-  begins or display is turned off" (System Settings > Lock Screen) and can conflict with it.
-  Replace the toggle with a button that opens that macOS setting, using its wording, like "Sleep
-  when inactive" in General. Brainstorm first (what happens to people who turned the toggle on).
+- 2026-12-18, minors left by the screen lock row (branch `feature/lock-screen-setting-button`):
+  `loadAwakeList` starts `sysadminctl` for nothing (about 15 ms every 5 s, only while "What Keeps
+  My Mac Awake?" is open and the service does not answer); if
+  `sysadminctl` exits non-zero when it prints "screenLock is off", the row shows no value instead
+  of "Never" (the warning is still right). Check the last one on a Mac set to "Never".
 - 2026-12-18, before 2.1.0: check hybrid sleep on an Apple silicon desktop (Mac mini, Mac Studio).
   The owner handed a test script (`hybrid-sleep-test.sh`; results come back as
   `hybrid-sleep-report.txt`) to someone with one. Read the report for: whether `pmset -g` lists
@@ -223,7 +223,7 @@ followed on 2026-12-10). Design notes per feature live in
   Awake on fast user switching). This also settles what other accounts may read in the status
   (watched apps, rules, apps, agents: today all of it, `XPCServer.getStatus` and `appStatus`).
 - 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
-  Safety shots showed "Lock the screen when your Mac sleeps" on, the author's choice), and it
+  Safety shots showed a screen lock switch on, the author's choice), and it
   writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).
   Make the screenshot runs use default settings, and compress the site images in the script.
   The 2.0.1 run was discarded (no UI change since 2.0.0).

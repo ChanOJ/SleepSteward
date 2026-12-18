@@ -158,7 +158,8 @@ Also in this tab:
 
 - Hibernate at once on battery below a level, when the lid closes or while the Mac stays awake
   with the lid closed.
-- Lock the screen when the Mac sleeps (off by default).
+- Require password after screen sleep: shows the macOS setting "Require password after screen saver
+  begins or display is turned off" and opens Lock Screen settings to change it.
 - Lock the screen when the lid closes (off by default): while Sleep Steward keeps the Mac awake with
   the lid closed, the screen locks, unless an external screen is plugged in.
 

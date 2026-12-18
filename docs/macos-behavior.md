@@ -35,6 +35,12 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
 
 macOS does not lock the screen on sleep by default (seen 2026-11-30).
 
+`sysadminctl -screenLock status` reads Lock Screen's "Require password after screen saver begins or
+display is turned off" without an administrator, and answers on standard error: "2026-12-18
+15:45:45.149 sysadminctl[14962:2935770] screenLock delay is 5 seconds" (MacBook Pro M5 Pro, macOS
+27.3, 2026-12-18). The binary's strings also hold "screenLock delay is immediate", "screenLock is off" and "Unknown
+state for screenLock (%@)"; those are not seen printed yet.
+
 Journal sources (2026-12-04, MacBook Pro M5 Pro, macOS 27.2):
 
 - `pmset -g log` works without an administrator and keeps weeks of lines (25 000 here, about 1 s

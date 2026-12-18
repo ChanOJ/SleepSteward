@@ -178,8 +178,10 @@ Flags: `--preview-settings --tab safety`
   ("No limit").
 - **F-SAF-2** MUST: "Sleep when the battery falls below" (Recommended, "20%"); "Hibernate when the
   battery is low" with "10%" and a switch (on).
-- **F-SAF-3** MUST: "Screen lock" section: "Lock the screen when your Mac sleeps", "Lock the screen
-  when the lid closes", each with its note.
+- **F-SAF-3** MUST: "Screen lock" section: "Require password after screen sleep" with its value
+  ("After 5 seconds" in previews), "Change…" (help: "Open Lock Screen Settings") and the note
+  quoting "Require password after screen saver begins or display is turned off"; then "Lock the
+  screen when the lid closes" with its note.
 
 ## Diagnostics tab
 
@@ -347,7 +349,7 @@ the shot without the suffix. The Mac is named "Mac mini" in the texts.
 - **F-DSK-2** MUST (`general-desktop`): no "When I close the lid" picker and no battery section;
   a "Hybrid sleep" switch (on, tag "Recommended", no delay picker) with the note naming the Mac mini
   ("Your Mac mini also saves its memory to disk as it goes to sleep, so your work survives a power
-  cut."); "Lock the screen when your Mac sleeps" in General; the shortcuts note lists only Sleep
+  cut."); "Require password after screen sleep" in General (as F-SAF-3); the shortcuts note lists only Sleep
   Now.
 - **F-DSK-3** MUST: no text mentions the lid, clamshell mode, a bag, the battery or the Safety tab
   (`sessions-desktop` footnotes and ⓘ, `diagnostics-desktop` sleep report note).

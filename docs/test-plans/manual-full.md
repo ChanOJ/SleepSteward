@@ -58,8 +58,8 @@ plugged in" chosen, and some audio playing (Music).
 
 1. **Lid with screen and adapter.** Close the lid 30 s, then open it.
    Checks: sleep requested and taken, audio paused before sleep (and still playing
-   while an agent or a session keeps the closed Mac awake), screen locked on wake ("Lock the
-   screen when your Mac sleeps" on), one wake, no second sleep, journal lines.
+   while an agent or a session keeps the closed Mac awake), screen locked on wake (Lock Screen settings
+   "Require password..." set to "Immediately"), one wake, no second sleep, journal lines.
 2. **Stay Awake.** Menu > Stay Awake > For 15 minutes; close the lid 30 s, then open it; then
    menu > Turn Off Stay Awake.
    Checks: stays awake, built-in screen dark with the lid closed and its brightness back on open,
@@ -229,6 +229,14 @@ plugged in" chosen, and some audio playing (Music).
   Steward's notifications off in System Settings, turn "Sleep report" on: it stays off and the
   alert "Notifications are turned off" opens. "Open Notification Settings…", allow the
   notifications, come back: the switch is on. With "Cancel" instead, it stays off.
+- **Former "Lock the screen when your Mac sleeps" users** (`FormerLockMigration` changed, or the
+  update from 2.0.x to 2.1.0; the switch was on: `defaults read io.github.chanoj.sleepsteward
+  lockBeforeSleep` prints `1`). With Lock Screen settings "Require password..." at "Never" or
+  longer than a minute, the first launch of the new build posts one notification ("Your Mac no
+  longer locks on its own when it sleeps"; a click opens Lock Screen settings); at "Immediately"
+  or up to a minute, none. The key is then gone, and the next launch posts nothing. Settings >
+  Safety: "Require password after screen sleep" shows the same value as Lock Screen settings
+  ("Never" when off).
 - **VoiceOver** (layout changed): `--dump-accessibility` (`docs/dev-workflow.md`) read by the assistant; by ear
   only if the dump looks wrong.
 
@@ -241,7 +249,7 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
 2. Settings and menu: nothing broken without a lid or a battery; note the options that make no
    sense there.
 3. Stay Awake for 15 minutes, then turn it off; the reminder plays a sound.
-4. Sleep Now (⌃⌘S): the Mac sleeps and wakes with a key; the screen is locked if asked. Wake it
+4. Sleep Now (⌃⌘S): the Mac sleeps and wakes with a key; the screen is locked if Lock Screen settings ask for it. Wake it
    with a key: a first mouse click may only start a dark wake (nothing visible), a second one
    wakes it.
 5. Hibernate Now (⇧⌃⌘S): the disk is unmounted, the Mac hibernates; wait until the power light
