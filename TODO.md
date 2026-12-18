@@ -278,6 +278,13 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
+- Any Mac, 2.0.2, added 2026-12-18 (#268, in the 2.0.2 release notes; no record of a run): with
+  sleep turned off by a command (`sudo pmset disablesleep 1`, then `sudo pmset disablesleep 0`),
+  the menu shows "Sleep is disabled on this Mac (pmset disablesleep)", the icon is crossed out,
+  Sleep Now and Hibernate Now are dimmed and their shortcuts do nothing; all back once it is
+  undone. Only the preview (`--preview-disablesleep`) was planned, as F-MNU-7 of
+  [docs/test-plans/full.md](docs/test-plans/full.md), which gives that ID to two checks: renumber
+  one.
 - MacBook, rc.5, added 2026-12-13 (#256, in candidates since rc.3; no record of a run): module
   "Windows over a full-screen app" of [docs/test-plans/manual-full.md](docs/test-plans/manual-full.md):
   Settings, the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings
