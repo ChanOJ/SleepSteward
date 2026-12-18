@@ -199,6 +199,14 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
   2 min of the dark wake start), not a danger: "heavy" is the plateau of any long job (see
   "Thermal levels"), no temperature in degrees was measured, and on 2026-12-12 macOS itself logged
   "Ignored DarkWake thermal emergency signal". The Mac only stays in a dark wake, display off.
+- With `disablesleep` (2.0.2-rc.5, MacBook Pro, lid open, power adapter, 2026-12-18): idle sleep
+  at 16:22:02, maintenance dark wake at 16:37:03; a script then started Ollama answers, the daemon
+  saw Ollama working and set `disablesleep 1 (apps working)` at 16:37:22. Five answers of 1500
+  tokens: 43 to 48 s (34 tokens/s, as awake), the fifth 100 s (15 tokens/s) while the thermal
+  level was "heavy" (16:40 to 16:42); no "Dark Wake Thermal Emergency". `disablesleep 0` at
+  16:43:37, when Ollama was done. The Mac then stayed in the dark wake until a key press at
+  17:09:53, held by a Safari background task (Safe Browsing update, 32 min 50 s), not by Sleep
+  Steward.
 - Under `disablesleep`, with the lid closed, macOS leaves the built-in panel lit (2026-11-28):
   Sleep Steward sets its brightness to 0 itself.
 

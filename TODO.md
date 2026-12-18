@@ -4,18 +4,17 @@ Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and th
 followed on 2026-12-10). Design notes per feature live in
 [docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
 
-## Next version (2.0.2)
+## 2.0.2 (released 2026-12-18) and earlier
 
-- 2026-12-18, state: fixes since 2.0.1, no new feature; notes in `docs/release-notes/2.0.2.md`.
-  `v2.0.2-rc.1` to `rc.4` are published; rc.5 is next. Left before the final tag: the rc.5 night
-  test below, then the tag and the website rebuild (`docs/signing.md`).
-- 2026-12-18, `v2.0.2-rc.5`: a watched app or agent that works in a dark wake (lid open) holds
-  `disablesleep` again, as in 2.0.1 (#253 had refused it in rc.1 to rc.4). rc.4's night of
-  2026-12-17 to 18 (ModelsBenchmarks, Ollama) ran in dark wake cycles, 900 to 1830 s per answer,
-  and was void. To check on the MacBook before the final tag: a night with a long Ollama run (idle
-  sleep first, then work resuming): in the daemon log `disablesleep 1 (apps working)` appears at
-  the first dark wake with work, no "Dark Wake Thermal Emergency" cut, answers at normal speed,
-  and `pmset -g sched` clean.
+- 2026-12-18: **2.0.2 released** (build 269, tag on 0316ff0, the rc.5 commit: `main` already
+  carried 2.1.0 work). Fixes since 2.0.1, notes in `docs/release-notes/2.0.2.md`. The final
+  build has the same version and build number as rc.5, so Sparkle offers nothing to rc.5. The
+  release run needed reruns twice (rc.5's "Build and sign", the final's CodeQL Swift job: no macOS
+  runner within about 15 min). Website deployed by the release; `site/` rebuilt in
+  ChanOJ/SleepSteward-site#11. A later 2.0.x fix cannot land on `main` without the 2.1.0 work.
+- 2026-12-18, `v2.0.2-rc.5` (a watched app or agent working in a dark wake, lid open, holds
+  `disablesleep` again, as in 2.0.1): passed on the MacBook by day (details in
+  `docs/macos-behavior.md`, "Staying awake with the lid closed"). rc.4's night of 2026-12-17 to 18 had been void.
 - 2026-12-15, `v2.0.2-rc.3`, idle CPU and memory fixes (#265): checked on the MacBook the same
   day (build 248, installed from the DMG: Sparkle does not offer candidates), with
   KeepingYouAwake, Amphetamine and the Adrafinil and goguma apps quit (their background helpers
@@ -168,6 +167,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-18, bug seen on 2.0.2 (owner): in Sparkle's "You're up to date!" window, Version
+  History opens the latest release's page instead of the list of every release.
+  `scripts/make-appcast.sh` writes `sparkle:fullReleaseNotesLink` as
+  `releases/tag/v$VERSION`; point it at `https://github.com/ChanOJ/SleepSteward/releases`
+  (checks the appcast of the next release; published feeds are never edited).
 - 2026-12-18, minors left by the screen lock row (branch `feature/lock-screen-setting-button`):
   `loadAwakeList` starts `sysadminctl` for nothing (about 15 ms every 5 s, only while "What Keeps
   My Mac Awake?" is open and the service does not answer); if
@@ -274,6 +278,13 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
+- Any Mac, 2.0.2, added 2026-12-18 (#268, in the 2.0.2 release notes; no record of a run): with
+  sleep turned off by a command (`sudo pmset disablesleep 1`, then `sudo pmset disablesleep 0`),
+  the menu shows "Sleep is disabled on this Mac (pmset disablesleep)", the icon is crossed out,
+  Sleep Now and Hibernate Now are dimmed and their shortcuts do nothing; all back once it is
+  undone. Only the preview (`--preview-disablesleep`) was planned, as F-MNU-7 of
+  [docs/test-plans/full.md](docs/test-plans/full.md), which gives that ID to two checks: renumber
+  one.
 - MacBook, rc.5, added 2026-12-13 (#256, in candidates since rc.3; no record of a run): module
   "Windows over a full-screen app" of [docs/test-plans/manual-full.md](docs/test-plans/manual-full.md):
   Settings, the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings
