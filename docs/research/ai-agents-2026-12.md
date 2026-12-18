@@ -58,7 +58,16 @@ Seen on an M5 Pro (macOS 27.3) on 2026-12-18, latest releases:
 - Strata 0.2.34: `Strata.app` (`strata-desktop`) starts Node, then Python; on first launch it
   copies its engine to `~/.local/share/strata/components/engine/<version>/strata` (also in the
   bundle). The Mac is found as having Strata from that folder, not from a `strata` command (other
-  tools ship one). No model run: the smallest model it offers is about 20 GB.
+  tools ship one). With Inkling-2-Mini SQ-10 (10.5 GB, the smallest; models go to
+  `~/Documents/Strata/Models`): the app's Python runtime (`strata_control.runtime`) is detached
+  (parent launchd) but runs the bundle's Python, so it is seen through the bundle; its child runs
+  the engine `~/.local/share/strata/components/shapes/inkling2/engine/<version>/strata-inkling`
+  (each model shape has its engine binary). 99 % of a core and 89 % of the GPU while answering;
+  the model fits in memory, no SSD streaming.
+- Offload to the SSD (the point of Strata and BigMoeOnEdge: models bigger than memory): with
+  BigMoeOnEdge, Qwen3-30B-A3B UD-IQ1_S (9 GB), `--moe-stream --cache-mb 1500` (expert streaming
+  with `O_DIRECT`), it read 63 GB of experts for 400 tokens (about 3 GB/s, 12 tokens/s) and used
+  150 to 970 % of a core on the CPU path (no GPU): waiting on the SSD does not make it look idle.
 - BigMoeOnEdge 0.57.1: ad hoc signed, not notarized. `bmoe-server` is in
   `BigMoeOnEdge.app/Contents/MacOS`; run with Qwen3 0.6B (GGUF), it used about 25 % of a core
   plus the GPU while answering, and `GET /slots` said `is_processing: true`.
