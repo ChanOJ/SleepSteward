@@ -49,6 +49,10 @@ import Testing
         #expect(s.batteryFloorPercent == 20)
         #expect(s.heatGuard)
         #expect(!s.onlyWhileCharging)  // off by default since 2026-11-29
+        #expect(s.chosenAtFirstRun == nil)
+        var chosen = SleepStewardSettings()
+        chosen.chosenAtFirstRun = true
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(chosen)).chosenAtFirstRun == true)
     }
 
     @Test func persistedStateWithoutDesktopOriginalDecodes() throws {

@@ -168,6 +168,8 @@ extension AppDelegate {
         } else if let step = Self.argument(after: "--welcome").flatMap(Int.init) {
             model.firstRunStep = step
             if args.contains("agents") { model.firstRunChoice = .agents }
+            // Another account already chose the settings.
+            if args.contains("shared") { model.changeSettings { $0.chosenAtFirstRun = true } }
             showWelcome()
         } else if args.contains("--until") {
             showSessionUntil()

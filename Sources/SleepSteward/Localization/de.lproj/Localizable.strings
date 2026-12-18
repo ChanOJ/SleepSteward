@@ -666,3 +666,5 @@
 "After %@" = "Nach %@";
 "Your Mac no longer locks on its own when it sleeps" = "Dein Mac sperrt sich im Ruhezustand nicht mehr von selbst";
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward folgt jetzt der macOS-Einstellung \"Passwort nach Aktivierung des Bildschirmschoners oder Deaktivierung des Displays erforderlich\". Klicke, um sie in den Einstellungen \"Sperrbildschirm\" festzulegen.";
+"Sleep Steward is already set up on this Mac" = "Sleep Steward ist auf diesem Mac bereits eingerichtet";
+"Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "Seine Einstellungen gelten für alle Benutzeraccounts auf diesem Mac. Du kannst sie jederzeit in den Einstellungen ändern.";

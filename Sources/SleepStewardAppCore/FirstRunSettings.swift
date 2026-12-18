@@ -13,12 +13,24 @@ public enum FirstRunSettings {
                              to settings: inout SleepStewardSettings) {
         setKeepAwakeForAgents(keepAwakeForAgents, aiApps: aiApps, isAI: isAI, in: &settings)
         settings.enabled = enabled
+        settings.chosenAtFirstRun = true
         if let hibernateDelayMinutes { settings.hibernateDelayMinutes = hibernateDelayMinutes }
         if screenRule {
             // Like most clamshell apps: awake with a screen, on battery too (within the battery
             // floor and heat guards); the idle delay of macOS still applies.
             settings.rules.append(Rule(display: .connected, action: .stayAwake))
         }
+    }
+
+    /// The assistant asks its settings questions unless an account already chose them: the
+    /// settings are common to the Mac (owner, 2026-12-18). nil: the service did not answer yet.
+    public static func asksSettings(_ settings: SleepStewardSettings?) -> Bool {
+        settings?.chosenAtFirstRun != true
+    }
+
+    /// An account that ran the assistant before 2.1 marks the settings as chosen, once.
+    public static func marksChosen(_ settings: SleepStewardSettings, launchedBefore: Bool) -> Bool {
+        launchedBefore && settings.chosenAtFirstRun != true
     }
 
     /// "Stay awake while AI agents work": watches the AI apps that have no hook (Ollama, LM

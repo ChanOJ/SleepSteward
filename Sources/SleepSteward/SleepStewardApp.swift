@@ -108,6 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let defaults = UserDefaults.standard
         let firstLaunch = !defaults.bool(forKey: DefaultsKey.hasLaunchedBefore)
+        model.launchedBefore = !firstLaunch
         // Not from snapshots (development aid): they share the installed app's preferences.
         if !CommandLine.arguments.contains("--snapshot") {
             defaults.set(true, forKey: DefaultsKey.hasLaunchedBefore)

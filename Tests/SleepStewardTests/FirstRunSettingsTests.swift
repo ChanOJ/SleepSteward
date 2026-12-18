@@ -63,4 +63,29 @@ private func isAI(_ app: WatchedApp) -> Bool { app.name == "Ollama" }
                                screenRule: false, aiApps: [], isAI: isAI, to: &portable)
         #expect(portable.hibernateDelayMinutes == 60)
     }
+
+    @Test func applyMarksTheSettingsChosen() {
+        var s = SleepStewardSettings()
+        FirstRunSettings.apply(keepAwakeForAgents: true, enabled: true, hibernateDelayMinutes: nil,
+                               screenRule: false, aiApps: [], isAI: isAI, to: &s)
+        #expect(s.chosenAtFirstRun == true)
+    }
+
+    /// A second account's first run does not overwrite the Mac's settings (owner, 2026-12-18).
+    @Test func asksOnlyOnAMacWithoutChosenSettings() {
+        #expect(FirstRunSettings.asksSettings(nil))
+        #expect(FirstRunSettings.asksSettings(SleepStewardSettings()))
+        var chosen = SleepStewardSettings()
+        chosen.chosenAtFirstRun = true
+        #expect(!FirstRunSettings.asksSettings(chosen))
+    }
+
+    /// An account that ran the welcome before 2.1 marks the settings as chosen once.
+    @Test func marksSettingsOfAnEarlierFirstRun() {
+        var chosen = SleepStewardSettings()
+        chosen.chosenAtFirstRun = true
+        #expect(FirstRunSettings.marksChosen(SleepStewardSettings(), launchedBefore: true))
+        #expect(!FirstRunSettings.marksChosen(chosen, launchedBefore: true))
+        #expect(!FirstRunSettings.marksChosen(SleepStewardSettings(), launchedBefore: false))
+    }
 }

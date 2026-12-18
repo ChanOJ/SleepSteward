@@ -63,6 +63,9 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
     /// During a "Stay awake" session from the menu, keep the screens on instead of letting them
     /// sleep (spec C3).
     public var keepScreensOn: Bool
+    /// The first-run assistant of some account chose these settings (nil before 2.1, or after a
+    /// reset): the assistant of another account then asks nothing (`FirstRunSettings.asksSettings`).
+    public var chosenAtFirstRun: Bool?
 
     public static let defaultDelayMinutes = 60
     public static let delayChoices = [0, 5, 15, 30, 60, 120, 240, never]
@@ -112,7 +115,7 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
         case enabled, hibernateDelayMinutes, keepAwakeForAgents, separateBatterySettings,
              onPowerAdapterEnabled, battery, lowBatteryHibernation, lowBatteryPercent,
              batteryFloorPercent, heatGuard, onlyWhileCharging, maxAwakeHours, rules, watchedApps,
-             keepScreensOn
+             keepScreensOn, chosenAtFirstRun
     }
 
     public init(from decoder: Decoder) throws {
@@ -134,6 +137,7 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
             rules: try c.decodeIfPresent([Rule].self, forKey: .rules) ?? d.rules,
             watchedApps: try c.decodeIfPresent([WatchedApp].self, forKey: .watchedApps) ?? d.watchedApps,
             keepScreensOn: try c.decodeIfPresent(Bool.self, forKey: .keepScreensOn) ?? d.keepScreensOn)
+        chosenAtFirstRun = try c.decodeIfPresent(Bool.self, forKey: .chosenAtFirstRun)
     }
 
     /// A hibernation delay between `never` and `maxDelayMinutes`.
