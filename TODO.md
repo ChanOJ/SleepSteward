@@ -193,8 +193,9 @@ followed on 2026-12-10). Design notes per feature live in
   welcome shows "Step 1 of 1" when the service is already allowed; `docs/brand.md` has the desktop
   hybrid sleep line in English and French only (the other READMEs carry their own wording).
 - 2026-12-18, watched AI apps: Strata started from the command line (`strata launch`) is not
-  checked: its engine binary is named after the model shape (`strata-inkling` seen), and only
-  the app's bundle covers the other shapes (`docs/research/ai-agents-2026-12.md`).
+  checked. Seen from the app: the engine (`strata-inkling` for Inkling, one binary per model
+  shape) runs under the bundle's Python, so the bundle covers every shape; check that the
+  command line also uses that Python (`docs/research/ai-agents-2026-12.md`).
 - 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
   other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
