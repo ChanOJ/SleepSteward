@@ -220,6 +220,23 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
   `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
   the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
+- 2026-12-18, minors left by the several-accounts final review (`feature/multi-session`):
+  - The 10 s close limit of an uninstall may be shorter than a background session's poll if App
+    Nap delays it; `SIGTERM` then leaves that account's hooks pointing to a deleted app. Raise
+    `CloseOtherApps.limit`, or remove the hooks on `SIGTERM`.
+  - An app found dead at connect is journaled "Sleep Steward quit (unexpected)" without a
+    "launched" before it.
+  - A daemon restart during an update with two apps may journal two "launched" (tell a reconnect
+    by the process start time).
+  - `closeOtherApps` repeats the `mayControl` guard instead of going through `XPCServer.control`
+    (its reply is deferred).
+  - Two uninstalls at once overwrite `AppSessions.closingExcept`.
+  - After `closeForUninstallElsewhere`, the status handling goes on (a harmless `setSettings`).
+  - Two accounts changing the AI agents switch before a poll: the first app keeps its request and
+    shows "on" while the service says off.
+  - The `XPCProtocol.swift` comment names `closeOtherAppsLimit` (it is `CloseOtherApps.limit`); the
+    confirmation says "another account" when several run the app.
+  - Removing hooks has no `AgentHookRetry`: an unwritable file shows its error at each 20 s check.
 - 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
   Safety shots showed a screen lock switch on, the author's choice), and it
   writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).
