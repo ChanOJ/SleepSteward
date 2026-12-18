@@ -168,6 +168,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-18, bug seen on 2.0.2 (owner): in Sparkle's "You're up to date!" window, Version
+  History opens the latest release's page instead of the list of every release.
+  `scripts/make-appcast.sh` writes `sparkle:fullReleaseNotesLink` as
+  `releases/tag/v$VERSION`; point it at `https://github.com/ChanOJ/SleepSteward/releases`
+  (checks the appcast of the next release; published feeds are never edited).
 - 2026-12-18, minors left by the screen lock row (branch `feature/lock-screen-setting-button`):
   `loadAwakeList` starts `sysadminctl` for nothing (about 15 ms every 5 s, only while "What Keeps
   My Mac Awake?" is open and the service does not answer); if
