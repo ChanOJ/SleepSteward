@@ -281,23 +281,84 @@ public final class PowerController {
         cancelPendingWake()
         effects.cancelAllOwnWakes()
         restoreHibernateMode()
+        restoreDesktopOriginalMode()
         stopKeepingAwake()
         endSession(reason: "defaults restored")
         releaseSleepPrevention()
         update(phase: .idle, pendingWake: nil)
         let complete = state.savedHibernateMode == nil && state.sleepDisabledBySleepSteward == nil
+            && state.desktopOriginalHibernateMode == nil
         log(complete ? "defaults restored: changes undone, wakes cancelled"
             : "defaults only partly restored: what is left stays recorded")
         return complete
     }
 
+    /// Takeover of a desktop Mac (first start with no original recorded: fresh install or update
+    /// from 2.0.x): record its `hibernatemode` as the original, put back by `restoreDefaults`,
+    /// then set hybrid sleep (25) or plain sleep (0). Hybrid sleep is on unless the delay is
+    /// `never` and the mode is not 25. Called after `start()`.
+    /// - Returns: the new settings when the delay changed (hybrid sleep on is stored as 0), for
+    ///   the daemon to save; nil otherwise.
+    public func adoptDesktopHibernateMode() -> SleepStewardSettings? {
+        guard !effects.hasLid, state.desktopOriginalHibernateMode == nil else { return nil }
+        // Sleep Steward's own 25 is still in place (restore refused at start): the mode read now
+        // would not be the person's. Retried at the next start.
+        guard state.savedHibernateMode == nil else {
+            log("desktop: a hibernation's hibernatemode is still to restore; hybrid sleep set up at the next start")
+            return nil
+        }
+        // Never guess the original: a wrong one would overwrite the person's mode at uninstall.
+        // Read twice on purpose, as `hibernate` does.
+        guard let current = effects.currentHibernateMode() ?? effects.currentHibernateMode() else {
+            log("desktop: could not read hibernatemode; hybrid sleep not set up, retried at the next start")
+            return nil
+        }
+        let on = settings.hibernateDelayMinutes != SleepStewardSettings.never || current == HibernateMode.hibernate
+        let target = on ? HibernateMode.hibernate : 0
+        // Recorded first (survives a restart), cleared again if macOS refuses the mode.
+        state.desktopOriginalHibernateMode = current
+        store.save(state)
+        if current != target {
+            guard effects.setHibernateMode(target) else {
+                log("desktop: could not set hibernatemode \(target); hybrid sleep not set up, retried at the next start")
+                state.desktopOriginalHibernateMode = nil
+                store.save(state)
+                return nil
+            }
+        }
+        log("desktop: original hibernatemode \(current) recorded; hybrid sleep \(on ? "on" : "off"): hibernatemode \(target)")
+        guard on, settings.hibernateDelayMinutes != 0 else { return nil }
+        settings.hibernateDelayMinutes = 0
+        return settings
+    }
+
+    /// A desktop Mac whose original `hibernatemode` is recorded: hybrid sleep replaces delayed
+    /// hibernation there.
+    private var hybridSleepAdopted: Bool {
+        !effects.hasLid && state.desktopOriginalHibernateMode != nil
+    }
+
     public func apply(settings newSettings: SleepStewardSettings) {
         settings = newSettings
+        if hybridSleepAdopted {
+            settings.hibernateDelayMinutes = HibernateMode.hybridSleepDelay(newSettings.hibernateDelayMinutes)
+        }
         // Settings only change while awake (XPC); drop any hibernation plan made with old values.
         if state.phase != .idle {
             cancelPendingWake()
             restoreHibernateMode()
             update(phase: .idle, pendingWake: nil)
+        }
+        // Only here and at takeover, never on a wake: a mode another tool sets is not fought.
+        if hybridSleepAdopted {
+            let target = HibernateMode.desktopMode(delayMinutes: settings.hibernateDelayMinutes)
+            if effects.currentHibernateMode() != target {
+                if effects.setHibernateMode(target) {
+                    log("hybrid sleep \(target == HibernateMode.hibernate ? "on" : "off"): hibernatemode \(target)")
+                } else {
+                    log("could not set hibernatemode \(target)")
+                }
+            }
         }
         // The user is changing settings: do not put the Mac to sleep under their hands.
         lidClosedDecision = nil
@@ -673,10 +734,12 @@ public final class PowerController {
         idleCheckGeneration += 1
         idleCheckScheduled = false
         sleepGeneration += 1
-        // In `hibernatemode 25` (the person's choice), macOS writes memory to disk and cuts the
-        // power at every sleep: journaled as a hibernation, like the ones Sleep Steward asks for
-        // (journal, sleep report). Its own are journaled when they start.
-        if state.phase != .hibernating, effects.publishedHibernateMode() == HibernateMode.hibernate {
+        // On a portable in `hibernatemode 25` (the person's choice), macOS writes memory to disk
+        // and cuts the power at every sleep: journaled as a hibernation, like the ones Sleep
+        // Steward asks for (journal, sleep report). Its own are journaled when they start. On a
+        // desktop, mode 25 is hybrid sleep: journaled as a sleep.
+        if effects.hasLid, state.phase != .hibernating,
+           effects.publishedHibernateMode() == HibernateMode.hibernate {
             record(.hibernate, nil)
         }
         record(.sleep, nil)
@@ -989,7 +1052,9 @@ public final class PowerController {
     /// Delayed hibernation after any sleep of a desktop Mac (no lid, no battery profile, no rule).
     /// None in `hibernatemode 25`: every sleep already hibernates, and a scheduled wake would
     /// restore the Mac from disk only to hibernate it again. Immediately is not offered there.
+    /// None once hybrid sleep is set up (original mode recorded): it replaces delayed hibernation.
     private func desktopHibernationDelay(planned: TimeInterval??) -> TimeInterval? {
+        if hybridSleepAdopted { return nil }
         if effects.publishedHibernateMode() == HibernateMode.hibernate {
             log("will sleep: hibernatemode \(HibernateMode.hibernate) already, no hibernation wake")
             return nil
@@ -1087,6 +1152,20 @@ public final class PowerController {
             }
         }
         state.savedHibernateMode = nil
+        store.save(state)
+    }
+
+    /// Uninstall of a desktop Mac: put back the `hibernatemode` it had before the takeover.
+    private func restoreDesktopOriginalMode() {
+        guard let original = state.desktopOriginalHibernateMode else { return }
+        if effects.currentHibernateMode() != original {
+            guard effects.setHibernateMode(original) else {
+                log("could not put back the original hibernatemode \(original)")
+                return  // stays recorded, to retry
+            }
+            log("original hibernatemode \(original) put back")
+        }
+        state.desktopOriginalHibernateMode = nil
         store.save(state)
     }
 
