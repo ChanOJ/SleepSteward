@@ -1,7 +1,8 @@
 /* French. Keys are the English strings of the code; check with scripts/localization.py. */
 
 "%@ asleep" = "%@ en veille";
-"%@ awake in the background" = "%@ éveillé en arrière-plan";
+/* \"Actif\" rather than \"allumé\": the screen stays off; matches the Spanish \"activo\". */
+"%@ awake in the background" = "%@ actif en arrière-plan";
 "%@ tab" = "Onglet %@";
 "%lld h" = "%lld h";
 "%lld h %lld min" = "%lld h %lld min";

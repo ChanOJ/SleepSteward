@@ -55,7 +55,7 @@ card show them in turn, with a fade, the slogan first):
 | Close the lid. Your Mac goes to sleep. | Fermez le capot. Votre Mac se met en veille. |
 | Put it away for days. The battery stays charged. | Rangez votre Mac plusieurs jours. La batterie reste chargée. |
 
-## 3. Lead (approved, unchanged)
+## 3. Lead (approved 2026-12-15)
 
 - EN: Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an
   external screen, or leave long tasks running.
@@ -81,7 +81,11 @@ refuses "Mac" in a cask description):
 **Two lines** (160 characters at most: meta description, GitHub description, link previews):
 
 - EN: `Free, open source, lightweight Mac menu bar app: your MacBook stays awake while work runs, can sleep when you close the lid, and hibernate to spare the battery.`
-- FR: `App gratuite et open source : votre MacBook reste allumé pendant le travail, peut se mettre en veille capot fermé, et hiberner pour préserver la batterie.`
+- FR: `App gratuite, légère et open source : votre MacBook reste allumé pendant le travail, peut se mettre en veille capot fermé et hiberner pour ménager la batterie.`
+- DE: `Schlanke, kostenlose Open-Source-App: Dein MacBook bleibt wach, solange Arbeit läuft, kann beim Zuklappen schlafen und im Tiefschlaf die Batterie schonen.`
+- ES: `App ligera, gratuita y de código abierto: tu MacBook sigue activo mientras hay trabajo, entra en reposo al cerrar la tapa e hiberna para ahorrar batería.`
+- JA: `無料・軽量・オープンソースのMacメニューバーアプリ。作業中はMacBookのスリープを防ぎ、ふたを閉じたときのスリープや、バッテリーを節約するハイバネーションも設定できます。`
+- ZH: `免费、轻量、开源的 Mac 菜单栏 App：有工作时让 MacBook 保持唤醒，合盖时可让它进入睡眠，还可休眠以节省电池。`
 
 ## 5. Summary
 
