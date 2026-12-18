@@ -87,6 +87,10 @@ the build and a reading. Anything with logic goes to `SleepStewardAppCore` and i
 
 ## Real Mac, uninstall and development runs
 
+- On the Mac mini the owner's account (`csauthier`) is not an administrator (on the MacBook it
+  is): `sudo` fails there. Anything that needs root (`pmset` settings, daemon install) runs as
+  the `admin` account: the owner runs `su admin` in a terminal, then `sudo <command>`. Never
+  type or ask for a password: give the owner the exact command, then check the result yourself.
 - Installing a build on this Mac, the daemon comparison and the checks: `docs/dev-workflow.md`.
   When a Developer ID release is installed, ask the owner before replacing it; a signed app cannot
   be overwritten from the agent's shell (never ask to grant App Management). End real-Mac tests
