@@ -349,8 +349,10 @@ extension AppModel {
 
     /// Send the first-run choices once the service answers (it may not run yet at the last step).
     func applyPendingFirstRun() {
-        guard let result = pendingFirstRun, serviceRunning, status != nil else { return }
+        guard let result = pendingFirstRun, serviceRunning, let status else { return }
         pendingFirstRun = nil
+        // Another account chose the Mac's settings meanwhile (or before this status came).
+        guard FirstRunSettings.appliesChoices(to: status.settings, afterReset: firstRunAfterReset) else { return }
         let agents = result.choice == .agents
         let aiApps = switchAgentHooks(agents)
         // One change: the settings the service has now are the base of every change.

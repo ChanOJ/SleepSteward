@@ -163,9 +163,6 @@ final class AppModel: ObservableObject {
     @Published var firstRunSkipsApproval = false
     /// The assistant reopened by a reset asks its questions again, whatever the settings say.
     @Published var firstRunAfterReset = false
-    /// This account ran Sleep Steward before this launch (`FirstRunSettings.marksChosen`).
-    var launchedBefore = false
-    private var checkedChosenSettings = false
     /// Choices made in the first-run assistant, sent once the background service answers.
     var pendingFirstRun: FirstRunResult?
     /// An older copy of the app is in the Trash: macOS may refuse the service until it is emptied
@@ -435,7 +432,6 @@ final class AppModel: ObservableObject {
                 if answer != self.status { self.status = answer }
                 self.noteCodexSessions(in: answer)
                 if answer.asksToClose(pid: getpid()) { self.closeForUninstallElsewhere() }
-                self.markSettingsChosenOnce(answer.settings)
                 if self.serviceState != .running { self.serviceState = .running }
                 self.awaitingFirstAnswer = false
                 self.updateServiceWait()
@@ -450,16 +446,6 @@ final class AppModel: ObservableObject {
                 self.repairIfStuck()
             }
         }
-    }
-
-    /// An account whose assistant ran before 2.1: the settings it chose count as chosen, so that
-    /// another account's assistant asks nothing. Once per launch.
-    private func markSettingsChosenOnce(_ settings: SleepStewardSettings) {
-        guard !checkedChosenSettings, Edition.current.hasBackgroundService else { return }
-        checkedChosenSettings = true
-        guard pendingFirstRun == nil, !welcomeIsOpen(),
-              FirstRunSettings.marksChosen(settings, launchedBefore: launchedBefore) else { return }
-        changeSettings { $0.chosenAtFirstRun = true }
     }
 
     /// Previews only (`--preview-settings`): show this status as if the service answered.
@@ -675,7 +661,8 @@ final class AppModel: ObservableObject {
         let loginDefault = Edition.current.hasBackgroundService
         if launchAtLogin != loginDefault { setLaunchAtLogin(loginDefault) }
         UpdaterModel.shared.automaticallyChecksForUpdates = true
-        let fresh = Edition.current.hasBackgroundService ? SleepStewardSettings() : .storeEditionFirstLaunch
+        var fresh = Edition.current.hasBackgroundService ? SleepStewardSettings() : .storeEditionFirstLaunch
+        fresh.chosenAtFirstRun = false  // not chosen: the next welcome, in any account, asks
         let hadSession = status?.session != nil
         firstRunStep = 1
         firstRunChoice = Mac.hasLid ? .sleep : .agents

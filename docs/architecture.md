@@ -558,9 +558,12 @@ sleep is on from the takeover, and the welcome leaves the daemon's choice in pla
 The settings are common to every account: the welcome of a second account asks nothing when they
 were already chosen (`SleepStewardSettings.chosenAtFirstRun`, set by `FirstRunSettings.apply`;
 `FirstRunSettings.asksSettings`). It shows one screen, "Sleep Steward is already set up on this
-Mac", or the approval when the service does not run. An account that ran the welcome before 2.1
-marks the settings once (`FirstRunSettings.marksChosen`). A reset clears the mark and asks again
-(`AppModel.firstRunAfterReset`).
+Mac", in place of any step but the approval (shown when the service does not run yet); choices
+made before the status said so are not applied (`FirstRunSettings.appliesChoices`). Settings saved
+before 2.1 count as chosen: the daemon marks them at start when its settings file exists
+(`markChosenIfSavedBefore`; it writes that file only for an app's change). A reset saves `false`,
+so the next welcome in any account asks again (`AppModel.firstRunAfterReset` in the account that
+reset).
 
 ### Desktop Mac (Mac mini, Mac Studio, iMac, Mac Pro)
 

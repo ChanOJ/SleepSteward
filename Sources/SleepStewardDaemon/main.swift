@@ -36,7 +36,9 @@ final class DaemonService {
 
     init(store: FileStore, delayOverride: TimeInterval?) {
         self.store = store
-        settings = store.loadSettings()
+        var loaded = store.loadSettings()
+        if loaded.markChosenIfSavedBefore(fileExisted: store.hasSettingsFile) { store.saveSettings(loaded) }
+        settings = loaded
         sleepLog = store.loadSleepLog()
         journalState = store.loadJournalState()
         controller = PowerController(settings: settings, effects: power, store: store, log: Log.info)

@@ -140,6 +140,15 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
         chosenAtFirstRun = try c.decodeIfPresent(Bool.self, forKey: .chosenAtFirstRun)
     }
 
+    /// At daemon start: settings saved before 2.1 (no `chosenAtFirstRun`) were chosen by an
+    /// earlier welcome, since the daemon writes its file only for an app's change. A reset says
+    /// false. Returns whether the settings changed.
+    public mutating func markChosenIfSavedBefore(fileExisted: Bool) -> Bool {
+        guard fileExisted, chosenAtFirstRun == nil else { return false }
+        chosenAtFirstRun = true
+        return true
+    }
+
     /// A hibernation delay between `never` and `maxDelayMinutes`.
     public static func clampDelay(_ minutes: Int) -> Int {
         min(max(minutes, never), maxDelayMinutes)

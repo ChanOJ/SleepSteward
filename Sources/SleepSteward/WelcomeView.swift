@@ -37,7 +37,7 @@ struct WelcomeView: View {
     /// Another account already chose the Mac's settings (they are common): nothing to ask, unless
     /// this account reset them.
     private var sharedSetup: Bool {
-        model.serviceRunning && model.firstRunStep == 1 && !model.firstRunAfterReset
+        model.serviceRunning && model.firstRunStep != 2 && !model.firstRunAfterReset
             && !FirstRunSettings.asksSettings(model.status?.settings)
     }
 

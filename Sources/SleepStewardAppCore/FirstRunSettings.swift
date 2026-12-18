@@ -28,9 +28,11 @@ public enum FirstRunSettings {
         settings?.chosenAtFirstRun != true
     }
 
-    /// An account that ran the assistant before 2.1 marks the settings as chosen, once.
-    public static func marksChosen(_ settings: SleepStewardSettings, launchedBefore: Bool) -> Bool {
-        launchedBefore && settings.chosenAtFirstRun != true
+    /// The assistant's choices replace the settings only when no account chose them, or after
+    /// this account's reset: a second account's welcome never overwrites them, whatever step it
+    /// reached.
+    public static func appliesChoices(to settings: SleepStewardSettings?, afterReset: Bool) -> Bool {
+        afterReset || asksSettings(settings)
     }
 
     /// "Stay awake while AI agents work": watches the AI apps that have no hook (Ollama, LM

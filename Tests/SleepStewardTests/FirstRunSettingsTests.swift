@@ -80,12 +80,31 @@ private func isAI(_ app: WatchedApp) -> Bool { app.name == "Ollama" }
         #expect(!FirstRunSettings.asksSettings(chosen))
     }
 
-    /// An account that ran the welcome before 2.1 marks the settings as chosen once.
-    @Test func marksSettingsOfAnEarlierFirstRun() {
+    /// Settings saved before 2.1 were chosen by an earlier welcome (the daemon wrote its file only
+    /// for an app's change); a reset says false and asks again. Final review, 2026-12-18.
+    @Test func settingsOfAnEarlierFirstRunAreMarkedAtDaemonStart() {
+        var older = SleepStewardSettings()
+        let olderChanged = older.markChosenIfSavedBefore(fileExisted: true)
+        #expect(olderChanged)
+        #expect(older.chosenAtFirstRun == true)
+        var fresh = SleepStewardSettings()
+        let freshChanged = fresh.markChosenIfSavedBefore(fileExisted: false)
+        #expect(!freshChanged)
+        #expect(fresh.chosenAtFirstRun == nil)
+        var reset = SleepStewardSettings()
+        reset.chosenAtFirstRun = false
+        let resetChanged = reset.markChosenIfSavedBefore(fileExisted: true)
+        #expect(!resetChanged)
+        #expect(reset.chosenAtFirstRun == false)
+    }
+
+    /// The choices of a second account's welcome never replace the Mac's settings, whatever step
+    /// it reached (slow status, approval step). Final review, 2026-12-18.
+    @Test func choicesApplyOnlyWhenTheSettingsWereNotChosen() {
         var chosen = SleepStewardSettings()
         chosen.chosenAtFirstRun = true
-        #expect(FirstRunSettings.marksChosen(SleepStewardSettings(), launchedBefore: true))
-        #expect(!FirstRunSettings.marksChosen(chosen, launchedBefore: true))
-        #expect(!FirstRunSettings.marksChosen(SleepStewardSettings(), launchedBefore: false))
+        #expect(!FirstRunSettings.appliesChoices(to: chosen, afterReset: false))
+        #expect(FirstRunSettings.appliesChoices(to: chosen, afterReset: true))
+        #expect(FirstRunSettings.appliesChoices(to: SleepStewardSettings(), afterReset: false))
     }
 }
