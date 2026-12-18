@@ -5,6 +5,8 @@
 "%@ tab" = "%@タブ";
 "%lld h" = "%lld時間";
 "%lld h %lld min" = "%lld時間%lld分";
+"%lld d" = "%lld日";
+"%lld d %lld h" = "%lld日%lld時間";
 "%lld h %lld min left" = "残り%lld時間%lld分";
 "%lld h left" = "残り%lld時間";
 "%lld hours" = "%lld時間";

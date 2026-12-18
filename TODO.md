@@ -167,6 +167,9 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
+  24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
+  18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).
 - 2026-12-18, bug seen on 2.0.2 (owner): in Sparkle's "You're up to date!" window, Version
   History opens the latest release's page instead of the list of every release.
   `scripts/make-appcast.sh` writes `sparkle:fullReleaseNotesLink` as
@@ -211,9 +214,6 @@ followed on 2026-12-10). Design notes per feature live in
   on a removable volume" at the first Hibernate Now with an external disk (Mac mini). Check whether
   every update resets that permission (the signature changed from rc.3 there); if so, one line in
   `docs/updates.md` and the release notes.
-- 2026-12-17: Sleep report notification after a long sleep (idea from the Mac mini owner, "147 h 52 min
-  asleep · 9:20-13:12 · hibernated"): above 48 h show days and hours ("6 d 4 h"), and the start and
-  end days instead of bare clock times. Vote it in Discussions "Ideas" first.
 - 2026-12-17: the Mac mini ran a daemon of an earlier candidate (bundle 223) after the app was
   updated to 2.0.2; `--reinstall-service` replaced it without a prompt. Check that an update always
   restarts the daemon on its own build (daemon takeover, `docs/updates.md`) or say why it did not.

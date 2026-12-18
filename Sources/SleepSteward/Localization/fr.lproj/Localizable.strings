@@ -6,6 +6,8 @@
 "%@ tab" = "Onglet %@";
 "%lld h" = "%lld h";
 "%lld h %lld min" = "%lld h %lld min";
+"%lld d" = "%lld j";
+"%lld d %lld h" = "%lld j %lld h";
 "%lld h %lld min left" = "encore %lld h %lld min";
 "%lld h left" = "encore %lld h";
 "%lld hours" = "%lld heures";
