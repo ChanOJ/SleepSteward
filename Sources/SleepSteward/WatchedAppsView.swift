@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
+import SleepStewardAppCore
 import SleepStewardShared
 
 /// Stay Awake: the apps and commands that keep the Mac awake while they work (spec C5).
@@ -93,6 +94,8 @@ enum KnownApps {
         var appName: String?
         /// A longer bundle name that belongs to another candidate (Lightroom Classic for Lightroom).
         var notAppName: String?
+        /// When set, only a bundle with one of these identifiers is the app (a shared name).
+        var bundleIDs: [String] = []
         var executables: [String] = []
         /// Files whose presence shows the commands are installed.
         var commandFiles: [String] = []
@@ -161,7 +164,9 @@ enum KnownApps {
         Candidate(name: "Jan", appName: "Jan", ai: true),
         Candidate(name: "llama.cpp", executables: ["llama-server", "llama-cli"], commandFiles: commands("llama-server"), ai: true),
         ai("OpenCode", app: "OpenCode", command: "opencode", folder: ".opencode/bin"),
-        ai("Amp", app: "Amp", command: "amp", folder: ".amp/bin"),
+        // "Amp" also begins Amphetamine, a keep-awake app.
+        Candidate(name: "Amp", appName: "Amp", notAppName: "Amphetamine", executables: ["amp"],
+                  commandFiles: commands("amp", folder: ".amp/bin"), ai: true),
         // The app only: a `goose` command can be the Go database migration tool.
         ai("goose", app: "Goose"),
         ai("Cline", command: "cline"),
@@ -180,10 +185,11 @@ enum KnownApps {
         ai("Unsloth", app: "Unsloth", command: "unsloth"),
         Candidate(name: "oMLX", appName: "oMLX", executables: ["omlx", "omlx-server"],
                   commandFiles: commands("omlx", folder: ".omlx/bin"), ai: true),
-        // Strata's engine is a binary named `strata`, a name other tools use too: found only from
-        // Strata's own engine folder, not from a `strata` command.
-        Candidate(name: "Strata", appName: "Strata", executables: ["strata"],
-                  commandFiles: [NSHomeDirectory() + "/.local/share/strata/components/engine"], ai: true),
+        // "Strata" is also Strata Design 3D, and a `strata` command can be another tool: the app by
+        // its identifier (its processes and engines run from its bundle), the command-line install
+        // by its folder and its Python module `strata_control` (the engine runs below it).
+        Candidate(name: "Strata", appName: "Strata", bundleIDs: ["ai.strata.desktop"], executables: ["strata_control"],
+                  commandFiles: [NSHomeDirectory() + "/.local/share/strata/terminal"], ai: true),
         Candidate(name: "BigMoeOnEdge", appName: "BigMoeOnEdge", executables: ["bmoe-server", "bmoe-cli"],
                   commandFiles: commands("bmoe-server"), ai: true),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
@@ -218,8 +224,10 @@ enum KnownApps {
         return candidates.compactMap { candidate in
             let bundle = candidate.appName.flatMap { name in
                 bundles.first {
-                    let bundleName = $0.deletingPathExtension().lastPathComponent
-                    return bundleName.hasPrefix(name) && !(candidate.notAppName.map(bundleName.hasPrefix) ?? false)
+                    KnownAppBundle.matches(name: $0.deletingPathExtension().lastPathComponent,
+                                           identifier: candidate.bundleIDs.isEmpty ? nil : Bundle(url: $0)?.bundleIdentifier,
+                                           appName: name, notAppName: candidate.notAppName,
+                                           identifiers: candidate.bundleIDs)
                 }
             }
             guard bundle != nil || candidate.commandFiles.contains(where: fm.fileExists) else { return nil }
