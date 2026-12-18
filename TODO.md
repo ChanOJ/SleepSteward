@@ -168,6 +168,11 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-18, minors left by the screen lock row (branch `feature/lock-screen-setting-button`):
+  the health read runs `pmset` then `sysadminctl` one after the other (worst case 20 s; `async let`
+  would make it 10 s); `loadAwakeList` starts `sysadminctl` for nothing (about 15 ms); if
+  `sysadminctl` exits non-zero when it prints "screenLock is off", the row shows no value instead
+  of "Never" (the warning is still right). Check the last one on a Mac set to "Never".
 - 2026-12-18, before 2.1.0: check hybrid sleep on an Apple silicon desktop (Mac mini, Mac Studio).
   The owner handed a test script (`hybrid-sleep-test.sh`; results come back as
   `hybrid-sleep-report.txt`) to someone with one. Read the report for: whether `pmset -g` lists
