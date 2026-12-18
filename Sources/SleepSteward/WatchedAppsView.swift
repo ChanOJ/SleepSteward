@@ -174,6 +174,13 @@ enum KnownApps {
         ai("Osaurus", app: "Osaurus", command: "osaurus"),
         ai("Msty Studio", app: "Msty"),
         ai("AnythingLLM", app: "AnythingLLM"),
+        // Research of 2026-12-18 (docs/research/ai-agents-2026-12.md): "Unsloth" also matches
+        // "Unsloth Studio.app"; BigMoeOnEdge's app starts `bmoe-server` from its own bundle.
+        ai("Unsloth", app: "Unsloth", command: "unsloth"),
+        ai("oMLX", app: "oMLX", command: "omlx", folder: ".omlx/bin"),
+        ai("Strata", app: "Strata", command: "strata"),
+        Candidate(name: "BigMoeOnEdge", appName: "BigMoeOnEdge", executables: ["bmoe-server", "bmoe-cli"],
+                  commandFiles: commands("bmoe-server"), ai: true),
         Candidate(name: "ffmpeg", executables: ["ffmpeg"], commandFiles: commands("ffmpeg")),
         Candidate(name: "yt-dlp", executables: ["yt-dlp"], commandFiles: commands("yt-dlp")),
         Candidate(name: "rsync", executables: ["rsync"], commandFiles: commands("rsync")),

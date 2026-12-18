@@ -35,6 +35,22 @@ OpenCode and Amp have JavaScript plugins only (no shell hook); Cline moved to SD
 has only `PreToolUse`. A coding agent waits on the network most of the time: watched by its CPU
 use, it often looks idle. Model runners work on the GPU (`watched-apps-gpu.md`).
 
+## Model runners added on 2026-12-18 (B)
+
+Asked by the owner; read from each project's README and install docs.
+
+| Tool | App | Command (where) | Notes |
+|---|---|---|---|
+| Unsloth | `Unsloth.app` (cask `unsloth`), `~/Applications/Unsloth Studio.app` | `unsloth` (`~/.local/bin`) | runs llama.cpp (`llama-server`), MLX on Apple silicon |
+| oMLX | `oMLX.app` (menu bar) | `omlx` (`~/.omlx/bin`, Homebrew) | MLX server, Apple silicon, macOS 15+ |
+| Strata | `Strata.app` | `strata` (`~/.local/bin`) | Apple silicon, macOS 15+; engine `strata`, `strata-vision` |
+| BigMoeOnEdge | `BigMoeOnEdge.app` | `bmoe-server`, `bmoe-cli` (`~/.local/bin`) | llama.cpp based; the app starts `bmoe-server` from its bundle |
+
+Not confirmed: the exact process names in Activity Monitor (none of the docs gives them), and the
+exact bundle names of Unsloth Desktop and Strata (only "drag Unsloth / Strata to Applications").
+Unsloth and oMLX run Python servers: when started from the command line, the working process may
+be `python`, which the command name does not match (the app bundle path still does).
+
 ## Left out
 
 Warp, Zed, Trae, Qoder (general apps: their CPU use is not agent work); Roo Code and Kilo Code
