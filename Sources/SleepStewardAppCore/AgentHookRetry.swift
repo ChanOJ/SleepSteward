@@ -4,20 +4,20 @@ import Foundation
 /// (every 20 s) does not try them again, and raise the error alert again, until the file
 /// changes. Asking in the settings window always tries.
 public struct AgentHookRetry {
-    private var failed: [String: String] = [:]
+    private var failures: [String: String] = [:]
 
     public init() {}
 
     public func shouldTry(_ file: URL) -> Bool {
-        failed[file.path] != Self.fingerprint(of: file)
+        failures[file.path] != Self.fingerprint(of: file)
     }
 
     public mutating func failed(_ file: URL) {
-        failed[file.path] = Self.fingerprint(of: file)
+        failures[file.path] = Self.fingerprint(of: file)
     }
 
     public mutating func succeeded(_ file: URL) {
-        failed[file.path] = nil
+        failures[file.path] = nil
     }
 
     /// Modification date and size: what changes when the person fixes the file.

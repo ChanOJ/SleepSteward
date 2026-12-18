@@ -41,8 +41,6 @@ public protocol PowerEffects: AnyObject {
     /// `hibernatemode` as macOS publishes it, read without running `pmset` (safe while the Mac
     /// goes to sleep); nil when unknown.
     func publishedHibernateMode() -> Int?
-    /// The Mac is in a dark wake: the CPU runs (maintenance, Power Nap) but there is no display.
-    func isDarkWake() -> Bool
 }
 
 public extension PowerEffects {
@@ -51,7 +49,6 @@ public extension PowerEffects {
     func othersPreventIdleSleep() -> Bool { false }
     var hasLid: Bool { true }
     func publishedHibernateMode() -> Int? { nil }
-    func isDarkWake() -> Bool { false }
 }
 
 /// Why an idle-sleep assertion is held; the raw value ends its name in `pmset -g assertions`.

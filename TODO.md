@@ -6,34 +6,24 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next version (2.0.2)
 
-- 2026-12-13: scope so far, merged on `main`, notes in `docs/release-notes/2.0.2.md` (fixes since
-  2.0.1, no new feature); first candidate `v2.0.2-rc.1` when the owner asks for it:
-  - the sleep report no longer counts long dark wakes as asleep ("... awake in the background")
-    (#253). The same change refused `disablesleep` in a dark wake: reverted 2026-12-18 (rc.5), see
-    below;
-  - the wake reason "charger" (charger plugged in, out of hibernation) reads as the power adapter,
-    not keyboard, mouse or trackpad; the hibernation check that fires at the wake from hibernation
-    logs "woke from hibernation (check after the sleep)", not "still awake 120 s after requesting
-    hibernation" (#251).
-  2026-12-18, `v2.0.2-rc.5`: a watched app or agent that works in a dark wake (lid open) holds
-  `disablesleep` again. rc.4 did not: the night of 2026-12-17 to 18 (ModelsBenchmarks, Ollama)
-  ran in dark wake cycles, 900 to 1830 s per answer, and was void. To check on the MacBook before
-  the final tag: a night with a long Ollama run (idle sleep first, then work resuming): in the
-  daemon log `disablesleep 1 (apps working)` appears at the first dark wake with work, no
-  "Dark Wake Thermal Emergency" cut, answers at normal speed, and `pmset -g sched` clean.
-  Before the final tag: the rc's night test with Ollama in "Tests not run yet" (2026-12-13).
-  2026-12-15: `v2.0.2-rc.3` adds the idle CPU and memory fixes (#265). On the MacBook, once
-  Sparkle installed it: 5 min at rest, `top -l 2 -s 60 -stats pid,command,cpu,idlew` for the app,
-  the daemon, `backgroundtaskmanagementd` and `smd` (before: 0.3, 0.2, 0.5, 0.1 %); BTM's log
-  shows about one request per minute from the app; Settings open for 1 h with `heap <pid>` every
-  10 min stays flat. If the memory check fails, drop "and memory" from the release notes.
-  Done the same day on the MacBook (rc.3, build 248, installed from the DMG: Sparkle does not
-  offer candidates), with KeepingYouAwake, Amphetamine and the Adrafinil and goguma apps quit
-  (their background helpers still ran): over 3 min at rest, Settings open, app 0.04 %, daemon
-  0.11 %, `backgroundtaskmanagementd` and `smd` 0.0 %, about 0.15 % in all against 1.1 % on
-  2.0.2; 2 BTM requests a minute from the app (36 before); app wakeups 0.24/s (1.4 before).
-  Memory, Settings open 1 h: footprint 45 MB throughout, heap +130 KB (+5 MB/h on 2.0.2), no
-  more `ObservationTracking` growth. Fixed.
+- 2026-12-18, state: fixes since 2.0.1, no new feature; notes in `docs/release-notes/2.0.2.md`.
+  `v2.0.2-rc.1` to `rc.4` are published; rc.5 is next. Left before the final tag: the rc.5 night
+  test below, then the tag and the website rebuild (`docs/signing.md`).
+- 2026-12-18, `v2.0.2-rc.5`: a watched app or agent that works in a dark wake (lid open) holds
+  `disablesleep` again, as in 2.0.1 (#253 had refused it in rc.1 to rc.4). rc.4's night of
+  2026-12-17 to 18 (ModelsBenchmarks, Ollama) ran in dark wake cycles, 900 to 1830 s per answer,
+  and was void. To check on the MacBook before the final tag: a night with a long Ollama run (idle
+  sleep first, then work resuming): in the daemon log `disablesleep 1 (apps working)` appears at
+  the first dark wake with work, no "Dark Wake Thermal Emergency" cut, answers at normal speed,
+  and `pmset -g sched` clean.
+- 2026-12-15, `v2.0.2-rc.3`, idle CPU and memory fixes (#265): checked on the MacBook the same
+  day (build 248, installed from the DMG: Sparkle does not offer candidates), with
+  KeepingYouAwake, Amphetamine and the Adrafinil and goguma apps quit (their background helpers
+  still ran): over 3 min at rest, Settings open, app 0.04 %, daemon 0.11 %,
+  `backgroundtaskmanagementd` and `smd` 0.0 %, about 0.15 % in all against 1.1 % on 2.0.2; 2 BTM
+  requests a minute from the app (36 before); app wakeups 0.24/s (1.4 before). Memory, Settings
+  open 1 h: footprint 45 MB throughout, heap +130 KB (+5 MB/h before), no more
+  `ObservationTracking` growth. Fixed.
 - 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
   Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`). Investigated and fixed in #265
   (`v2.0.2-rc.3`, checked on the MacBook the same day, see above); the measurements stay as the record:
@@ -206,14 +196,6 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-17: the Mac mini ran a daemon of an earlier candidate (bundle 223) after the app was
   updated to 2.0.2; `--reinstall-service` replaced it without a prompt. Check that an update always
   restarts the daemon on its own build (daemon takeover, `docs/updates.md`) or say why it did not.
-- 2026-12-17, before the final 2.0.2 tag, on the Mac mini (Intel 2018, macOS 15.8.3, desktop,
-  `hibernatemode` 25; session "Test Mac Mini"): install the candidate and check what changed since
-  rc.3, none of it run on a desktop or Intel yet: the single reading of `pmset -g` (`PmsetOutput`)
-  and of power assertions (`PowerAssertions`, with the Claude app's `NoIdleSleepAssertion` held:
-  the Mac must stay awake, then sleep once it is released); `pmset` killed after 10 s; Sleep Now
-  and an idle sleep; hibernation planned then restored to 25; uninstall puts `hibernatemode` back
-  to 25 (and keeps the daemon's files if `pmset` is refused); the first-run choices; an agent hook
-  from Claude Code counted.
 - 2026-12-17, planned for 2.1.x: several accounts on one Mac (the owner's family Mac mini): each
   session with Sleep Steward running should be able to control sleep. To brainstorm first
   (superpowers:brainstorming), with the open question whether settings are shared or per account.
@@ -230,11 +212,9 @@ followed on 2026-12-10). Design notes per feature live in
   The 2.0.1 run was discarded (no UI change since 2.0.0).
 - 2026-12-12: Sparkle's update window is too short for the 2.0.1 notes (the owner made it taller
   to read them all); see whether its height can be set, or keep the notes shorter.
-
 - 2026-12-12, owner's request: a website FAQ question (ChanOJ/SleepSteward-site, six languages,
   from `docs/brand.md`): why the battery can read higher after a sleep or a hibernation on battery
   (macOS recalibrates its percentage after a rest; facts in `docs/macos-behavior.md`).
-
 - 2026-12-10, owner's suggestion (Mac mini): offer "Immediately" as a hibernation delay on a
   desktop Mac too, so that every sleep hibernates, macOS's own included (desktops in
   `hibernatemode` 0 or 3).
@@ -256,7 +236,6 @@ followed on 2026-12-10). Design notes per feature live in
   watch for it again; if it comes back, run the control test (Apple menu > Sleep in
   `hibernatemode 25`, keyboard wake) and, if macOS alone does it, say in the app or the user guide
   that a desktop Mac with FileVault may hang at the login window after hibernating, woken by a key.
-
 - Deferred hibernations (lid, delay) unmount external disks too, network shares and disk images
   included; option "no hibernation while an external disk is mounted".
 - Encrypted volume remount on macOS 15: DiskArbitration, DiskManagement and Disk Utility's
@@ -278,9 +257,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Tests not run yet
 
-- Next candidate (2.0.2-rc.3), added 2026-12-13 (#256): with an app in full screen, Settings,
-  the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings checked with a
-  local build; rc.2 still opened it over the app).
+- MacBook, rc.5, added 2026-12-13 (#256, in candidates since rc.3; no record of a run): module
+  "Windows over a full-screen app" of [docs/test-plans/manual-full.md](docs/test-plans/manual-full.md):
+  Settings, the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings
+  checked with a local build only; rc.2 still opened it over the app).
 - Next candidate (2.0.1-rc.2), added 2026-12-10, from the Mac mini's rc.1 report: with "Lock the
   screen when your Mac sleeps" on, Sleep Now journals "Sleep Now requested" before "Session
   locked", once; with the sleep report at 2 minutes, the notification's duration and times match

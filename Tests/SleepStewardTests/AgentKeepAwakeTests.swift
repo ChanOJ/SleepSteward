@@ -55,7 +55,6 @@ import Testing
         // or not; the display stays off.
         let (c, e) = controller()
         c.systemWillSleep()
-        e.darkWake = true
         c.appsChanged(working: true)
         #expect(e.sleepDisabled)  // alone it held a dark wake for 5 h 30 on 2026-12-12
         // The work ends: the dark wake is let go.
@@ -66,7 +65,6 @@ import Testing
     @Test func anAgentWorkingInADarkWakeKeepsTheMacOutOfSleep() {
         let (c, e) = controller()
         c.systemWillSleep()
-        e.darkWake = true
         c.agentsChanged(working: true)
         #expect(e.sleepDisabled)
     }
@@ -77,7 +75,6 @@ import Testing
         c.systemWillSleep()
         e.lidClosed = true
         c.lidChanged(closed: true)
-        e.darkWake = true
         c.appsChanged(working: true)
         #expect(!e.sleepDisabled)
     }
