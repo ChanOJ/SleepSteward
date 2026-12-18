@@ -12,11 +12,12 @@ public enum ScreenLockDelay: Equatable, Sendable {
 
     /// From `sysadminctl -screenLock status`, which answers on standard error ("2026-12-18
     /// 15:45:45.149 sysadminctl[14962:2935770] screenLock delay is 5 seconds", seen 2026-12-18).
-    /// The "off" and "immediate" wordings are not seen yet.
+    /// The "screenLock delay is immediate" and "screenLock is off" wordings come from the binary's
+    /// strings, not seen printed yet.
     public init(sysadminctlOutput output: String) {
         if let match = output.firstMatch(of: #/screenLock delay is (\d+) seconds/#), let seconds = Int(match.1) {
             self = seconds == 0 ? .immediate : .after(seconds: seconds)
-        } else if output.contains("screenLock is immediate") {
+        } else if output.contains("screenLock delay is immediate") {
             self = .immediate
         } else if output.contains("screenLock is off") {
             self = .off

@@ -229,6 +229,14 @@ plugged in" chosen, and some audio playing (Music).
   Steward's notifications off in System Settings, turn "Sleep report" on: it stays off and the
   alert "Notifications are turned off" opens. "Open Notification Settings…", allow the
   notifications, come back: the switch is on. With "Cancel" instead, it stays off.
+- **Former "Lock the screen when your Mac sleeps" users** (`FormerLockMigration` changed, or the
+  update from 2.0.x to 2.1.0; the switch was on: `defaults read io.github.chanoj.sleepsteward
+  lockBeforeSleep` prints `1`). With Lock Screen settings "Require password..." at "Never" or
+  longer than a minute, the first launch of the new build posts one notification ("Your Mac no
+  longer locks on its own when it sleeps"; a click opens Lock Screen settings); at "Immediately"
+  or up to a minute, none. The key is then gone, and the next launch posts nothing. Settings >
+  Safety: "Require password after screen sleep" shows the same value as Lock Screen settings
+  ("Never" when off).
 - **VoiceOver** (layout changed): `--dump-accessibility` (`docs/dev-workflow.md`) read by the assistant; by ear
   only if the dump looks wrong.
 

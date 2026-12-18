@@ -2,7 +2,7 @@ import SleepStewardAppCore
 import Testing
 
 /// macOS's "Require password after screen saver begins or display is turned off", read from
-/// `sysadminctl -screenLock status` (its standard error).
+/// `sysadminctl -screenLock status` (its standard error; wordings from the binary's strings).
 struct ScreenLockDelayTests {
     @Test func parsesDelay() {
         let line = "2026-12-18 15:45:45.149 sysadminctl[14962:2935770] screenLock delay is 5 seconds\n"
@@ -12,7 +12,7 @@ struct ScreenLockDelayTests {
 
     @Test func parsesImmediateAndOff() {
         #expect(ScreenLockDelay(sysadminctlOutput: "x screenLock delay is 0 seconds") == .immediate)
-        #expect(ScreenLockDelay(sysadminctlOutput: "x screenLock is immediate") == .immediate)
+        #expect(ScreenLockDelay(sysadminctlOutput: "x screenLock delay is immediate") == .immediate)
         #expect(ScreenLockDelay(sysadminctlOutput: "x screenLock is off") == .off)
         #expect(ScreenLockDelay(sysadminctlOutput: "") == .unknown)
         #expect(ScreenLockDelay(sysadminctlOutput: "Error: something") == .unknown)
