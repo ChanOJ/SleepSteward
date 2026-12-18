@@ -51,6 +51,23 @@ import Testing
         #expect(!s.onlyWhileCharging)  // off by default since 2026-11-29
     }
 
+    @Test func persistedStateWithoutDesktopOriginalDecodes() throws {
+        let old = Data(#"{"phase":"idle","savedHibernateMode":3}"#.utf8)
+        let state = try JSONDecoder().decode(PersistedState.self, from: old)
+        #expect(state.desktopOriginalHibernateMode == nil)
+        let kept = PersistedState(desktopOriginalHibernateMode: 3)
+        #expect(try JSONDecoder().decode(PersistedState.self, from: JSONEncoder().encode(kept)).desktopOriginalHibernateMode == 3)
+    }
+
+    @Test func statusWithoutDesktopOriginalDecodes() throws {
+        let old = Data(#"{"version":"2.0.0","settings":{},"phase":"idle","lidClosed":false,"sleepDisabled":false}"#.utf8)
+        #expect(try #require(DaemonStatus.decode(old)).desktopOriginalHibernateMode == nil)
+        let status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
+                                  lidClosed: false, sleepDisabled: false, hibernateMode: 25,
+                                  desktopOriginalHibernateMode: 0)
+        #expect(DaemonStatus.decode(status.encoded())?.desktopOriginalHibernateMode == 0)
+    }
+
     /// A status from an older daemon, and journal entries written before a field existed.
     @Test func olderStatusAndJournalEntriesDecode() throws {
         let oldStatus = Data(#"{"version":"0.1.0","settings":{"enabled":true,"hibernateDelayMinutes":10},"phase":"idle","lidClosed":false,"sleepDisabled":false}"#.utf8)

@@ -176,13 +176,17 @@ public struct PersistedState: Codable, Equatable, Sendable {
     public var savedHibernateMode: Int?
     /// Sleep Steward set `pmset disablesleep 1` to stay awake for agents (nil in files from 0.1).
     public var sleepDisabledBySleepSteward: Bool?
+    /// `hibernatemode` found when Sleep Steward took over a desktop Mac, put back on uninstall;
+    /// nil on portables or before takeover.
+    public var desktopOriginalHibernateMode: Int?
 
     public init(phase: PowerPhase = .idle, pendingWake: Date? = nil, savedHibernateMode: Int? = nil,
-                sleepDisabledBySleepSteward: Bool? = nil) {
+                sleepDisabledBySleepSteward: Bool? = nil, desktopOriginalHibernateMode: Int? = nil) {
         self.phase = phase
         self.pendingWake = pendingWake
         self.savedHibernateMode = savedHibernateMode
         self.sleepDisabledBySleepSteward = sleepDisabledBySleepSteward
+        self.desktopOriginalHibernateMode = desktopOriginalHibernateMode
     }
 }
 
@@ -235,6 +239,9 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     /// The `hibernatemode` Sleep Steward saved before changing it and must put back; nil when
     /// Sleep Steward has not changed it (a mode the person chose is theirs).
     public var hibernateModeToRestore: Int?
+    /// `hibernatemode` found when Sleep Steward took over a desktop Mac; nil on portables, before
+    /// takeover and from older daemons. Hybrid sleep is available on a desktop when it is set.
+    public var desktopOriginalHibernateMode: Int?
 
     /// After a restore (uninstall): macOS refused a change, `disablesleep 1` or a `hibernatemode`
     /// is still Sleep Steward's to put back.
@@ -249,7 +256,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
                 lastLidDecision: String? = nil, appRunning: Bool? = nil, session: StayAwakeSession? = nil,
                 notices: [Notice]? = nil, lidPlan: LidPlan? = nil,
                 apps: [WatchedAppActivity]? = nil, idleSleepPrevented: Bool? = nil,
-                hibernateModeToRestore: Int? = nil) {
+                hibernateModeToRestore: Int? = nil, desktopOriginalHibernateMode: Int? = nil) {
         self.version = version
         self.settings = settings
         self.phase = phase
@@ -270,6 +277,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         self.apps = apps
         self.idleSleepPrevented = idleSleepPrevented
         self.hibernateModeToRestore = hibernateModeToRestore
+        self.desktopOriginalHibernateMode = desktopOriginalHibernateMode
     }
 
     // JSON keys are part of the XPC contract with older apps and daemons: `keepingAwake` keeps
@@ -277,7 +285,8 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case version, settings, phase, pendingWake, lidClosed, sleepDisabled, hibernateMode,
              sleepDisabledBySleepSteward, agents, onPowerAdapter, batteryPercent, lastLidDecision,
-             session, notices, appRunning, lidPlan, apps, idleSleepPrevented, hibernateModeToRestore
+             session, notices, appRunning, lidPlan, apps, idleSleepPrevented, hibernateModeToRestore,
+             desktopOriginalHibernateMode
         case keepingAwake = "keepingAwakeForAgents"
     }
 
@@ -321,6 +330,18 @@ public enum HibernateMode {
     }
     /// Write the image and power off memory: real hibernation.
     public static let hibernate = 25
+
+    /// The `hibernatemode` a desktop Mac should have: `never` means sleep only (0), any other
+    /// delay means hybrid sleep (25).
+    public static func desktopMode(delayMinutes: Int) -> Int {
+        delayMinutes == SleepStewardSettings.never ? 0 : hibernate
+    }
+
+    /// How a desktop stores the hybrid sleep switch: `never` stays `never` (off), any other
+    /// delay becomes 0 (on).
+    public static func hybridSleepDelay(_ delayMinutes: Int) -> Int {
+        delayMinutes == SleepStewardSettings.never ? SleepStewardSettings.never : 0
+    }
 }
 
 extension SleepStewardSettings {
