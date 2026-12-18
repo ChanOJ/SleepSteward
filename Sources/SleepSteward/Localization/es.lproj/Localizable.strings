@@ -620,16 +620,11 @@
 "Hibernates after %lld minutes asleep" = "Hiberna tras %lld minutos en reposo";
 "Hibernates after 1 hour asleep" = "Hiberna tras 1 hora en reposo";
 "Journal copied" = "Registro copiado";
-"Quick wake-ups during the day, no power used overnight." = "Reactivación rápida durante el día y ningún consumo por la noche.";
 "Should your %@ stay awake while AI agents work?" = "¿Debe tu %@ mantenerse activo mientras trabajan los agentes de IA?";
 "Sleep as usual" = "Reposo como siempre";
-"To do this, it saves its memory to disk and turns itself off (this is called hibernation): it then uses no power, and your work survives a power cut. Waking up then takes a few seconds longer." = "Para ello, guarda la memoria en el disco y se apaga (es la hibernación): así no consume nada y tu trabajo sobrevive a un corte de luz. Al reactivarlo, tarda unos segundos más.";
 "To put your %@ to sleep and hibernate it, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Para poner tu %@ en reposo e hibernarlo, Sleep Steward usa un pequeño servicio en segundo plano. macOS te pide permiso una sola vez.";
 "Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Hasta que vuelvas a abrir Sleep Steward, tu %@ entra en reposo según macOS: sin hibernación y sin mantenerse activo para agentes de IA o apps.";
-"When your %@ has been asleep for a while, should it turn itself off?" = "Cuando tu %@ lleva un rato en reposo, ¿debe apagarse?";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Mientras trabaja un agente de IA, tu %@ se mantiene activo hasta que termina la tarea y después entra en reposo como siempre.";
-"You can choose another delay in Settings, from 5 minutes to 4 hours." = "En los ajustes puedes elegir otro tiempo, de 5 minutos a 4 horas.";
-"Your %@ only sleeps. It wakes up at once, but keeps drawing a little power." = "Tu %@ solo está en reposo. Se reactiva al instante, pero sigue consumiendo un poco de energía.";
 "While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo. Entra en reposo como siempre unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";
 
 /* Desktop Mac fixes (2.0.0-adhoc.4) */

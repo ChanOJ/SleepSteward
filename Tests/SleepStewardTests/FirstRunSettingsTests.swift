@@ -49,4 +49,18 @@ private func isAI(_ app: WatchedApp) -> Bool { app.name == "Ollama" }
                                screenRule: false, aiApps: [], isAI: isAI, to: &s)
         #expect(!s.enabled)
     }
+
+    @Test func desktopFirstRunKeepsTheDaemonsChoice() {
+        var desktop = settings(agents: false, watching: [])
+        desktop.hibernateDelayMinutes = 0
+        FirstRunSettings.apply(keepAwakeForAgents: false, enabled: true, hibernateDelayMinutes: nil,
+                               screenRule: false, aiApps: [], isAI: isAI, to: &desktop)
+        #expect(desktop.hibernateDelayMinutes == 0)
+
+        var portable = settings(agents: false, watching: [])
+        portable.hibernateDelayMinutes = 0
+        FirstRunSettings.apply(keepAwakeForAgents: false, enabled: true, hibernateDelayMinutes: 60,
+                               screenRule: false, aiApps: [], isAI: isAI, to: &portable)
+        #expect(portable.hibernateDelayMinutes == 60)
+    }
 }

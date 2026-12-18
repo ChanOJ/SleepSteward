@@ -4,14 +4,16 @@ import SleepStewardShared
 /// from the same settings (the service answers later) overwrote each other.
 public enum FirstRunSettings {
     /// - Parameters:
+    ///   - hibernateDelayMinutes: nil keeps the settings' delay (a desktop Mac: the service's choice
+    ///     of hybrid sleep at takeover).
     ///   - aiApps: the AI apps found on this Mac (watched when the agents switch is on).
     ///   - screenRule: stay awake with a screen, on battery too (the "screen" choice).
-    public static func apply(keepAwakeForAgents: Bool, enabled: Bool, hibernateDelayMinutes: Int,
+    public static func apply(keepAwakeForAgents: Bool, enabled: Bool, hibernateDelayMinutes: Int?,
                              screenRule: Bool, aiApps: [WatchedApp], isAI: (WatchedApp) -> Bool,
                              to settings: inout SleepStewardSettings) {
         setKeepAwakeForAgents(keepAwakeForAgents, aiApps: aiApps, isAI: isAI, in: &settings)
         settings.enabled = enabled
-        settings.hibernateDelayMinutes = hibernateDelayMinutes
+        if let hibernateDelayMinutes { settings.hibernateDelayMinutes = hibernateDelayMinutes }
         if screenRule {
             // Like most clamshell apps: awake with a screen, on battery too (within the battery
             // floor and heat guards); the idle delay of macOS still applies.

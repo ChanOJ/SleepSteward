@@ -358,12 +358,12 @@ the shot without the suffix. The Mac is named "Mac mini" in the texts.
 - **F-DSK-6** MUST (`menu-desktop`): header line "Hibernates after 1 hour asleep", no lid or
   battery line.
 
-### F-WDK: `welcome-1-desktop`, `welcome-3-desktop`
+### F-WDK: `welcome-1-desktop`
 
 - **F-WDK-1** MUST: "Step 1 of 2"; "Should your Mac mini stay awake while AI agents work?"; two
   choices, the agents one selected; "Continue".
-- **F-WDK-2** MUST: "Step 3 of 3" (the preview starts there); "When your Mac mini has been asleep for a while, should it turn
-  itself off?" with no battery wording; the note "from 5 minutes to 4 hours"; "Back" and "Done".
+- **F-WDK-2** MUST (development run `--desktop --welcome 2`): "Step 2 of 2" on the approval screen,
+  with "Back" and "Done" (no hibernation screen; the welcome ends there).
 
 ## Manual checklist (not covered by screenshots)
 

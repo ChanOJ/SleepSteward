@@ -28,7 +28,7 @@ APP="$DIST/$APP_NAME.app"
 ALL=""
 SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about lid-help
     agent-help codex-help hibernate-confirm hibernate-paused welcome welcome-1 welcome-2 welcome-3 approval until journal awake illustration
-    general-desktop sessions-desktop diagnostics-desktop about-desktop welcome-1-desktop welcome-3-desktop
+    general-desktop sessions-desktop diagnostics-desktop about-desktop welcome-1-desktop
     journal-desktop"
 while [ $# -gt 0 ]; do
     [ $# -ge 2 ] || die "$1 needs a value"
