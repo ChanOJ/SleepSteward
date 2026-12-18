@@ -3,7 +3,7 @@ import Testing
 @testable import SleepStewardDaemon
 @testable import SleepStewardShared
 
-/// `XPCServer.control` and the other calls that check the caller (`CallerPolicy`): a caller that
+/// `XPCServer.control` and the other calls that check the caller (`AppSessions.mayControl`): a caller that
 /// may not control the daemon changes nothing and reads no journal, but still gets the status.
 ///
 /// Called here without an XPC connection, so the caller is a user no account has. Only refused

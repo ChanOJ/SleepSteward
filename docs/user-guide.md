@@ -204,6 +204,13 @@ of watched apps and commands), the apps keeping the Mac awake, the last 50 journ
 Sleep Steward's log of the last hour (readable by administrator accounts only). The home folder is
 written `~` and the names of external volumes are left out. Sleep Steward sends nothing by itself: you read the report and send it.
 
+### Several accounts on one Mac
+
+With fast user switching, Sleep Steward can run in each account. Its settings, rules, watched apps
+and the AI agents switch are shared by every account; the welcome of a second account asks
+nothing. AI agents and watched apps of a session in the background keep the Mac awake, like those
+of the session at the screen. Sleep Steward stays active while it runs in any account.
+
 ### App and notifications
 
 - App tab: opening at login, the language, the keyboard shortcuts, updates and Uninstall. About tab: version, links and credits.
@@ -249,7 +256,8 @@ the service's files ([Uninstall](#uninstall)).
    Applications folder).
 2. Click **Uninstall…**, then **Uninstall**. Sleep Steward restores the default sleep
    settings, deletes the files of its background service, removes that service and the login
-   item, then quits.
+   item, then quits. If Sleep Steward is also open for another account on this Mac, it closes
+   there first and removes that account's agent hooks and login item too.
 3. Sleep Steward moves itself to the Trash (macOS may ask for your password or Touch ID). If the
    Finder shows it instead, move it from the Applications folder to the Trash.
 4. Optional: delete the app preferences that remain. An error saying the domain does not exist

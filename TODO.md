@@ -217,15 +217,9 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-17: the Mac mini ran a daemon of an earlier candidate (bundle 223) after the app was
   updated to 2.0.2; `--reinstall-service` replaced it without a prompt. Check that an update always
   restarts the daemon on its own build (daemon takeover, `docs/updates.md`) or say why it did not.
-- 2026-12-17, planned for 2.1.x: several accounts on one Mac (the owner's family Mac mini): each
-  session with Sleep Steward running should be able to control sleep. To brainstorm first
-  (superpowers:brainstorming), with the open question whether settings are shared or per account.
-  Found by reading the code, not reproduced: the daemon follows a single app process
-  (`DaemonService.appConnected`), and the console user and the followed user both pass
-  `CallerPolicy.mayControl`, so two running apps may replace each other at every poll. Settings,
-  rules and watched apps are machine-wide; agent hooks are per account. Related vote: 145 (end Stay
-  Awake on fast user switching). This also settles what other accounts may read in the status
-  (watched apps, rules, apps, agents: today all of it, `XPCServer.getStatus` and `appStatus`).
+- 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
+  `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
+  the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
 - 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
   Safety shots showed a screen lock switch on, the author's choice), and it
   writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).

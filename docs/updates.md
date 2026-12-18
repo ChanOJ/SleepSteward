@@ -15,6 +15,9 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   `scripts/release-notes-html.py` (headings, lists, bold, code, links; system font, light and dark
   appearance), then a link to the GitHub Release. Without that file, only the link (as in 2.0.0
   and earlier, whose feeds stay as published).
+- Several accounts (fast user switching): Sparkle updates the app's file from the account that
+  checks. Apps of other sessions keep running the old code until they restart (accepted,
+  2026-12-18); the daemon takes over at the first new app that connects.
 - The app reads
   `https://github.com/ChanOJ/SleepSteward/releases/latest/download/sleepsteward-appcast.xml`
   (`SUFeedURL` in `Resources/Info.plist`): GitHub redirects it to the newest release that is not

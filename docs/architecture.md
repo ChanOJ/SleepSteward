@@ -128,13 +128,31 @@ folder, full edition) moves itself to the Trash with
 move, or Uninstall Anyway (its `--restore-defaults` command runs from inside the app) shows the
 app in the Finder instead.
 
+When Sleep Steward also runs in another session (`DaemonStatus.hasOtherApps`; the confirmation
+says so), the app first asks the daemon to close the other apps (`closeOtherApps`): each one sees
+`closingAppsExcept` in its status, removes its own account's traces (agent hooks, login item,
+preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits. The daemon
+waits `CloseOtherApps.limit` (10 s), ends the rest with `SIGTERM`, then replies. A daemon before
+2.1 has no `appCount`, so it is never asked. Reset does not close other apps: they read the
+common settings again.
+
 ## XPC and who may call
 
 - The system checks the caller's signature (`ClientRequirement`): Developer ID and the daemon's
   Team ID, read once at start; ad-hoc builds: the exact cdhash.
-- `CallerPolicy` then lets only root, the console user or the followed app's user change anything;
-  other accounts read the status, and get an empty sleep journal (`getSleepLog`). New XPC methods
-  go behind `XPCServer.control`.
+- `AppSessions.mayControl` then lets only root, the console user or a user whose app runs change
+  anything; other accounts read the status, and get an empty sleep journal (`getSleepLog`). New
+  XPC methods go behind `XPCServer.control`.
+- Several accounts at once (fast user switching, 2.1, owner's decisions 2026-12-18): everything is
+  common to the Mac. Any signed Sleep Steward app joins the set of followed apps (`AppSessions`,
+  tested) at its status poll (`appStatus`), whatever its account: after a daemon restart the set is
+  empty, and a background app could not join otherwise. The daemon watches each app process;
+  Sleep Steward is active while the set is not empty. "Launched" goes in the journal for the first
+  app or a new version, "quit" when the last one ends ("unexpected" unless it announced its quit).
+  Heartbeats count from any app in the set: the watchdog is satisfied while any app reports. Only
+  the console user's app reports screens (`externalDisplay`) and screen or lock events; with no
+  app at the screen, the last value stays. The status still names no account.
+  Spec: `docs/superpowers/specs/2026-12-18-multi-session-design.md`.
 - The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
   `/Library/Application Support/SleepSteward`: folder 0700, files 0600, root only (after 1.0.0;
   earlier versions left them readable by every account, fixed at the next daemon start).
@@ -228,10 +246,14 @@ Adapted from [clamshut](https://github.com/IshaanChamoli/clamshut) (MIT, notice 
   An empty file counts as `{}`. A file it cannot change is not tried again by the 20 s check, nor
   the error alert shown again, until it changes (`AgentHookRetry`); the person's own request always tries.
   Only a copy in an Applications folder repoints outdated hooks on its own.
+  The switch is common to every account, and so are the hooks (2.1): each account's app installs
+  its missing hooks while the switch is on, and removes them once the service's status says off
+  with no change of its own pending (`AgentHookSync`, tested). A service that does not answer
+  changes nothing.
 - `SleepSteward --get enabled|keep-awake-for-agents` (full edition, 2.0) prints `true` or `false`
   from the service's status and exits 0, without root and without starting the app; 1 when the
   service does not answer (5 s), 2 for an unknown setting. Read-only: it uses `getStatus`, which
-  `XPCServer.control` does not guard, and the caller must still pass `CallerPolicy` (the app's
+  `XPCServer.control` does not guard, and the caller must still pass `ClientRequirement` (the app's
   own binary). For scripts, such as a benchmark checking the AI agents switch before a night run.
 - `SleepSteward --suspend-agent-hooks` (full edition, after 1.0.0) removes Sleep Steward's hooks from
   every file of `AgentHookTarget.all`, keeps the list of agents in the app's preferences
@@ -532,6 +554,13 @@ two: the first asks about AI agents instead of the lid (default: stay awake for 
 approval (one screen when the service is already allowed). It has no hibernation step: hybrid
 sleep is on from the takeover, and the welcome leaves the daemon's choice in place
 (`FirstRunSettings.apply(hibernateDelayMinutes: nil)`; owner's decision 2026-12-18).
+
+The settings are common to every account: the welcome of a second account asks nothing when they
+were already chosen (`SleepStewardSettings.chosenAtFirstRun`, set by `FirstRunSettings.apply`;
+`FirstRunSettings.asksSettings`). It shows one screen, "Sleep Steward is already set up on this
+Mac", or the approval when the service does not run. An account that ran the welcome before 2.1
+marks the settings once (`FirstRunSettings.marksChosen`). A reset clears the mark and asks again
+(`AppModel.firstRunAfterReset`).
 
 ### Desktop Mac (Mac mini, Mac Studio, iMac, Mac Pro)
 

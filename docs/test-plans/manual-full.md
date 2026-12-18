@@ -205,6 +205,20 @@ plugged in" chosen, and some audio playing (Music).
   command runs from inside the app). With a daemon that never started (no
   `/Library/Application Support/SleepSteward`), uninstall shows no alert and moves the app to the
   Trash.
+- **Several accounts** (`AppSessions`, `DaemonService` app set, `AgentHookSync`, `WelcomeView`
+  shared screen, `closeOtherApps` changed): on a Mac with two accounts A and B and fast user
+  switching.
+  1. A runs Sleep Steward and an agent turn. Switch to B, which also runs Sleep Steward. The
+     assistant checks the daemon log (two apps connected) and that the agent keeps the Mac awake;
+     the journal shows no "quit" or "launched".
+  2. B logs out: Sleep Steward stays active for A (daemon log: "1 left").
+  3. A turns off "Stay awake while AI agents work". Within 20 s of B's app next running, B's
+     hooks are removed (the assistant reads B's agent settings files).
+  4. B's first launch of Sleep Steward: the welcome shows "Sleep Steward is already set up on this
+     Mac", and A's settings are unchanged.
+  5. With both apps open, A uninstalls: the confirmation says Sleep Steward is also open for
+     another account; B's app closes, B's hooks and login item are gone, then the uninstall ends
+     as usual.
 - **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
   install a fresh copy; while the service does not start, the approval screen shows "1. Remove the old copy"
   (the note asking for Control-click or right-click, Delete Immediately, and Show in Trash) then

@@ -51,7 +51,7 @@ through the daemon's real effects (`pmset sleepnow`, scheduled wakes, `hibernate
 
 Decided 2026-12-10 (owner): no test of an accepted `XPCServer` call. It would need a seam in the
 daemon (a `DaemonService` built on fake effects) for little gain: who may call is tested apart
-(`CallerPolicy` in `HardeningTests`), and an accepted call only runs its command, which the
+(`AppSessions` in `HardeningTests` and `AppSessionsTests`), and an accepted call only runs its command, which the
 `PowerController` tests cover with `FakeEffects`. Revisit if `XPCServer` gains logic of its own.
 
 Measure the coverage again with:
