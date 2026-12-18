@@ -5,6 +5,8 @@
 "%@ tab" = "Pestaña %@";
 "%lld h" = "%lld h";
 "%lld h %lld min" = "%lld h %lld min";
+"%lld d" = "%lld d";
+"%lld d %lld h" = "%lld d %lld h";
 "%lld h %lld min left" = "quedan %lld h %lld min";
 "%lld h left" = "quedan %lld h";
 "%lld hours" = "%lld horas";

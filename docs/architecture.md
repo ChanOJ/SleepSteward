@@ -443,7 +443,10 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   ("8 h 15 min awake in the background"); macOS's own maintenance, seconds to minutes, is not
   mentioned. On a desktop Mac (`Mac.hasLid` false: no internal battery) the report says
   neither the power adapter nor the battery: `SleepReport` takes the Mac's kind and leaves both
-  out. Not while the screen is locked (macOS shows "Notification" without its text there and the
+  out. A sleep of 24 h or more names its days ("Dec 12 at 9:20 AM - Dec 18 at 1:12 PM", the
+  person's date and time format); from 48 h durations count days and hours, rounded to the hour
+  ("6 d 4 h"; owner's choice, 2026-12-18, after "147 h 52 min asleep · 9:20-13:12" on the Mac mini).
+  Not while the screen is locked (macOS shows "Notification" without its text there and the
   banner went unseen on the Mac mini): the unlock (`com.apple.screenIsUnlocked`) reports it, within
   the hour after the wake. Try it with a 2-minute minimum, then delete the key:
 

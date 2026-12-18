@@ -115,4 +115,30 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         let portable = try #require(report(events, at: 8 * hour + 10, portable: true))
         #expect(portable.body == "8 h asleep · \(portable.timeRange) · on power adapter")
     }
+
+    /// Mac mini, 2026-12-17: "147 h 52 min asleep · 9:20-13:12" did not say which days. From 48 h
+    /// the duration is in days and hours, rounded to the hour; below, unchanged.
+    @Test func longSleepsCountInDays() {
+        #expect(SleepReport.duration(147 * hour + 52 * 60) == "6 d 4 h")
+        #expect(SleepReport.duration(48 * hour) == "2 d")
+        #expect(SleepReport.duration(71 * hour + 40 * 60) == "3 d")
+        #expect(SleepReport.duration(47 * hour + 59 * 60) == "47 h 59 min")
+        #expect(SleepReport.duration(8 * hour + 19 * 60) == "8 h 19 min")
+    }
+
+    /// From 24 h the range names the days, in the person's date and time format; a night keeps
+    /// the times alone.
+    @Test func longSleepsNameTheirDays() throws {
+        let long = try #require(report([event(0, .sleep, nil, adapter: true),
+                                        event(30 * hour, .wake, nil, adapter: true, SleepLog.wakeLidOpen)],
+                                       at: 30 * hour + 10, portable: false))
+        #expect(long.timeRange == long.start.formatted(SleepReport.dayAndTime) + " - "
+            + long.end.formatted(SleepReport.dayAndTime))
+        #expect(long.body == "30 h asleep · \(long.timeRange)")
+        let night = try #require(report([event(0, .sleep, nil, adapter: true),
+                                         event(23 * hour, .wake, nil, adapter: true, SleepLog.wakeLidOpen)],
+                                        at: 23 * hour + 10, portable: false))
+        #expect(night.timeRange == night.start.formatted(date: .omitted, time: .shortened) + "-"
+            + night.end.formatted(date: .omitted, time: .shortened))
+    }
 }

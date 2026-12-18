@@ -5,6 +5,8 @@
 "%@ tab" = "\"%@\"标签页";
 "%lld h" = "%lld小时";
 "%lld h %lld min" = "%lld小时%lld分钟";
+"%lld d" = "%lld天";
+"%lld d %lld h" = "%lld天%lld小时";
 "%lld h %lld min left" = "还剩 %lld 小时 %lld 分钟";
 "%lld h left" = "还剩 %lld 小时";
 "%lld hours" = "%lld 小时";

@@ -74,9 +74,20 @@ public struct SleepReport: Equatable, Sendable {
 
     public static var title: String { String(localized: "While your Mac slept") }
 
-    /// "23:12-07:31", in the person's time format.
+    /// From this length the range names the days, and from `daysFrom` the duration counts days
+    /// (Mac mini, 2026-12-17: "147 h 52 min asleep · 9:20-13:12" did not say which days).
+    static let datesFrom: TimeInterval = 24 * 3600
+    static let daysFrom: TimeInterval = 48 * 3600
+
+    /// "Dec 12 at 9:20 AM", in the person's date and time format.
+    public static let dayAndTime = Date.FormatStyle().month(.abbreviated).day().hour().minute()
+
+    /// "23:12-07:31", in the person's time format; from 24 h, "Dec 12 at 9:20 AM - Dec 13 at 3:25 PM".
     public var timeRange: String {
-        start.formatted(date: .omitted, time: .shortened) + "-" + end.formatted(date: .omitted, time: .shortened)
+        guard end.timeIntervalSince(start) < Self.datesFrom else {
+            return start.formatted(Self.dayAndTime) + " - " + end.formatted(Self.dayAndTime)
+        }
+        return start.formatted(date: .omitted, time: .shortened) + "-" + end.formatted(date: .omitted, time: .shortened)
     }
 
     /// "8 h 19 min asleep · 23:12-07:31 · battery 80 % → 78 % (-2 %) · hibernated". A desktop Mac has no battery:
@@ -101,8 +112,13 @@ public struct SleepReport: Equatable, Sendable {
         return parts.joined(separator: " · ")
     }
 
-    /// "45 min", "8 h", "8 h 19 min".
-    static func duration(_ seconds: TimeInterval) -> String {
+    /// "45 min", "8 h", "8 h 19 min"; from 48 h, "6 d 4 h" (rounded to the hour).
+    public static func duration(_ seconds: TimeInterval) -> String {
+        if seconds >= daysFrom {
+            let hours = Int((seconds / 3600).rounded())
+            return hours % 24 == 0 ? String(localized: "\(hours / 24) d")
+                : String(localized: "\(hours / 24) d \(hours % 24) h")
+        }
         let minutes = Int(seconds / 60)
         return minutes < 60 ? String(localized: "\(minutes) min")
             : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
