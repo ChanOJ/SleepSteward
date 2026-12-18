@@ -154,10 +154,18 @@ wake) was not run (owner's choice). Logs of a previous boot need an administrato
   2 min), then logged "Ignored DarkWake thermal emergency signal" at 23:57 and stayed in the dark
   wake until `disablesleep 0` at 05:32. Only "DarkWake" and "Sleep" lines mark it in
   `pmset -g log`; the daemon heard no `has powered on`, only clamshell messages (capabilities 9).
-  Since 2.0.2 the daemon sets no `disablesleep` in a dark wake: on 2.0.2-rc.2 (same Mac,
+  2.0.2-rc.1 to rc.4 set no `disablesleep` in a dark wake (rc.5 sets it again, lid open; see the
+  next point): on 2.0.2-rc.2 (same Mac,
   2026-12-14), after an idle sleep at 07:39 with a watched command busy at 80 % of a core, the
   dark wakes of 07:44 (10 s) and 07:59 (3 min, "darkwake-load: working" logged) both ended in
   "Maintenance Sleep", until a full wake at 08:17.
+- Without `disablesleep`, a long job in dark wakes runs in cycles (MacBook Pro M5 Pro, macOS 27.2,
+  lid open, 2026-12-17 to 18, Ollama): about 50 "Entering Sleep" lines, mostly "Dark Wake Thermal
+  Emergency" then "Maintenance Sleep" with 900 s timers, ~34 answers of 900 to 1830 s instead of
+  10 to 25 s. That "emergency" is macOS's dark wake rule on "thermal level heavy" (seen within
+  2 min of the dark wake start), not a danger: "heavy" is the plateau of any long job (see
+  "Thermal levels"), no temperature in degrees was measured, and on 2026-12-12 macOS itself logged
+  "Ignored DarkWake thermal emergency signal". The Mac only stays in a dark wake, display off.
 - Under `disablesleep`, with the lid closed, macOS leaves the built-in panel lit (2026-11-28):
   Sleep Steward sets its brightness to 0 itself.
 

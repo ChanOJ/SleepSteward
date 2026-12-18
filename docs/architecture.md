@@ -73,11 +73,15 @@ everything:
   the app turns it on once on a desktop (`AppModel.turnOnWithoutLid`), since there is no lid
   setting to turn off.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
-  recorded in `PersistedState.sleepDisabledBySleepSteward`. Never taken during a dark wake
-  (`PowerEffects.isDarkWake`: "System Capabilities" without graphics), lid open or closed, for
-  agents, watched apps, sessions or rules alike: work that resumes in a maintenance wake was asleep
-  already, and a lid-open MacBook held there by a watched app stayed 5 h 30 in the dark wake while
-  macOS ignored its thermal emergency (2026-12-12). The next full wake takes it back.
+  recorded in `PersistedState.sleepDisabledBySleepSteward`. Taken in a dark wake too (display off,
+  CPU on: the controller sees no difference from a full wake) when the lid is open:
+  an agent or a watched app that works there keeps the Mac out of sleep, as the person asked
+  (decided 2026-12-18). 2.0.2-rc.1 to rc.4 refused it after a MacBook was held 5 h 30 in a dark
+  wake (2026-12-12); a night of Ollama then ran in 900 to 1830 s cycles instead of 10 s answers,
+  because macOS cut each maintenance dark wake on "thermal level heavy", a plateau any long job
+  reaches (`docs/macos-behavior.md`). The heat guard, when on, still applies there (sleep from "very hot").
+  Not taken in a dark wake with the lid closed (a MacBook in a bag): only a full wake lets work
+  hold it.
 - **`pmset` calls** run on the daemon's main queue through `Subprocess.run`, killed after 10 s so
   that a hung `pmset` cannot freeze the XPC server, the signals and the timers that release
   `disablesleep`. A change `pmset` refused (non-zero exit) is not read back (`Subprocess.confirmed`);

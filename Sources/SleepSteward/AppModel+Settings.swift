@@ -235,12 +235,18 @@ extension AppModel {
     /// "Stay awake while AI agents work": also installs or removes every agent's hook, and watches
     /// or forgets the AI apps that have no hook (Ollama, LM Studio, Aider…), found on this Mac.
     func setKeepAwakeForAgents(_ on: Bool) {
-        requestedKeepAwakeForAgents = on
-        setAgentHooks(installed: on)
-        let aiApps = on ? KnownApps.installed().filter(KnownApps.isAI) : []
+        let aiApps = switchAgentHooks(on)
         changeSettings {
             FirstRunSettings.setKeepAwakeForAgents(on, aiApps: aiApps, isAI: KnownApps.isAI, in: &$0)
         }
+    }
+
+    /// What the AI agents switch does outside the settings: remembers the request, adds or removes
+    /// the hooks. Returns the AI apps to watch (none when off).
+    private func switchAgentHooks(_ on: Bool) -> [WatchedApp] {
+        requestedKeepAwakeForAgents = on
+        setAgentHooks(installed: on)
+        return on ? KnownApps.installed().filter(KnownApps.isAI) : []
     }
 
     /// The switch as the owner last set it: the service's settings lag behind a change.
@@ -358,9 +364,7 @@ extension AppModel {
         guard let result = pendingFirstRun, serviceRunning, status != nil else { return }
         pendingFirstRun = nil
         let agents = result.choice == .agents
-        requestedKeepAwakeForAgents = agents
-        setAgentHooks(installed: agents)
-        let aiApps = agents ? KnownApps.installed().filter(KnownApps.isAI) : []
+        let aiApps = switchAgentHooks(agents)
         // One change: the settings the service has now are the base of every change.
         changeSettings {
             FirstRunSettings.apply(keepAwakeForAgents: agents, enabled: result.choice != .macOS,

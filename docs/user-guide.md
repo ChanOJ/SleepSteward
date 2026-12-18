@@ -304,13 +304,13 @@ sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-
 
 ## Support
 
-Sleep Steward is free, with every feature, and stays free. If it is useful to you, you can
+Sleep Steward is free, with every feature. If it is useful to you, you can
 [buy me a coffee](https://buy.stripe.com/9B600j1BrbSu2p9bCL6J200) (also **Buy me a coffee…** in
 the app's menu).
 
 - A donation is a gift: it unlocks no feature and gives no priority support, listing or other
   benefit in return.
-- Even though the app was built with the help of an AI model, it took more than 100 hours: in
+- Even though the app was built with the help of an AI model, it took a lot of human time: in
   2026, AI is not magic yet!
 - Donations go to my company, MACH 73, for tax reasons: they help pay for the AI and Apple
   Developer accounts, and thank me for the time (more than 100 hours) spent on the app.

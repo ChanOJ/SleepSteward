@@ -47,22 +47,36 @@ import Testing
         #expect(c.keepingAwake)
     }
 
-    @Test func workDuringADarkWakeWithTheLidOpenLetsTheMacSleep() {
-        // MacBook 2026-12-12: idle sleep with the lid open on the adapter, then Ollama worked in
-        // each maintenance dark wake. `disablesleep` held the Mac there for 5 h 30, display off,
-        // and macOS ignored its dark wake thermal emergency.
+    @Test func aWatchedAppWorkingInADarkWakeKeepsTheMacOutOfSleep() {
+        // Mac 2026-12-17: Ollama ran a night benchmark after an idle sleep, lid open. Sleep Steward
+        // took no `disablesleep` in the maintenance dark wakes, so macOS cut each one (thermal
+        // level "heavy", a plateau of any long job) and answers took 900 to 1830 s instead of 10.
+        // What the person asked: a watched app that works keeps the Mac from sleeping, dark wake
+        // or not; the display stays off.
         let (c, e) = controller()
         c.systemWillSleep()
-        e.darkWake = true
         c.appsChanged(working: true)
-        c.agentsChanged(working: true)
+        #expect(e.sleepDisabled)  // alone it held a dark wake for 5 h 30 on 2026-12-12
+        // The work ends: the dark wake is let go.
+        c.appsChanged(working: false)
         #expect(!e.sleepDisabled)
-        #expect(!e.idleSleepPrevented)
-        // The person wakes the Mac: the work keeps it awake again.
-        e.darkWake = false
-        c.systemDidWake(fullWake: true)
+    }
+
+    @Test func anAgentWorkingInADarkWakeKeepsTheMacOutOfSleep() {
+        let (c, e) = controller()
+        c.systemWillSleep()
+        c.agentsChanged(working: true)
         #expect(e.sleepDisabled)
-        #expect(e.idleSleepPrevented)
+    }
+
+    @Test func aDarkWakeWithTheLidClosedStaysUnheld() {
+        // A closed MacBook in a bag: only a full wake lets work hold it (unchanged).
+        let (c, e) = controller()
+        c.systemWillSleep()
+        e.lidClosed = true
+        c.lidChanged(closed: true)
+        c.appsChanged(working: true)
+        #expect(!e.sleepDisabled)
     }
 
     @Test func agentsDoneSleepsThenHibernationPathAsUsual() {
