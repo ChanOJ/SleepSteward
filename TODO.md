@@ -181,6 +181,17 @@ followed on 2026-12-10). Design notes per feature live in
   password instead of Touch ID), hide hybrid sleep on Apple silicon desktops before the release.
   Add the results to `docs/macos-behavior.md` ("Hybrid sleep on the Intel Mac mini" and a new
   Apple silicon section). Design: `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`.
+- 2026-12-18, before 2.1.0, hybrid sleep on the Intel Mac mini (manual plan
+  `docs/test-plans/manual-desktop-mac-mini.md`): after the takeover the app shows the switch on
+  (delay normalized to 0); Sleep Steward's own `hibernatemode` changes are not journaled as another
+  tool's; uninstall puts the original mode back. Also build the Store edition with
+  `scripts/build-app.sh` and run `verify-appstore.sh`.
+- 2026-12-18, minors left by the hybrid sleep build: the `apply(settings:)` failure log should
+  name the hybrid sleep switch; the `adopted(...)` test helper should check the original was
+  recorded; `WelcomeView.swift` doc comment wraps too long, and so do a few lines of
+  `docs/test-plans/manual-desktop-mac-mini.md`; `docs/functional-spec.md` could say the desktop
+  welcome shows "Step 1 of 1" when the service is already allowed; `docs/brand.md` has the desktop
+  hybrid sleep line in English and French only (the other READMEs carry their own wording).
 - 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
   other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),

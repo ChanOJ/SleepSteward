@@ -20,3 +20,11 @@ if wrong is small in every case.
 - **`docs/functional-spec.md` follows too.** Wherever it describes the desktop welcome or delayed
   hibernation on desktop Macs (new row B1b, first run, main window): design docs change in the same
   pull request as the behavior.
+- **The desktop approval screen no longer says "hibernate".** It reads "To put your Mac to sleep
+  and keep your work through a power cut, ...": the design never calls hybrid sleep hibernation.
+  The translations are the build's own, not checked by a native speaker.
+- **The menu header's hybrid sleep line uses `bolt.shield`, not the snowflake.** The snowflake
+  stays for hibernation (portables, and desktops where hybrid sleep is unavailable).
+- **The desktop original supersedes a pending `savedHibernateMode` on uninstall,** and a status
+  whose original could not be put back reports `restoreIncomplete`, so the app keeps the daemon
+  rather than leave `hibernatemode 25` behind without saying so.
