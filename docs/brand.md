@@ -160,6 +160,9 @@ zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen d
 Eine App für das, wofür es sonst mehrere braucht. Schlank, kostenlos mit allen Funktionen.
 Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
 
+Auf einem Mac mini, Mac Studio oder iMac bewahrt der hybride Ruhezustand deine Arbeit bei einem
+Stromausfall.
+
 ### Spanish
 
 Tu Mac sigue activo mientras trabajan agentes de IA, apps o comandos, o durante el tiempo que
@@ -171,17 +174,23 @@ Una sola app para lo que normalmente requiere varias. Ligera, gratis con todas s
 Certificada ante notario por Apple, que comprueba que no contiene software
 malicioso.
 
+En un Mac mini, Mac Studio o iMac, el reposo híbrido conserva tu trabajo si se corta la corriente.
+
 ### Japanese
 
 AIエージェント、アプリ、コマンドが作業している間、または好きなだけMacのスリープを防ぎ、作業が終わったらスリープさせることができます。外部ディスプレイを接続していても、ふたを閉じたらスリープさせることができ、スリープ中のMacはハイバネーションしてバッテリーを節約できます。あとはルールと保護機能（温度、電源アダプタ、バッテリー）が引き受けます。
 
 ふだんは複数のアプリが必要なことを、ひとつのアプリで。軽量で、すべての機能を無料で使えます。Appleのノータリゼーション（公証）を受けており、悪質なソフトウェアが含まれていないことをAppleが確認しています。
 
+Mac mini、Mac Studio、iMacでは、ハイブリッドスリープなら停電しても作業内容が失われません。
+
 ### Simplified Chinese
 
 在 AI 代理、App 或命令工作时，或在你选择的时长内，你的 Mac 会保持唤醒，完成后可以进入睡眠。合上盖子可以让它进入睡眠，即使连接了外接显示器也一样；睡眠中的 Mac 还可以休眠，以节省电池。其余的交给规则和保护措施（温度、电源适配器、电池）处理。
 
 一个 App 就能做到通常要好几个 App 才能做的事。轻量，免费，包含全部功能。经过 Apple 公证：Apple 已检查其中不含恶意软件。
+
+在 Mac mini、Mac Studio 或 iMac 上，混合睡眠可让你的工作在断电后依然保留。
 
 ## 6. Description: summary, then features in this order
 

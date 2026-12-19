@@ -3,8 +3,8 @@ import SleepStewardAppCore
 import SleepStewardShared
 
 /// First-run assistant (spec section 5): what the lid does (on a desktop Mac: whether AI agents
-/// keep it awake), the background service approval, then (portable Macs) hibernation. Only choices that already
-/// work are offered.
+/// keep it awake), the background service approval, then (portable Macs) hibernation. Only choices
+/// that already work are offered.
 struct WelcomeView: View {
     @ObservedObject var model: AppModel
     let close: () -> Void

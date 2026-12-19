@@ -359,10 +359,11 @@ public final class PowerController {
         if hybridSleepAdopted {
             let target = HibernateMode.desktopMode(delayMinutes: settings.hibernateDelayMinutes)
             if target != oldDesktopMode, effects.currentHibernateMode() != target {
+                let change = "hybrid sleep \(target == HibernateMode.hibernate ? "on" : "off")"
                 if effects.setHibernateMode(target) {
-                    log("hybrid sleep \(target == HibernateMode.hibernate ? "on" : "off"): hibernatemode \(target)")
+                    log("\(change): hibernatemode \(target)")
                 } else {
-                    log("could not set hibernatemode \(target)")
+                    log("\(change): could not set hibernatemode \(target)")
                 }
             }
         }

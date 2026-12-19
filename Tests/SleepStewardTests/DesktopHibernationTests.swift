@@ -117,6 +117,8 @@ import Testing
         let (c, e, s) = desktop(delayMinutes: delayMinutes)
         e.hibernateMode = mode
         _ = c.adoptDesktopHibernateMode()
+        #expect(c.state.desktopOriginalHibernateMode == mode)
+        #expect(s.state.desktopOriginalHibernateMode == mode)
         return (c, e, s)
     }
 
@@ -356,6 +358,25 @@ import Testing
         c.start()
         #expect(c.restoreDefaults())
         #expect(e.hibernateMode == 3)
+    }
+
+    /// The log says which switch failed: the person changed hybrid sleep, not a mode number.
+    @Test func aFailedSwitchLogsHybridSleep() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        effects.hibernateMode = 0
+        let store = MemoryStore()
+        var lines: [String] = []
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 10),
+                                effects: effects, store: store, log: { lines.append($0) })
+        c.start()
+        _ = c.adoptDesktopHibernateMode()
+        effects.setModeFails = true
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never))
+        #expect(lines.contains("hybrid sleep off: could not set hibernatemode 0"))
+        effects.hibernateMode = 0  // set by hand: the next switch has something to change
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 0))
+        #expect(lines.contains("hybrid sleep on: could not set hibernatemode 25"))
     }
 
     /// The recorded original is kept on purpose: not a leftover to clean up.
