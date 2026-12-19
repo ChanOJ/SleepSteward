@@ -200,8 +200,8 @@ all), and the new daemon requires the Team ID.
   ad-hoc test builds are `<version>-adhoc.N`. The tags list every release (`git tag -l`).
 - Before the tag: check the site's texts against the app, `scripts/build-app.sh`,
   `scripts/screenshots.sh` (site screenshots and Open Graph images in every language, written into
-  the ChanOJ/SleepSteward-site clone, and the README illustration); merge the site's changes
-  there.
+  the ChanOJ/SleepSteward-site clone, and the README illustration; default settings whatever this
+  Mac's, compressed with `pngquant`, `brew install pngquant`); merge the site's changes there.
 - Website (<https://sleepsteward.mach73.eu/>, repository ChanOJ/SleepSteward-site): deployed by each
   final release (job "Update the website", secret `SITE_TOKEN` of the environment `website`, which
   must allow `v*` tags as well as `main`: without that rule GitHub refused the job of 2.0.1 before

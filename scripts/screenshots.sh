@@ -13,7 +13,8 @@
 #                                           docs/images/settings-<appearance>.png (framed as a
 #                                           macOS window capture, scripts/window-frame.swift) and
 #                                           docs/images/allow-background-service-<appearance>.png
-#                                           then run the website's scripts/menu-animation.sh
+#                                           then run the website's scripts/menu-animation.sh.
+#                                           These images are compressed with pngquant (Homebrew).
 #   scripts/screenshots.sh --all <folder>   every window, into <folder>/<lang>/ (review, store)
 #
 # Options: --lang "fr ja", --appearance "light", --shots "general about" (with --all),
@@ -44,6 +45,9 @@ while [ $# -gt 0 ]; do
 done
 BINARY="$APP/Contents/MacOS/$APP_NAME"
 [ -x "$BINARY" ] || die "$BINARY not found (run scripts/build-app.sh first)"
+if [ -z "$ALL" ]; then
+    command -v pngquant >/dev/null || die "pngquant not found: brew install pngquant (compresses the committed images)"
+fi
 # The website's clone: next to the main checkout of this repository (also from a git worktree).
 if [ -z "$ALL" ]; then
     SITE=${SLEEPSTEWARD_SITE:-$(cd "$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)/../.." && pwd)/SleepSteward-site}
@@ -71,7 +75,10 @@ locale_of() {
 }
 
 # run_app <language> <flags...>: starts the app in that language. The preferences it shares with
-# the installed app are overridden for this run only (arguments are not saved).
+# the installed app are overridden for this run only (arguments are not saved): every key of
+# `DefaultsKey.preferences` (AppModel.swift) gets its default, so the shots never show this Mac's
+# choices. Two exceptions, chosen for the pictures: the app icon in the menu bar, and a badge that
+# does not animate. A new preference gets its default here too.
 run_app() {
     local language=$1 locale
     locale=$(locale_of "$language")
@@ -79,8 +86,23 @@ run_app() {
     "$BINARY" "$@" -AppleLanguages "($language)" -AppleLocale "$locale" \
         -showMenuBarIcon YES -menuBarIconStyle appIcon -showTimeLeftInMenuBar NO \
         -animateMenuBarBadge NO -lockOnLidClose NO -sleepReport NO \
+        -sleepKeyboardShortcuts YES -skipQuitConfirmation NO \
         -SUEnableAutomaticChecks YES >"$WORK/log" 2>&1 &
     PID=$!
+}
+
+# compress <png>...: an 8-bit palette, as the website's images are (about a quarter of the size).
+compress() {
+    local png status
+    for png in "$@"; do
+        status=0
+        pngquant --quality=70-95 --speed 1 --strip --skip-if-larger --force --output "$png" "$png" || status=$?
+        # 98: no smaller than the original, 99: below the quality floor; the file is left as it was.
+        case $status in
+            0 | 98 | 99) ;;
+            *) die "pngquant failed on $png ($status)" ;;
+        esac
+    done
 }
 
 # wait_for <file>: until the app has quit, which it does once it has written the file.
@@ -180,9 +202,18 @@ for language in $LANGUAGES; do
                     "$ROOT/docs/images/settings-$appearance.png" "$appearance"
                 shot en "$appearance" illustration \
                     "$ROOT/docs/images/allow-background-service-$appearance.png"
+                compress "$ROOT/docs/images/settings-$appearance.png" \
+                    "$ROOT/docs/images/allow-background-service-$appearance.png"
             fi
+            # After the frame above, which reads the full-color settings shot.
+            compress "$target" "$SITE/site/img/stay-awake-$language-$appearance.png" \
+                "$SITE/site/img/safety-$language-$appearance.png"
         fi
         log "$language, $appearance"
     done
-    [ -n "$ALL" ] || swift "$SITE/src/og-image.swift" "$language" >&2
+    if [ -z "$ALL" ]; then
+        # The icon of this checkout (also a git worktree), not of the clone next to the website.
+        SLEEPSTEWARD_APP=$ROOT swift "$SITE/src/og-image.swift" "$language" >&2
+        compress "$SITE/site/img/og-$language.png"
+    fi
 done
