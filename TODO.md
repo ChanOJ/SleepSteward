@@ -231,11 +231,6 @@ followed on 2026-12-10). Design notes per feature live in
   - The `XPCProtocol.swift` comment names `closeOtherAppsLimit` (it is `CloseOtherApps.limit`); the
     confirmation says "another account" when several run the app.
   - Removing hooks has no `AgentHookRetry`: an unwritable file shows its error at each 20 s check.
-- 2026-12-12, release checklist: `scripts/screenshots.sh` reads the Mac's own settings (the
-  Safety shots showed a screen lock switch on, the author's choice), and it
-  writes uncompressed images over the website's compressed ones (ChanOJ/SleepSteward-site #6).
-  Make the screenshot runs use default settings, and compress the site images in the script.
-  The 2.0.1 run was discarded (no UI change since 2.0.0).
 - 2026-12-12: Sparkle's update window is too short for the 2.0.1 notes (the owner made it taller
   to read them all); see whether its height can be set, or keep the notes shorter.
 - 2026-12-12, owner's request: a website FAQ question (ChanOJ/SleepSteward-site, six languages,
