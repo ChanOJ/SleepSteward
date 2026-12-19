@@ -1,4 +1,5 @@
 import SwiftUI
+import SleepStewardAppCore
 import SleepStewardShared
 
 /// First-run assistant (spec section 5): what the lid does (on a desktop Mac: whether AI agents
@@ -13,7 +14,9 @@ struct WelcomeView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            if Edition.current.hasBackgroundService {
+            if Edition.current.hasBackgroundService, sharedSetup {
+                sharedStep
+            } else if Edition.current.hasBackgroundService {
                 Text("Step \(stepNumber) of \(stepCount)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -29,6 +32,25 @@ struct WelcomeView: View {
         }
         .padding(28)
         .frame(width: 560, alignment: .leading)
+    }
+
+    /// Another account already chose the Mac's settings (they are common): nothing to ask, unless
+    /// this account reset them.
+    private var sharedSetup: Bool {
+        model.serviceRunning && model.firstRunStep != 2 && !model.firstRunAfterReset
+            && !FirstRunSettings.asksSettings(model.status?.settings)
+    }
+
+    private var sharedStep: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            heading("Sleep Steward is already set up on this Mac",
+                    detail: "Its settings are shared by every account on this Mac. You can change them at any time in Settings.")
+            HStack {
+                Spacer()
+                Button("Done") { close() }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
     }
 
     /// Without the approval screen (service already allowed) the hibernation screen is step 2 of 2.

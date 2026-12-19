@@ -27,7 +27,7 @@ APPEARANCES="light dark"
 APP="$DIST/$APP_NAME.app"
 ALL=""
 SHOTS="general general-adapter sessions rules rule-editor safety diagnostics app about lid-help
-    agent-help codex-help hibernate-confirm hibernate-paused welcome welcome-1 welcome-2 welcome-3 approval until journal awake illustration
+    agent-help codex-help hibernate-confirm hibernate-paused welcome welcome-1 welcome-shared welcome-2 welcome-3 approval until journal awake illustration
     general-desktop sessions-desktop diagnostics-desktop about-desktop welcome-1-desktop
     journal-desktop"
 while [ $# -gt 0 ]; do
@@ -142,6 +142,7 @@ shot() {
         hibernate-paused) flags="--preview-settings --hibernate-confirm paused" ;;
         welcome) flags="--preview-settings --welcome 1" ;;
         welcome-1) flags="--preview-settings --welcome 1 agents" ;;
+        welcome-shared) flags="--preview-settings --welcome 1 shared" ;;
         welcome-2) flags="--preview-approval --welcome 2" ;;
         welcome-3) flags="--preview-settings --welcome 3" ;;
         approval) flags="--preview-approval" ;;

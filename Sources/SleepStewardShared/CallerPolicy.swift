@@ -1,5 +1,5 @@
 /// Which XPC callers the daemon trusts: first the code (`ClientRequirement`, checked by the
-/// system), then the account it runs for (`CallerPolicy`).
+/// system), then the account it runs for (`AppSessions.mayControl`).
 public enum ClientRequirement {
     /// A Developer ID signature of the app by `team` (Apple's markers for the Developer ID
     /// intermediate and leaf certificates), not any other certificate of that team.
@@ -13,14 +13,5 @@ public enum ClientRequirement {
     /// Ad-hoc builds: this exact code only.
     public static func exactBuild(appID: String, cdhash: String) -> String {
         "identifier \"\(appID)\" and cdhash H\"\(cdhash)\""
-    }
-}
-
-public enum CallerPolicy {
-    /// Whether a caller may change what the daemon does (reading the status needs nothing more
-    /// than the signature): root, the user at the screen, or the user whose app the daemon is
-    /// following (still allowed after switching to another account that does not run Sleep Steward).
-    public static func mayControl(caller: UInt32, consoleUser: UInt32?, appUser: UInt32?) -> Bool {
-        caller == 0 || caller == consoleUser || caller == appUser
     }
 }

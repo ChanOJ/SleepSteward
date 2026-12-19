@@ -3,7 +3,7 @@ import Testing
 @testable import SleepStewardDaemon
 @testable import SleepStewardShared
 
-/// `XPCServer.control` and the other calls that check the caller (`CallerPolicy`): a caller that
+/// `XPCServer.control` and the other calls that check the caller (`AppSessions.mayControl`): a caller that
 /// may not control the daemon changes nothing and reads no journal, but still gets the status.
 ///
 /// Called here without an XPC connection, so the caller is a user no account has. Only refused
@@ -81,5 +81,14 @@ import Testing
         #expect(DaemonStatus.decode(status) != nil)
         // Not followed either: the screens it reports are not taken.
         #expect(!service.power.externalDisplay)
+    }
+
+    /// Screens and lock come only from the console user's app: a background session sees no
+    /// real screens.
+    @Test func screenEventsOfAnotherAccountAreNotJournaled() throws {
+        let (_, service, folder) = try server()
+        defer { try? fm.removeItem(at: folder) }
+        service.appEvent(AppJournalEvent(kind: .displaysOff), pid: 1, user: UInt32.max - 1)
+        #expect(service.sleepLog.isEmpty)
     }
 }

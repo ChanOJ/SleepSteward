@@ -49,6 +49,10 @@ import Testing
         #expect(s.batteryFloorPercent == 20)
         #expect(s.heatGuard)
         #expect(!s.onlyWhileCharging)  // off by default since 2026-11-29
+        #expect(s.chosenAtFirstRun == nil)
+        var chosen = SleepStewardSettings()
+        chosen.chosenAtFirstRun = true
+        #expect(try JSONDecoder().decode(SleepStewardSettings.self, from: JSONEncoder().encode(chosen)).chosenAtFirstRun == true)
     }
 
     @Test func persistedStateWithoutDesktopOriginalDecodes() throws {
@@ -66,6 +70,28 @@ import Testing
                                   lidClosed: false, sleepDisabled: false, hibernateMode: 25,
                                   desktopOriginalHibernateMode: 0)
         #expect(DaemonStatus.decode(status.encoded())?.desktopOriginalHibernateMode == 0)
+    }
+
+    /// A daemon before 2.1 says nothing about the apps: no other app to close.
+    @Test func statusWithoutAppFieldsDecodes() throws {
+        let old = Data(#"{"version":"2.0.0","settings":{},"phase":"idle","lidClosed":false,"sleepDisabled":false}"#.utf8)
+        let status = try #require(DaemonStatus.decode(old))
+        #expect(status.appCount == nil)
+        #expect(status.closingAppsExcept == nil)
+        #expect(!status.hasOtherApps)
+        #expect(!status.asksToClose(pid: 5))
+    }
+
+    @Test func closingAsksEveryOtherApp() throws {
+        let status = DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
+                                  lidClosed: false, sleepDisabled: false, hibernateMode: 3,
+                                  appCount: 2, closingAppsExcept: 10)
+        let decoded = try #require(DaemonStatus.decode(status.encoded()))
+        #expect(decoded.asksToClose(pid: 11))
+        #expect(!decoded.asksToClose(pid: 10))
+        #expect(decoded.hasOtherApps)
+        #expect(!DaemonStatus(version: "1", settings: SleepStewardSettings(), phase: .idle, pendingWake: nil,
+                              lidClosed: false, sleepDisabled: false, hibernateMode: 3, appCount: 1).hasOtherApps)
     }
 
     /// A status from an older daemon, and journal entries written before a field existed.

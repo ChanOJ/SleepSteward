@@ -45,6 +45,8 @@ final class FileStore: StateStore {
         read(SleepStewardSettings.self, from: settingsURL) ?? SleepStewardSettings()
     }
 
+    var hasSettingsFile: Bool { FileManager.default.fileExists(atPath: settingsURL.path) }
+
     func saveSettings(_ settings: SleepStewardSettings) {
         write(settings, to: settingsURL)
     }

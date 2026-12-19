@@ -288,6 +288,13 @@ Flags: `--preview-settings --welcome 1 agents`
   screen is plugged in", "Stay awake while AI agents work, then sleep" (selected, with the hook
   note and the orange heat warning); "Continue".
 
+### F-WELS: `welcome-shared` (second account)
+
+Flags: `--preview-settings --welcome 1 shared`
+
+- **F-WELS-1** MUST: no step counter; "Sleep Steward is already set up on this Mac"; "Its settings
+  are shared by every account on this Mac. You can change them at any time in Settings."; "Done".
+
 ### F-WEL2: `welcome-2` (background service approval)
 
 Flags: `--preview-approval --welcome 2`

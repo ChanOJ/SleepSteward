@@ -99,6 +99,7 @@
 /* Journal events use the plain past た form. */
 "Sleep Steward quit" = "Sleep Stewardが終了した";
 "Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Stewardはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから、自身をゴミ箱に入れて終了します。";
+"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.\n\nSleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Stewardはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから、自身をゴミ箱に入れて終了します。\n\nこのMacの別のアカウントでもSleep Stewardが開いています。そちらでも終了します。";
 /* Journal events use the plain past た form. */
 "Sleep Steward stopped responding" = "Sleep Stewardが応答しなくなった";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Stewardは起動中にのみ機能します。アイコンはメニューバーにあります。";
@@ -660,3 +661,5 @@
 "After %@" = "%@後";
 "Your Mac no longer locks on its own when it sleeps" = "Macはスリープ時に自動でロックされなくなりました";
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep StewardはmacOSの\"スクリーンセーバの開始後またはディスプレイがオフになったあとにパスワードを要求\"設定に従うようになりました。クリックして\"ロック画面\"設定で設定してください。";
+"Sleep Steward is already set up on this Mac" = "このMacではSleep Stewardの設定がすでに完了しています";
+"Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "設定はこのMacのすべてのアカウントで共通です。いつでも\"設定\"で変更できます。";

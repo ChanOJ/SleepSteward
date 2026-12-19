@@ -184,16 +184,20 @@ extension AppModel {
         installMissingAgentHooks(states, force: force)
     }
 
-    /// While "Stay awake while AI agents work" is on, an agent installed later gets its hook too:
-    /// the switch stands for the hooks (owner's design, 2026-12-08).
+    /// The switch stands for the hooks (owner's design, 2026-12-08), in every account (2026-12-18):
+    /// while it is on, an agent installed later gets its hook too; once it is off (turned off in
+    /// another account too), this account's hooks are removed (`AgentHookSync`).
     private func installMissingAgentHooks(_ states: [AgentKind: AgentHookSettings.State], force: Bool) {
         addMissingAIApps(force: force)
-        guard keepAwakeForAgentsNow, !uninstalling, !Self.previewSettings,
-              !installingMissingHooks, mayChangeAgentHooksAlone, states.values.contains(.notInstalled) else { return }
+        _ = keepAwakeForAgentsNow  // forgets a request the service has caught up with
+        let action = AgentHookSync.action(switchOn: status?.settings.keepAwakeForAgents,
+                                          requested: requestedKeepAwakeForAgents, states: Array(states.values))
+        guard action != .none, !uninstalling, !Self.previewSettings,
+              !installingMissingHooks, mayChangeAgentHooksAlone else { return }
         // Once per check: a file that cannot be written is not retried in a loop.
         installingMissingHooks = true
         defer { installingMissingHooks = false }
-        setAgentHooks(installed: true, automatic: true)
+        setAgentHooks(installed: action == .install, automatic: true)
     }
 
     /// Likewise for the AI apps without a hook: one installed later, or found on a Mac where the
@@ -345,8 +349,10 @@ extension AppModel {
 
     /// Send the first-run choices once the service answers (it may not run yet at the last step).
     func applyPendingFirstRun() {
-        guard let result = pendingFirstRun, serviceRunning, status != nil else { return }
+        guard let result = pendingFirstRun, serviceRunning, let status else { return }
         pendingFirstRun = nil
+        // Another account chose the Mac's settings meanwhile (or before this status came).
+        guard FirstRunSettings.appliesChoices(to: status.settings, afterReset: firstRunAfterReset) else { return }
         let agents = result.choice == .agents
         let aiApps = switchAgentHooks(agents)
         // One change: the settings the service has now are the base of every change.

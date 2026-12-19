@@ -63,6 +63,9 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
     /// During a "Stay awake" session from the menu, keep the screens on instead of letting them
     /// sleep (spec C3).
     public var keepScreensOn: Bool
+    /// The first-run assistant of some account chose these settings (nil before 2.1, or after a
+    /// reset): the assistant of another account then asks nothing (`FirstRunSettings.asksSettings`).
+    public var chosenAtFirstRun: Bool?
 
     public static let defaultDelayMinutes = 60
     public static let delayChoices = [0, 5, 15, 30, 60, 120, 240, never]
@@ -112,7 +115,7 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
         case enabled, hibernateDelayMinutes, keepAwakeForAgents, separateBatterySettings,
              onPowerAdapterEnabled, battery, lowBatteryHibernation, lowBatteryPercent,
              batteryFloorPercent, heatGuard, onlyWhileCharging, maxAwakeHours, rules, watchedApps,
-             keepScreensOn
+             keepScreensOn, chosenAtFirstRun
     }
 
     public init(from decoder: Decoder) throws {
@@ -134,6 +137,16 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
             rules: try c.decodeIfPresent([Rule].self, forKey: .rules) ?? d.rules,
             watchedApps: try c.decodeIfPresent([WatchedApp].self, forKey: .watchedApps) ?? d.watchedApps,
             keepScreensOn: try c.decodeIfPresent(Bool.self, forKey: .keepScreensOn) ?? d.keepScreensOn)
+        chosenAtFirstRun = try c.decodeIfPresent(Bool.self, forKey: .chosenAtFirstRun)
+    }
+
+    /// At daemon start: settings saved before 2.1 (no `chosenAtFirstRun`) were chosen by an
+    /// earlier welcome, since the daemon writes its file only for an app's change. A reset says
+    /// false. Returns whether the settings changed.
+    public mutating func markChosenIfSavedBefore(fileExisted: Bool) -> Bool {
+        guard fileExisted, chosenAtFirstRun == nil else { return false }
+        chosenAtFirstRun = true
+        return true
     }
 
     /// A hibernation delay between `never` and `maxDelayMinutes`.
@@ -179,7 +192,6 @@ public struct PersistedState: Codable, Equatable, Sendable {
     /// `hibernatemode` found when Sleep Steward took over a desktop Mac, put back on uninstall;
     /// nil on portables or before takeover.
     public var desktopOriginalHibernateMode: Int?
-
     public init(phase: PowerPhase = .idle, pendingWake: Date? = nil, savedHibernateMode: Int? = nil,
                 sleepDisabledBySleepSteward: Bool? = nil, desktopOriginalHibernateMode: Int? = nil) {
         self.phase = phase
@@ -242,6 +254,18 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
     /// `hibernatemode` found when Sleep Steward took over a desktop Mac; nil on portables, before
     /// takeover and from older daemons. Hybrid sleep is available on a desktop when it is set.
     public var desktopOriginalHibernateMode: Int?
+    /// Sleep Steward apps running, one per account session; nil from daemons before 2.1.
+    public var appCount: Int?
+    /// While an uninstall closes the other apps: the app that asked (every other one closes).
+    public var closingAppsExcept: Int32?
+
+    /// Sleep Steward also runs in another session (an uninstall closes it there first).
+    public var hasOtherApps: Bool { (appCount ?? 0) > 1 }
+
+    /// An uninstall in another session asks the app `pid` to close.
+    public func asksToClose(pid: Int32) -> Bool {
+        closingAppsExcept.map { $0 != pid } ?? false
+    }
 
     /// After a restore (uninstall): macOS refused a change, `disablesleep 1`, a `hibernatemode` or
     /// a desktop's original `hibernatemode` is still Sleep Steward's to put back.
@@ -257,7 +281,8 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
                 lastLidDecision: String? = nil, appRunning: Bool? = nil, session: StayAwakeSession? = nil,
                 notices: [Notice]? = nil, lidPlan: LidPlan? = nil,
                 apps: [WatchedAppActivity]? = nil, idleSleepPrevented: Bool? = nil,
-                hibernateModeToRestore: Int? = nil, desktopOriginalHibernateMode: Int? = nil) {
+                hibernateModeToRestore: Int? = nil, desktopOriginalHibernateMode: Int? = nil,
+                appCount: Int? = nil, closingAppsExcept: Int32? = nil) {
         self.version = version
         self.settings = settings
         self.phase = phase
@@ -279,6 +304,8 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         self.idleSleepPrevented = idleSleepPrevented
         self.hibernateModeToRestore = hibernateModeToRestore
         self.desktopOriginalHibernateMode = desktopOriginalHibernateMode
+        self.appCount = appCount
+        self.closingAppsExcept = closingAppsExcept
     }
 
     // JSON keys are part of the XPC contract with older apps and daemons: `keepingAwake` keeps
@@ -287,7 +314,7 @@ public struct DaemonStatus: Codable, Equatable, Sendable {
         case version, settings, phase, pendingWake, lidClosed, sleepDisabled, hibernateMode,
              sleepDisabledBySleepSteward, agents, onPowerAdapter, batteryPercent, lastLidDecision,
              session, notices, appRunning, lidPlan, apps, idleSleepPrevented, hibernateModeToRestore,
-             desktopOriginalHibernateMode
+             desktopOriginalHibernateMode, appCount, closingAppsExcept
         case keepingAwake = "keepingAwakeForAgents"
     }
 

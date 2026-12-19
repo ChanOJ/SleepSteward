@@ -26,6 +26,7 @@ whose area was not touched.
 | `SettingsView`, `WelcomeView`, `FirstRunSettings`, texts | Windows and texts, first run (fresh install only) |
 | `Journal*`, `SleepReport*`, notifications | Journal and sleep report, notifications |
 | Updates (`SelfUpdate`, Sparkle, signing) | Install and update steps |
+| `AppSessions`, `DaemonService` app set, `closeOtherApps`, `AgentHookSync` | Several accounts (two accounts, fast user switching) |
 
 ## UI test plans
 

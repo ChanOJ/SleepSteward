@@ -161,6 +161,8 @@ final class AppModel: ObservableObject {
     @Published var firstRunDelay = SleepStewardSettings.defaultDelayMinutes
     /// The service was already allowed when screen 1 was left: no approval screen.
     @Published var firstRunSkipsApproval = false
+    /// The assistant reopened by a reset asks its questions again, whatever the settings say.
+    @Published var firstRunAfterReset = false
     /// Choices made in the first-run assistant, sent once the background service answers.
     var pendingFirstRun: FirstRunResult?
     /// An older copy of the app is in the Trash: macOS may refuse the service until it is emptied
@@ -429,6 +431,7 @@ final class AppModel: ObservableObject {
                 // Published only when it changed: each change redraws the menu bar icon.
                 if answer != self.status { self.status = answer }
                 self.noteCodexSessions(in: answer)
+                if answer.asksToClose(pid: getpid()) { self.closeForUninstallElsewhere() }
                 if self.serviceState != .running { self.serviceState = .running }
                 self.awaitingFirstAnswer = false
                 self.updateServiceWait()
@@ -658,11 +661,13 @@ final class AppModel: ObservableObject {
         let loginDefault = Edition.current.hasBackgroundService
         if launchAtLogin != loginDefault { setLaunchAtLogin(loginDefault) }
         UpdaterModel.shared.automaticallyChecksForUpdates = true
-        let fresh = Edition.current.hasBackgroundService ? SleepStewardSettings() : .storeEditionFirstLaunch
+        var fresh = Edition.current.hasBackgroundService ? SleepStewardSettings() : .storeEditionFirstLaunch
+        fresh.chosenAtFirstRun = false  // not chosen: the next welcome, in any account, asks
         let hadSession = status?.session != nil
         firstRunStep = 1
         firstRunChoice = Mac.hasLid ? .sleep : .agents
         firstRunDelay = SleepStewardSettings.defaultDelayMinutes
+        firstRunAfterReset = true
         update { client in
             if hadSession { _ = try await client.stopSession() }
             return try await client.setSettings(fresh)
@@ -703,6 +708,11 @@ final class AppModel: ObservableObject {
         uninstalling = true
         Task {
             var restored = false
+            // The other sessions' apps first: they remove their own account's hooks (an older
+            // daemon has no `appCount`, so it is never asked).
+            if serviceState == .running, status?.hasOtherApps == true {
+                _ = try? await client.closeOtherApps()
+            }
             if serviceState == .running {
                 restored = (try? await client.restoreDefaults()).map { !$0.restoreIncomplete } ?? false
             }
@@ -720,21 +730,39 @@ final class AppModel: ObservableObject {
             }
             screenDimmer.restore()  // before its saved level is removed below
             client.invalidate()
-            setAgentHooks(installed: false)
             try? await daemonService.unregister()
-            try? await SMAppService.mainApp.unregister()
-            DefaultsKey.all.forEach(UserDefaults.standard.removeObject(forKey:))
-            // Sparkle's keys too (SULastCheckTime...): the whole domain, last, so that nothing
-            // written meanwhile stays (Mac mini test, 2026-12-08).
-            if let domain = Bundle.main.bundleIdentifier {
-                UserDefaults.standard.removePersistentDomain(forName: domain)
-                UserDefaults.standard.synchronize()
-            }
-            removeLibraryLeftovers()
+            await removeAccountTraces()
             // The restore command is in the app: when it is still to run, the app stays in place.
             await moveToTrash(revealOnly: !restored)
             NSApp.terminate(nil)
         }
+    }
+
+    /// Uninstalled from another session (`DaemonStatus.asksToClose`): remove this account's
+    /// traces, leave the service and the app's file to that session's uninstall, and quit.
+    func closeForUninstallElsewhere() {
+        guard !uninstalling else { return }
+        uninstalling = true
+        turningOnWithoutLid = true
+        Task {
+            screenDimmer.restore()
+            await removeAccountTraces()
+            NSApp.terminate(nil)
+        }
+    }
+
+    /// What belongs to this account: agent hooks, open at login, preferences, ~/Library leftovers.
+    private func removeAccountTraces() async {
+        setAgentHooks(installed: false)
+        try? await SMAppService.mainApp.unregister()
+        DefaultsKey.all.forEach(UserDefaults.standard.removeObject(forKey:))
+        // Sparkle's keys too (SULastCheckTime...): the whole domain, last, so that nothing
+        // written meanwhile stays (Mac mini test, 2026-12-08).
+        if let domain = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: domain)
+            UserDefaults.standard.synchronize()
+        }
+        removeLibraryLeftovers()
     }
 
     /// What macOS and Sparkle keep under the app's bundle id in ~/Library (update checks, release
