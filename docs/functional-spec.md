@@ -193,8 +193,8 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 Most tools on the market solve the opposite need (stay awake with the lid closed), so the first
 screen offers both directions instead of assuming one. On a desktop Mac (no internal battery)
 there is no lid to ask about: the lid screen is skipped, and so is the hibernation screen (step 3
-below): 2 screens in the full edition, 1 when the service is already allowed. A desktop's hybrid
-sleep (B1b) is on from the start, with no question.
+below): 2 screens in the full edition, 1 when the service is already allowed (its header then
+reads "Step 1 of 1"). A desktop's hybrid sleep (B1b) is on from the start, with no question.
 
 1. "What should happen when you close the lid?" Large choices, each with one line of
    explanation:

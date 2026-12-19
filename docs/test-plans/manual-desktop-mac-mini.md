@@ -130,21 +130,20 @@ defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
 
 4. Settings > Diagnostics: while idle with hybrid sleep on and `hibernatemode 25`, the "Hibernation
    mode" row is OK. Hybrid sleep off with mode 0 is OK too; any other mode (change it by hand to
-   test, then put it back) makes the row warn "changed by something else" (its explanation says
-   "for hybrid sleep" with the switch on, "because hybrid sleep is off" with it off), and Sleep Steward
+   test, then put it back) makes the row warn "changed by something else" (its explanation says "for
+   hybrid sleep" with the switch on, "because hybrid sleep is off" with it off), and Sleep Steward
    does not set it back (2026-12-18). The report's `hibernatemode:` line reads
-   `M (expected E, original O)`. Whenever that row shows its
-   fix, the Copy Command on this Mac proposes the
-   desktop value `sudo pmset -a hibernatemode 0` (3 on a portable; pinned by the unit test
+   `M (expected E, original O)`. Whenever that row shows its fix, the Copy Command on this Mac proposes the desktop
+   value `sudo pmset -a hibernatemode 0` (3 on a portable; pinned by the unit test
    `theFixProposesTheHibernatemodeOfThisMacKind`). The "disablesleep" row's message, when it
    appears, says "your Mac cannot sleep" with no lid mention.
 5. Walk every settings tab and the menu bar menu. Expected on a desktop: five tabs (no Rules, no
    Safety); General has no lid picker and no battery section, "Immediately" is not among the
    hibernation delay picker (a "Hybrid sleep" switch with the "Recommended" tag instead, and its
-   note about a power cut), and "Require password after screen sleep" is in General; the menu
-   header says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces
-   that line) and "Hybrid sleep: survives a power cut" (shield symbol; no "Hibernates after …"), no lid or
-   battery line, and no "Hibernate Now" item; About's tagline and every text name the
+   note about a power cut), and "Require password after screen sleep" is in General; the menu header
+   says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces that
+   line) and "Hybrid sleep: survives a power cut" (shield symbol; no "Hibernates after …"), no lid
+   or battery line, and no "Hibernate Now" item; About's tagline and every text name the
    "Mac mini", never "Macmini8,1". General's "Sleep when inactive" is the section's first row,
    shows the "Turn display off when inactive" value (as `pmset -g` `displaysleep`, "Never" for 0),
    and its "Change…" button opens System Settings > Lock Screen; back from there, a changed value
