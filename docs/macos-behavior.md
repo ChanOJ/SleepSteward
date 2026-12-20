@@ -175,7 +175,8 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
    first "Hibernate Now" with an external disk shows "Sleep Steward.app would like to access files
    on a removable volume" (Mac mini, macOS 15.8.4, 2026-12-17, 2.0.2-rc.4 after 2.0.1-rc.1).
    The installed Developer ID app's requirement is the bundle id plus team `PSY3QM6WKK`, so later
-   Developer ID updates should not ask again; ad-hoc builds do. Not yet seen across an update.
+   Developer ID updates do not ask again (2.0.2-rc.4 -> 2.1.0-rc.1 from the DMG, 2026-12-20: no
+   prompt at Hibernate Now with the same disk); ad-hoc builds do.
 
 ## Staying awake with the lid closed
 
