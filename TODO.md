@@ -208,9 +208,6 @@ followed on 2026-12-10). Design notes per feature live in
   on a removable volume" at the first Hibernate Now with an external disk (Mac mini). Check whether
   every update resets that permission (the signature changed from rc.3 there); if so, one line in
   `docs/updates.md` and the release notes.
-- 2026-12-17: the Mac mini ran a daemon of an earlier candidate (bundle 223) after the app was
-  updated to 2.0.2; `--reinstall-service` replaced it without a prompt. Check that an update always
-  restarts the daemon on its own build (daemon takeover, `docs/updates.md`) or say why it did not.
 - 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
   `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
   the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
