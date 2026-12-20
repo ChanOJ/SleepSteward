@@ -103,23 +103,15 @@ The welcome opens at the first launch of the fresh install.
 
 1. Settings > Diagnostics > "What keeps my Mac awake?": the intro must NOT contain "Closing the
    lid still follows your Sleep Steward settings." (that sentence is portable-only).
-2. Sleep report: turn on Settings > Diagnostics > "Sleep report" (off by default; it reports
-   sleeps of 4 hours or more). Quit the app, then lower the minimum sleep to 2 minutes:
-
-```bash
-defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
-```
-
-   Open Sleep Steward again, Sleep Now (⌃⌘S), wait 2-3 minutes, wake with a key. The "While your
+2. Sleep report: Settings > Diagnostics > "Sleep report" is a picker (Never by default; Immediately,
+   then after 5 minutes to 8 hours, as the hibernation delay). Choose "Immediately", Sleep Now
+   (⌃⌘S), wait 2-3 minutes, wake with a key. The "While your
    Mac slept" notification (after unlocking, when the screen was locked) gives the times ("23:12-07:31"; from 24 h asleep, the days too: "Dec 12 at 9:20 AM - Dec 18 at 1:12 PM", and from 48 h "6 d 4 h") and how long the Mac slept (and
    "hibernated" when it did) but neither "on power adapter" nor "battery ... %". It may come up to
    a minute after the wake: its duration and times are those of the journal's "Woke up" line
-   (macOS's sleep time from `pmset -g log`, not the time Sleep Now was asked). Then remove the
-   test key:
-
-```bash
-defaults delete io.github.chanoj.sleepsteward sleepReportMinimumMinutes
-```
+   (macOS's sleep time from `pmset -g log`, not the time Sleep Now was asked). Then choose
+   "After 5 minutes": a Sleep Now woken within a minute gives no notification. Put the picker back
+   to what it was.
 
 3. Diagnostics report of the installed copy; read it: the journal description mentions neither
    lid, power adapter nor battery on a desktop:

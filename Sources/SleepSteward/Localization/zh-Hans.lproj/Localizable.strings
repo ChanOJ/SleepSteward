@@ -41,7 +41,7 @@
 "After %lld minutes asleep, it stops using the battery completely (hibernation)." = "睡眠 %lld 分钟后，它将完全停止消耗电池电量（休眠）。";
 "After 1 hour" = "1 小时后";
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "睡眠 1 小时后，它将完全停止消耗电池电量（休眠）。";
-"After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "睡眠 4 小时或更久后，会有通知显示睡眠时长和耗电量。";
+"After this time asleep, a notification says how long your Mac slept and the battery used." = "睡眠达到这个时长后，会有通知显示你的 Mac 睡眠了多久和耗电量。";
 "After that, your Mac can sleep again." = "之后，你的 Mac 可以再次进入睡眠。";
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "超过所选时间后，Mac 可进入休眠：内存内容存储到磁盘，不再耗电，从而节省电池。唤醒时会多花几秒钟。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "睡眠超过这段时间后，你的 Mac 会将内存存储到磁盘，并完全停止消耗电池电量（休眠）。";
@@ -600,7 +600,7 @@
 "After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 %lld 小时后，它会将内存存储到磁盘并关机（休眠）。";
 "After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 %lld 分钟后，它会将内存存储到磁盘并关机（休眠）。";
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 1 小时后，它会将内存存储到磁盘并关机（休眠）。";
-"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "睡眠 4 小时或更久后，会有通知显示你的 Mac 何时睡眠、睡眠了多久以及是否进入了休眠。";
+"After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "睡眠达到这个时长后，会有通知显示你的 Mac 何时睡眠、睡眠了多久以及是否进入了休眠。";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "睡眠超过这段时间后，你的 %@ 会将内存存储到磁盘并关机（休眠）。唤醒时会稍慢一些。";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。";
 "Copy" = "拷贝";

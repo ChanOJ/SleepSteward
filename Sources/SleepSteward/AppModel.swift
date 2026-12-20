@@ -40,7 +40,8 @@ enum DefaultsKey {
     static let sleepReport = "sleepReport"
     /// End of the sleep reported last, so that it is reported once.
     static let lastSleepReport = "lastSleepReport"
-    /// Development aid: report sleeps from this many minutes instead of 4 hours.
+    /// "Sleep report" picker: the shortest sleep reported, in minutes; absent until chosen (4 hours,
+    /// `SleepReportDelay`).
     static let sleepReportMinimumMinutes = "sleepReportMinimumMinutes"
     /// "Lock the screen when the lid closes" is on (off by default).
     static let lockOnLidClose = "lockOnLidClose"

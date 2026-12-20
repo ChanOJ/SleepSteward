@@ -240,9 +240,10 @@ plugged in" chosen, and some audio playing (Music).
   assistant compares the screen times with `pmset -g log` (same second); after a sleep, wake
   with the power button and unlock with Touch ID: "Woke up" comes before "Session unlocked".
 - **Sleep report without notifications** (sleep report or notifications changed): with Sleep
-  Steward's notifications off in System Settings, turn "Sleep report" on: it stays off and the
-  alert "Notifications are turned off" opens. "Open Notification Settings…", allow the
-  notifications, come back: the switch is on. With "Cancel" instead, it stays off.
+  Steward's notifications off in System Settings, choose a delay in "Sleep report": it stays on
+  "Never" and the alert "Notifications are turned off" opens. "Open Notification Settings…",
+  allow the notifications, come back: the picker shows the delay chosen. With "Cancel" instead, it
+  stays on "Never".
 - **Former "Lock the screen when your Mac sleeps" users** (`FormerLockMigration` changed, or the
   update from 2.0.x to 2.1.0; the switch was on: `defaults read io.github.chanoj.sleepsteward
   lockBeforeSleep` prints `1`). With Lock Screen settings "Require password..." at "Never" or
