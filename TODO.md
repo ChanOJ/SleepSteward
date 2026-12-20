@@ -170,6 +170,10 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-20, custom shortcuts (2.1.0): the recorder field was not tried by hand (a development
   run shares the installed app's preferences). Run F-APP-1b of `docs/test-plans/full.md` on the
   next candidate, AZERTY included. When it ships, answer discussion 49 (show the text first).
+- 2026-12-20, several accounts run on the Mac mini (2.1.0-rc.1): all steps passed; its findings
+  are fixed on `fix/multi-account-findings` (welcome step count after a reinstall, ⚠️ and
+  "Uninstalling…", screen lines on a user switch, other accounts' preferences). Run steps 3, 5
+  and 6 of "Several accounts" (`docs/test-plans/manual-full.md`) again on the next candidate.
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
   24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
   18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).

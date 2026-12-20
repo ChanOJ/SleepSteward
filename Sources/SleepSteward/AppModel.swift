@@ -104,7 +104,7 @@ final class AppModel: ObservableObject {
     /// Asked once per launch; also set by the uninstall.
     private var turningOnWithoutLid = false
     /// Removing everything: no hook is put back meanwhile.
-    private(set) var uninstalling = false
+    @Published private(set) var uninstalling = false
     /// Since when the Mac is kept awake (menu header), nil while it is not.
     @Published var awakeSince: Date?
     /// Apps and services outside Sleep Steward that keep the Mac awake (menu bar icon, menu header).
@@ -202,6 +202,9 @@ final class AppModel: ObservableObject {
     private var lastRegistrationRetry = Date.distantPast
     /// The approval was awaited and the service has not answered since.
     private var awaitingFirstAnswer = false
+    /// macOS allows the service (switch on), answering or not yet (just installed or reinstalled):
+    /// the welcome has no approval screen to show.
+    @Published private(set) var serviceAllowed = false
     private var lastRefresh = Date.distantPast
     private var registrationReadAt = Date.distantPast
     /// Agents' settings files are read every `agentHookCheckInterval`, and when the Stay Awake tab
@@ -412,6 +415,7 @@ final class AppModel: ObservableObject {
             serviceState = .notResponding
         }
         // What macOS says now, not `serviceState`: that one waits for the service's answer.
+        if serviceAllowed != (registration == .enabled) { serviceAllowed = registration == .enabled }
         if registration == .enabled {
             serviceWait.switchIsOn(now: Date())
         } else if serviceState == .requiresApproval {
@@ -768,7 +772,8 @@ final class AppModel: ObservableObject {
         // written meanwhile stays (Mac mini test, 2026-12-08).
         if let domain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: domain)
-            UserDefaults.standard.synchronize()
+            CFPreferencesAppSynchronize(domain as CFString)
+            logger.notice("uninstall: preferences cleared")
         }
         removeLibraryLeftovers()
     }

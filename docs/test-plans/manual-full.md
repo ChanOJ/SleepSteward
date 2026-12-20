@@ -212,13 +212,17 @@ plugged in" chosen, and some audio playing (Music).
      assistant checks the daemon log (two apps connected) and that the agent keeps the Mac awake;
      the journal shows no "quit" or "launched".
   2. B logs out: Sleep Steward stays active for A (daemon log: "1 left").
-  3. A turns off "Stay awake while AI agents work". Within 20 s of B's app next running, B's
-     hooks are removed (the assistant reads B's agent settings files).
+  3. A turns off "Stay awake while AI agents work". Within 30 s of B's app next running, B's
+     hooks are removed (the assistant reads B's agent settings files; 26 s on the Mac mini,
+     2026-12-20). A's journal gets no "External screen connected" line for the switches.
   4. B's first launch of Sleep Steward: the welcome shows "Sleep Steward is already set up on this
      Mac", and A's settings are unchanged.
-  5. With both apps open, A uninstalls: the confirmation says Sleep Steward is also open for
-     another account; B's app closes, B's hooks and login item are gone, then the uninstall ends
-     as usual.
+  5. With both apps open, A uninstalls: the confirmation says, after ⚠️, that Sleep Steward is
+     also open for another account; the App tab shows "Uninstalling…"; B's app closes, B's hooks,
+     login item and preferences file are gone, then the uninstall ends as usual. With B logged
+     out instead, B's preferences file is gone too.
+  6. Reinstall right after: the welcome counts no approval screen ("Step 1 of 1" on a desktop
+     Mac, with Done; on a portable Mac "Step 1 of 2", then the hibernation screen).
 - **Old copy in the Trash** (registration changed): with an older SleepSteward.app in the Trash,
   install a fresh copy; while the service does not start, the approval screen shows "1. Remove the old copy"
   (the note asking for Control-click or right-click, Delete Immediately, and Show in Trash) then

@@ -55,8 +55,11 @@ struct WelcomeView: View {
 
     /// Without the approval screen (service already allowed) the hibernation screen is step 2 of 2.
     private var skipsApproval: Bool {
-        model.firstRunStep == 1 ? model.serviceRunning : model.firstRunSkipsApproval
+        model.firstRunStep == 1 ? approved : model.firstRunSkipsApproval
     }
+    /// Allowed in System Settings, even if the service does not answer yet (right after an
+    /// installation): the settings chosen wait for its answer (`pendingFirstRun`).
+    private var approved: Bool { model.serviceRunning || model.serviceAllowed }
     /// A desktop Mac has no hibernation screen: its welcome ends after the approval.
     private var stepCount: Int { (Self.portable ? 3 : 2) - (skipsApproval ? 1 : 0) }
     private var stepNumber: Int {
@@ -100,7 +103,7 @@ struct WelcomeView: View {
     private var screenOneContinue: some View {
         HStack {
             Spacer()
-            if !Self.portable && model.serviceRunning {
+            if !Self.portable && approved {
                 // A desktop Mac has no step after the approval: nothing to approve, so this ends.
                 Button("Done") {
                     model.firstRunSkipsApproval = true
@@ -109,7 +112,7 @@ struct WelcomeView: View {
                 .keyboardShortcut(.defaultAction)
             } else {
                 Button("Continue") {
-                    model.firstRunSkipsApproval = model.serviceRunning
+                    model.firstRunSkipsApproval = approved
                     model.firstRunStep = model.firstRunSkipsApproval ? 3 : 2
                 }
                 .keyboardShortcut(.defaultAction)

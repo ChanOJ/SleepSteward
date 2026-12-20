@@ -183,6 +183,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         model.screenDimmer.restore()
         if !Main.isDevelopmentRun { model.client.journalQuit() }
+        // Uninstall: AppKit may write a key on the way out (status item, windows), after the
+        // preferences were cleared (seen on the Mac mini, 2026-12-20: they stayed in the
+        // account that the uninstall closed).
+        if model.uninstalling, let domain = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: domain)
+            CFPreferencesAppSynchronize(domain as CFString)
+        }
     }
 
     /// Opening the app again (Finder, Spotlight, Launchpad) while it runs: show the settings.
