@@ -112,14 +112,15 @@ public struct SleepReport: Equatable, Sendable {
         return parts.joined(separator: " · ")
     }
 
-    /// "45 min", "8 h", "8 h 19 min"; from 48 h, "6 d 4 h" (rounded to the hour).
+    /// "45 min", "8 h", "8 h 19 min" (rounded to the minute); from 48 h, "6 d 4 h" (rounded to
+    /// the hour).
     public static func duration(_ seconds: TimeInterval) -> String {
         if seconds >= daysFrom {
             let hours = Int((seconds / 3600).rounded())
             return hours % 24 == 0 ? String(localized: "\(hours / 24) d")
                 : String(localized: "\(hours / 24) d \(hours % 24) h")
         }
-        let minutes = Int(seconds / 60)
+        let minutes = Int((seconds / 60).rounded())
         return minutes < 60 ? String(localized: "\(minutes) min")
             : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
             : String(localized: "\(minutes / 60) h \(minutes % 60) min")

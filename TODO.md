@@ -212,7 +212,6 @@ followed on 2026-12-10). Design notes per feature live in
   - One Sleep Now at 14:03 turned the screens off and locked, then woke 2 s later without
     sleeping, while Claude Code's hook held `disablesleep` (the one at 14:07 slept). Not sure
     ⌃⌘S was pressed; read the journal and daemon log of that minute before calling it a bug.
-  - Nit: the sleep report rounds down (2 min 59 s reads "2 min").
 - 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
   `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
   the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).

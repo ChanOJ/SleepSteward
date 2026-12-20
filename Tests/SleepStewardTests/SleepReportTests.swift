@@ -43,7 +43,7 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         events[2].darkWakes = 0
         let read = try #require(found(wait: true))
         #expect(read.start == night)
-        #expect(read.body.hasPrefix("2 min asleep"))
+        #expect(read.body.hasPrefix("3 min asleep"))  // 2 min 53 s, rounded as the journal does
         // A sleep ended by the lid with no wake journaled has nothing to wait for.
         #expect(report(nightOfSleep().filter { $0.kind != .wake }) != nil)
         #expect(SleepReport.latest(events: nightOfSleep().filter { $0.kind != .wake }, now: night + 8 * hour + 19 * 60 + 10,
@@ -124,6 +124,15 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         #expect(SleepReport.duration(71 * hour + 40 * 60) == "3 d")
         #expect(SleepReport.duration(47 * hour + 59 * 60) == "47 h 59 min")
         #expect(SleepReport.duration(8 * hour + 19 * 60) == "8 h 19 min")
+    }
+
+    /// Mac mini, 2026-12-20: 14:07:45-14:10:44 read "2 min asleep" next to "14:07-14:10": minutes
+    /// are rounded to the nearest, not down.
+    @Test func minutesRoundToTheNearest() {
+        #expect(SleepReport.duration(2 * 60 + 59) == "3 min")
+        #expect(SleepReport.duration(2 * 60 + 29) == "2 min")
+        #expect(SleepReport.duration(59 * 60 + 40) == "1 h")
+        #expect(SleepReport.duration(8 * hour + 19 * 60 + 31) == "8 h 20 min")
     }
 
     /// From 24 h the range names the days, in the person's date and time format; a night keeps
