@@ -42,6 +42,11 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   daemon has no takeover: after that update the health check shows "The background service is
   from another version of Sleep Steward" until the Mac restarts. The takeover was
   verified between two signed builds on 2026-11-29 (rc.2 -> rc.3).
+- The takeover waits for a new app to connect. Sparkle quits and relaunches the app, so the
+  daemon changes within seconds. A bundle replaced by hand (DMG drag, copy) while the app runs
+  keeps the old daemon until the new app starts. Seen on the Mac mini on 2026-12-17: rc.4 (264)
+  landed in /Applications at 14:35 while the rc.1 app (223) kept running; the 223 daemon ran on
+  until 15:05:02, the second the 264 app connected, then gave way to 264. Expected; no fix needed.
 - Settings: "Automatically check for updates" (Sparkle asks once, at the second launch) and
   "Check for Updates…", also in the menu. Background checks never pop up a window: the menu shows
   "Update Available…" instead (Sparkle's gentle reminders). Sparkle sends no system profile.
