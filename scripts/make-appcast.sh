@@ -59,6 +59,8 @@ attributes=$(printf '%s' "$SPARKLE_ED_PRIVATE_KEY" | "$sign_update" --ed-key-fil
 # What changed, shown in Sparkle's update window: docs/release-notes/<version>.md (same file for a
 # version's candidates), then a link to the release; the link alone without that file.
 release_link="https://github.com/$repo/releases/tag/v$VERSION"
+# Sparkle's "Version History" button (fullReleaseNotesLink): every release, not this one's page.
+history_link="https://github.com/$repo/releases"
 notes_file="$ROOT/docs/release-notes/${VERSION%%-*}.md"
 if [ -f "$notes_file" ]; then
     notes_html="$(python3 "$ROOT/scripts/release-notes-html.py" "$notes_file")<p><a href=\"$release_link\">Release on GitHub</a></p>"
@@ -79,7 +81,7 @@ cat >"$DIST/$APPCAST_NAME" <<EOF
       <sparkle:version>$build</sparkle:version>
       <sparkle:shortVersionString>$short_version</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>$MIN_MACOS</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>$release_link</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>$history_link</sparkle:fullReleaseNotesLink>
       <description><![CDATA[$notes_html]]></description>
       <enclosure url="$url" type="application/octet-stream" $attributes />
     </item>
