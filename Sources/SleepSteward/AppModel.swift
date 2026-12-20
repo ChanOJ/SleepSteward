@@ -51,8 +51,12 @@ enum DefaultsKey {
     static let heardFromCodex = "heardFromCodex"
     /// Hooks to put back at the next launch (`--suspend-agent-hooks`).
     static let suspendedAgentHooks = AgentHookSuspension.defaultsKey
-    /// ⌃⌘S and ⇧⌃⌘S from any app (on by default).
+    /// The 2.0.x "Keyboard shortcuts" switch (on by default): read only, when a shortcut below
+    /// was never chosen (`KeyShortcut.resolve`).
     static let keyboardShortcuts = "sleepKeyboardShortcuts"
+    /// Custom Sleep Now and Hibernate Now shortcuts (`KeyShortcut.stored`; empty: none).
+    static let sleepNowShortcut = "sleepNowShortcut"
+    static let hibernateNowShortcut = "hibernateNowShortcut"
     /// The warning before the first keychain dialog ("Always Allow") was shown.
     static let keychainWarningShown = "keychainWarningShown"
 
@@ -60,12 +64,12 @@ enum DefaultsKey {
     static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
-                      heardFromCodex, suspendedAgentHooks, keychainWarningShown, AppLanguage.key]
+                      sleepNowShortcut, hibernateNowShortcut, heardFromCodex, suspendedAgentHooks, keychainWarningShown, AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
     /// `scripts/screenshots.sh` (`run_app`) gives each its default: add a new one there too.
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
                               animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose,
-                              keyboardShortcuts, AppLanguage.key]
+                              keyboardShortcuts, sleepNowShortcut, hibernateNowShortcut, AppLanguage.key]
 }
 
 @MainActor
@@ -131,6 +135,8 @@ final class AppModel: ObservableObject {
     @Published var notificationHelp: String?
     /// "Sleep report" turned on while macOS has Sleep Steward's notifications off.
     @Published var sleepReportNeedsNotifications = false
+    /// Bumped when a keyboard shortcut changes: the App tab reads the preferences again.
+    @Published var shortcutsRevision = 0
     /// Sent from that alert to System Settings: the report turns on once notifications are
     /// allowed (owner, 2026-12-09).
     var sleepReportWaitsForNotifications = false

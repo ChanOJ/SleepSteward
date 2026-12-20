@@ -178,8 +178,8 @@ Flags: `--preview-settings --awake`
 
 Flags: `--preview-settings --tab app`
 
-- **L-APP-1** MUST: "App": "Open at login" (Recommended), "Language", "Keyboard shortcuts" whose
-  note lists Sleep Now only.
+- **L-APP-1** MUST: "App": "Open at login" (Recommended), "Language", "Sleep Now shortcut"
+  [⌃⌘S] that can be changed (as F-APP-1b), and no Hibernate Now shortcut.
 - **L-APP-2** MUST NOT: "Hibernate Now", the "Updates" section, "Check for Updates…",
   "Background service running", "Uninstall…", "Buy me a coffee".
 

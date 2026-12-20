@@ -500,9 +500,6 @@
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "Avec un écran branché, votre Mac continue de travailler capot fermé, même sur batterie. Il se met quand même en veille après le délai d'inactivité réglé dans macOS, sauf si une app ou Sleep Steward le maintient en éveil.";
 
 /* Global keyboard shortcuts */
-"Keyboard shortcuts" = "Raccourcis clavier";
-"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S : Suspendre l'activité. ⇧⌃⌘S : Mettre en hibernation. Dans toutes les apps.";
-"⌃⌘S: Sleep Now. In every app." = "⌃⌘S : Suspendre l'activité. Dans toutes les apps.";
 "These settings apply when the lid is closed" = "Ces réglages s'appliquent capot fermé";
 
 /* Battery warning */
@@ -671,3 +668,14 @@
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward suit désormais le réglage macOS \"Exiger un mot de passe après le lancement de l'économiseur d'écran ou l'extinction de l'écran\". Cliquez pour le définir dans les réglages Écran verrouillé.";
 "Sleep Steward is already set up on this Mac" = "Sleep Steward est déjà configuré sur ce Mac";
 "Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "Ses réglages sont communs à tous les comptes de ce Mac. Vous pouvez les modifier à tout moment dans les réglages.";
+"Sleep Now shortcut" = "Raccourci de \"Suspendre l'activité\"";
+"Hibernate Now shortcut" = "Raccourci de \"Mettre en hibernation\"";
+"In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels." = "Dans toutes les apps. Cliquez sur un raccourci, puis tapez les nouvelles touches : Supprimer le retire, Échap annule.";
+"None" = "Aucun";
+"Type the shortcut" = "Tapez le raccourci";
+"Add ⌘, ⌃ or ⌥" = "Ajoutez ⌘, ⌃ ou ⌥";
+"Already used by Sleep Now" = "Déjà utilisé par \"Suspendre l'activité\"";
+"Already used by Hibernate Now" = "Déjà utilisé par \"Mettre en hibernation\"";
+"Used by another app" = "Utilisé par une autre app";
+"Restore Default" = "Rétablir la valeur par défaut";
+"Space" = "Espace";

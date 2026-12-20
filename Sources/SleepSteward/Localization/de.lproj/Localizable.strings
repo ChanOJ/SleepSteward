@@ -495,9 +495,6 @@
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "Mit angeschlossenem Bildschirm arbeitet dein Mac bei geschlossenem Deckel weiter, auch im Batteriebetrieb. Er geht trotzdem nach der in macOS eingestellten Inaktivitätszeit in den Ruhezustand, außer eine App oder Sleep Steward hält ihn wach.";
 
 /* Global keyboard shortcuts */
-"Keyboard shortcuts" = "Tastaturkurzbefehle";
-"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S: Jetzt in den Ruhezustand. ⇧⌃⌘S: Jetzt in den Tiefschlaf. In jeder App.";
-"⌃⌘S: Sleep Now. In every app." = "⌃⌘S: Jetzt in den Ruhezustand. In jeder App.";
 "These settings apply when the lid is closed" = "Diese Einstellungen gelten bei geschlossenem Deckel";
 
 /* Battery warning */
@@ -668,3 +665,14 @@
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward folgt jetzt der macOS-Einstellung \"Passwort nach Aktivierung des Bildschirmschoners oder Deaktivierung des Displays erforderlich\". Klicke, um sie in den Einstellungen \"Sperrbildschirm\" festzulegen.";
 "Sleep Steward is already set up on this Mac" = "Sleep Steward ist auf diesem Mac bereits eingerichtet";
 "Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "Seine Einstellungen gelten für alle Benutzeraccounts auf diesem Mac. Du kannst sie jederzeit in den Einstellungen ändern.";
+"Sleep Now shortcut" = "Kurzbefehl \"Jetzt in den Ruhezustand\"";
+"Hibernate Now shortcut" = "Kurzbefehl \"Jetzt in den Tiefschlaf\"";
+"In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels." = "In jeder App. Klicke auf einen Kurzbefehl und drücke dann die neuen Tasten: Löschen entfernt ihn, Escape bricht ab.";
+"None" = "Keiner";
+"Type the shortcut" = "Kurzbefehl drücken";
+"Add ⌘, ⌃ or ⌥" = "⌘, ⌃ oder ⌥ hinzufügen";
+"Already used by Sleep Now" = "Schon für \"Jetzt in den Ruhezustand\" belegt";
+"Already used by Hibernate Now" = "Schon für \"Jetzt in den Tiefschlaf\" belegt";
+"Used by another app" = "Von einer anderen App belegt";
+"Restore Default" = "Standard wiederherstellen";
+"Space" = "Leertaste";

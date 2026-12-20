@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import SwiftUI
+import SleepStewardAppCore
 import SleepStewardShared
 
 /// Menu bar item and menu (spec section 5 "Menu bar menu"), in AppKit: a SwiftUI `MenuBarExtra`
@@ -175,13 +176,9 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 })
             }
         }
-        let shortcuts = UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts)
         let sleep = ActionMenuItem(String(localized: "Sleep Now")) { [model] in model.sleepNow() }
         sleep.isEnabled = model.canSleepNow
-        if shortcuts {
-            sleep.keyEquivalent = "s"
-            sleep.keyEquivalentModifierMask = [.control, .command]
-        }
+        sleep.setKeyEquivalent(Shortcuts.current(.sleep))
         menu.addItem(sleep)
         // Hybrid sleep already saves the memory at each sleep: no Hibernate Now (spec).
         if Edition.current.hasBackgroundService, !model.hybridSleepChosen {
@@ -189,10 +186,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                 model.confirmHibernateNow()
             }
             hibernate.isEnabled = model.canSleepNow
-            if shortcuts {
-                hibernate.keyEquivalent = "s"
-                hibernate.keyEquivalentModifierMask = [.shift, .control, .command]
-            }
+            hibernate.setKeyEquivalent(Shortcuts.current(.hibernate))
             menu.addItem(hibernate)
         }
         if Edition.current == .full {
@@ -275,5 +269,21 @@ struct MenuHeaderView: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
+    }
+}
+
+extension NSMenuItem {
+    /// Shows a global shortcut next to its item: a character key only (the menu cannot show F1 or
+    /// arrows from a key code without more mapping, and does not need to: the shortcut works anyway).
+    func setKeyEquivalent(_ shortcut: KeyShortcut?) {
+        guard let shortcut, KeyShortcut.specialKeyName(keyCode: shortcut.keyCode) == nil,
+              let character = Shortcuts.character(keyCode: shortcut.keyCode) else { return }
+        keyEquivalent = character.lowercased()
+        var mask: NSEvent.ModifierFlags = []
+        if shortcut.modifiers & KeyShortcut.control != 0 { mask.insert(.control) }
+        if shortcut.modifiers & KeyShortcut.option != 0 { mask.insert(.option) }
+        if shortcut.modifiers & KeyShortcut.shift != 0 { mask.insert(.shift) }
+        if shortcut.modifiers & KeyShortcut.command != 0 { mask.insert(.command) }
+        keyEquivalentModifierMask = mask
     }
 }

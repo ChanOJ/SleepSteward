@@ -384,3 +384,35 @@ struct FirstRunResult {
     /// nil on a desktop Mac: the service chose hybrid sleep at takeover.
     var hibernateDelayMinutes: Int?
 }
+
+// MARK: Keyboard shortcuts
+
+extension AppModel {
+    /// A shortcut typed in the App tab, or nil to remove it. Returns why it was refused, or nil
+    /// once saved (the old shortcut stays when refused).
+    func setShortcut(_ action: Shortcuts.Action, _ shortcut: KeyShortcut?) -> String? {
+        defer { shortcutsRevision += 1 }
+        guard let shortcut else {
+            Shortcuts.set(action, nil)
+            return nil
+        }
+        if shortcut == Shortcuts.current(action) { return nil }
+        // A hidden Hibernate Now (Store edition, hybrid sleep on) holds no keys.
+        let hibernateInUse = Edition.current.hasBackgroundService && !hybridSleepChosen
+        let other = action == .sleep ? (hibernateInUse ? Shortcuts.current(.hibernate) : nil) : Shortcuts.current(.sleep)
+        switch KeyShortcut.validate(shortcut, other: other) {
+        case .needsModifier: return String(localized: "Add ⌘, ⌃ or ⌥")
+        case .sameAsOther:
+            return action == .sleep ? String(localized: "Already used by Hibernate Now")
+                : String(localized: "Already used by Sleep Now")
+        case .accepted: break
+        }
+        // Sleep Steward's own shortcuts must not count as another app's.
+        GlobalHotKeys.shared.suspend()
+        let free = GlobalHotKeys.shared.canRegister(shortcut)
+        GlobalHotKeys.shared.resume()
+        guard free else { return String(localized: "Used by another app") }
+        Shortcuts.set(action, shortcut)
+        return nil
+    }
+}
