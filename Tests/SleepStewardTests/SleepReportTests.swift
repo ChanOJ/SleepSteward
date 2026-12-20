@@ -133,6 +133,8 @@ private func report(_ events: [SleepEvent], at: TimeInterval = 8 * hour + 19 * 6
         #expect(SleepReport.duration(2 * 60 + 29) == "2 min")
         #expect(SleepReport.duration(59 * 60 + 40) == "1 h")
         #expect(SleepReport.duration(8 * hour + 19 * 60 + 31) == "8 h 20 min")
+        // "Immediately" reports a Sleep Now of 23 s: never "0 min" (MacBook, 2026-12-20).
+        #expect(SleepReport.duration(23) == "1 min")
     }
 
     /// From 24 h the range names the days, in the person's date and time format; a night keeps

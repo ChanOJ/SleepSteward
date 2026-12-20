@@ -19,6 +19,9 @@ import Testing
         #expect(KeyShortcut.specialKeyName(keyCode: 122) == "F1")
         #expect(KeyShortcut.specialKeyName(keyCode: 49) == "Space")
         #expect(KeyShortcut.specialKeyName(keyCode: 126) == "↑")
+        // Japanese (JIS) keyboards: no layout gives these two keys a character.
+        #expect(KeyShortcut.specialKeyName(keyCode: 102) == "英数")
+        #expect(KeyShortcut.specialKeyName(keyCode: 104) == "かな")
         #expect(KeyShortcut.specialKeyName(keyCode: 0) == nil)  // A: a character, named by the layout
     }
 

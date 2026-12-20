@@ -120,7 +120,8 @@ public struct SleepReport: Equatable, Sendable {
             return hours % 24 == 0 ? String(localized: "\(hours / 24) d")
                 : String(localized: "\(hours / 24) d \(hours % 24) h")
         }
-        let minutes = Int((seconds / 60).rounded())
+        // At least 1 min, as the journal: "Immediately" reports sleeps of a few seconds.
+        let minutes = max(1, Int((seconds / 60).rounded()))
         return minutes < 60 ? String(localized: "\(minutes) min")
             : minutes % 60 == 0 ? String(localized: "\(minutes / 60) h")
             : String(localized: "\(minutes / 60) h \(minutes % 60) min")

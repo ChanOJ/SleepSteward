@@ -38,6 +38,9 @@ public struct KeyShortcut: Equatable, Sendable {
         case 51: "⌫"
         case 53: "⎋"
         case 117: "⌦"
+        // Japanese (JIS) keyboards, as printed on the keys.
+        case 102: "英数"
+        case 104: "かな"
         case 115: "↖"
         case 119: "↘"
         case 116: "⇞"

@@ -542,7 +542,9 @@ The approval notice comes from the app's own view of the service.
   (`sleepNowShortcut`, `hibernateNowShortcut`; empty dictionary: none; missing: the default unless
   the 2.0.x switch `sleepKeyboardShortcuts` was off) and the rules: ⌘, ⌃ or ⌥ required, not the
   other action's shortcut. `AppModel.setShortcut` also refuses one macOS will not register
-  (another app holds it), keeping the old one.
+  (another app holds it), keeping the old one. A shortcut another app registered as a hot key
+  never reaches the field (macOS gives it to that app first: LayoutKeeper's ⌃⌥⌘S on the MacBook,
+  2026-12-20), so typing it records nothing and runs the other app's action.
 - `ShortcutRecorderField` (App tab) records in AppKit; the hot keys are suspended while it
   records, so typing the current shortcut does not put the Mac to sleep; another window in front
   cancels. Names come from the current layout (`UCKeyTranslate`), special keys from
