@@ -293,10 +293,11 @@ defaults read io.github.chanoj.sleepsteward
 ```
 
    The domain does not exist (2.0.0-rc.2 left Sparkle's `SU…` keys: fixed).
-4. No Sleep Steward hook and no backup left in any agent file (no output expected):
+4. No Sleep Steward hook and no backup left in any agent file (no output expected; agent transcripts
+   in `projects` folders are skipped, they quote the command):
 
 ```bash
-grep -rl "SleepSteward.app/Contents/MacOS" ~/.claude ~/.codex ~/.gemini ~/.cursor ~/.vibe ~/.kiro 2>/dev/null
+grep -rl --exclude-dir=projects "SleepSteward.app/Contents/MacOS" ~/.claude ~/.codex ~/.gemini ~/.cursor ~/.vibe ~/.kiro 2>/dev/null
 ```
 
 5. Reinstall the build for the next run (back to section 1).

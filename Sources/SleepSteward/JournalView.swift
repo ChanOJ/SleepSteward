@@ -322,8 +322,11 @@ private struct JournalRow: View {
         }
     }
 
+    /// Rounded to the nearest minute, as the sleep report (`SleepReport.duration`): the formatter
+    /// alone rounds down.
     private func duration(from start: Date, to end: Date) -> String {
-        abbreviatedDuration(max(60, end.timeIntervalSince(start))) ?? "-"
+        let minutes = max(1, (end.timeIntervalSince(start) / 60).rounded())
+        return abbreviatedDuration(minutes * 60) ?? "-"
     }
 }
 

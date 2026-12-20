@@ -192,25 +192,20 @@ followed on 2026-12-10). Design notes per feature live in
   password instead of Touch ID), hide hybrid sleep on Apple silicon desktops before the release.
   Add the results to `docs/macos-behavior.md` ("Hybrid sleep on the Intel Mac mini" and a new
   Apple silicon section). Design: `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`.
-- 2026-12-18, before 2.1.0, hybrid sleep on the Intel Mac mini (manual plan
-  `docs/test-plans/manual-desktop-mac-mini.md`): after the takeover the app shows the switch on
-  (delay normalized to 0); Sleep Steward's own `hibernatemode` changes are not journaled as another
-  tool's; uninstall puts the original mode back. Also build the Store edition with
-  `scripts/build-app.sh` and run `verify-appstore.sh`.
 - 2026-12-18, known apps found by bundle identifier: the identifiers marked "web" in
   `docs/research/app-bundle-ids-2026-12.md` still accept the name. Read them on a Mac that has
   the app (Adobe apps, Final Cut Pro, Logic Pro, Compressor, DaVinci Resolve, Cinema 4D, MATLAB,
   VMware Fusion, DxO PhotoLab, Parallels Desktop, Backblaze, Unsloth Studio) and drop their
   `nameFallback`.
-- 2026-12-17, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
-  build `2.0.2-rc.4` (264): hook reply and 2 s stdin, Apple menu Sleep greyed, assertions read from
-  other apps, Sleep Now, Hibernate Now with the encrypted disk (no "Disk Not Ejected Properly"),
-  clean uninstall and clean reinstall. Not run (unchanged): welcome screens, windows and texts,
-  keychain warning, delayed hibernation. The next run there starts from this build
+- 2026-12-20, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
+  build `2.1.0-rc.1` (280), installed from the DMG over 2.0.2-rc.4 (264): takeover at the first
+  launch, hybrid sleep on with the delay normalized to 0, Sleep Steward's own `hibernatemode`
+  changes not journaled (a manual `pmset` one is), uninstall back to the original 25, welcome
+  "Step 1 of 1", windows and texts on a desktop, agents switch, Hibernate Now with hybrid sleep
+  off, Sleep Now with it on, the switch against a manual mode 3, and a real power cut during
+  sleep (resumed, WakeTime 4.9 s). Store edition: `verify-appstore.sh` passed (this MacBook). Not
+  run: About, App tab, badge contrast, section 4. The next run there starts from this build
   ([test-plans/README.md](docs/test-plans/README.md#run-only-what-changed)).
-- 2026-12-20: at the next Sparkle update on the Mac mini (2.0.2 -> 2.1.0), run Hibernate Now with
-  the external disk: no "access files on a removable volume" prompt expected (`docs/updates.md`,
-  privacy permissions). If it asks, add a line to the release notes.
 - 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
   `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
   the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
