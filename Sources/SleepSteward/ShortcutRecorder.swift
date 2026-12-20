@@ -32,6 +32,7 @@ final class ShortcutRecorderButton: NSButton {
         didSet { if !recording, message == nil { showShortcut() } }
     }
     private var recording = false
+    private var clickMonitor: Any?
     private var message: String?
 
     init() {
@@ -62,11 +63,27 @@ final class ShortcutRecorderButton: NSButton {
         GlobalHotKeys.shared.suspend()
         title = String(localized: "Type the shortcut")
         window?.makeFirstResponder(self)
+        // A click on a SwiftUI control does not take the first responder: stop on any click
+        // outside this field.
+        clickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+            MainActor.assumeIsolated {
+                guard let self, self.recording else { return }
+                let inside = event.window === self.window
+                    && self.bounds.contains(self.convert(event.locationInWindow, from: nil))
+                if !inside {
+                    self.window?.makeFirstResponder(nil)
+                    self.stopRecording()
+                }
+            }
+            return event
+        }
     }
 
     private func stopRecording() {
         guard recording else { return }
         recording = false
+        clickMonitor.map(NSEvent.removeMonitor)
+        clickMonitor = nil
         GlobalHotKeys.shared.resume()
         if message == nil { showShortcut() }
     }

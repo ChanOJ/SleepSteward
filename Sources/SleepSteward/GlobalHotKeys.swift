@@ -36,7 +36,7 @@ final class GlobalHotKeys {
         apply()
     }
 
-    /// Whether macOS accepts this shortcut now (another app may hold it). Suspended meanwhile, so
+    /// Whether macOS accepts this shortcut now (another app may hold it). Call it suspended, so
     /// that Sleep Steward's own shortcuts do not count.
     func canRegister(_ shortcut: KeyShortcut) -> Bool {
         guard let ref = register(shortcut, id: 99) else { return false }
@@ -120,7 +120,7 @@ enum Shortcuts {
             var length = 0
             var chars = [UniChar](repeating: 0, count: 4)
             let status = UCKeyTranslate(layout, UInt16(keyCode), UInt16(kUCKeyActionDisplay), 0,
-                                        UInt32(LMGetKbdType()), OptionBits(kUCKeyTranslateNoDeadKeysBit),
+                                        UInt32(LMGetKbdType()), OptionBits(kUCKeyTranslateNoDeadKeysMask),
                                         &deadKeys, chars.count, &length, &chars)
             guard status == noErr, length > 0 else { return nil }
             let text = String(utf16CodeUnits: chars, count: length)

@@ -397,7 +397,9 @@ extension AppModel {
             return nil
         }
         if shortcut == Shortcuts.current(action) { return nil }
-        let other = Shortcuts.current(action == .sleep ? .hibernate : .sleep)
+        // A hidden Hibernate Now (Store edition, hybrid sleep on) holds no keys.
+        let hibernateInUse = Edition.current.hasBackgroundService && !hybridSleepChosen
+        let other = action == .sleep ? (hibernateInUse ? Shortcuts.current(.hibernate) : nil) : Shortcuts.current(.sleep)
         switch KeyShortcut.validate(shortcut, other: other) {
         case .needsModifier: return String(localized: "Add ⌘, ⌃ or ⌥")
         case .sameAsOther:
