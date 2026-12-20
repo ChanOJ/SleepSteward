@@ -131,9 +131,11 @@ app in the Finder instead.
 When Sleep Steward also runs in another session (`DaemonStatus.hasOtherApps`; the confirmation
 says so), the app first asks the daemon to close the other apps (`closeOtherApps`): each one sees
 `closingAppsExcept` in its status, removes its own account's traces (agent hooks, login item,
-preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits; the
-preferences are cleared again at quit, since AppKit may write a key on the way out (Mac mini run,
-2026-12-20: they stayed). The daemon waits `CloseOtherApps.limit` (10 s), ends the rest with
+preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits. Clearing
+a domain is not enough: cfprefsd writes the empty domain back 4 to 10 s later, after the app has
+quit (Mac mini rc.2 run, 2026-12-20; reproduced on the MacBook). Each app therefore waits for that
+write, then deletes the file (`PreferencesFile`, at most 15 s); a key still there at quit is
+cleared again. The daemon waits `CloseOtherApps.limit` (25 s), ends the rest with
 `SIGTERM`, then replies. Its restore also deletes the preferences file of each account that runs
 no process (logged out, `LeftoverPreferences`); an account still logged in keeps it when its app
 is not open, since its cfprefsd could write a cached copy back. The confirmation marks the other
@@ -542,7 +544,9 @@ The approval notice comes from the app's own view of the service.
   (`sleepNowShortcut`, `hibernateNowShortcut`; empty dictionary: none; missing: the default unless
   the 2.0.x switch `sleepKeyboardShortcuts` was off) and the rules: ⌘, ⌃ or ⌥ required, not the
   other action's shortcut. `AppModel.setShortcut` also refuses one macOS will not register
-  (another app holds it), keeping the old one.
+  (another app holds it), keeping the old one. A shortcut another app registered as a hot key
+  never reaches the field (macOS gives it to that app first: LayoutKeeper's ⌃⌥⌘S on the MacBook,
+  2026-12-20), so typing it records nothing and runs the other app's action.
 - `ShortcutRecorderField` (App tab) records in AppKit; the hot keys are suspended while it
   records, so typing the current shortcut does not put the Mac to sleep; another window in front
   cancels. Names come from the current layout (`UCKeyTranslate`), special keys from

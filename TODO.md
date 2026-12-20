@@ -167,13 +167,15 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
-- 2026-12-20, custom shortcuts (2.1.0): the recorder field was not tried by hand (a development
-  run shares the installed app's preferences). Run F-APP-1b of `docs/test-plans/full.md` on the
-  next candidate, AZERTY included. When it ships, answer discussion 49 (show the text first).
-- 2026-12-20, several accounts run on the Mac mini (2.1.0-rc.1): all steps passed; its findings
-  are fixed on `fix/multi-account-findings` (welcome step count after a reinstall, ⚠️ and
-  "Uninstalling…", screen lines on a user switch, other accounts' preferences). Run steps 3, 5
-  and 6 of "Several accounts" (`docs/test-plans/manual-full.md`) again on the next candidate.
+- 2026-12-20, custom shortcuts (2.1.0): tried by hand on the MacBook with rc.2 (AZERTY and
+  Japanese input). When it ships, answer discussion 49 (show the text first).
+- 2026-12-20, several accounts on the Mac mini, `2.1.0-rc.2` (286) over rc.1 (by DMG; the
+  replaced app did not relaunch, as on the MacBook): steps 1-6 passed (no screen line on a
+  switch, ⚠️ and "Uninstalling…" seen, B closed 4.6 s after the request, welcome "Step 1 of 1"),
+  except B's preferences: cleared, then written back empty by cfprefsd 8 s after B quit. Fixed
+  on `fix/rc2-minors` (wait for that write, then delete; limit 25 s). Re-run step 5 on rc.3 (and
+  check A's file too). Minor: A's journal read "launched 2.1.0" without "updated" after the DMG
+  install (manual launch).
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
   24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
   18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).
@@ -195,6 +197,18 @@ followed on 2026-12-10). Design notes per feature live in
   the app (Adobe apps, Final Cut Pro, Logic Pro, Compressor, DaVinci Resolve, Cinema 4D, MATLAB,
   VMware Fusion, DxO PhotoLab, Parallels Desktop, Backblaze, Unsloth Studio) and drop their
   `nameFallback`.
+- 2026-12-20, last passing manual run on the MacBook (owner's, macOS 27, hibernatemode 3): build
+  `2.1.0-rc.2` (286), installed from the DMG over 2.0.2 (269). The replaced app did not relaunch
+  by itself (opened by hand); the daemon took over at its first connection. Custom shortcut
+  ⌃⌥⌘J recorded with Japanese input (Romaji) on, Sleep Now through it, sleep report at
+  "Immediately" posted 21 s after the wake (it read "0 min asleep" for 23 s: fixed to "1 min").
+  ⌃⌥⌘S first did nothing: LayoutKeeper holds it, and macOS gives another app's hot key the keys
+  first, so the field never sees them. Lid closed with agents working stayed awake, then "no
+  longer keeping awake" at the lid opening; the plain lid sleep was not run (another agent
+  session worked; lid code unchanged on a portable since 2.0.2). Safety's screen lock row reads
+  "After 5 seconds" as macOS; menu, diagnostics checked by snapshot. Japanese layouts checked
+  offline on 264 layouts: input methods use the ASCII layout behind them; JIS 英数 and かな keys
+  had no name (fixed).
 - 2026-12-20, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
   build `2.1.0-rc.1` (280), installed from the DMG over 2.0.2-rc.4 (264): takeover at the first
   launch, hybrid sleep on with the delay normalized to 0, Sleep Steward's own `hibernatemode`
