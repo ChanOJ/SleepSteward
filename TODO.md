@@ -167,6 +167,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
+- 2026-12-20, for 2.1.0 (owner): let the person choose the sleep report's minimum sleep, fixed at
+  4 hours today (the `sleepReportMinimumMinutes` default exists, with no setting in the UI).
+- 2026-12-20, for 2.1.0 (owner): let the person change the Sleep Now and Hibernate Now keyboard
+  shortcuts (custom keys are asked in discussion 49, I1).
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
   24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
   18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).
