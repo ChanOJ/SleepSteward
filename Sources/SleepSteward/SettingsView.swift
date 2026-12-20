@@ -32,7 +32,10 @@ struct SettingsRootView: View {
             Button("Uninstall", role: .destructive) { model.uninstall() }
         } message: {
             if model.status?.hasOtherApps == true {
-                Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.\n\nSleep Steward is also open for another account on this Mac. It will close there too.")
+                // Two paragraphs; the warning sign makes the second one stand out (owner, 2026-12-20).
+                Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
+                    + Text(verbatim: "\n\n⚠️ ")
+                    + Text("Sleep Steward is also open for another account on this Mac. It will close there too.")
             } else {
                 Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
             }
@@ -469,7 +472,16 @@ private struct ServiceSection: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Button("Uninstall…", role: .destructive) { model.confirmUninstall = true }
+                if model.uninstalling {
+                    // Closing the other accounts' apps and restoring the settings take seconds.
+                    HStack(spacing: 6) {
+                        ProgressView().controlSize(.small)
+                        Text("Uninstalling…")
+                    }
+                    .accessibilityElement(children: .combine)
+                } else {
+                    Button("Uninstall…", role: .destructive) { model.confirmUninstall = true }
+                }
             }
         } footer: {
             if Edition.current == .full {

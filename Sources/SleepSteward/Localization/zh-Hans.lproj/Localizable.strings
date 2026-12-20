@@ -97,7 +97,8 @@
 "Sleep Steward opens at login" = "Sleep Steward 会在登录时打开";
 "Sleep Steward quit" = "Sleep Steward 已退出";
 "Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward 会恢复默认睡眠设置，移除其后台服务和登录项，然后将自身移到废纸篓并退出。";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.\n\nSleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Steward 会恢复默认睡眠设置，移除其后台服务和登录项，然后将自身移到废纸篓并退出。\n\nSleep Steward 也在这台 Mac 的另一个账户中打开。它也会在那里退出。";
+"Sleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Steward 也在这台 Mac 的另一个账户中打开。它也会在那里退出。";
+"Uninstalling…" = "正在卸载…";
 "Sleep Steward stopped responding" = "Sleep Steward 停止响应";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward 仅在运行时起作用：它的图标位于菜单栏中。";
 "Sleep Steward's background service is not responding." = "Sleep Steward 的后台服务无响应。";

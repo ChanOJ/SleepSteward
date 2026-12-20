@@ -131,8 +131,13 @@ app in the Finder instead.
 When Sleep Steward also runs in another session (`DaemonStatus.hasOtherApps`; the confirmation
 says so), the app first asks the daemon to close the other apps (`closeOtherApps`): each one sees
 `closingAppsExcept` in its status, removes its own account's traces (agent hooks, login item,
-preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits. The daemon
-waits `CloseOtherApps.limit` (10 s), ends the rest with `SIGTERM`, then replies. A daemon before
+preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits; the
+preferences are cleared again at quit, since AppKit may write a key on the way out (Mac mini run,
+2026-12-20: they stayed). The daemon waits `CloseOtherApps.limit` (10 s), ends the rest with
+`SIGTERM`, then replies. Its restore also deletes the preferences file of each account that runs
+no process (logged out, `LeftoverPreferences`); an account still logged in keeps it when its app
+is not open, since its cfprefsd could write a cached copy back. The confirmation marks the other
+accounts' sentence with ⚠️, and the App tab shows "Uninstalling…" until the app quits. A daemon before
 2.1 has no `appCount`, so it is never asked. Reset does not close other apps: they read the
 common settings again.
 
@@ -151,7 +156,9 @@ common settings again.
   app or a new version, "quit" when the last one ends ("unexpected" unless it announced its quit).
   Heartbeats count from any app in the set: the watchdog is satisfied while any app reports. Only
   the console user's app reports screens (`externalDisplay`) and screen or lock events; with no
-  app at the screen, the last value stays. The status still names no account.
+  app at the screen, the last value stays. An app whose account leaves the screen ignores screen
+  changes until it is back, then takes the screens it sees as the new reference: a switch is not
+  a screen plugged in (Mac mini, 2026-12-20). The status still names no account.
   Spec: `docs/superpowers/specs/2026-12-18-multi-session-design.md`.
 - The daemon keeps its settings, state and journal as JSON files (`FileStore`) in
   `/Library/Application Support/SleepSteward`: folder 0700, files 0600, root only (after 1.0.0;

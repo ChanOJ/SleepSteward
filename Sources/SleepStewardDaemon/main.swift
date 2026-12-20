@@ -370,6 +370,12 @@ final class DaemonService {
         apps.update(watched: [], active: false)
         let complete = controller.restoreDefaults()
         settings = controller.settings
+        // Accounts with no session left (logged out): their app could not clear its own.
+        let leftovers = LeftoverPreferences.removable(LeftoverPreferences.files(domain: SleepStewardID.appBundleID),
+                                                      activeUIDs: LeftoverPreferences.activeUIDs())
+        for path in leftovers where (try? FileManager.default.removeItem(atPath: path)) != nil {
+            Log.info("removed the preferences of an account with no session")
+        }
         // Keep the files when macOS refused a change: they are all that remembers it.
         guard complete else {
             Log.error("restore incomplete: \(store.directory.path) kept")

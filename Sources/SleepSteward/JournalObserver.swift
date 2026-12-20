@@ -11,6 +11,9 @@ final class JournalObserver {
     private var tokens: [(NotificationCenter, NSObjectProtocol)] = []
     private var externalScreens: [String]
     private var screenCheck: DispatchWorkItem?
+    /// Another account is at the screen (fast user switching): the screens this app sees change
+    /// with the switch, not because one was plugged in (Mac mini, 2026-12-20).
+    private var sessionAway = false
 
     init(send: @escaping (AppJournalEvent) -> Void) {
         self.send = send
@@ -27,6 +30,11 @@ final class JournalObserver {
             $0.send(AppJournalEvent(kind: .screenUnlocked, date: Date()))
         }
         observe(.default, NSApplication.didChangeScreenParametersNotification) { $0.screensChanged() }
+        observe(workspace, NSWorkspace.sessionDidResignActiveNotification) {
+            $0.sessionAway = true
+            $0.screenCheck?.cancel()
+        }
+        observe(workspace, NSWorkspace.sessionDidBecomeActiveNotification) { $0.sessionReturned() }
     }
 
     private func observe(_ center: NotificationCenter, _ name: Notification.Name,
@@ -42,6 +50,7 @@ final class JournalObserver {
 
     /// A screen can drop for a moment: compare once things settle.
     private func screensChanged() {
+        guard !sessionAway else { return }
         screenCheck?.cancel()
         let check = DispatchWorkItem { [weak self] in
             MainActor.assumeIsolated {
@@ -49,6 +58,20 @@ final class JournalObserver {
                 let names = Self.externalScreenNames()
                 DisplayChanges.events(from: self.externalScreens, to: names).forEach(self.send)
                 self.externalScreens = names
+            }
+        }
+        screenCheck = check
+        DispatchQueue.main.asyncAfter(deadline: .now() + PowerController.settleDelay, execute: check)
+    }
+
+    /// Back at the screen: what it shows now is the new reference, without a journal line.
+    private func sessionReturned() {
+        screenCheck?.cancel()
+        let check = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.externalScreens = Self.externalScreenNames()
+                self.sessionAway = false
             }
         }
         screenCheck = check
