@@ -273,6 +273,14 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
   worked; the step then left, and once the switch was on, the daemon ran. On that Mac the Trash
   copy did not block the daemon: approving it was enough.
 
+## Notifications
+
+- **Uninstalling forgets the notification permission.** Once the app is in the Trash, `usernoted`
+  logs "Removing missing application io.github.chanoj.sleepsteward"; the reinstalled app's first
+  launch asks again ("Sending request for permission"), and the Diagnostics row reads "denied"
+  until the person allows them (Mac mini, macOS 15.8.4, 2.1.0-rc.1, 2026-12-20). Expected: the
+  row's INFO level and its button to System Settings cover it.
+
 ## Displays
 
 - External display names (Apple silicon): IOKit `IOMobileFramebufferShim` > `DisplayAttributes` >

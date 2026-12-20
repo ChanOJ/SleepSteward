@@ -206,12 +206,6 @@ followed on 2026-12-10). Design notes per feature live in
   sleep (resumed, WakeTime 4.9 s). Store edition: `verify-appstore.sh` passed (this MacBook). Not
   run: About, App tab, badge contrast, section 4. The next run there starts from this build
   ([test-plans/README.md](docs/test-plans/README.md#run-only-what-changed)).
-- 2026-12-20, seen in that run, to look at before 2.1.0:
-  - Notifications were "denied" after the uninstall and reinstall (allowed before). Check whether
-    uninstall resets them, or whether a prompt was missed.
-  - One Sleep Now at 14:03 turned the screens off and locked, then woke 2 s later without
-    sleeping, while Claude Code's hook held `disablesleep` (the one at 14:07 slept). Not sure
-    ⌃⌘S was pressed; read the journal and daemon log of that minute before calling it a bug.
 - 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
   `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
   the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
