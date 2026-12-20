@@ -32,13 +32,10 @@ extension AppModel {
     private func reportSleep(waitForPowerLog: Bool) async -> Bool {
         guard serviceRunning, let events = try? await client.sleepLog() else { return false }
         let defaults = UserDefaults.standard
-        // Development aid, to try it without sleeping for hours:
-        // `defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2`.
-        let minutes = defaults.double(forKey: DefaultsKey.sleepReportMinimumMinutes)
         // No suspension from here to the date saved below: two checks cannot both report.
         guard let report = SleepReport.latest(
             events: events, now: Date(), lastReported: defaults.object(forKey: DefaultsKey.lastSleepReport) as? Date,
-            minimumSleep: minutes > 0 ? minutes * 60 : SleepReport.minimumSleep,
+            minimumSleep: SleepReportDelay.minimumSleep(storedMinutes: defaults.object(forKey: DefaultsKey.sleepReportMinimumMinutes) as? Int),
             // A desktop Mac has no battery: its report says neither adapter nor battery.
             portable: Mac.hasLid,
             // ClamStop Lite cannot read the power log: its sleeps keep the time they were asked for.

@@ -50,7 +50,7 @@ Start with the power adapter and the external screen plugged in.
 
 - **Keyboard and menu**: ⌃⌘S from another app; menu without Hibernate Now, Buy me a coffee… or Check for
   Updates…; icon in light and dark mode (by eye).
-- **Notifications** (allowed): session end reminder with "+30 min"; sleep report after 4 h or more.
+- **Notifications** (allowed): session end reminder with "+30 min"; sleep report after the time chosen in its picker ("Immediately" to try it).
 - **Open at login**: from an install in /Applications or TestFlight, not from `dist/`; restart.
 - **Idle**: after a night idle (App Nap), closing the lid still sleeps the Mac.
 

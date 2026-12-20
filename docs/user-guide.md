@@ -178,9 +178,9 @@ its own (external screen and power adapter).
 - **Heat**: a journal line also says when the Mac was warm, hot or very hot, and changes of level
   are listed while it stays awake with the lid closed. macOS gives apps levels, not degrees; a hot
   Mac is normal under a large load, and only a very hot one is put to sleep.
-- **Sleep report** (off by default): when the Mac wakes after a sleep of 4 hours or more, a
-  notification says how long it lasted, the battery used and whether it hibernated. A click opens
-  the journal.
+- **Sleep report** (Never by default): when the Mac wakes after the time asleep you choose
+  (Immediately, or from 5 minutes to 8 hours), a notification says how long it lasted, the battery
+  used and whether it hibernated. A click opens the journal.
 - **What keeps my Mac awake?** (**Show…**): what stops the Mac, or its screen, from sleeping on its
   own, and since when: Sleep Steward's reasons (Stay Awake, AI agents, watched apps, rule), one line per
   app with its helpers, and macOS's own services folded away. Closing the lid still follows the

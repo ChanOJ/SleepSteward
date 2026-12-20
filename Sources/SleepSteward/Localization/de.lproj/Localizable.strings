@@ -43,7 +43,7 @@
 "After %lld minutes asleep, it stops using the battery completely (hibernation)." = "Nach %lld Minuten im Ruhezustand verbraucht er gar keine Batterie mehr (Tiefschlaf).";
 "After 1 hour" = "Nach 1 Stunde";
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "Nach 1 Stunde im Ruhezustand verbraucht er gar keine Batterie mehr (Tiefschlaf).";
-"After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "Nach mindestens 4 Stunden Ruhezustand zeigt eine Mitteilung, wie lange er gedauert hat und wie viel Batterie er verbraucht hat.";
+"After this time asleep, a notification says how long your Mac slept and the battery used." = "Nach dieser Zeit im Ruhezustand zeigt eine Mitteilung, wie lange dein Mac im Ruhezustand war und wie viel Batterie er verbraucht hat.";
 "After that, your Mac can sleep again." = "Danach kann dein Mac wieder in den Ruhezustand wechseln.";
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Nach der gewählten Zeit kann der Mac in den Tiefschlaf wechseln: Der Inhalt des Arbeitsspeichers wird auf dem Datenträger gesichert und der Mac verbraucht keinen Strom mehr, was die Batterie schont. Das Aufwachen dauert dann einige Sekunden länger.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Nach dieser Zeit im Ruhezustand sichert dein Mac seinen Arbeitsspeicher auf dem Datenträger und verbraucht gar keine Batterie mehr (Tiefschlaf).";
@@ -607,7 +607,7 @@
 "After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach %lld Stunden im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
 "After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach %lld Minuten im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Nach 1 Stunde im Ruhezustand sichert er seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf).";
-"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Nach mindestens 4 Stunden Ruhezustand zeigt eine Mitteilung, wann und wie lange dein Mac im Ruhezustand war und ob er in den Tiefschlaf gewechselt ist.";
+"After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "Nach dieser Zeit im Ruhezustand zeigt eine Mitteilung, wann und wie lange dein Mac im Ruhezustand war und ob er in den Tiefschlaf gewechselt ist.";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Nach dieser Zeit im Ruhezustand sichert dein %@ seinen Arbeitsspeicher auf dem Datenträger und schaltet sich aus (Tiefschlaf). Das Aufwachen dauert dann etwas länger.";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Eine App arbeitet, wenn sie deinen Mac selbst wach hält oder den Prozessor oder die GPU nutzt.";
 "Copy" = "Kopieren";

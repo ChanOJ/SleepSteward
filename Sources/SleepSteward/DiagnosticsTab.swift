@@ -50,6 +50,8 @@ struct DiagnosticsTab: View {
 private struct JournalSection: View {
     @ObservedObject var model: AppModel
     @AppStorage(DefaultsKey.sleepReport) private var sleepReport = false
+    /// Absent until chosen: 4 hours (`SleepReportDelay`).
+    @AppStorage(DefaultsKey.sleepReportMinimumMinutes) private var sleepReportMinutes: Int?
 
     /// A desktop Mac has no lid and no battery to speak of.
     private static let portable = Mac.hasLid
@@ -74,21 +76,32 @@ private struct JournalSection: View {
                     .disabled(!model.serviceRunning)
             }
             OptionRow(title: "Sleep report",
-                      note: Self.portable ? "After a sleep of 4 hours or more, a notification says how long it lasted and the battery used."
-                          : "After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated.") {
-                // Without notifications the report shows nothing: it stays off, and an alert says
-                // why (owner, 2026-12-09), instead of an orange sign next to it.
-                Toggle("Sleep report", isOn: Binding(
-                    get: { sleepReport },
-                    set: { on in
-                        if on, model.notificationAccess == .denied {
+                      note: Self.portable ? "After this time asleep, a notification says how long your Mac slept and the battery used."
+                          : "After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated.") {
+                // A picker as the hibernation delay (owner, 2026-12-20). Without notifications the
+                // report shows nothing: it stays off, and an alert says why (owner, 2026-12-09),
+                // instead of an orange sign next to it.
+                let shown = SleepReportDelay.shown(enabled: sleepReport, storedMinutes: sleepReportMinutes)
+                Picker("Sleep report", selection: Binding(
+                    get: { shown },
+                    set: { minutes in
+                        if minutes < 0 {
+                            sleepReport = false
+                            return
+                        }
+                        sleepReportMinutes = minutes
+                        if model.notificationAccess == .denied {
                             model.sleepReportNeedsNotifications = true
                         } else {
-                            sleepReport = on
+                            sleepReport = true
                         }
-                    }))
+                    })) {
+                    ForEach(SleepReportDelay.choices(current: shown), id: \.self) { minutes in
+                        Text(AppModel.delayTitle(minutes)).tag(minutes)
+                    }
+                }
                     .labelsHidden()
-                    .toggleStyle(.switch)
+                    .fixedSize()
                     .alert("Notifications are turned off", isPresented: $model.sleepReportNeedsNotifications) {
                         Button("Open Notification Settings…") {
                             model.sleepReportWaitsForNotifications = true

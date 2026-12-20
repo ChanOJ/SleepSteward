@@ -460,8 +460,11 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   (decided 2026-12-04). Volume names do not (`names="[volume]"`; owner, 2026-12-17): the report
   goes to public tickets and a volume's name is the person's.
 - Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
-  `SleepReport.latest` reads the journal (newest sleep of 4 h or more, ended less than 1 h ago,
-  once). Dark wakes of 30 min or more in all are not counted as asleep: the report names them
+  `SleepReport.latest` reads the journal (newest sleep at least as long as the "Sleep report"
+  picker's delay, ended less than 1 h ago, once). The picker (`SleepReportDelay`, 2.1.0, owner's
+  choice) offers Never, Immediately and 5 minutes to 8 hours, as the hibernation delay; it keeps
+  the 2.0.x keys, `sleepReport` (on or off) and `sleepReportMinimumMinutes` (absent: 4 hours, the
+  former fixed minimum, so a 2.0.x switch left on reads "After 4 hours"). Dark wakes of 30 min or more in all are not counted as asleep: the report names them
   ("8 h 15 min awake in the background"); macOS's own maintenance, seconds to minutes, is not
   mentioned. On a desktop Mac (`Mac.hasLid` false: no internal battery) the report says
   neither the power adapter nor the battery: `SleepReport` takes the Mac's kind and leaves both
@@ -470,11 +473,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   ("6 d 4 h"; owner's choice, 2026-12-18, after "147 h 52 min asleep · 9:20-13:12" on the Mac mini).
   Not while the screen is locked (macOS shows "Notification" without its text there and the
   banner went unseen on the Mac mini): the unlock (`com.apple.screenIsUnlocked`) reports it, within
-  the hour after the wake. Try it with a 2-minute minimum, then delete the key:
-
-  ```bash
-  defaults write io.github.chanoj.sleepsteward sleepReportMinimumMinutes -int 2
-  ```
+  the hour after the wake. Try it with "Immediately".
 
 ### What keeps my Mac awake (spec H2)
 

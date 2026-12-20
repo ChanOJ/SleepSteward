@@ -43,7 +43,7 @@
 "After %lld minutes asleep, it stops using the battery completely (hibernation)." = "Después de %lld minutos en reposo, deja de gastar batería por completo (hibernación).";
 "After 1 hour" = "Después de 1 hora";
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "Después de 1 hora en reposo, deja de gastar batería por completo (hibernación).";
-"After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "Tras un reposo de 4 horas o más, una notificación indica cuánto ha durado y la batería gastada.";
+"After this time asleep, a notification says how long your Mac slept and the battery used." = "Tras este tiempo en reposo, una notificación indica cuánto tiempo ha estado en reposo tu Mac y la batería gastada.";
 "After that, your Mac can sleep again." = "Después, tu Mac podrá volver a entrar en reposo.";
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Pasado el tiempo que elijas, el Mac puede hibernar: el contenido de la memoria se guarda en el disco y deja de consumir energía, lo que ahorra batería. Al reactivarlo, tarda unos segundos más.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Pasado este tiempo en reposo, tu Mac guarda la memoria en el disco y deja de gastar batería por completo (hibernación).";
@@ -612,7 +612,7 @@
 "After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras %lld horas en reposo, guarda la memoria en el disco y se apaga (hibernación).";
 "After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras %lld minutos en reposo, guarda la memoria en el disco y se apaga (hibernación).";
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras 1 hora en reposo, guarda la memoria en el disco y se apaga (hibernación).";
-"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Tras un reposo de 4 horas o más, una notificación indica cuándo y cuánto tiempo ha estado en reposo tu Mac, y si ha hibernado.";
+"After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "Tras este tiempo en reposo, una notificación indica cuándo y cuánto tiempo ha estado en reposo tu Mac, y si ha hibernado.";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Pasado este tiempo en reposo, tu %@ guarda la memoria en el disco y se apaga (hibernación). Al reactivarlo, tarda un poco más.";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU.";
 "Copy" = "Copiar";

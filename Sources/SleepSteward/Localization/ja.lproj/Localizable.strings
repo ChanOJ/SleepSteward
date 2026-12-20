@@ -41,7 +41,7 @@
 "After %lld minutes asleep, it stops using the battery completely (hibernation)." = "スリープから%lld分後、バッテリーをまったく使わなくなります（ハイバネーション）。";
 "After 1 hour" = "1時間後";
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "スリープから1時間後、バッテリーをまったく使わなくなります（ハイバネーション）。";
-"After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "4時間以上スリープすると、スリープした時間と使ったバッテリーを通知でお知らせします。";
+"After this time asleep, a notification says how long your Mac slept and the battery used." = "この時間スリープすると、Macがスリープした時間と使ったバッテリーを通知でお知らせします。";
 "After that, your Mac can sleep again." = "このあと、Macは再びスリープできるようになります。";
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "選んだ時間が過ぎると、Macをハイバネーションに移行させることができます。メモリの内容がディスクに保存され、電力を消費しなくなるため、バッテリーを節約できます。そのぶん、復帰には数秒長くかかります。";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "この時間スリープすると、Macはメモリの内容をディスクに保存し、バッテリーをまったく使わなくなります（ハイバネーション）。";
@@ -602,7 +602,7 @@
 "After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから%lld時間後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
 "After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから%lld分後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "スリープから1時間後、メモリの内容をディスクに保存して電源を切ります（ハイバネーション）。";
-"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "4時間以上スリープすると、Macがいつからどれだけスリープしたか、ハイバネーションしたかを通知でお知らせします。";
+"After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "この時間スリープすると、Macがいつからどれだけスリープしたか、ハイバネーションしたかを通知でお知らせします。";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "この時間スリープすると、%@はメモリの内容をディスクに保存して電源を切ります（ハイバネーション）。そのぶん、復帰に少し時間がかかります。";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "アプリが自分でMacのスリープを防いでいるか、プロセッサまたはGPUを使っている間は、作業中とみなします。";
 "Copy" = "コピー";

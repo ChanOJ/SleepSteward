@@ -45,7 +45,7 @@
 "After %lld minutes asleep, it stops using the battery completely (hibernation)." = "Après %lld minutes de veille, il n'utilise plus du tout la batterie (hibernation).";
 "After 1 hour" = "Après 1 heure";
 "After 1 hour asleep, it stops using the battery completely (hibernation)." = "Après 1 heure de veille, il n'utilise plus du tout la batterie (hibernation).";
-"After a sleep of 4 hours or more, a notification says how long it lasted and the battery used." = "Après une veille de 4 heures ou plus, une notification indique sa durée et la batterie utilisée.";
+"After this time asleep, a notification says how long your Mac slept and the battery used." = "Après ce temps de veille, une notification indique combien de temps votre Mac a été en veille et la batterie utilisée.";
 "After that, your Mac can sleep again." = "Ensuite, votre Mac pourra de nouveau se mettre en veille.";
 "After the delay you choose, the Mac can hibernate: the content of its memory is saved to disk and it stops drawing power, which spares the battery. Waking up then takes a few seconds longer." = "Après le délai de votre choix, le Mac peut passer en hibernation : le contenu de sa mémoire est enregistré sur le disque et il ne consomme plus rien, ce qui préserve la batterie. Le réveil prend alors quelques secondes de plus.";
 "After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation)." = "Après ce temps de veille, votre Mac enregistre sa mémoire sur le disque et n'utilise plus du tout la batterie (hibernation).";
@@ -610,7 +610,7 @@
 "After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après %lld heures de veille, il enregistre sa mémoire sur le disque et s'éteint (hibernation).";
 "After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après %lld minutes de veille, il enregistre sa mémoire sur le disque et s'éteint (hibernation).";
 "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Après 1 heure de veille, il enregistre sa mémoire sur le disque et s'éteint (hibernation).";
-"After a sleep of 4 hours or more, a notification says when and how long your Mac slept, and whether it hibernated." = "Après une veille de 4 heures ou plus, une notification indique quand et combien de temps votre Mac a été en veille, et s'il est passé en hibernation.";
+"After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "Après ce temps de veille, une notification indique quand et combien de temps votre Mac a été en veille, et s'il est passé en hibernation.";
 "After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Après ce temps de veille, votre %@ enregistre sa mémoire sur le disque et s'éteint (hibernation). Le réveil prend alors un peu plus de temps.";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Une app est considérée en activité quand elle maintient d'elle-même votre Mac en éveil ou utilise le processeur ou le GPU.";
 "Copy" = "Copier";
