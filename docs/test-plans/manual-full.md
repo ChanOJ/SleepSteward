@@ -219,7 +219,7 @@ plugged in" chosen, and some audio playing (Music).
      Mac", and A's settings are unchanged.
   5. With both apps open, A uninstalls: the confirmation says, after ⚠️, that Sleep Steward is
      also open for another account; the App tab shows "Uninstalling…"; B's app closes, B's hooks,
-     login item and preferences file are gone, then the uninstall ends as usual. With B logged
+     login item and preferences file are gone (check the file 30 s after B's app quit: cfprefsd may write it back), then the uninstall ends as usual. With B logged
      out instead, B's preferences file is gone too.
   6. Reinstall right after: the welcome counts no approval screen ("Step 1 of 1" on a desktop
      Mac, with Done; on a portable Mac "Step 1 of 2", then the hibernation screen).

@@ -131,9 +131,11 @@ app in the Finder instead.
 When Sleep Steward also runs in another session (`DaemonStatus.hasOtherApps`; the confirmation
 says so), the app first asks the daemon to close the other apps (`closeOtherApps`): each one sees
 `closingAppsExcept` in its status, removes its own account's traces (agent hooks, login item,
-preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits; the
-preferences are cleared again at quit, since AppKit may write a key on the way out (Mac mini run,
-2026-12-20: they stayed). The daemon waits `CloseOtherApps.limit` (10 s), ends the rest with
+preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and quits. Clearing
+a domain is not enough: cfprefsd writes the empty domain back 4 to 10 s later, after the app has
+quit (Mac mini rc.2 run, 2026-12-20; reproduced on the MacBook). Each app therefore waits for that
+write, then deletes the file (`PreferencesFile`, at most 15 s); a key still there at quit is
+cleared again. The daemon waits `CloseOtherApps.limit` (25 s), ends the rest with
 `SIGTERM`, then replies. Its restore also deletes the preferences file of each account that runs
 no process (logged out, `LeftoverPreferences`); an account still logged in keeps it when its app
 is not open, since its cfprefsd could write a cached copy back. The confirmation marks the other

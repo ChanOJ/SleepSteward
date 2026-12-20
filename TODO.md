@@ -169,10 +169,13 @@ followed on 2026-12-10). Design notes per feature live in
 
 - 2026-12-20, custom shortcuts (2.1.0): tried by hand on the MacBook with rc.2 (AZERTY and
   Japanese input). When it ships, answer discussion 49 (show the text first).
-- 2026-12-20, several accounts run on the Mac mini (2.1.0-rc.1): all steps passed; its findings
-  are fixed on `fix/multi-account-findings` (welcome step count after a reinstall, ⚠️ and
-  "Uninstalling…", screen lines on a user switch, other accounts' preferences). Run steps 3, 5
-  and 6 of "Several accounts" (`docs/test-plans/manual-full.md`) again on the next candidate.
+- 2026-12-20, several accounts on the Mac mini, `2.1.0-rc.2` (286) over rc.1 (by DMG; the
+  replaced app did not relaunch, as on the MacBook): steps 1-6 passed (no screen line on a
+  switch, ⚠️ and "Uninstalling…" seen, B closed 4.6 s after the request, welcome "Step 1 of 1"),
+  except B's preferences: cleared, then written back empty by cfprefsd 8 s after B quit. Fixed
+  on `fix/rc2-minors` (wait for that write, then delete; limit 25 s). Re-run step 5 on rc.3 (and
+  check A's file too). Minor: A's journal read "launched 2.1.0" without "updated" after the DMG
+  install (manual launch).
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
   24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
   18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).

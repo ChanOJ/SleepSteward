@@ -41,7 +41,8 @@ import Foundation
 
 public enum CloseOtherApps {
     /// Seconds the daemon waits for the other apps to quit on their own.
-    public static let limit: Double = 10
+    /// Each one waits up to 15 s for cfprefsd to write its emptied preferences, then deletes them.
+    public static let limit: Double = 25
 }
 
 public extension NSXPCInterface {

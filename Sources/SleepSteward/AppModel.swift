@@ -773,7 +773,10 @@ final class AppModel: ObservableObject {
         if let domain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: domain)
             CFPreferencesAppSynchronize(domain as CFString)
-            logger.notice("uninstall: preferences cleared")
+            // cfprefsd writes the empty domain back seconds later: delete the file after that.
+            let file = NSHomeDirectory() + "/Library/Preferences/\(domain).plist"
+            let flushed = await PreferencesFile.deleteOnceEmptied(path: file)
+            logger.notice("uninstall: preferences cleared, file deleted\(flushed ? "" : " before cfprefsd wrote it", privacy: .public)")
         }
         removeLibraryLeftovers()
     }
