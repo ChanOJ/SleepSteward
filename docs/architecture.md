@@ -525,6 +525,22 @@ The root daemon cannot post them: `PowerController.notify` keeps the last `Notic
 `DaemonStatus.notices`, and the app's `Notifier` posts the new ones (`DefaultsKey.lastNoticeDate`).
 The approval notice comes from the app's own view of the service.
 
+### Keyboard shortcuts (spec I1)
+
+- Sleep Now (⌃⌘S) and Hibernate Now (⇧⌃⌘S, full edition, not on a desktop Mac with hybrid sleep
+  on) from any app: Carbon hot keys (`GlobalHotKeys`), which need no Accessibility permission and
+  work in the sandbox; by key code, so a key keeps its place on every layout.
+- Custom since 2.1.0 (owner, 2026-12-20; design `superpowers/specs/2026-12-20-custom-shortcuts-design.md`).
+  `KeyShortcut` (AppCore, tested) holds the key code and Carbon modifiers, its storage
+  (`sleepNowShortcut`, `hibernateNowShortcut`; empty dictionary: none; missing: the default unless
+  the 2.0.x switch `sleepKeyboardShortcuts` was off) and the rules: ⌘, ⌃ or ⌥ required, not the
+  other action's shortcut. `AppModel.setShortcut` also refuses one macOS will not register
+  (another app holds it), keeping the old one.
+- `ShortcutRecorderField` (App tab) records in AppKit; the hot keys are suspended while it
+  records, so typing the current shortcut does not put the Mac to sleep; another window in front
+  cancels. Names come from the current layout (`UCKeyTranslate`), special keys from
+  `KeyShortcut.specialKeyName`. The menu shows a character key as its key equivalent.
+
 ### Waiting for the service (`ServiceWait`)
 
 The app looks every second, posts the approval notification again after

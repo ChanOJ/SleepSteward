@@ -486,11 +486,8 @@
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "ディスプレイを接続していれば、バッテリー駆動でも、ふたを閉じてもMacは動作を続けます。ただし、アプリまたはSleep Stewardがスリープを防いでいない限り、macOSで設定した時間操作がなければスリープします。";
 
 /* Global keyboard shortcuts */
-"Keyboard shortcuts" = "キーボードショートカット";
 /* \"アプリ\", as in every other string. */
-"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：今すぐスリープ。⇧⌃⌘S：今すぐハイバネーション。どのアプリでも使えます。";
 /* \"アプリ\", as in every other string. */
-"⌃⌘S: Sleep Now. In every app." = "⌃⌘S：今すぐスリープ。どのアプリでも使えます。";
 "These settings apply when the lid is closed" = "これらの設定は、ふたを閉じているときに適用されます";
 
 /* Battery warning */
@@ -663,3 +660,14 @@
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep StewardはmacOSの\"スクリーンセーバの開始後またはディスプレイがオフになったあとにパスワードを要求\"設定に従うようになりました。クリックして\"ロック画面\"設定で設定してください。";
 "Sleep Steward is already set up on this Mac" = "このMacではSleep Stewardの設定がすでに完了しています";
 "Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "設定はこのMacのすべてのアカウントで共通です。いつでも\"設定\"で変更できます。";
+"Sleep Now shortcut" = "「今すぐスリープ」のショートカット";
+"Hibernate Now shortcut" = "「今すぐハイバネーション」のショートカット";
+"In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels." = "どのアプリでも使えます。ショートカットをクリックしてから新しいキーを押します。Deleteで削除、Escapeでキャンセルします。";
+"None" = "なし";
+"Type the shortcut" = "ショートカットを入力";
+"Add ⌘, ⌃ or ⌥" = "⌘、⌃、⌥のいずれかを追加してください";
+"Already used by Sleep Now" = "「今すぐスリープ」で使用中";
+"Already used by Hibernate Now" = "「今すぐハイバネーション」で使用中";
+"Used by another app" = "ほかのアプリで使用中";
+"Restore Default" = "デフォルトに戻す";
+"Space" = "スペース";

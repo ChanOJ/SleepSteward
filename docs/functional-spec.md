@@ -167,7 +167,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
-| I1 | Global keyboard shortcuts: start or stop a session, sleep now (Hibernate Now and its shortcut are hidden on a desktop Mac while hybrid sleep, B1b, is on) | F+S | 1 | | Clapet, InsomniaZ, Insomnio, PeachPocket, turnintoserver |
+| I1 | Global keyboard shortcuts: start or stop a session, sleep now; Sleep Now and Hibernate Now shortcuts can be changed or removed (2.1.0) (Hibernate Now and its shortcut are hidden on a desktop Mac while hybrid sleep, B1b, is on) | F+S | 1 | | Clapet, InsomniaZ, Insomnio, PeachPocket, turnintoserver |
 | I2 | URL scheme: `sleep-steward://awake?minutes=30`, `sleep-steward://sleep`, `sleep-steward://off` | F+S | 1 | | Tazzina, Lidwork |
 | I3 | Command line: `sleep-steward status`, `sleep-steward sleep`, `sleep-steward awake --for 30m`, `sleep-steward hook claude` | F | 1 | App binary as CLI (exists for hooks) | MacMiniMode, adrafinil, Insomnia (krishhgg) |
 | I4 | Shortcuts actions, Siri, Spotlight, Control Center control | F+S | 1 | App Intents | Insomnio, Latch, No Sleep for AI, Lockpaw |

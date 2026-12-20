@@ -352,8 +352,6 @@ struct TabHeader: View {
 /// background service, with the donation link.
 struct AppTab: View {
     @ObservedObject var model: AppModel
-    @AppStorage(DefaultsKey.keyboardShortcuts) private var keyboardShortcuts = true
-
     var body: some View {
         Form {
             Section {
@@ -385,11 +383,7 @@ struct AppTab: View {
                         }
                     }
                 }
-                ToggleRow(title: "Keyboard shortcuts",
-                          note: Edition.current.hasBackgroundService && !model.hybridSleepChosen
-                              ? "⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app."
-                              : "⌃⌘S: Sleep Now. In every app.",
-                          isOn: $keyboardShortcuts)
+                ShortcutRows(model: model)
             } header: {
                 Text("App")
             }
@@ -621,5 +615,45 @@ struct LidHelpView: View {
         .fixedSize(horizontal: false, vertical: true)
         .frame(width: 320, alignment: .leading)
         .padding(16)
+    }
+}
+
+/// The Sleep Now and Hibernate Now shortcuts, custom since 2.1.0 (`ShortcutRecorderField`).
+private struct ShortcutRows: View {
+    @ObservedObject var model: AppModel
+
+    var body: some View {
+        let _ = model.shortcutsRevision  // read again after each change
+        VStack(alignment: .leading, spacing: 6) {
+            row(.sleep, title: "Sleep Now shortcut", accessibility: String(localized: "Sleep Now shortcut"))
+            // Same rule as the menu: Hibernate Now only where it exists.
+            if Edition.current.hasBackgroundService, !model.hybridSleepChosen {
+                row(.hibernate, title: "Hibernate Now shortcut", accessibility: String(localized: "Hibernate Now shortcut"))
+            }
+            Footnote("In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels.")
+        }
+    }
+
+    private func row(_ action: Shortcuts.Action, title: LocalizedStringKey, accessibility: String) -> some View {
+        let current = Shortcuts.current(action)
+        return HStack {
+            Text(title)
+            Spacer()
+            if current != Shortcuts.fallback(action) {
+                Button {
+                    _ = model.setShortcut(action, Shortcuts.fallback(action))
+                } label: {
+                    Image(systemName: "arrow.counterclockwise")
+                }
+                .buttonStyle(.borderless)
+                .help("Restore Default")
+                .accessibilityLabel("Restore Default")
+            }
+            ShortcutRecorderField(shortcut: current, accessibilityTitle: accessibility) { new in
+                model.setShortcut(action, new)
+            }
+            .fixedSize()
+            .accessibilityLabel(Text(title))
+        }
     }
 }

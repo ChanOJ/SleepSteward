@@ -500,9 +500,6 @@
 
 /* Global keyboard shortcuts */
 /* macOS's Spanish term. */
-"Keyboard shortcuts" = "Funciones rápidas de teclado";
-"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S: Reposo ahora. ⇧⌃⌘S: Hibernar ahora. En cualquier app.";
-"⌃⌘S: Sleep Now. In every app." = "⌃⌘S: Reposo ahora. En cualquier app.";
 "These settings apply when the lid is closed" = "Estos ajustes se aplican con la tapa cerrada";
 
 /* Battery warning */
@@ -673,3 +670,14 @@
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward ahora sigue el ajuste de macOS \"Solicitar la contraseña después de que se inicie el salvapantallas o se apague la pantalla\". Haz clic para configurarlo en los ajustes de Pantalla de bloqueo.";
 "Sleep Steward is already set up on this Mac" = "Sleep Steward ya está configurado en este Mac";
 "Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "Sus ajustes son comunes a todas las cuentas de este Mac. Puedes cambiarlos en cualquier momento en Ajustes.";
+"Sleep Now shortcut" = "Función rápida de \"Reposo ahora\"";
+"Hibernate Now shortcut" = "Función rápida de \"Hibernar ahora\"";
+"In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels." = "En cualquier app. Haz clic en una función rápida y pulsa las nuevas teclas: Eliminar la quita y Escape cancela.";
+"None" = "Ninguna";
+"Type the shortcut" = "Pulsa la función rápida";
+"Add ⌘, ⌃ or ⌥" = "Añade ⌘, ⌃ u ⌥";
+"Already used by Sleep Now" = "Ya la usa \"Reposo ahora\"";
+"Already used by Hibernate Now" = "Ya la usa \"Hibernar ahora\"";
+"Used by another app" = "La usa otra app";
+"Restore Default" = "Restaurar valor por omisión";
+"Space" = "Espacio";

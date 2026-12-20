@@ -66,15 +66,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UpdaterModel.shared.start()
         GlobalHotKeys.shared.onSleep = { [weak self] in self?.model.sleepNow() }
         GlobalHotKeys.shared.onHibernate = { [weak self] in self?.model.confirmHibernateNow() }
-        // Re-registered when the setting or the hybrid sleep switch changes (no ⇧⌃⌘S then).
+        // Re-registered when a shortcut or the hybrid sleep switch changes (no Hibernate Now then).
         let shortcutsSetting = NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
-            .map { _ in UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts) }
-            .prepend(UserDefaults.standard.bool(forKey: DefaultsKey.keyboardShortcuts))
+            .map { _ in [Shortcuts.current(.sleep), Shortcuts.current(.hibernate)] }
+            .prepend([Shortcuts.current(.sleep), Shortcuts.current(.hibernate)])
         let hibernateNow = model.$status.map { !HybridSleep.isChosen(hasLid: Mac.hasLid, status: $0) }
         shortcutsObserver = shortcutsSetting.combineLatest(hibernateNow)
             .removeDuplicates { $0 == $1 }
             .receive(on: RunLoop.main)
-            .sink { GlobalHotKeys.shared.update(enabled: $0, hibernate: $1) }
+            .sink { GlobalHotKeys.shared.update(sleep: $0[0], hibernate: $1 ? $0[1] : nil) }
         statusMenu = StatusMenuController(model: model)
         statusMenu?.openSettings = { [weak self] in self?.showSettings() }
         statusMenu?.openUntil = { [weak self] in self?.showSessionUntil() }

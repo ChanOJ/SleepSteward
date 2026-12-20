@@ -49,9 +49,10 @@ Whatever keeps the Mac awake with the lid closed (session, agents, apps, rule), 
 screen is switched off (zero brightness; macOS would leave it lit) and comes back to its level
 when you open the lid. This uses a private macOS function, so it exists only in this edition.
 
-The menu also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S (App
-tab: Keyboard shortcuts, on by default). On a desktop Mac, Hibernate Now and ⇧⌃⌘S are hidden while
-hybrid sleep is on.
+The menu also has **Sleep Now** and **Hibernate Now**, also from any app with ⌃⌘S and ⇧⌃⌘S. To
+change a shortcut, click it in the App tab and type the new keys (with ⌘, ⌃ or ⌥); Delete removes
+it, Escape cancels, ↺ restores the default. On a desktop Mac, Hibernate Now and its shortcut are
+hidden while hybrid sleep is on.
 
 ### AI agents
 

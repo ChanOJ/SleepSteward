@@ -252,7 +252,14 @@ Flags: `--preview-settings --awake`
 Flags: `--preview-settings --tab app`
 
 - **F-APP-1** MUST: "App": "Open at login" (Recommended), "Language" ("System Language"),
-  "Keyboard shortcuts" whose note lists Sleep Now and Hibernate Now.
+  "Sleep Now shortcut" [⌃⌘S] and "Hibernate Now shortcut" [⌃⇧⌘S] (the latter hidden on a desktop
+  Mac with hybrid sleep on), and the note on changing them.
+- **F-APP-1b** MUST (2.1.0): click "Sleep Now shortcut", type ⌥⌘P: the field and the menu's Sleep
+  Now show ⌥⌘P, ⌥⌘P puts the Mac to sleep from another app, ⌃⌘S no longer does, and typing it
+  while recording did not put the Mac to sleep. ↺ brings ⌃⌘S back. Refused with a message for
+  2 s, the old shortcut kept: P alone or ⇧P ("Add ⌘, ⌃ or ⌥"), ⌃⇧⌘S in the Sleep Now field
+  ("Already used by Hibernate Now"). Delete: "None", and the menu item has no shortcut. Escape
+  and a click in another app cancel. An AZERTY layout shows the letter the key types.
 - **F-APP-2** MUST: "Updates": "Automatically check for updates" (Recommended), "Version x.y.z (n)",
   "Check for Updates…", footnote that Sleep Steward checks GitHub once a week.
 - **F-APP-2b** MUST: "Suggest an improvement" (like Diagnostics' "Report a problem"): the note on

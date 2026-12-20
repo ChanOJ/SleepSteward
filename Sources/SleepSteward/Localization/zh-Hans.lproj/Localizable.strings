@@ -487,9 +487,6 @@
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "连接了显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 Sleep Steward 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";
 
 /* Global keyboard shortcuts */
-"Keyboard shortcuts" = "键盘快捷键";
-"⌃⌘S: Sleep Now. ⇧⌃⌘S: Hibernate Now. In every app." = "⌃⌘S：立即睡眠。⇧⌃⌘S：立即休眠。在任何 App 中均可使用。";
-"⌃⌘S: Sleep Now. In every app." = "⌃⌘S：立即睡眠。在任何 App 中均可使用。";
 "These settings apply when the lid is closed" = "这些设置在合盖时生效";
 
 /* Battery warning */
@@ -661,3 +658,14 @@
 "Sleep Steward now follows the macOS setting \"Require password after screen saver begins or display is turned off\". Click to set it in Lock Screen settings." = "Sleep Steward 现在遵循 macOS 设置\"屏幕保护程序启动或显示器关闭后需要密码\"。点按以在\"锁屏\"设置中设定。";
 "Sleep Steward is already set up on this Mac" = "Sleep Steward 已在这台 Mac 上设置好";
 "Its settings are shared by every account on this Mac. You can change them at any time in Settings." = "其设置由这台 Mac 上的所有账户共用。你可以随时在设置中更改。";
+"Sleep Now shortcut" = "“立即睡眠”快捷键";
+"Hibernate Now shortcut" = "“立即休眠”快捷键";
+"In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels." = "在任何 App 中均可使用。点按快捷键，然后按下新的按键：Delete 键移除，Esc 键取消。";
+"None" = "无";
+"Type the shortcut" = "请按下快捷键";
+"Add ⌘, ⌃ or ⌥" = "请加上 ⌘、⌃ 或 ⌥";
+"Already used by Sleep Now" = "已被“立即睡眠”使用";
+"Already used by Hibernate Now" = "已被“立即休眠”使用";
+"Used by another app" = "已被其他 App 使用";
+"Restore Default" = "恢复默认";
+"Space" = "空格";
