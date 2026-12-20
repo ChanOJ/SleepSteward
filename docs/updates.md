@@ -50,6 +50,13 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
 - Settings: "Automatically check for updates" (Sparkle asks once, at the second launch) and
   "Check for Updates…", also in the menu. Background checks never pop up a window: the menu shows
   "Update Available…" instead (Sparkle's gentle reminders). Sparkle sends no system profile.
+- Privacy permissions (such as "access files on a removable volume", asked at the first "Hibernate
+  Now" with an external disk) follow the app's designated requirement. A Developer ID build's
+  requirement names the bundle id and the team, not the build, so an update keeps them; an ad-hoc
+  build's names its own code hash, so each new ad-hoc build asks again. The prompt seen on the
+  Mac mini after rc.4 (2026-12-17) was most likely the first such access by a Developer ID build
+  there (its earlier disk tests, from 2026-12-02, ran ClamStop or ad-hoc builds); see [macos-behavior.md](macos-behavior.md), "External disks and
+  hibernation".
 
 ## Homebrew
 
