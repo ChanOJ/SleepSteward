@@ -11,8 +11,8 @@ followed on 2026-12-10). Design notes per feature live in
   about 15 min (as for 2.0.2) and was rerun; `ci-unstick` watches branch CI, not tag runs.
   Website deployed by the release; `site/` rebuilt in ChanOJ/SleepSteward-site. Released without
   the Apple silicon hybrid sleep report (item under "Later"). To do: measure the two-account
-  uninstall (about 14 s expected, 20 s in rc.3) at the next Mac mini run; answer discussion 49
-  (text shown to the owner first).
+  uninstall (about 14 s expected, 20 s in rc.3) at the next Mac mini run. Discussion 49 answered
+  on 2026-12-21 (left open for a Stay Awake shortcut).
 
 ## 2.0.2 (released 2026-12-18) and earlier
 
@@ -238,9 +238,9 @@ followed on 2026-12-10). Design notes per feature live in
   `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
   the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
 - 2026-12-18, minors left by the several-accounts final review (`feature/multi-session`):
-  - The 10 s close limit of an uninstall may be shorter than a background session's poll if App
-    Nap delays it; `SIGTERM` then leaves that account's hooks pointing to a deleted app. Raise
-    `CloseOtherApps.limit`, or remove the hooks on `SIGTERM`.
+  - The close limit of an uninstall (25 s since 2.1.0) may still be shorter than a background
+    session's poll if App Nap delays it; `SIGTERM` then leaves that account's hooks pointing to a
+    deleted app. Remove the hooks on `SIGTERM`.
   - An app found dead at connect is journaled "Sleep Steward quit (unexpected)" without a
     "launched" before it.
   - A daemon restart during an update with two apps may journal two "launched" (tell a reconnect
@@ -257,9 +257,6 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-12, owner's request: a website FAQ question (ChanOJ/SleepSteward-site, six languages,
   from `docs/brand.md`): why the battery can read higher after a sleep or a hibernation on battery
   (macOS recalibrates its percentage after a rest; facts in `docs/macos-behavior.md`).
-- 2026-12-10, owner's suggestion (Mac mini): offer "Immediately" as a hibernation delay on a
-  desktop Mac too, so that every sleep hibernates, macOS's own included (desktops in
-  `hibernatemode` 0 or 3).
 - 2026-12-10, MacBook rc.1: a Sleep Now that only became a dark wake (system sleep prevented)
   left "Went to sleep" in the journal: the wake came with `capabilities=9` (dark), then turned
   into a full wake that the daemon did not see, so the "no sleep since" check never ran for it.
@@ -371,7 +368,7 @@ also publishes what `main` describes: check what is released first.
 ## Feature votes (GitHub Discussions "Ideas")
 
 Announcement 41; 42 A3, 43 B6, 44 C6, 45 C8, 46 D3, 47 D5, 48 F3, 49 I1 (Sleep Now and Hibernate
-Now shortcuts ship; a Stay Awake shortcut or custom keys are still asked), 50 I2, 51 I3, 52 I4, 53
+Now shortcuts with custom keys ship in 2.1.0, answered there; a Stay Awake shortcut is still asked), 50 I2, 51 I3, 52 I4, 53
 J4 (six languages ship; other languages asked), 144 end Stay Awake on Low Power Mode, 145 end Stay
 Awake on fast user switching, 146 pre-release updates channel, 244 D4 (wake for scheduled jobs,
 then sleep; report jobs missed while asleep). Other spec items not built: partial A2, A4, C1, C7
