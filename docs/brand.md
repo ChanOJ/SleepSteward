@@ -19,7 +19,7 @@ closes, 3. spare the battery and stay safe.
   optional and configurable.
 - Plain words. "Clamshell" belongs in keywords and explanations, not in headlines.
 - No superlative, no "the only app", no competitor name.
-- No claim about macOS versions. The "Since macOS 26 Tahoe" sentence is retired: false as worded.
+- No claim about macOS versions.
 - Staying awake with the lid closed is always bounded by safety guards (power adapter by default).
 - Neutral, inclusive wording; address the reader directly.
 - Say "notarized by Apple", never "approved" or "validated by Apple": notarization is an
