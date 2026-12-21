@@ -4,6 +4,16 @@ Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and th
 followed on 2026-12-10). Design notes per feature live in
 [docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
 
+## 2.1.0 (released 2026-12-21)
+
+- 2026-12-21: **2.1.0 released** (build 291, tag on f0a7230). Notes in
+  `docs/release-notes/2.1.0.md`. The release run's CodeQL Swift job got no macOS runner within
+  about 15 min (as for 2.0.2) and was rerun; `ci-unstick` watches branch CI, not tag runs.
+  Website deployed by the release; `site/` rebuilt in ChanOJ/SleepSteward-site. Released without
+  the Apple silicon hybrid sleep report (item under "Later"). To do: measure the two-account
+  uninstall (about 14 s expected, 20 s in rc.3) at the next Mac mini run; answer discussion 49
+  (text shown to the owner first).
+
 ## 2.0.2 (released 2026-12-18) and earlier
 
 - 2026-12-18: **2.0.2 released** (build 269, tag on 0316ff0, the rc.5 commit: `main` already
@@ -178,7 +188,7 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-21, Mac mini, `2.1.0-rc.3` (287), step 5 re-run: B's and A's preferences files gone
   and still gone 30 s and 60 s later; B closed 13.4 s after the request. The uninstall took about
   20 s (B's cfprefsd wait, then A's): A now clears its domain first, so both waits overlap
-  (branch `uninstall-overlap-waits`); check the duration on the next candidate. Welcome after the
+  (#307, in 2.1.0); duration to measure at the next Mac mini run. Welcome after the
   reinstall read "Step 1 of 2" (rc.2: "1 of 1"): not a regression, the same 8.5 s
   `lsregister -dump` before registering ran in both; the owner clicked sooner this time.
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
