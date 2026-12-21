@@ -718,6 +718,10 @@ final class AppModel: ObservableObject {
     func uninstall(anyway: Bool = false) {
         turningOnWithoutLid = true  // the restore turns Sleep Steward off: leave it off
         uninstalling = true
+        // cfprefsd writes the cleared domain back 4 to 10 s later: start that wait now, while the
+        // other accounts' apps close, rather than after them (Mac mini, 2026-12-21: 20 s in all).
+        let savedPreferences = Bundle.main.bundleIdentifier.flatMap(UserDefaults.standard.persistentDomain(forName:))
+        clearPreferencesDomain()
         Task {
             var restored = false
             // The other sessions' apps first: they remove their own account's hooks (an older
@@ -736,6 +740,9 @@ final class AppModel: ObservableObject {
                     // Cancel in the alert does nothing: the app goes on, with its hooks and AI apps
                     // checks (`turningOnWithoutLid` stays: the restore did turn Sleep Steward off).
                     uninstalling = false
+                    if let domain = Bundle.main.bundleIdentifier, let savedPreferences {
+                        UserDefaults.standard.setPersistentDomain(savedPreferences, forName: domain)
+                    }
                     confirmUninstallWithoutRestore = true
                     return
                 }
@@ -767,18 +774,27 @@ final class AppModel: ObservableObject {
     private func removeAccountTraces() async {
         setAgentHooks(installed: false)
         try? await SMAppService.mainApp.unregister()
-        DefaultsKey.all.forEach(UserDefaults.standard.removeObject(forKey:))
         // Sparkle's keys too (SULastCheckTime...): the whole domain, last, so that nothing
         // written meanwhile stays (Mac mini test, 2026-12-08).
         if let domain = Bundle.main.bundleIdentifier {
-            UserDefaults.standard.removePersistentDomain(forName: domain)
-            CFPreferencesAppSynchronize(domain as CFString)
+            // Only a key left: clearing an empty domain makes cfprefsd write the file again.
+            let keys = CFPreferencesCopyKeyList(domain as CFString, kCFPreferencesCurrentUser,
+                                                kCFPreferencesAnyHost) as? [String] ?? []
+            if !keys.isEmpty { clearPreferencesDomain() }
             // cfprefsd writes the empty domain back seconds later: delete the file after that.
+            // Already written when `uninstall` cleared it first and nothing was written since.
             let file = NSHomeDirectory() + "/Library/Preferences/\(domain).plist"
             let flushed = await PreferencesFile.deleteOnceEmptied(path: file)
             logger.notice("uninstall: preferences cleared, file deleted\(flushed ? "" : " before cfprefsd wrote it", privacy: .public)")
         }
         removeLibraryLeftovers()
+    }
+
+    private func clearPreferencesDomain() {
+        DefaultsKey.all.forEach(UserDefaults.standard.removeObject(forKey:))
+        guard let domain = Bundle.main.bundleIdentifier else { return }
+        UserDefaults.standard.removePersistentDomain(forName: domain)
+        CFPreferencesAppSynchronize(domain as CFString)
     }
 
     /// What macOS and Sparkle keep under the app's bundle id in ~/Library (update checks, release
