@@ -114,6 +114,7 @@ petit service en arrière-plan, que macOS vous demande d'approuver.
 
 - **Capot et hibernation** : mise en veille à la fermeture du capot, même avec un écran externe,
   puis hibernation après un délai, avec d'autres réglages sur batterie.
+- **Mac de bureau** : la veille hybride conserve votre travail en cas de coupure de courant.
 - **Maintenir en éveil** : depuis la barre des menus, pour une durée choisie, jusqu'à une heure
   précise ou jusqu'à ce que vous l'arrêtiez.
 - **Agents IA** : rester allumé pendant que Claude Code, Codex, Gemini CLI, Cursor et d'autres
@@ -121,6 +122,8 @@ petit service en arrière-plan, que macOS vous demande d'approuver.
 - **Apps en activité** : rester allumé pendant que des apps ou des commandes choisies travaillent.
 - **Règles** : décider selon l'adaptateur secteur, l'écran et l'heure.
 - **Protections** : chaleur, secteur, durée et batterie surveillés tant que le capot est fermé.
+- **Raccourcis** : "Suspendre l'activité" et "Mettre en hibernation" depuis n'importe quelle app,
+  avec les touches de votre choix.
 - **Diagnostic** : un journal de veille, un rapport de veille, ce qui garde le Mac allumé, un bilan
   de santé.
 

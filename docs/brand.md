@@ -206,7 +206,7 @@ Mac mini、Mac Studio、iMacでは、ハイブリッドスリープなら停電�
 | 3 | Sleep, even with a screen plugged in | En veille, même avec un écran branché | yes |
 | 4 | Rules | Règles | yes |
 | 5 | Delayed hibernation (MacBook), hybrid sleep (desktop Mac) | Hibernation différée (MacBook), veille hybride (Mac de bureau) | no |
-| 6 | Safety guards | Protections | heat and longest time only |
+| 6 | Safety guards | Protections | heat and longest time only; no screen lock |
 | 7 | Know what happened | Savoir ce qui s'est passé | yes |
 | 8 | At your fingertips | À portée de main | yes, without Hibernate Now |
 | 9 | Private, open and light on your Mac | Privé, open source et léger pour votre Mac | private only |
@@ -221,8 +221,8 @@ What 2.1.0 changes in those long texts (2026-12-21):
   account keep the Mac awake.
 - 5 (hibernation): a desktop Mac has no hibernation delay; hybrid sleep saves the memory to disk
   as it goes to sleep, so work survives a power cut, and it wakes as fast as from a normal sleep.
-- 6 (safety guards): no screen lock any more. The settings show macOS's own "Require password
-  after screen sleep" and open Lock Screen settings; never present it as a Sleep Steward guard.
+- 6 (safety guards): the screen lock when the Mac sleeps is gone (macOS's own "Require password
+  after screen sleep" does it; the settings show its value); the lock when the lid closes stays.
 - 7 (know what happened): the sleep report can follow every sleep or only those longer than a
   chosen time (5 minutes to 8 hours).
 - 8 (at your fingertips): the Sleep Now and Hibernate Now shortcuts can be changed or removed.

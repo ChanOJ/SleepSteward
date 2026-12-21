@@ -111,6 +111,7 @@ Steward einen kleinen Hintergrunddienst; macOS bittet dich, ihn zu genehmigen.
 
 - **Deckel und Tiefschlaf**: Ruhezustand beim Zuklappen, auch mit externem Bildschirm, danach
   Tiefschlaf nach einer Verzögerung, mit eigenen Einstellungen für den Batteriebetrieb.
+- **Desktop-Macs**: Der Hybrid-Ruhezustand bewahrt deine Arbeit bei einem Stromausfall.
 - **Wach bleiben**: über die Menüleiste, für eine bestimmte Zeit, bis zu einer Uhrzeit oder bis du
   es beendest.
 - **KI-Agenten**: wach bleiben, solange Claude Code, Codex, Gemini CLI, Cursor und andere Agenten
@@ -119,6 +120,8 @@ Steward einen kleinen Hintergrunddienst; macOS bittet dich, ihn zu genehmigen.
 - **Regeln**: Entscheidung nach Netzteil, Bildschirm und Uhrzeit.
 - **Schutzfunktionen**: Wärme, Netzteil, Dauer und Batterie werden überwacht, solange der Deckel
   geschlossen ist.
+- **Kurzbefehle**: "Jetzt in den Ruhezustand" und "Jetzt in den Tiefschlaf" aus jeder App, mit
+  Tasten deiner Wahl.
 - **Diagnose**: ein Ruheprotokoll, ein Ruhezustandsbericht, was den Mac wach hält, eine
   Systemprüfung.
 

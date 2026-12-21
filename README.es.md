@@ -112,6 +112,7 @@ pequeño servicio en segundo plano, que macOS te pide aprobar.
 
 - **Tapa e hibernación**: reposo al cerrar la tapa, incluso con una pantalla externa, y luego
   hibernación tras un tiempo, con ajustes distintos cuando funciona con batería.
+- **Mac de escritorio**: el reposo híbrido conserva tu trabajo si se corta la corriente.
 - **Mantener activo**: desde la barra de menús, durante un tiempo, hasta una hora o hasta que lo
   desactives.
 - **Agentes de IA**: mantener activo el Mac mientras trabajan Claude Code, Codex, Gemini CLI,
@@ -121,6 +122,7 @@ pequeño servicio en segundo plano, que macOS te pide aprobar.
 - **Reglas**: decidir según el adaptador de corriente, la pantalla y la hora.
 - **Protecciones**: vigilan la temperatura, el adaptador de corriente, el tiempo y la batería
   mientras la tapa está cerrada.
+- **Atajos**: "Reposo ahora" e "Hibernar ahora" desde cualquier app, con las teclas que elijas.
 - **Diagnóstico**: un registro de reposo, un informe de reposo, qué mantiene activo el Mac, una
   comprobación del estado.
 
