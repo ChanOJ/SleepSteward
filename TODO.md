@@ -189,12 +189,13 @@ followed on 2026-12-10). Design notes per feature live in
   My Mac Awake?" is open and the service does not answer); if
   `sysadminctl` exits non-zero when it prints "screenLock is off", the row shows no value instead
   of "Never" (the warning is still right). Check the last one on a Mac set to "Never".
-- 2026-12-18, before 2.1.0: check hybrid sleep on an Apple silicon desktop (Mac mini, Mac Studio).
+- 2026-12-18, after 2.1.0 (the owner chose on 2026-12-21 to release without this report): check
+  hybrid sleep on an Apple silicon desktop (Mac mini, Mac Studio).
   The owner handed a test script (`hybrid-sleep-test.sh`; results come back as
   `hybrid-sleep-report.txt`) to someone with one. Read the report for: whether `pmset -g` lists
   and can set `hibernatemode` (otherwise the 2.0.x desktop settings stay there by design), and the
   wake time without a power cut. If it wakes from disk slowly every time (laptops: about 18 s,
-  password instead of Touch ID), hide hybrid sleep on Apple silicon desktops before the release.
+  password instead of Touch ID), hide hybrid sleep on Apple silicon desktops in a 2.1.x fix.
   Add the results to `docs/macos-behavior.md` ("Hybrid sleep on the Intel Mac mini" and a new
   Apple silicon section). Design: `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`.
 - 2026-12-18, known apps found by bundle identifier: the identifiers marked "web" in

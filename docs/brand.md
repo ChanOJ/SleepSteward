@@ -103,6 +103,8 @@ After the delay you choose, a sleeping Mac can hibernate and stop drawing power,
 the battery. With the lid closed, safety guards watch the heat, the power adapter and the
 battery.
 
+On a Mac mini, Mac Studio or iMac, hybrid sleep keeps your work through a power cut.
+
 ### French
 
 Gardez votre Mac allumé tant qu'il y a du travail : depuis la barre des menus, pour une durée
@@ -116,6 +118,9 @@ l'heure.
 Après le délai de votre choix, un Mac en veille peut passer en hibernation et ne plus rien
 consommer, ce qui préserve la batterie. Capot fermé, des protections surveillent la chaleur, le
 secteur et la batterie.
+
+Sur un Mac mini, un Mac Studio ou un iMac, la veille hybride conserve votre travail en cas de
+coupure de courant.
 
 ## 5b. Short summary (README)
 
@@ -200,8 +205,8 @@ Mac mini、Mac Studio、iMacでは、ハイブリッドスリープなら停電�
 | 2 | AI agents and apps that work | Agents IA et apps en activité | no |
 | 3 | Sleep, even with a screen plugged in | En veille, même avec un écran branché | yes |
 | 4 | Rules | Règles | yes |
-| 5 | Delayed hibernation | Hibernation différée | no |
-| 6 | Safety guards | Protections | heat and longest time only; no screen lock |
+| 5 | Delayed hibernation (MacBook), hybrid sleep (desktop Mac) | Hibernation différée (MacBook), veille hybride (Mac de bureau) | no |
+| 6 | Safety guards | Protections | heat and longest time only |
 | 7 | Know what happened | Savoir ce qui s'est passé | yes |
 | 8 | At your fingertips | À portée de main | yes, without Hibernate Now |
 | 9 | Private, open and light on your Mac | Privé, open source et léger pour votre Mac | private only |
@@ -210,10 +215,22 @@ The long text of each feature is the website's (ChanOJ/SleepSteward-site, `src/s
 AI agents one, drop "only Claude Code has been tested so far" (decided 2026-12-01): public texts
 list the supported agents without a testing caveat.
 
+What 2.1.0 changes in those long texts (2026-12-21):
+
+- 2 (AI agents and apps): with fast user switching, agents and watched apps of every open
+  account keep the Mac awake.
+- 5 (hibernation): a desktop Mac has no hibernation delay; hybrid sleep saves the memory to disk
+  as it goes to sleep, so work survives a power cut, and it wakes as fast as from a normal sleep.
+- 6 (safety guards): no screen lock any more. The settings show macOS's own "Require password
+  after screen sleep" and open Lock Screen settings; never present it as a Sleep Steward guard.
+- 7 (know what happened): the sleep report can follow every sleep or only those longer than a
+  chosen time (5 minutes to 8 hours).
+- 8 (at your fingertips): the Sleep Now and Hibernate Now shortcuts can be changed or removed.
+
 ## 7. Keywords (website, GitHub topics, directories)
 
 stay awake, keep awake, prevent sleep, sleep, lid, clamshell mode, external display,
-hibernation, battery, AI agents, menu bar, lightweight, power management
+hibernation, hybrid sleep, battery, AI agents, menu bar, lightweight, power management
 
 **Search terms** (Google suggestions, 2026-12-10). Use these words in headings, questions and
 answers where they read naturally; never stack them.
