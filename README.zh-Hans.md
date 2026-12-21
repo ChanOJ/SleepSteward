@@ -93,11 +93,13 @@ brew install --cask chanoj/tap/sleep-steward
 ## 功能
 
 - **合盖与休眠**：合上盖子时进入睡眠，即使连接了外接显示器也一样，然后在一段延迟后休眠；使用电池时可采用不同设置。
+- **台式 Mac**：混合睡眠可让你的工作在断电后依然保留。
 - **保持唤醒**：从菜单栏操作，可保持一段时间、直到某个时刻，或直到你手动关闭。
 - **AI 代理**：通过钩子，在 Claude Code、Codex、Gemini CLI、Cursor 等代理工作时保持唤醒。
 - **工作中的 App**：在所选 App 或命令工作时保持唤醒。
 - **规则**：根据电源适配器、显示器和时间决定。
 - **安全**：合盖期间监控温度、电源适配器、时长和电池。
+- **快捷键**：在任何 App 中，用你选择的按键执行"立即睡眠"和"立即休眠"。
 - **诊断**：睡眠日志、睡眠报告、让 Mac 保持唤醒的项目、健康检查。
 
 每项设置都在[用户指南](docs/user-guide.md)（英文）中有说明，还包括[命令行](docs/user-guide.md#command-line)和[卸载](docs/user-guide.md#uninstall)方法。代码结构见 [docs/architecture.md](docs/architecture.md)；如需参与贡献，请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。

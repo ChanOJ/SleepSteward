@@ -111,12 +111,14 @@ background service, which macOS asks you to approve.
 
 - **Lid and hibernation**: sleep when the lid closes, even with an external screen, then hibernate
   after a delay, with other settings on battery.
+- **Desktop Macs**: hybrid sleep keeps your work through a power cut.
 - **Stay Awake**: from the menu bar, for a set time, until a time of day, or until you turn it off.
 - **AI agents**: stay awake while Claude Code, Codex, Gemini CLI, Cursor and other agents work,
   through their hooks.
 - **Apps that work**: stay awake while chosen apps or commands work.
 - **Rules**: decide by power adapter, screen and time of day.
 - **Safety**: guards for heat, power adapter, time and battery while the lid is closed.
+- **Shortcuts**: Sleep Now and Hibernate Now from any app, with the keys you choose.
 - **Diagnostics**: a sleep journal, a sleep report, what keeps the Mac awake, a health check.
 
 Every setting is described in the [user guide](docs/user-guide.md), with the
