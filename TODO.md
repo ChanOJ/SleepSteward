@@ -173,9 +173,14 @@ followed on 2026-12-10). Design notes per feature live in
   replaced app did not relaunch, as on the MacBook): steps 1-6 passed (no screen line on a
   switch, ⚠️ and "Uninstalling…" seen, B closed 4.6 s after the request, welcome "Step 1 of 1"),
   except B's preferences: cleared, then written back empty by cfprefsd 8 s after B quit. Fixed
-  on `fix/rc2-minors` (wait for that write, then delete; limit 25 s). Re-run step 5 on rc.3 (and
-  check A's file too). Minor: A's journal read "launched 2.1.0" without "updated" after the DMG
-  install (manual launch).
+  on `fix/rc2-minors` (wait for that write, then delete; limit 25 s). Minor: A's journal read
+  "launched 2.1.0" without "updated" after the DMG install (manual launch).
+- 2026-12-21, Mac mini, `2.1.0-rc.3` (287), step 5 re-run: B's and A's preferences files gone
+  and still gone 30 s and 60 s later; B closed 13.4 s after the request. The uninstall took about
+  20 s (B's cfprefsd wait, then A's): A now clears its domain first, so both waits overlap
+  (branch `uninstall-overlap-waits`); check the duration on the next candidate. Welcome after the
+  reinstall read "Step 1 of 2" (rc.2: "1 of 1"): not a regression, the same 8.5 s
+  `lsregister -dump` before registering ran in both; the owner clicked sooner this time.
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
   24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
   18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).

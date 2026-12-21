@@ -135,7 +135,10 @@ preferences, `~/Library` leftovers; `AppModel.closeForUninstallElsewhere`) and q
 a domain is not enough: cfprefsd writes the empty domain back 4 to 10 s later, after the app has
 quit (Mac mini rc.2 run, 2026-12-20; reproduced on the MacBook). Each app therefore waits for that
 write, then deletes the file (`PreferencesFile`, at most 15 s); a key still there at quit is
-cleared again. The daemon waits `CloseOtherApps.limit` (25 s), ends the rest with
+cleared again. The uninstalling app clears its own domain before asking the others to close, so
+both waits run together (Mac mini rc.3 run, 2026-12-21: 20 s in all when they ran one after the
+other); it clears again at the end only if a key was written meanwhile, and puts the domain back
+if the uninstall is canceled. The daemon waits `CloseOtherApps.limit` (25 s), ends the rest with
 `SIGTERM`, then replies. Its restore also deletes the preferences file of each account that runs
 no process (logged out, `LeftoverPreferences`); an account still logged in keeps it when its app
 is not open, since its cfprefsd could write a cached copy back. The confirmation marks the other
