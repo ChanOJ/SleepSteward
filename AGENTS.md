@@ -49,9 +49,6 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 - `docs/brand.md` is the source of every public text about Sleep Steward (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
   it first when the message changes. Surfaces not aligned yet are noted at its top.
-- Never reuse the retired claim "Since macOS 26 Tahoe, there is no longer a setting": say that
-  macOS keeps a MacBook awake on the power adapter with an external display, and that System
-  Settings has no option to turn this off. Keep the power adapter condition in any such claim.
 - Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
