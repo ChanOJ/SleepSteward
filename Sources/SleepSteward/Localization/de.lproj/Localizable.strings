@@ -90,7 +90,6 @@
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward kann nicht erkennen, wann diese arbeiten: %@.";
 "Sleep Steward does not open at login" = "Sleep Steward wird bei der Anmeldung nicht geöffnet";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "Solange das so ist, tut Sleep Steward nichts. Beende Sleep Steward und öffne es erneut.";
-"Sleep Steward does nothing when you close the lid." = "Sleep Steward tut nichts, wenn du den Deckel schließt.";
 /* Avoids \"Entwickler\", a generic masculine. */
 "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward ist kostenlos und Open Source. Du kannst helfen, den Apple-Developer-Account und die KI-Accounts zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward ist kostenlos. Du kannst helfen, den Apple-Developer-Account und die KI-Accounts zu bezahlen, und mir für die Zeit danken, die in die Entwicklung geflossen ist.";
@@ -224,13 +223,11 @@
 "Notifications are turned off" = "Mitteilungen sind deaktiviert";
 "Notifications not allowed yet" = "Mitteilungen noch nicht erlaubt";
 "OK" = "OK";
-"Off: macOS decides when you close the lid" = "Aus: macOS entscheidet beim Schließen des Deckels";
 "On battery" = "Im Batteriebetrieb";
 "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "Im Batteriebetrieb verbraucht dein Mac ab diesem Stand bei geschlossenem Deckel gar keine Batterie mehr, auch wenn er gerade wach blieb.";
 /* Same wording as the plugged-in heading, with \"Im Batteriebetrieb\" first. */
 /* Short: the value next to it is long. */
 "On battery, when I close the lid" = "Zuklappen im Batteriebetrieb";
-"On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "Wenn du im Batteriebetrieb den Deckel schließt, entscheidet macOS, als wäre Sleep Steward nicht installiert.";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Wenn du im Batteriebetrieb den Deckel schließt, wechselt dein Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm.";
 "On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "Im Batteriebetrieb wechselt dein Mac trotzdem in den Ruhezustand: \"Ruhezustand beim Trennen des Netzteils\" ist im Tab \"Sicherheit\" aktiviert.";
 "On battery: stops using the battery after %lld hours asleep" = "Batteriebetrieb: kein Verbrauch mehr nach %lld Stunden Ruhezustand";
@@ -334,7 +331,6 @@
 "Temperature changed" = "Temperatur geändert";
 "The AI agent settings could not be changed: %@" = "Die Einstellungen der KI-Agenten konnten nicht geändert werden: %@";
 "The Sleep Steward switch to turn on in System Settings" = "Der Schalter bei Sleep Steward, den du in den Systemeinstellungen aktivieren musst";
-"The General tab is set to \"Do what macOS does\": rules are not used." = "Im Tab \"Allgemein\" ist \"Wie macOS\" gewählt: Regeln werden nicht angewendet.";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Die Apps und Dienste, die deinen Mac vom automatischen Ruhezustand abhalten, und seit wann.";
 "The background service could not be installed: %@" = "Der Hintergrunddienst konnte nicht installiert werden: %@";
 "The background service does not see the app" = "Der Hintergrunddienst sieht die App nicht";
@@ -396,20 +392,16 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "Ist ein MacBook mit dem Netzteil und einem externen Bildschirm verbunden, hält macOS es nach dem Zuklappen wach (Clamshell-Modus). In den Systemeinstellungen gibt es keine Option, um das abzuschalten.";
 "When all of these are true" = "Wenn all das zutrifft";
 "When no rule matches, the settings of the General tab apply." = "Wenn keine Regel passt, gelten die Einstellungen im Tab \"Allgemein\".";
-"When you close the lid, macOS decides, as if Sleep Steward were not installed." = "Wenn du den Deckel schließt, entscheidet macOS, als wäre Sleep Steward nicht installiert.";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Wenn du den Deckel schließt, wechselt dein Mac in den Ruhezustand, auch mit angeschlossenem Bildschirm.";
 "When you close the lid, your Mac stays awake." = "Wenn du den Deckel schließt, bleibt dein Mac wach.";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "Soll dein Mac nach einer Weile im Ruhezustand gar keine Batterie mehr verbrauchen?";
-"While AI agents or your chosen apps work, it stays awake with the lid open." = "Solange KI-Agenten oder deine ausgewählten Apps arbeiten, bleibt er bei geöffnetem Deckel wach.";
 "While AI agents or your chosen apps work, it stays awake." = "Solange KI-Agenten oder deine ausgewählten Apps arbeiten, bleibt er wach.";
-"While AI agents work, it stays awake with the lid open." = "Solange KI-Agenten arbeiten, bleibt er bei geöffnetem Deckel wach.";
 "While AI agents work, it stays awake." = "Solange KI-Agenten arbeiten, bleibt er wach.";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Während Sleep Steward deinen Mac bei geschlossenem Deckel wach hält. Nicht mit externem Bildschirm: Du arbeitest vielleicht daran.";
 "While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Solange Sleep Steward deinen Mac wach hält, ist Apple-Menü > \"Ruhezustand\" ausgegraut. Wähle \"Jetzt in den Ruhezustand\" im Sleep-Steward-Menü.";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Solange eine davon beschäftigt ist, bleibt dein Mac wach, auch bei geschlossenem Deckel. Etwa %lld Sekunden, nachdem alle fertig sind, wechselt er wie gewohnt in den Ruhezustand, falls eine noch einmal loslegt.";
 /* \"Ruhezustand\" is macOS's term for Sleep; \"ruhen\" sounds literary. */
 "While your Mac slept" = "Während dein Mac im Ruhezustand war";
-"While your chosen apps work, it stays awake with the lid open." = "Solange deine ausgewählten Apps arbeiten, bleibt er bei geöffnetem Deckel wach.";
 "While your chosen apps work, it stays awake." = "Solange deine ausgewählten Apps arbeiten, bleibt er wach.";
 "Why Sleep Steward?" = "Warum Sleep Steward?";
 "Widgets and app extensions" = "Widgets und App-Erweiterungen";
@@ -422,7 +414,6 @@
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "Wenn dies ausgeschaltet ist, bleibt dein Mac bei geschlossenem Deckel auch dann wach, wenn er zu heiß wird.";
 "With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "Mit deinem Einverständnis trägt Sleep Steward einen kleinen Hook in die Einstellungen jedes Agenten ein: Der Agent meldet Sleep Steward, wann eine Aufgabe beginnt und endet. Sleep Steward prüft außerdem, ob der Agent noch beschäftigt ist, damit ein abgestürzter Agent deinen Mac nicht wach hält.";
 "Without an external screen" = "Ohne externen Bildschirm";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "Ohne Bildschirm und Netzteil zugleich wechselt dein Mac nicht von selbst in den Ruhezustand, solange diese Regel gilt, auch bei offenem Deckel, und Apple-Menü > \"Ruhezustand\" bewirkt nichts. Wähle \"Jetzt in den Ruhezustand\" im Sleep-Steward-Menü.";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "Ohne sie erfährst du nicht, wenn eine Schutzfunktion deinen Mac in den Ruhezustand wechseln lässt.";
 "Woke up" = "Aufgewacht";
 "Woke up with the lid closed" = "Bei geschlossenem Deckel aufgewacht";
@@ -677,3 +668,7 @@
 "Used by another app" = "Von einer anderen App belegt";
 "Restore Default" = "Standard wiederherstellen";
 "Space" = "Leertaste";
+"When you close the lid, macOS decides." = "Wenn du den Deckel schließt, entscheidet macOS.";
+"On battery, when you close the lid, macOS decides." = "Wenn du im Batteriebetrieb den Deckel schließt, entscheidet macOS.";
+"macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "Wenn du den Deckel schließt, entscheidet macOS. KI-Agenten, deine ausgewählten Apps und \"Wach bleiben\" halten deinen Mac weiterhin wach.";
+"Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "Ohne Bildschirm und Netzteil zugleich blockiert Sleep Steward den Ruhezustand, solange diese Regel gilt, auch bei offenem Deckel: Dein Mac wechselt bei Inaktivität weiterhin in den Ruhezustand, aber Apple-Menü > \"Ruhezustand\" bewirkt nichts. Wähle \"Jetzt in den Ruhezustand\" im Sleep-Steward-Menü.";

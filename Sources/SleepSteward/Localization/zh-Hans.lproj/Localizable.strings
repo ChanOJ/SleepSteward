@@ -86,7 +86,6 @@
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward 无法得知这些代理何时在工作：%@。";
 "Sleep Steward does not open at login" = "Sleep Steward 未设为登录时打开";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "在此之前，Sleep Steward 不会执行任何操作。请退出 Sleep Steward 后重新打开。";
-"Sleep Steward does nothing when you close the lid." = "合盖时，Sleep Steward 不执行任何操作。";
 "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward 免费且开源。你可以帮助支付 Apple 开发者账户和 AI 账户费用，并感谢我为开发投入的时间。";
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward 免费。你可以帮助支付 Apple 开发者账户和 AI 账户费用，并感谢我为开发投入的时间。";
 "Sleep Steward is in the Applications folder" = "Sleep Steward 位于\"应用程序\"文件夹中";
@@ -220,11 +219,9 @@
 "Notifications not allowed yet" = "尚未允许通知";
 /* macOS zh-Hans uses 拷贝, 存储 and 好. */
 "OK" = "好";
-"Off: macOS decides when you close the lid" = "关闭：合盖时由 macOS 决定";
 "On battery" = "使用电池时";
 "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "使用电池时，若电量处于或低于此值，合盖后你的 Mac 将完全停止消耗电池电量，即使它正保持唤醒。";
 "On battery, when I close the lid" = "使用电池时合盖";
-"On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "使用电池时合盖，由 macOS 决定，就像未安装 Sleep Steward。";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "使用电池时合盖，即使连接了显示器，你的 Mac 也会进入睡眠。";
 "On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "使用电池时，你的 Mac 仍会睡眠：\"安全\"标签页中的\"断开电源适配器时睡眠\"已打开。";
 "On battery: stops using the battery after %lld hours asleep" = "使用电池时：睡眠 %lld 小时后停止耗电";
@@ -326,7 +323,6 @@
 "Temperature changed" = "温度发生变化";
 "The AI agent settings could not be changed: %@" = "无法更改 AI 代理设置：%@";
 "The Sleep Steward switch to turn on in System Settings" = "需要在系统设置中打开的 Sleep Steward 开关";
-"The General tab is set to \"Do what macOS does\": rules are not used." = "\"通用\"标签页设为\"按 macOS 默认行为\"：规则不生效。";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "阻止你的 Mac 自动睡眠的 App 和服务，以及开始时间。";
 "The background service could not be installed: %@" = "无法安装后台服务：%@";
 "The background service does not see the app" = "后台服务未检测到 App";
@@ -390,19 +386,15 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBook 连接电源和外接显示器时，合盖后 macOS 仍让它保持唤醒（合盖模式）。系统设置中没有关闭此行为的选项。";
 "When all of these are true" = "当以下条件全部满足时";
 "When no rule matches, the settings of the General tab apply." = "没有匹配的规则时，采用\"通用\"标签页中的设置。";
-"When you close the lid, macOS decides, as if Sleep Steward were not installed." = "合盖时由 macOS 决定，就像未安装 Sleep Steward。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "合盖时，即使连接了显示器，你的 Mac 也会进入睡眠。";
 "When you close the lid, your Mac stays awake." = "合盖时，你的 Mac 保持唤醒。";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "当你的 Mac 睡眠一段时间后，是否让它完全停止消耗电池？";
-"While AI agents or your chosen apps work, it stays awake with the lid open." = "AI 代理或所选 App 工作时，开盖状态下它保持唤醒。";
 "While AI agents or your chosen apps work, it stays awake." = "AI 代理或所选 App 工作时，它保持唤醒。";
-"While AI agents work, it stays awake with the lid open." = "AI 代理工作时，开盖状态下它保持唤醒。";
 "While AI agents work, it stays awake." = "AI 代理工作时，它保持唤醒。";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "当 Sleep Steward 让你的 Mac 合盖保持唤醒时。连接外接显示器时不锁定：你可能正在使用它。";
 "While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "当 Sleep Steward 让你的 Mac 保持唤醒时，苹果菜单 >\"睡眠\"会变灰。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，即使合盖，你的 Mac 也保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";
 "While your Mac slept" = "你的 Mac 睡眠期间";
-"While your chosen apps work, it stays awake with the lid open." = "所选 App 工作时，开盖状态下它保持唤醒。";
 "While your chosen apps work, it stays awake." = "所选 App 工作时，它保持唤醒。";
 "Why Sleep Steward?" = "为什么用 Sleep Steward？";
 "Widgets and app extensions" = "小组件和 App 扩展";
@@ -415,7 +407,6 @@
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "关闭此项后，即使过热，你的 Mac 合盖时仍保持唤醒。";
 "With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "经你同意，Sleep Steward 会在每个代理的设置中添加一个小钩子：代理告知 Sleep Steward 任务何时开始和结束。Sleep Steward 还会检查代理是否仍在忙碌，避免崩溃的代理让你的 Mac 一直无法睡眠。";
 "Without an external screen" = "未连接外接显示器";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "若未同时连接显示器和电源适配器，此规则生效期间你的 Mac 不会自动睡眠（即使开盖），苹果菜单 >\"睡眠\"也不起作用。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "如果没有通知，保护措施让你的 Mac 睡眠时你将无从得知。";
 "Woke up" = "已唤醒";
 "Woke up with the lid closed" = "合盖状态下唤醒";
@@ -670,3 +661,7 @@
 "Used by another app" = "已被其他 App 使用";
 "Restore Default" = "恢复默认";
 "Space" = "空格";
+"When you close the lid, macOS decides." = "合盖时由 macOS 决定。";
+"On battery, when you close the lid, macOS decides." = "使用电池时合盖，由 macOS 决定。";
+"macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "合盖时由 macOS 决定。AI 代理、所选 App 和\"保持唤醒\"仍会让你的 Mac 保持唤醒。";
+"Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "若未同时连接显示器和电源适配器，此规则生效期间 Sleep Steward 会阻止睡眠（即使开盖）：闲置时你的 Mac 仍会睡眠，但苹果菜单 >\"睡眠\"不起作用。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";

@@ -203,7 +203,8 @@ Flags: `--preview-settings --welcome 1`
 
 - **L-WEL-1** MUST: title "Welcome to ClamStop Lite"; no "Step 1 of …"; "What should happen when
   you close the lid?"; two choices: "Sleep, even when a screen is plugged in" (selected) and "Do
-  what macOS does" ("ClamStop Lite does nothing when you close the lid."); note that ClamStop Lite
+  what macOS does" ("macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep
+  your Mac awake."); note that ClamStop Lite
   works while it runs, with its icon in the menu bar; "Done".
 - **L-WEL-2** MUST NOT: the AI agents choice, a background service approval step, a hibernation
   step.

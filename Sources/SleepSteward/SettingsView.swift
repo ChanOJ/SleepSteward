@@ -261,7 +261,7 @@ struct GeneralTab: View {
                         }
                         Footnote(settings.enabled
                                  ? "Like a MacBook with nothing connected: close the lid and it sleeps."
-                                 : "Sleep Steward does nothing when you close the lid.")
+                                 : "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake.")
                     }
                     .disabled(!model.serviceRunning)
                 }
@@ -429,7 +429,7 @@ private struct BatterySection: View {
         } header: {
             Text("On battery")
         }
-        .disabled(!model.serviceRunning || !settings.enabled)
+        .disabled(!model.serviceRunning)
     }
 }
 

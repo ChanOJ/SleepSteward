@@ -51,8 +51,8 @@ What sets Sleep Steward apart:
 - **Hibernation**: after the Mac has been asleep for a delay, its memory is saved to disk and
   power is cut, so the battery does not drain. Delay: never, immediately, 5 min to 4 h, custom.
 - **Session**: a temporary "stay awake" period (now, for a duration, until a time, while
-  something runs). Sessions override the lid action until they end, except *Do what macOS does*
-  (built: the lid is then left to macOS).
+  something runs). Sessions override the lid action until they end, *Do what macOS does*
+  included (owner, 2026-12-22; until 2.1.0 the lid was then left to macOS).
 - **Rule**: "When *conditions*, use *these settings*". Conditions: power source, battery level,
   external display, Wi-Fi network, app running, time of day, device connected... Rules are how
   every trigger found in other apps is expressed, without a separate feature for each.

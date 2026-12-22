@@ -174,10 +174,15 @@ private final class Probe {
         #expect(e.sleepRequests == 0)
     }
 
-    @Test func doWhatMacOSDoesWins() {
+    /// "your Mac stays awake, even with the lid closed": also with General "Do what macOS does",
+    /// the lid action only (owner, 2026-12-22).
+    @Test func workWinsOverDoWhatMacOSDoes() {
         let (c, e) = controller(SleepStewardSettings(enabled: false))
         c.appsChanged(working: true)
-        #expect(!e.sleepDisabled)
+        #expect(e.sleepDisabled)
+        closeLid(c, e)
+        #expect(e.sleepRequests == 0)
+        #expect(c.keepingAwake)
     }
 
     @Test func notPartOfThePlanWithoutSessionsAndAgents() {

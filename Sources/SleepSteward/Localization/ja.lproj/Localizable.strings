@@ -87,7 +87,6 @@
 "Sleep Steward cannot know when these work: %@." = "Sleep Stewardは次のエージェントの作業状況を把握できません: %@。";
 "Sleep Steward does not open at login" = "Sleep Stewardはログイン時に開きません";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "それまでSleep Stewardは何もしません。Sleep Stewardを終了して、もう一度開いてください。";
-"Sleep Steward does nothing when you close the lid." = "ふたを閉じても、Sleep Stewardは何もしません。";
 "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Stewardは無料のオープンソースソフトウェアです。Apple DeveloperとAIのアカウント費用を支援し、開発にかけた時間への感謝を伝えることができます。";
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Stewardは無料です。Apple DeveloperとAIのアカウント費用を支援し、開発にかけた時間への感謝を伝えることができます。";
 "Sleep Steward is in the Applications folder" = "Sleep Stewardは\"アプリケーション\"フォルダにあります";
@@ -221,11 +220,9 @@
 "Notifications are turned off" = "通知はオフです";
 "Notifications not allowed yet" = "通知はまだ許可されていません";
 "OK" = "OK";
-"Off: macOS decides when you close the lid" = "オフ: ふたを閉じたときはmacOSが判断します";
 "On battery" = "バッテリー使用時";
 "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "バッテリー使用時にこの残量以下になると、ふたを閉じたMacは、スリープ防止中でもバッテリーをまったく使わなくなります。";
 "On battery, when I close the lid" = "バッテリー使用時にふたを閉じたら";
-"On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "バッテリー使用時にふたを閉じると、Sleep Stewardがない場合と同じように、macOSが判断します。";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "バッテリー使用時にふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
 "On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "バッテリー使用時、Macはそれでもスリープします。\"安全\"タブの\"電源アダプタを外したらスリープ\"がオンです。";
 "On battery: stops using the battery after %lld hours asleep" = "バッテリー使用時: スリープから%lld時間後にバッテリー消費を停止";
@@ -326,7 +323,6 @@
 "Temperature changed" = "温度が変化した";
 "The AI agent settings could not be changed: %@" = "AIエージェントの設定を変更できませんでした: %@";
 "The Sleep Steward switch to turn on in System Settings" = "システム設定でオンにするSleep Stewardのスイッチ";
-"The General tab is set to \"Do what macOS does\": rules are not used." = "\"一般\"タブが\"macOSの動作に従う\"に設定されているため、ルールは使われません。";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Macの自動スリープを妨げているアプリとサービス、およびその開始時期です。";
 "The background service could not be installed: %@" = "バックグラウンドサービスをインストールできませんでした: %@";
 "The background service does not see the app" = "バックグラウンドサービスがアプリを認識していません";
@@ -388,19 +384,15 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "MacBookを電源と外部ディスプレイに接続していると、ふたを閉じてもmacOSはMacをスリープさせません（クラムシェルモード）。システム設定には、これをオフにする項目はありません。";
 "When all of these are true" = "次のすべてを満たす場合";
 "When no rule matches, the settings of the General tab apply." = "一致するルールがないときは、\"一般\"タブの設定が適用されます。";
-"When you close the lid, macOS decides, as if Sleep Steward were not installed." = "ふたを閉じると、Sleep Stewardがない場合と同じように、macOSが判断します。";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "ふたを閉じると、ディスプレイを接続していてもMacはスリープします。";
 "When you close the lid, your Mac stays awake." = "ふたを閉じてもMacはスリープしません。";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "Macがしばらくスリープしたら、バッテリーの消費を完全に止めますか？";
-"While AI agents or your chosen apps work, it stays awake with the lid open." = "AIエージェントや選んだアプリの作業中は、ふたが開いていればスリープしません。";
 "While AI agents or your chosen apps work, it stays awake." = "AIエージェントや選んだアプリの作業中は、スリープしません。";
-"While AI agents work, it stays awake with the lid open." = "AIエージェントの作業中は、ふたが開いていればスリープしません。";
 "While AI agents work, it stays awake." = "AIエージェントの作業中は、スリープしません。";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Sleep Stewardがふたを閉じたMacのスリープを防いでいる間。外部ディスプレイがあるときは除きます（作業中の可能性があるためです）。";
 "While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Sleep StewardがMacを起こしている間は、アップルメニュー >\"スリープ\"がグレー表示になります。Sleep Stewardメニューの\"今すぐスリープ\"を使ってください。";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "どれかが作業している間は、ふたを閉じてもMacはスリープしません。すべて終わってから約%lld秒後に通常どおりスリープします（再開に備えるためです）。";
 "While your Mac slept" = "Macのスリープ中";
-"While your chosen apps work, it stays awake with the lid open." = "選んだアプリの作業中は、ふたが開いていればスリープしません。";
 "While your chosen apps work, it stays awake." = "選んだアプリの作業中は、スリープしません。";
 "Why Sleep Steward?" = "Sleep Stewardを使う理由";
 "Widgets and app extensions" = "ウィジェットとアプリの機能拡張";
@@ -413,7 +405,6 @@
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "これをオフにすると、熱くなりすぎても、ふたを閉じたMacはスリープしません。";
 "With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "同意を得たうえで、Sleep Stewardは各エージェントの設定に小さなフックを追加します。エージェントはタスクの開始と終了をSleep Stewardに知らせます。Sleep Stewardはエージェントがまだ作業中かも確認するため、クラッシュしたエージェントがMacのスリープを妨げ続けることはありません。";
 "Without an external screen" = "外部ディスプレイなし";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "ディスプレイと電源アダプタの両方がそろっていないと、このルールの適用中は、ふたを開けていてもMacは自動でスリープせず、アップルメニュー >\"スリープ\"も機能しません。Sleep Stewardメニューの\"今すぐスリープ\"を使ってください。";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "通知がないと、保護機能がMacをスリープさせたことがわかりません。";
 "Woke up" = "復帰した";
 "Woke up with the lid closed" = "ふたを閉じた状態で復帰した";
@@ -672,3 +663,7 @@
 "Used by another app" = "ほかのアプリで使用中";
 "Restore Default" = "デフォルトに戻す";
 "Space" = "スペース";
+"When you close the lid, macOS decides." = "ふたを閉じると、macOSが判断します。";
+"On battery, when you close the lid, macOS decides." = "バッテリー使用時にふたを閉じると、macOSが判断します。";
+"macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "ふたを閉じると、macOSが判断します。AIエージェント、選んだアプリ、\"スリープ防止\"は引き続きMacのスリープを防ぎます。";
+"Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "ディスプレイと電源アダプタの両方がそろっていないと、このルールの適用中は、ふたを開けていてもSleep Stewardがスリープを止めます。操作がなければMacはスリープしますが、アップルメニュー >\"スリープ\"は機能しません。Sleep Stewardメニューの\"今すぐスリープ\"を使ってください。";

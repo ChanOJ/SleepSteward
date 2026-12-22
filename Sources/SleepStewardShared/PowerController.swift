@@ -84,6 +84,9 @@ public final class PowerController {
     /// The hibernation wake of a lid closed while the Mac is already going to sleep: not sooner
     /// (an immediate hibernation then waits this long).
     static let asleepHibernationMinimum: TimeInterval = 60
+    /// A full wake with the lid open counts as the scheduled one only this close to it: the person
+    /// woke the Mac otherwise (review 2026-12-22: `wakeTolerance` covered all of "Immediately").
+    static let fullWakeLidOpenTolerance: TimeInterval = 10
     /// A full-wake notification this soon after starting hibernation is the same wake, not a
     /// wake from hibernation (the deadline timer can fire before the notification arrives).
     public static let sameWakeWindow: TimeInterval = 30
@@ -154,6 +157,8 @@ public final class PowerController {
     private var lastLidOpenedInSleep = false
     /// Work held the Mac in a dark wake: when it ends there, the hibernation is planned again.
     private var heldInDarkWake = false
+    /// `restoreDefaults` ran: the daemon is about to be removed and must not act again.
+    private var defaultsRestored = false
     /// Fully awake (user wake). Dark wakes leave it false.
     private var awake = true
     private var hibernationStartedAt: Date?
@@ -206,7 +211,7 @@ public final class PowerController {
     /// What closing the lid does now, sessions and agents aside: the settings or the rule that
     /// applies, after the Safety guards. nil while Sleep Steward is off or inactive.
     public var currentPlan: LidPlan? {
-        guard appRunning, settings.enabled else { return nil }
+        guard appRunning, !defaultsRestored else { return nil }
         let context = context()
         var plan = settings.lidPlan(for: context)
         switch SleepPolicy.decide(settings: settings, context: context, agentsWorking: false) {
@@ -232,6 +237,7 @@ public final class PowerController {
 
     public func decide(agentsWorking working: Bool? = nil, mayStayAwake: Bool = true) -> LidDecision {
         guard appRunning else { return .leaveAlone(reason: "app not running") }
+        guard !defaultsRestored else { return .leaveAlone(reason: "defaults restored") }
         return SleepPolicy.decide(settings: guardSettings, context: context(),
                            agentsWorking: working ?? agentsWorking, sessionActive: session != nil,
                            agentTimeUp: agentTimeUp, mayStayAwake: mayStayAwake, appsWorking: appsWorking)
@@ -279,7 +285,9 @@ public final class PowerController {
     ///   that say so must not be deleted.
     @discardableResult
     public func restoreDefaults() -> Bool {
-        // Nothing may change the Mac again before the daemon is removed.
+        // Nothing may change the Mac again before the daemon is removed ("Do what macOS does" is
+        // only the lid action: agents, apps and sessions would still act).
+        defaultsRestored = true
         settings.enabled = false
         settings.rules = []
         settings.watchedApps = []
@@ -347,6 +355,8 @@ public final class PowerController {
     }
 
     public func apply(settings newSettings: SleepStewardSettings) {
+        // An uninstall cancelled after `restoreDefaults`: the person uses the app again.
+        defaultsRestored = false
         let oldDesktopMode = HibernateMode.desktopMode(delayMinutes: settings.hibernateDelayMinutes)
         settings = newSettings
         if hybridSleepAdopted {
@@ -462,7 +472,8 @@ public final class PowerController {
             // awake and the hibernation is planned now.
             log("lid closed while going to sleep")
             lidClosedDecision = nil
-            guard settings.enabled, appRunning, state.phase == .idle else { return }
+            updateSleepPrevention()  // a dark wake held by work: let go at once (a Mac in a bag)
+            guard appRunning, !defaultsRestored, state.phase == .idle else { return }
             planHibernation(planned: nil, minimum: Self.asleepHibernationMinimum)
             return
         }
@@ -504,11 +515,14 @@ public final class PowerController {
         log("\(trigger), lid closed: \(decision.summary)")
         // Do not stay awake again before the lid opens: agents or apps keep working, or a guard
         // stopped it.
-        if case .sleep(_, let reason) = decision,
+        // A guard can also let go without sleeping ("Do what macOS does" with a screen and the
+        // power adapter): it ends the work the same way.
+        let stopReason = Self.stopReason(decision)
+        if let reason = stopReason,
            agentsWorking || appsWorking || Notice.Reason(decisionReason: reason) != nil {
             keepAwakeReleased = true
         }
-        if case .sleep(_, let reason) = decision {
+        if let reason = stopReason {
             endSession(reason: reason)
             if let guardReason = Notice.Reason(decisionReason: reason) {
                 notify(.safetyStop, guardReason, value: noticeValue(for: guardReason))
@@ -517,6 +531,16 @@ public final class PowerController {
         stopKeepingAwake()
         record(.keepAwakeEnded, keepAwakeEnd(decision, trigger: trigger).rawValue)
         act(on: decision)
+        // "Do what macOS does": macOS saw the lid close while Sleep Steward held the Mac and does
+        // not look again; do what it would have done (sleep, unless a screen and the power
+        // adapter). Without the app, `setAppRunning` does it.
+        if case .leaveAlone = decision, appRunning, !defaultsRestored {
+            let context = effects.powerContext()
+            if !(context.externalDisplay && context.onPowerAdapter) {
+                log("lid closed, left to macOS: sleeping as it would")
+                effects.requestSleep(after: 0)
+            }
+        }
     }
 
     /// "Sleep Now" from the menu: also works while staying awake for agents (`disablesleep`
@@ -560,9 +584,18 @@ public final class PowerController {
         act(on: .sleep(hibernateAfter: 0, reason: "hibernate now"))
     }
 
+    /// Why staying awake stops: a sleep, or a Safety guard that lets go without one.
+    private static func stopReason(_ decision: LidDecision) -> String? {
+        switch decision {
+        case .sleep(_, let reason): reason
+        case .leaveAlone(let reason) where Notice.Reason(decisionReason: reason) != nil: reason
+        default: nil
+        }
+    }
+
     private func keepAwakeEnd(_ decision: LidDecision, trigger: String) -> KeepAwakeEnd {
         if !appRunning { return appUnresponsive ? .appUnresponsive : .appQuit }
-        guard case .sleep(_, let reason) = decision else { return .changed }
+        guard let reason = Self.stopReason(decision) else { return .changed }
         if let guardReason = Notice.Reason(decisionReason: reason),
            let end = KeepAwakeEnd(rawValue: guardReason.rawValue) {
             return end
@@ -578,7 +611,7 @@ public final class PowerController {
     }
 
     private func act(on decision: LidDecision) {
-        lidClosedDecision = appRunning && settings.enabled && effects.isLidClosed() ? decision : nil
+        lidClosedDecision = appRunning && !defaultsRestored && effects.isLidClosed() ? decision : nil
         switch decision {
         case .leaveAlone:
             plannedDelay = nil
@@ -653,7 +686,7 @@ public final class PowerController {
             preventSleep()
         } else {
             releaseSleepPrevention()
-            if heldInDarkWake, !awake, state.phase == .idle, settings.enabled, appRunning {
+            if heldInDarkWake, !awake, state.phase == .idle, !defaultsRestored, appRunning {
                 heldInDarkWake = false
                 log("work in a dark wake ended: planning the hibernation again")
                 planHibernation(planned: nil, minimum: Self.asleepHibernationMinimum)
@@ -709,7 +742,7 @@ public final class PowerController {
 
     private func updateIdleSleepPrevention() {
         let agents = settings.keepAwakeForAgents && agentsWorking
-        let work = appRunning && settings.enabled && (agents || appsWorking)
+        let work = appRunning && !defaultsRestored && (agents || appsWorking)
         let reason: IdleSleepReason? = session != nil ? .session
             : work && awake && !effects.isLidClosed() ? (agents ? .agents : .apps) : nil
         let prevent = reason != nil
@@ -783,7 +816,8 @@ public final class PowerController {
             log("will sleep while keeping awake")
             stopKeepingAwake()
         }
-        guard settings.enabled, appRunning else { return }
+        // A desktop Mac turns its switch on once (`AppModel.turnOnWithoutLid`); a portable decides by its plan.
+        guard appRunning, !defaultsRestored, effects.hasLid || settings.enabled else { return }
         switch state.phase {
         case .hibernating:
             log("will sleep: going into hibernation")
@@ -796,11 +830,13 @@ public final class PowerController {
             cancelPendingWake()
             schedule(after: lastDelay)
         case .idle:
-            // Any sleep, whatever the lid: the setting reads "after this time asleep". With the
-            // lid open, "Immediately" waits the shortest delay: the mode cannot change while
-            // macOS waits on this notification (a lid close switches it before the sleep).
-            planHibernation(planned: planned,
-                            minimum: effects.isLidClosed() ? 0 : Self.asleepHibernationMinimum)
+            // Any sleep, whatever the lid: the setting reads "after this time asleep". Here
+            // "Immediately" waits the shortest delay: the mode cannot change while macOS waits on
+            // this notification. A lid close Sleep Steward acted on is already hibernating.
+            // Lid closed, twice the minimum: a key on an external keyboard in the first minute is
+            // then outside `wakeTolerance` and keeps the plan (the missed-deadline check follows).
+            planHibernation(planned: planned, minimum: effects.isLidClosed()
+                                ? 2 * Self.asleepHibernationMinimum : Self.asleepHibernationMinimum)
         }
     }
 
@@ -864,7 +900,8 @@ public final class PowerController {
                 // The lid opened since the sleep (the wake can come before the lid message).
                 log("user wake (lid opened): cancelling hibernation wake")
                 endHibernationPlan()
-            } else if now >= wake.addingTimeInterval(-Self.wakeTolerance) {
+            } else if now >= wake.addingTimeInterval(-(fullWake && effects.hasLid && !lidClosed
+                                                       ? Self.fullWakeLidOpenTolerance : Self.wakeTolerance)) {
                 log("scheduled wake\(lid): hibernating")
                 hibernate()
             } else if !fullWake {
