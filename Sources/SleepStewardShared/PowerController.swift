@@ -525,7 +525,10 @@ public final class PowerController {
         if let reason = stopReason {
             endSession(reason: reason)
             if let guardReason = Notice.Reason(decisionReason: reason) {
-                notify(.safetyStop, guardReason, value: noticeValue(for: guardReason))
+                // Let go without a sleep (macOS keeps the Mac awake): not "Your Mac went to sleep".
+                var sleeps = false
+                if case .sleep = decision { sleeps = true }
+                notify(sleeps ? .safetyStop : .sessionEnded, guardReason, value: noticeValue(for: guardReason))
             }
         }
         stopKeepingAwake()

@@ -676,4 +676,5 @@
 "When you close the lid, macOS decides." = "Cuando cierras la tapa, macOS decide.";
 "On battery, when you close the lid, macOS decides." = "Con batería, cuando cierras la tapa, macOS decide.";
 "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "Cuando cierras la tapa, macOS decide. Los agentes de IA, las apps elegidas y \"Mantener activo\" siguen manteniendo tu Mac activo.";
+"macOS decides when you close the lid. Stay Awake still keeps your Mac awake." = "Cuando cierras la tapa, macOS decide. \"Mantener activo\" sigue manteniendo tu Mac activo.";
 "Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "Sin una pantalla y el adaptador de corriente a la vez, Sleep Steward bloquea el reposo mientras se aplique esta regla, incluso con la tapa abierta: tu Mac sigue entrando en reposo por inactividad, pero menú Apple > Reposo no hace nada. Usa \"Reposo ahora\" en el menú de Sleep Steward.";

@@ -86,7 +86,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Automatic and hidden (spec F1): only to avoid the half second of sound during the
         // wake that leads to hibernation.
         audioPauser.shouldPause = { [model] in
-            model.serviceState == .running && model.enabled && model.delayMinutes != SleepStewardSettings.never
+            guard model.serviceState == .running else { return false }
+            // The plan, not the General lid action: the battery settings or a rule can hibernate
+            // under "Do what macOS does" too.
+            if Mac.hasLid, let plan = model.status?.lidPlan {
+                return plan.action == .sleep && plan.hibernateDelayMinutes != SleepStewardSettings.never
+            }
+            return model.enabled && model.delayMinutes != SleepStewardSettings.never
         }
         audioPauser.start()
         Task { await FormerLockMigration.run(notifier: notifier) }

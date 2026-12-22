@@ -41,6 +41,20 @@ import Testing
         #expect(c.notices.first?.reason == .heat)
     }
 
+    /// "Do what macOS does" with a screen and the power adapter: a guard only lets go, macOS keeps
+    /// the Mac awake. The notice must not say that the Mac went to sleep (review 2026-12-22).
+    @Test func guardThatLetsGoWithoutSleepIsNotNoticedAsASleep() {
+        let (c, e) = controller(SleepStewardSettings(enabled: false),
+                                context: PowerContext(onPowerAdapter: true, externalDisplay: true))
+        c.startSession(until: nil)
+        closeLid(c, e)
+        e.context.thermalPressure = true
+        c.reevaluate(trigger: "session check")
+        #expect(e.sleepRequests == 0)
+        #expect(c.notices.map(\.kind) == [.sessionEnded])
+        #expect(c.notices.first?.reason == .heat)
+    }
+
     @Test func agentsDoneIsNotNoticed() {
         let (c, e) = controller()
         c.agentsChanged(working: true)

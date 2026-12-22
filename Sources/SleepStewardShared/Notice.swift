@@ -5,7 +5,9 @@ import Foundation
 /// cannot post notifications itself).
 public struct Notice: Codable, Equatable, Sendable, Identifiable {
     public enum Kind: String, Codable, Sendable {
-        /// A "Stay awake" session ended on its own (time up, battery floor with the lid open).
+        /// Staying awake ended and the Mac did not go to sleep: a "Stay awake" session's time is
+        /// up, or a safety guard let go where macOS itself keeps the Mac awake ("Do what macOS
+        /// does" with a screen and the power adapter).
         case sessionEnded
         /// A safety guard ended staying awake with the lid closed: the Mac went to sleep.
         case safetyStop

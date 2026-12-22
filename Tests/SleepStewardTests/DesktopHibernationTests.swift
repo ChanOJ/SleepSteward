@@ -397,4 +397,34 @@ import Testing
         d.start()
         #expect(lines.contains { $0.contains("cleaning up previous state") })
     }
+
+    // MARK: Safety guards (their tab is hidden on a desktop Mac)
+
+    /// The heat guard stays on (its default; no switch on a desktop Mac). Screen on, work keeps
+    /// the Mac from idle sleep whatever the heat; the guard only gives up `disablesleep`, so that
+    /// a very hot Mac working in a dark wake goes back to sleep (`docs/architecture.md`).
+    @Test func heatGuardOnlyLetsGoOfDisablesleepWithoutALid() {
+        let (c, e, _) = desktop()
+        c.agentsChanged(working: true)
+        #expect(e.sleepDisabled)
+        e.context.thermalPressure = true
+        c.reevaluate(trigger: "agent check")
+        #expect(!e.sleepDisabled)
+        #expect(e.idleSleepReason == .agents)
+        #expect(e.sleepRequests == 0)
+        #expect(c.notices.isEmpty)
+    }
+
+    /// The longest time to stay awake never applies: a session runs until its end.
+    @Test func longestTimeDoesNotEndASessionWithoutALid() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        let c = PowerController(settings: SleepStewardSettings(maxAwakeHours: 1), effects: effects, store: MemoryStore())
+        c.start()
+        c.startSession(until: nil)
+        effects.advance(2 * 3600)
+        #expect(c.session != nil)
+        #expect(effects.sleepRequests == 0)
+        #expect(c.notices.isEmpty)
+    }
 }

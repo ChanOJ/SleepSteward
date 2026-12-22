@@ -664,4 +664,5 @@
 "When you close the lid, macOS decides." = "合盖时由 macOS 决定。";
 "On battery, when you close the lid, macOS decides." = "使用电池时合盖，由 macOS 决定。";
 "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "合盖时由 macOS 决定。AI 代理、所选 App 和\"保持唤醒\"仍会让你的 Mac 保持唤醒。";
+"macOS decides when you close the lid. Stay Awake still keeps your Mac awake." = "合盖时由 macOS 决定。\"保持唤醒\"仍会让你的 Mac 保持唤醒。";
 "Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "若未同时连接显示器和电源适配器，此规则生效期间 Sleep Steward 会阻止睡眠（即使开盖）：闲置时你的 Mac 仍会睡眠，但苹果菜单 >\"睡眠\"不起作用。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";

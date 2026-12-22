@@ -19,9 +19,30 @@ followed on 2026-12-10). Design notes per feature live in
   guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, the
   lid picker vs `onPowerAdapterEnabled`, quitting the app turns everything off silently. From
   the code review of the same day: the General Hibernate picker is greyed under "Do what macOS
-  does" while a stay-awake rule still uses its delay; the menu hibernation line and the audio
-  pause still read `settings.enabled`; `lastLidOpenedInSleep` can outlive a return to sleep that
+  does" while a stay-awake rule still uses its delay; `lastLidOpenedInSleep` can outlive a return to sleep that
   sends no "will sleep" (unlikely on Apple silicon).
+- 2026-12-22: **Settings against the code, in the four variants** (edition x kind of Mac). Fixed:
+  a guard that lets go without a sleep ("Do what macOS does", screen and power adapter) no longer
+  notifies "Your Mac went to sleep"; the menu hibernation line and the audio pause follow the lid
+  plan, not General's lid action; Lite no longer names AI agents and chosen apps under "Do what
+  macOS does". Tests: every `SleepPolicy` combination (1 536 cases), the Store limits on each, the
+  Safety settings on a desktop. Changes the daemon. Left, minor:
+  - "Hibernate when the battery is low" says "once the lid is closed"; since "hibernation after
+    any sleep", a lid-open sleep under the level hibernates after 1 minute too.
+  - "Do what macOS does" means no hibernation at all (Sleep Now included): greyed picker, said nowhere.
+  - The menu line "macOS decides when you close the lid, for now" also shows for General's
+    lasting choice.
+  - Desktop: the quit alert says "no hibernation" while hybrid sleep (`hibernatemode 25`) stays;
+    when the takeover fails, the default 60 minutes give a delayed hibernation nobody chose.
+  - Owner to decide: should the heat guard, hidden on a desktop, still send a very hot Mac
+    working in a dark wake back to sleep (kept as it was)?
+  - Lite under "Do what macOS does": "Sleep when the Mac gets hot" and "Longest time to stay
+    awake" only end Stay Awake, since macOS keeps the Mac awake (label still says "goes to sleep").
+  - Stale comments: `AppModel.turnOnWithoutLid` and `StayAwakeTab` ("master switch").
+  - Tests to add: the summary, menu lines and "which setting shows in which variant" moved to
+    `SleepStewardAppCore` and tested ("a hidden setting does nothing"); in CI,
+    `--dump-accessibility` and `--dump-menu` of the four variants against reference files; a
+    ledger of manual runs (machine x step x build) in place of the free lines below.
 
 ## 2.1.0 (released 2026-12-21)
 
@@ -375,6 +396,12 @@ was still "Waiting for Review" on 2026-12-06 (a request to App Review support is
 the submission, it would go back to the end of the queue). Check App Store Connect before acting. Steps once approved: "After approval" in
 [docs/app-store-edition.md](docs/app-store-edition.md). Publishing the site for the App Store link
 also publishes what `main` describes: check what is released first.
+
+- 2026-12-22, ClamStop Lite on a desktop, what the review found to do: the welcome asks the lid
+  question with no card selected (`firstRunChoice` is `.agents` there); lid or MacBook wording in
+  the Stay Awake footnote, the quit alert and the About tagline; General holds only the menu bar
+  section; `StoreEffects` does not override `hasLid`; no `--desktop` shots in
+  `docs/test-plans/lite.md`.
 
 ## AI agents (monthly check, [docs/routines/](docs/routines/))
 
