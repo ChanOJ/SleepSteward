@@ -88,6 +88,12 @@ plugged in" chosen, and some audio playing (Music).
 
 ## C. Extra modules (only when the area changed)
 
+- **Hibernation with the lid open** (`PowerController` sleep, wake or deadline changed; portable
+  only). Lid open, the assistant sets a 2-minute delay and puts the Mac to sleep; touch nothing for
+  3 min, then wake it with a key. Again, but wake it with a key after 1 min.
+  Checks: the first sleep hibernates ("resumed from disk"; whether the screen lit at the scheduled
+  wake is by eye), the second does not and leaves no scheduled wake; `hibernatemode` as noted.
+
 - **Windows over a full-screen app** (`Windows.swift` changed). Put another app in full screen,
   then open Settings from the menu: macOS moves to a desktop Space and shows the window there.
   Back in the full-screen app, the window is not in front of it. Same for the Sleep Journal and

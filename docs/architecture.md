@@ -37,8 +37,17 @@ matching rule, else the power-source profile), low battery hibernation, then age
 daemon, fake in the tests) and persists its state, so that a restart or an uninstall can undo
 everything:
 
-- **Delayed hibernation**: on a lid-close sleep, a wake is scheduled after the delay; on that
-  wake, `hibernatemode 25` and sleep again; the mode saved before comes back on a user wake, after
+- **Delayed hibernation**: on any sleep, lid open or closed (the setting reads "after this time
+  asleep"; until 2.1.0 only a lid-close sleep, so an idle sleep with the lid open never
+  hibernated, MacBook 2026-12-22), a wake is scheduled after the delay; on that wake (or at the
+  deadline in a dark wake), `hibernatemode 25` and sleep again. Dark wakes keep the plan; a full
+  wake before the deadline with the lid open, or a lid opened since the sleep, is the person and
+  cancels it; with the lid closed, a full wake keeps it (external keyboard, see the missed-deadline
+  check). Work that holds a dark wake with the lid open puts the plan off, and its end plans the
+  full delay again (the return to sleep from a dark wake sends no "will sleep"). With the lid
+  open, "Immediately" waits `asleepHibernationMinimum` (60 s): `pmset` cannot run while macOS
+  waits on the "will sleep" reply. This is the
+  same rule as the desktop fallback below (decided 2026-12-22). The mode saved before comes back on a user wake, after
   hibernation or at uninstall, which leaves a mode Sleep Steward did not change. When the current mode
   cannot be read (two `pmset -g` failures), the Mac sleeps normally and the mode is left alone:
   Sleep Steward never guesses a mode to put back.
@@ -70,7 +79,7 @@ everything:
   Only when `hibernatemode` cannot be read or set (some Apple silicon Mac minis) is the 2.0.x
   behavior kept: delayed hibernation follows any sleep, not a lid-close one, with
   `SleepStewardSettings.hibernateDelay` (no lid plan); a full wake before the deadline cancels the
-  plan (on a laptop, only opening the lid does), a dark wake keeps it, and when the published mode
+  plan (as on a laptop with the lid open), a dark wake keeps it, and when the published mode
   (`Hibernate Mode` in SCDynamicStore, no `pmset` call while going to sleep) is already 25, no
   wake is scheduled. The master switch still applies; the app turns it on once on a desktop
   (`AppModel.turnOnWithoutLid`), since there is no lid setting to turn off.

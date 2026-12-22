@@ -69,6 +69,26 @@ import Testing
         #expect(e.sleepDisabled)
     }
 
+    /// A lid-open sleep plans the hibernation too: work in a dark wake puts the plan off, and
+    /// its end starts the full delay again ("after this time asleep").
+    @Test func workInADarkWakeWithTheLidOpenPutsTheHibernationOff() {
+        let (c, e) = controller()
+        c.systemWillSleep()
+        #expect(c.state.phase == .awaitingHibernation)
+        e.advance(200)
+        c.systemDidWake(fullWake: false)
+        c.appsChanged(working: true)
+        #expect(e.sleepDisabled)
+        #expect(c.state.phase == .idle)
+        #expect(e.scheduled.isEmpty)
+        e.advance(1000)  // past the first deadline: nothing happens while it works
+        #expect(c.state.phase == .idle)
+        c.appsChanged(working: false)
+        #expect(!e.sleepDisabled)
+        #expect(c.state.phase == .awaitingHibernation)
+        #expect(e.scheduled == [e.clock.addingTimeInterval(600)])
+    }
+
     @Test func aDarkWakeWithTheLidClosedStaysUnheld() {
         // A closed MacBook in a bag: only a full wake lets work hold it (unchanged).
         let (c, e) = controller()
@@ -102,7 +122,8 @@ import Testing
         c.agentsChanged(working: true)
         c.sleepNow()
         c.systemWillSleep()
-        #expect(c.state.phase == .idle)
+        // A lid-open sleep plans the delay already (at least 60 s): closing the lid keeps it.
+        #expect(c.state.phase == .awaitingHibernation)
         closeLid(c, e)
         #expect(!c.keepingAwake)
         #expect(!e.sleepDisabled)

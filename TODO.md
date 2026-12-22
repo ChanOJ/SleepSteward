@@ -4,6 +4,13 @@ Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and th
 followed on 2026-12-10). Design notes per feature live in
 [docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
 
+## Next release
+
+- 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
+  lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. To do before release:
+  run "Hibernation with the lid open" (`docs/test-plans/manual-full.md`, C) on the MacBook, and
+  note in `docs/macos-behavior.md` whether the scheduled wake lights the screen with the lid open.
+
 ## 2.1.0 (released 2026-12-21)
 
 - 2026-12-21: **2.1.0 released** (build 291, tag on f0a7230). Notes in
