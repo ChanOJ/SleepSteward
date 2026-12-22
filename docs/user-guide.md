@@ -20,7 +20,7 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 
 - What happens when you close the lid: sleep, or do what macOS does. "Do what macOS does" is the
   lid only: AI agents, your chosen apps, Stay Awake and rules still keep the Mac awake, within the
-  Safety guards.
+  Safety guards, and low battery hibernation still applies.
 - The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook, and on a
   desktop Mac where hybrid sleep is unavailable). The delay counts from any sleep, lid open or
   closed; waking the Mac before it ends cancels the hibernation. "Immediately" hibernates as the

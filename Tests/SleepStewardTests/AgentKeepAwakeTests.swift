@@ -117,6 +117,17 @@ import Testing
         #expect(!e.sleepDisabled)
     }
 
+    /// Safety first (owner, 2026-12-22): low battery hibernates at lid close under "Do what
+    /// macOS does", with nothing working.
+    @Test func lowBatteryHibernatesUnderDoWhatMacOSDoes() {
+        let (c, e) = controller(SleepStewardSettings(enabled: false, lowBatteryHibernation: true, lowBatteryPercent: 20))
+        e.context = PowerContext(onPowerAdapter: false, batteryPercent: 10)
+        closeLid(c, e)
+        #expect(e.sleepRequests == 1)
+        c.systemWillSleep()
+        #expect(e.hibernateMode == 25)
+    }
+
     /// Review 2026-12-22: an uninstall cancelled after `restoreDefaults` left the daemon deaf to
     /// every later setting until it restarted.
     @Test func settingsAppliedAfterRestoreDefaultsWorkAgain() {

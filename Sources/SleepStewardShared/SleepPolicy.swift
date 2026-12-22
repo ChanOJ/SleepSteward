@@ -57,6 +57,11 @@ public enum SleepPolicy {
         let plan = settings.lidPlan(for: context)
         let work = (settings.keepAwakeForAgents && agentsWorking) || appsWorking || sessionActive
         let wanted = work || plan.action == .stayAwake
+        // Protecting the battery comes first, before any lid action (Safety wins, owner 2026-12-22).
+        if settings.lowBatteryHibernation, !context.onPowerAdapter, let percent = context.batteryPercent,
+           percent <= settings.lowBatteryPercent {
+            return .sleep(hibernateAfter: 0, reason: "battery at \(percent) %")
+        }
         guard plan.action != .macOS || (mayStayAwake && work) else {
             if plan.rule != nil { return .leaveAlone(reason: "rule: do what macOS does") }
             return .leaveAlone(reason: context.onPowerAdapter ? "off on power adapter" : "off on battery")
@@ -67,11 +72,6 @@ public enum SleepPolicy {
         let macOSKeepsAwake = plan.action == .macOS && context.externalDisplay && context.onPowerAdapter
         func guardEnd(_ reason: String) -> LidDecision {
             macOSKeepsAwake ? .leaveAlone(reason: reason) : .sleep(hibernateAfter: after, reason: reason)
-        }
-        // Protecting the battery comes first.
-        if settings.lowBatteryHibernation, !context.onPowerAdapter, let percent = context.batteryPercent,
-           percent <= settings.lowBatteryPercent {
-            return .sleep(hibernateAfter: 0, reason: "battery at \(percent) %")
         }
         if mayStayAwake, wanted {
             // Safety guards (spec section E).

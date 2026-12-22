@@ -31,7 +31,8 @@ The Mac App Store edition (ClamStop Lite) is the same package built with
 ## Decisions: `SleepPolicy` and `PowerController`
 
 The daemon decides through the pure `SleepPolicy.decide`: `SleepStewardSettings.lidPlan` (first
-matching rule, else the power-source profile), low battery hibernation, then agents, sessions and
+matching rule, else the power-source profile), low battery hibernation (before any lid action,
+"Do what macOS does" included: Safety always comes first, owner 2026-12-22), then agents, sessions and
 "stay awake" rules within the Safety guards (time limit, heat, power adapter only, battery floor).
 "Do what macOS does" (General `enabled` false, the battery profile or a rule) is the lid action
 only: agents, watched apps and sessions win over it, and a guard that ends them only sleeps (no

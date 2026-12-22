@@ -115,13 +115,18 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
     /// A "do what macOS does" rule leaves the lid to macOS when nothing works. Sessions and agents
     /// win over it (owner, 2026-12-22; until 2.1.0 the rule came first), and then the low battery
     /// hibernation still comes first.
-    @Test func macOSRuleGivesWayToWorkNotToLowBattery() {
+    /// Safety always comes first (owner, 2026-12-22): low battery hibernates under "Do what macOS
+    /// does" too, with or without work.
+    @Test func lowBatteryComesBeforeDoWhatMacOSDoes() {
         let hands = Rule(power: .battery, action: .macOS)
         let s = SleepStewardSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
                                  rules: [hands])
         let empty = PowerContext(onPowerAdapter: false, batteryPercent: 10)
         #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: false)
-            == .leaveAlone(reason: "rule: do what macOS does"))
+            == .sleep(hibernateAfter: 0, reason: "battery at 10 %"))
+        let general = SleepStewardSettings(enabled: false, lowBatteryHibernation: true, lowBatteryPercent: 30)
+        #expect(SleepPolicy.decide(settings: general, context: empty, agentsWorking: false)
+            == .sleep(hibernateAfter: 0, reason: "battery at 10 %"))
         #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: true, sessionActive: true)
             == .sleep(hibernateAfter: 0, reason: "battery at 10 %"))
         let full = PowerContext(onPowerAdapter: false, batteryPercent: 80)
