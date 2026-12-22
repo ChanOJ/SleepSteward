@@ -10,6 +10,14 @@ followed on 2026-12-10). Design notes per feature live in
   lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. To do before release:
   run "Hibernation with the lid open" (`docs/test-plans/manual-full.md`, C) on the MacBook, and
   note in `docs/macos-behavior.md` whether the scheduled wake lights the screen with the lid open.
+- 2026-12-22: **Settings do what their labels say** (audit of every label against the code):
+  "Do what macOS does" in General is the lid action only, work (agents, apps, Stay Awake) wins over
+  it everywhere, the stay-awake rule warning says the Mac still sleeps when idle, "Immediately"
+  hibernates after any sleep. Changes the daemon. To do before release: run the "Do what macOS does" with work module
+  (`docs/test-plans/manual-full.md`, C) on the MacBook. Minor findings left: low battery
+  hibernation switch active under "Do what macOS does" on battery, Safety header wording, user
+  guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, the
+  lid picker vs `onPowerAdapterEnabled`, quitting the app turns everything off silently.
 
 ## 2.1.0 (released 2026-12-21)
 

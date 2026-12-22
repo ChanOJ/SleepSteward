@@ -52,33 +52,36 @@ public enum SleepPolicy {
     public static func decide(settings: SleepStewardSettings, context: PowerContext, agentsWorking: Bool,
                               sessionActive: Bool = false, agentTimeUp: Bool = false,
                               mayStayAwake: Bool = true, appsWorking: Bool = false) -> LidDecision {
-        guard settings.enabled else { return .leaveAlone(reason: "Sleep Steward off") }
+        // "Do what macOS does" (General, battery or a rule) is the lid action only: work and
+        // sessions still keep the Mac awake, as their texts say (owner, 2026-12-22).
         let plan = settings.lidPlan(for: context)
-        guard plan.action != .macOS else {
+        let work = (settings.keepAwakeForAgents && agentsWorking) || appsWorking || sessionActive
+        let wanted = work || plan.action == .stayAwake
+        guard plan.action != .macOS || (mayStayAwake && work) else {
             if plan.rule != nil { return .leaveAlone(reason: "rule: do what macOS does") }
             return .leaveAlone(reason: context.onPowerAdapter ? "off on power adapter" : "off on battery")
         }
+        // macOS would not hibernate: a guard that ends the work then only sleeps.
+        let after = plan.action == .macOS ? nil : plan.hibernateDelay
         // Protecting the battery comes first.
         if settings.lowBatteryHibernation, !context.onPowerAdapter, let percent = context.batteryPercent,
            percent <= settings.lowBatteryPercent {
             return .sleep(hibernateAfter: 0, reason: "battery at \(percent) %")
         }
-        let wanted = (settings.keepAwakeForAgents && agentsWorking) || appsWorking || sessionActive
-            || plan.action == .stayAwake
         if mayStayAwake, wanted {
             // Safety guards (spec section E).
             if agentTimeUp {
-                return .sleep(hibernateAfter: plan.hibernateDelay, reason: "time limit reached")
+                return .sleep(hibernateAfter: after, reason: "time limit reached")
             }
             if settings.heatGuard, context.thermalPressure {
-                return .sleep(hibernateAfter: plan.hibernateDelay, reason: "Mac too hot")
+                return .sleep(hibernateAfter: after, reason: "Mac too hot")
             }
             if !context.onPowerAdapter {
                 if settings.onlyWhileCharging {
-                    return .sleep(hibernateAfter: plan.hibernateDelay, reason: "on battery")
+                    return .sleep(hibernateAfter: after, reason: "on battery")
                 }
                 if let percent = context.batteryPercent, percent < settings.batteryFloorPercent {
-                    return .sleep(hibernateAfter: plan.hibernateDelay,
+                    return .sleep(hibernateAfter: after,
                                   reason: "battery below \(settings.batteryFloorPercent) %")
                 }
             }

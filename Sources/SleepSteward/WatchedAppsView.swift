@@ -35,7 +35,7 @@ struct WatchedAppsSection: View {
                      ? "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply."
                      : "An app works when it keeps your Mac awake on its own or uses the processor or the GPU.")
         }
-        .disabled(!model.serviceRunning || !model.settings.enabled)
+        .disabled(!model.serviceRunning)
         .onAppear { model.findKnownApps() }
     }
 }

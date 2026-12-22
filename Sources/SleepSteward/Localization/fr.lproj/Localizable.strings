@@ -93,7 +93,6 @@
 "Sleep Steward cannot know when these work: %@." = "Sleep Steward ne peut pas savoir quand ceux-ci travaillent : %@.";
 "Sleep Steward does not open at login" = "Sleep Steward ne s'ouvre pas avec la session";
 "Sleep Steward does nothing until it does. Quit Sleep Steward, then open it again." = "D'ici là, Sleep Steward ne fait rien. Quittez Sleep Steward, puis rouvrez-le.";
-"Sleep Steward does nothing when you close the lid." = "Sleep Steward ne fait rien quand vous fermez le capot.";
 "Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward est gratuit et open source. Vous pouvez aider à financer les comptes Apple Developer et les comptes d'IA, et me remercier du temps passé à le créer.";
 "Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it." = "Sleep Steward est gratuit. Vous pouvez aider à financer les comptes Apple Developer et les comptes d'IA, et me remercier du temps passé à le créer.";
 "Sleep Steward is in the Applications folder" = "Sleep Steward est dans le dossier Applications";
@@ -227,11 +226,9 @@
 "Notifications are turned off" = "Les notifications sont désactivées";
 "Notifications not allowed yet" = "Notifications pas encore autorisées";
 "OK" = "OK";
-"Off: macOS decides when you close the lid" = "Désactivé : macOS décide quand vous fermez le capot";
 "On battery" = "Sur batterie";
 "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "Sur batterie, à ce niveau ou en dessous, votre Mac n'utilise plus du tout la batterie une fois le capot fermé, même s'il restait en éveil.";
 "On battery, when I close the lid" = "Sur batterie, à la fermeture du capot";
-"On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed." = "Sur batterie, quand vous fermez le capot, macOS décide, comme si Sleep Steward n'était pas installé.";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Sur batterie, quand vous fermez le capot, votre Mac se met en veille, même avec un écran branché.";
 "On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "Sur batterie, votre Mac se met quand même en veille : \"Veille au débranchement de l'adaptateur\" est activé dans l'onglet Sécurité.";
 "On battery: stops using the battery after %lld hours asleep" = "Sur batterie : plus aucune consommation après %lld heures de veille";
@@ -338,7 +335,6 @@
 "Temperature changed" = "La température a changé";
 "The AI agent settings could not be changed: %@" = "Impossible de modifier les réglages des agents IA : %@";
 "The Sleep Steward switch to turn on in System Settings" = "Le bouton Sleep Steward à activer dans Réglages Système";
-"The General tab is set to \"Do what macOS does\": rules are not used." = "L'onglet Général est réglé sur \"Comme macOS\" : les règles ne sont pas utilisées.";
 "The apps and services that stop your Mac from sleeping on its own, and since when." = "Les apps et services qui empêchent votre Mac de se mettre en veille de lui-même, et depuis quand.";
 "The background service could not be installed: %@" = "Impossible d'installer le service en arrière-plan : %@";
 "The background service does not see the app" = "Le service en arrière-plan ne voit pas l'app";
@@ -402,19 +398,15 @@
 "When a MacBook is connected to power and to an external display, macOS keeps it awake after the lid closes (clamshell mode). System Settings has no option to turn this off." = "Quand un MacBook est branché sur secteur et relié à un écran externe, macOS le maintient allumé après la fermeture du capot (mode clamshell). Réglages Système ne propose aucune option pour désactiver ce comportement.";
 "When all of these are true" = "Quand tout ceci est vrai";
 "When no rule matches, the settings of the General tab apply." = "Quand aucune règle ne correspond, les réglages de l'onglet Général s'appliquent.";
-"When you close the lid, macOS decides, as if Sleep Steward were not installed." = "Quand vous fermez le capot, macOS décide, comme si Sleep Steward n'était pas installé.";
 "When you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Quand vous fermez le capot, votre Mac se met en veille, même avec un écran branché.";
 "When you close the lid, your Mac stays awake." = "Quand vous fermez le capot, votre Mac reste en éveil.";
 "When your Mac has been asleep for a while, should it stop using the battery completely?" = "Quand votre Mac est en veille depuis un moment, doit-il cesser complètement d'utiliser la batterie ?";
-"While AI agents or your chosen apps work, it stays awake with the lid open." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil capot ouvert.";
 "While AI agents or your chosen apps work, it stays awake." = "Pendant que les agents IA ou les apps choisies travaillent, il reste en éveil.";
-"While AI agents work, it stays awake with the lid open." = "Pendant que les agents IA travaillent, il reste en éveil capot ouvert.";
 "While AI agents work, it stays awake." = "Pendant que les agents IA travaillent, il reste en éveil.";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Pendant que Sleep Steward maintient votre Mac en éveil capot fermé. Pas avec un écran externe : vous l'utilisez peut-être.";
 "While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Tant que Sleep Steward maintient votre Mac en éveil, menu Pomme > Suspendre l'activité est grisé. Utilisez \"Suspendre l'activité\" dans le menu Sleep Steward.";
 "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Tant que l'une d'elles est occupée, votre Mac reste en éveil, même capot fermé. Il se met en veille comme d'habitude environ %lld secondes après qu'elles ont toutes terminé, au cas où l'une d'elles reprendrait.";
 "While your Mac slept" = "Pendant la veille de votre Mac";
-"While your chosen apps work, it stays awake with the lid open." = "Pendant que les apps choisies travaillent, il reste en éveil capot ouvert.";
 "While your chosen apps work, it stays awake." = "Pendant que les apps choisies travaillent, il reste en éveil.";
 "Why Sleep Steward?" = "Pourquoi Sleep Steward ?";
 "Widgets and app extensions" = "Widgets et extensions d'apps";
@@ -427,7 +419,6 @@
 "With this off, your Mac stays awake with the lid closed even when it gets too hot." = "Si cette option est désactivée, votre Mac reste en éveil capot fermé même quand il chauffe trop.";
 "With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake." = "Avec votre accord, Sleep Steward ajoute un petit hook aux réglages de chaque agent : l'agent signale à Sleep Steward le début et la fin de chaque tâche. Sleep Steward vérifie aussi que l'agent est toujours occupé, pour qu'un agent planté ne maintienne pas votre Mac en éveil.";
 "Without an external screen" = "Sans écran externe";
-"Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "Sans à la fois un écran et l'adaptateur secteur, votre Mac ne se met pas en veille de lui-même tant que cette règle s'applique, même capot ouvert, et menu Pomme > Suspendre l'activité ne fait rien. Utilisez \"Suspendre l'activité\" dans le menu Sleep Steward.";
 "Without them, you are not told when a safety guard lets your Mac sleep." = "Sans elles, rien ne vous signale qu'une protection a laissé votre Mac se mettre en veille.";
 "Woke up" = "Réveil";
 "Woke up with the lid closed" = "Réveil capot fermé";
@@ -680,3 +671,7 @@
 "Used by another app" = "Utilisé par une autre app";
 "Restore Default" = "Rétablir la valeur par défaut";
 "Space" = "Espace";
+"When you close the lid, macOS decides." = "Quand vous fermez le capot, macOS décide.";
+"On battery, when you close the lid, macOS decides." = "Sur batterie, quand vous fermez le capot, macOS décide.";
+"macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "Quand vous fermez le capot, macOS décide. Les agents IA, les apps choisies et \"Maintenir en éveil\" gardent toujours votre Mac en éveil.";
+"Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "Sans à la fois un écran et l'adaptateur secteur, Sleep Steward bloque la suspension d'activité tant que cette règle s'applique, même capot ouvert : votre Mac se met toujours en veille après une période d'inactivité, mais menu Pomme > Suspendre l'activité ne fait rien. Utilisez \"Suspendre l'activité\" dans le menu Sleep Steward.";

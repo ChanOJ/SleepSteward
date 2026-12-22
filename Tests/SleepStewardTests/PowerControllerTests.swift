@@ -127,6 +127,15 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(c.state.phase == .awaitingHibernation)
     }
 
+    /// A lid-closed sleep Sleep Steward did not ask for (Apple menu, Sleep Now with a screen,
+    /// macOS idle sleep in clamshell) hibernated never with "Immediately" (audit 2026-12-22).
+    @Test func lidClosedSleepFromElsewhereWithImmediateHibernationWaitsTheMinimum() {
+        let (c, e, _) = makeController(delayMinutes: 0)
+        e.lidClosed = true
+        c.systemWillSleep()
+        #expect(e.scheduled == [e.clock.addingTimeInterval(PowerController.asleepHibernationMinimum)])
+    }
+
     @Test func lidOpenSleepWithHibernationNeverSchedulesNothing() {
         let (c, e, _) = makeController(delayMinutes: SleepStewardSettings.never)
         c.systemWillSleep()

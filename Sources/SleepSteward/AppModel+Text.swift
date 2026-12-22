@@ -19,7 +19,6 @@ extension AppModel {
             return String(localized: "Background service not responding")
         case .running:
             guard let status else { return String(localized: "Checking…") }
-            if !status.settings.enabled, Mac.hasLid { return String(localized: "Off: macOS decides when you close the lid") }
             if sleepDisabledByOther {
                 return String(localized: "Sleep is disabled on this Mac (pmset disablesleep)")
             }
@@ -35,7 +34,7 @@ extension AppModel {
     }
 
     var statusIsOK: Bool {
-        serviceState == .running && enabled
+        serviceState == .running
             && (status?.sleepDisabled == false || status?.sleepDisabledBySleepSteward == true)
     }
 
@@ -44,7 +43,6 @@ extension AppModel {
         // Crossed out for problems only: "Do what macOS does" is a choice and keeps the plain icon.
         guard serviceState == .running, let status,
               status.sleepDisabled == false || status.sleepDisabledBySleepSteward == true else { return .inactive }
-        guard enabled else { return .active }
         // Sleep Steward holds sleep off because of the work: lid closed (keepingAwake, disablesleep) or
         // lid open (idle-sleep assertion, outside a session).
         let holding = status.keepingAwake == true || status.sleepDisabledBySleepSteward == true
@@ -201,9 +199,6 @@ extension AppModel {
         guard serviceRunning, let status else { return statusLine }
         if !Mac.hasLid { return desktopSummary(status.settings) }
         let s = status.settings
-        guard s.enabled else {
-            return String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed.")
-        }
         let plan = status.lidPlan
         let action = plan?.action ?? .sleep
         var parts: [String] = []
@@ -225,20 +220,13 @@ extension AppModel {
             parts.append(String(localized: "When you close the lid, your Mac stays awake."))
         case .macOS:
             parts.append(usesBatterySettings
-                ? String(localized: "On battery, when you close the lid, macOS decides, as if Sleep Steward were not installed.")
-                : String(localized: "When you close the lid, macOS decides, as if Sleep Steward were not installed."))
+                ? String(localized: "On battery, when you close the lid, macOS decides.")
+                : String(localized: "When you close the lid, macOS decides."))
         }
-        if action == .sleep {
-            // "Sleep when the power adapter is unplugged" (Safety) limits all of these to the adapter.
+        if action != .stayAwake {
+            // Work wins over "Do what macOS does" too (2026-12-22). "Sleep when the power adapter
+            // is unplugged" (Safety) limits all of these to the adapter.
             if let sentence = workSentence(s, adapterOnly: s.onlyWhileCharging) { parts.append(sentence) }
-        } else if action == .macOS {
-            // The lid closed is left to macOS, but agents and apps still hold the lid open.
-            switch (s.keepAwakeForAgents && agentHooksInstalled, !s.watchedApps.isEmpty) {
-            case (true, true): parts.append(String(localized: "While AI agents or your chosen apps work, it stays awake with the lid open."))
-            case (true, false): parts.append(String(localized: "While AI agents work, it stays awake with the lid open."))
-            case (false, true): parts.append(String(localized: "While your chosen apps work, it stays awake with the lid open."))
-            case (false, false): break
-            }
         }
         if !Edition.current.hasBackgroundService, action != .macOS {
             // Without a root service, macOS sleeps a closed Mac on its own unless both are plugged in.
@@ -313,7 +301,6 @@ extension AppModel {
 
     var statusLineSymbol: String? {
         guard serviceState == .running, let status else { return nil }
-        if !status.settings.enabled, Mac.hasLid { return "laptopcomputer" }
         if sleepDisabledByOther { return "exclamationmark.triangle.fill" }
         if !Mac.hasLid { return "display" }
         return status.lidPlan?.action == .stayAwake ? "list.bullet.rectangle" : "laptopcomputer"

@@ -154,6 +154,8 @@ public final class PowerController {
     private var lastLidOpenedInSleep = false
     /// Work held the Mac in a dark wake: when it ends there, the hibernation is planned again.
     private var heldInDarkWake = false
+    /// `restoreDefaults` ran: the daemon is about to be removed and must not act again.
+    private var defaultsRestored = false
     /// Fully awake (user wake). Dark wakes leave it false.
     private var awake = true
     private var hibernationStartedAt: Date?
@@ -206,7 +208,7 @@ public final class PowerController {
     /// What closing the lid does now, sessions and agents aside: the settings or the rule that
     /// applies, after the Safety guards. nil while Sleep Steward is off or inactive.
     public var currentPlan: LidPlan? {
-        guard appRunning, settings.enabled else { return nil }
+        guard appRunning, !defaultsRestored else { return nil }
         let context = context()
         var plan = settings.lidPlan(for: context)
         switch SleepPolicy.decide(settings: settings, context: context, agentsWorking: false) {
@@ -232,6 +234,7 @@ public final class PowerController {
 
     public func decide(agentsWorking working: Bool? = nil, mayStayAwake: Bool = true) -> LidDecision {
         guard appRunning else { return .leaveAlone(reason: "app not running") }
+        guard !defaultsRestored else { return .leaveAlone(reason: "defaults restored") }
         return SleepPolicy.decide(settings: guardSettings, context: context(),
                            agentsWorking: working ?? agentsWorking, sessionActive: session != nil,
                            agentTimeUp: agentTimeUp, mayStayAwake: mayStayAwake, appsWorking: appsWorking)
@@ -279,7 +282,9 @@ public final class PowerController {
     ///   that say so must not be deleted.
     @discardableResult
     public func restoreDefaults() -> Bool {
-        // Nothing may change the Mac again before the daemon is removed.
+        // Nothing may change the Mac again before the daemon is removed ("Do what macOS does" is
+        // only the lid action: agents, apps and sessions would still act).
+        defaultsRestored = true
         settings.enabled = false
         settings.rules = []
         settings.watchedApps = []
@@ -462,7 +467,7 @@ public final class PowerController {
             // awake and the hibernation is planned now.
             log("lid closed while going to sleep")
             lidClosedDecision = nil
-            guard settings.enabled, appRunning, state.phase == .idle else { return }
+            guard appRunning, !defaultsRestored, state.phase == .idle else { return }
             planHibernation(planned: nil, minimum: Self.asleepHibernationMinimum)
             return
         }
@@ -517,6 +522,16 @@ public final class PowerController {
         stopKeepingAwake()
         record(.keepAwakeEnded, keepAwakeEnd(decision, trigger: trigger).rawValue)
         act(on: decision)
+        // "Do what macOS does": macOS saw the lid close while Sleep Steward held the Mac and does
+        // not look again; do what it would have done (sleep, unless a screen and the power
+        // adapter). Without the app, `setAppRunning` does it.
+        if case .leaveAlone = decision, appRunning, !defaultsRestored {
+            let context = effects.powerContext()
+            if !(context.externalDisplay && context.onPowerAdapter) {
+                log("lid closed, left to macOS: sleeping as it would")
+                effects.requestSleep(after: 0)
+            }
+        }
     }
 
     /// "Sleep Now" from the menu: also works while staying awake for agents (`disablesleep`
@@ -578,7 +593,7 @@ public final class PowerController {
     }
 
     private func act(on decision: LidDecision) {
-        lidClosedDecision = appRunning && settings.enabled && effects.isLidClosed() ? decision : nil
+        lidClosedDecision = appRunning && !defaultsRestored && effects.isLidClosed() ? decision : nil
         switch decision {
         case .leaveAlone:
             plannedDelay = nil
@@ -653,7 +668,7 @@ public final class PowerController {
             preventSleep()
         } else {
             releaseSleepPrevention()
-            if heldInDarkWake, !awake, state.phase == .idle, settings.enabled, appRunning {
+            if heldInDarkWake, !awake, state.phase == .idle, !defaultsRestored, appRunning {
                 heldInDarkWake = false
                 log("work in a dark wake ended: planning the hibernation again")
                 planHibernation(planned: nil, minimum: Self.asleepHibernationMinimum)
@@ -709,7 +724,7 @@ public final class PowerController {
 
     private func updateIdleSleepPrevention() {
         let agents = settings.keepAwakeForAgents && agentsWorking
-        let work = appRunning && settings.enabled && (agents || appsWorking)
+        let work = appRunning && !defaultsRestored && (agents || appsWorking)
         let reason: IdleSleepReason? = session != nil ? .session
             : work && awake && !effects.isLidClosed() ? (agents ? .agents : .apps) : nil
         let prevent = reason != nil
@@ -783,7 +798,8 @@ public final class PowerController {
             log("will sleep while keeping awake")
             stopKeepingAwake()
         }
-        guard settings.enabled, appRunning else { return }
+        // A desktop Mac turns its switch on once (`AppModel.turnOnWithoutLid`); a portable decides by its plan.
+        guard appRunning, !defaultsRestored, effects.hasLid || settings.enabled else { return }
         switch state.phase {
         case .hibernating:
             log("will sleep: going into hibernation")
@@ -796,11 +812,10 @@ public final class PowerController {
             cancelPendingWake()
             schedule(after: lastDelay)
         case .idle:
-            // Any sleep, whatever the lid: the setting reads "after this time asleep". With the
-            // lid open, "Immediately" waits the shortest delay: the mode cannot change while
-            // macOS waits on this notification (a lid close switches it before the sleep).
-            planHibernation(planned: planned,
-                            minimum: effects.isLidClosed() ? 0 : Self.asleepHibernationMinimum)
+            // Any sleep, whatever the lid: the setting reads "after this time asleep". Here
+            // "Immediately" waits the shortest delay: the mode cannot change while macOS waits on
+            // this notification. A lid close Sleep Steward acted on is already hibernating.
+            planHibernation(planned: planned, minimum: Self.asleepHibernationMinimum)
         }
     }
 

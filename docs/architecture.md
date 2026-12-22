@@ -33,6 +33,13 @@ The Mac App Store edition (ClamStop Lite) is the same package built with
 The daemon decides through the pure `SleepPolicy.decide`: `SleepStewardSettings.lidPlan` (first
 matching rule, else the power-source profile), low battery hibernation, then agents, sessions and
 "stay awake" rules within the Safety guards (time limit, heat, power adapter only, battery floor).
+"Do what macOS does" (General `enabled` false, the battery profile or a rule) is the lid action
+only: agents, watched apps and sessions win over it, and a guard that ends them only sleeps (no
+hibernation, as macOS). When that work ends with the lid closed, the daemon asks for the sleep
+macOS would have chosen (none with a screen and the power adapter): macOS does not look at the lid
+again. Until 2.1.0 `enabled` false was a master switch that also turned off agents, apps, rules
+and low battery hibernation, against its text (audit, owner's choices, 2026-12-22);
+`restoreDefaults` now stops everything with its own flag.
 `PowerController` (`SleepStewardShared`) applies the decision through `PowerEffects` (real in the
 daemon, fake in the tests) and persists its state, so that a restart or an uninstall can undo
 everything:
@@ -44,8 +51,9 @@ everything:
   wake before the deadline with the lid open, or a lid opened since the sleep, is the person and
   cancels it; with the lid closed, a full wake keeps it (external keyboard, see the missed-deadline
   check). Work that holds a dark wake with the lid open puts the plan off, and its end plans the
-  full delay again (the return to sleep from a dark wake sends no "will sleep"). With the lid
-  open, "Immediately" waits `asleepHibernationMinimum` (60 s): `pmset` cannot run while macOS
+  full delay again (the return to sleep from a dark wake sends no "will sleep"). On a sleep Sleep Steward did not act on (lid
+  open, or lid closed after the Apple menu or Sleep Now with a screen), "Immediately" waits
+  `asleepHibernationMinimum` (60 s): `pmset` cannot run while macOS
   waits on the "will sleep" reply. This is the
   same rule as the desktop fallback below (decided 2026-12-22). The mode saved before comes back on a user wake, after
   hibernation or at uninstall, which leaves a mode Sleep Steward did not change. When the current mode
@@ -81,7 +89,7 @@ everything:
   `SleepStewardSettings.hibernateDelay` (no lid plan); a full wake before the deadline cancels the
   plan (as on a laptop with the lid open), a dark wake keeps it, and when the published mode
   (`Hibernate Mode` in SCDynamicStore, no `pmset` call while going to sleep) is already 25, no
-  wake is scheduled. The master switch still applies; the app turns it on once on a desktop
+  wake is scheduled. The General switch (`enabled`) still gates it there; the app turns it on once on a desktop
   (`AppModel.turnOnWithoutLid`), since there is no lid setting to turn off.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledBySleepSteward`. Taken in a dark wake too (display off,

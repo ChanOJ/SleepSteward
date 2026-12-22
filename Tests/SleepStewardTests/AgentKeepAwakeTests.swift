@@ -69,6 +69,40 @@ import Testing
         #expect(e.sleepDisabled)
     }
 
+    /// General "Do what macOS does" is the lid only: agents still hold idle sleep with the lid
+    /// open (owner, 2026-12-22; until 2.1.0 a long task let the Mac idle-sleep).
+    @Test func agentsHoldIdleSleepWithGeneralDoWhatMacOSDoes() {
+        let (c, e) = controller(SleepStewardSettings(enabled: false))
+        c.agentsChanged(working: true)
+        #expect(e.idleSleepReason == .agents)
+        c.systemWillSleep()
+        #expect(e.scheduled.isEmpty)  // the lid action and its hibernation stay macOS's
+    }
+
+    /// Work ended with the lid closed under "Do what macOS does": macOS saw the lid close while
+    /// Sleep Steward held it awake, and does not look again. Do what it would have done.
+    @Test func workEndingUnderDoWhatMacOSDoesSleepsLikeMacOS() {
+        let (c, e) = controller(SleepStewardSettings(enabled: false))
+        c.agentsChanged(working: true)
+        closeLid(c, e)
+        #expect(c.keepingAwake)
+        c.agentsChanged(working: false)
+        #expect(!c.keepingAwake)
+        #expect(!e.sleepDisabled)
+        #expect(e.sleepRequests == 1)
+        c.systemWillSleep()
+        #expect(e.scheduled.isEmpty)
+    }
+
+    @Test func workEndingUnderDoWhatMacOSDoesStaysAwakeWithAScreenAndPower() {
+        let (c, e) = controller(SleepStewardSettings(enabled: false))
+        e.context = PowerContext(onPowerAdapter: true, externalDisplay: true)
+        c.agentsChanged(working: true)
+        closeLid(c, e)
+        c.agentsChanged(working: false)
+        #expect(e.sleepRequests == 0)  // macOS keeps a Mac with a screen and power awake
+    }
+
     /// A lid-open sleep plans the hibernation too: work in a dark wake puts the plan off, and
     /// its end starts the full delay again ("after this time asleep").
     @Test func workInADarkWakeWithTheLidOpenPutsTheHibernationOff() {
@@ -307,7 +341,8 @@ import Testing
         #expect(store.state.sleepDisabledBySleepSteward == nil)
     }
 
-    /// The ways Sleep Steward lets go: daemon exit, turned off, uninstall.
+    /// The ways Sleep Steward lets go: daemon exit, the agents switch turned off, uninstall. (General
+    /// "Do what macOS does" is the lid only since 2026-12-22: working agents keep their hold.)
     enum Exit: CaseIterable { case stop, turnOff, restoreDefaults }
 
     @Test(arguments: Exit.allCases) func everyExitReleases(_ exit: Exit) {
@@ -316,7 +351,7 @@ import Testing
         #expect(e.sleepDisabled)
         switch exit {
         case .stop: c.stop()
-        case .turnOff: c.apply(settings: SleepStewardSettings(enabled: false))
+        case .turnOff: c.apply(settings: SleepStewardSettings(keepAwakeForAgents: false))
         case .restoreDefaults: c.restoreDefaults()
         }
         #expect(!e.sleepDisabled)

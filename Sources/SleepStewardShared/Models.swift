@@ -28,7 +28,9 @@ public struct PowerSourceProfile: Codable, Equatable, Sendable {
 /// User settings, owned and persisted by the daemon. Fields added after 0.1 decode with their
 /// default when missing, so older settings files keep working.
 public struct SleepStewardSettings: Codable, Equatable, Sendable {
-    /// Sleep when the lid closes, even in clamshell mode (master switch).
+    /// General "When I close the lid": sleep, even in clamshell mode (true), or do what macOS does
+    /// (false). The lid action only: agents, apps, sessions, rules and the battery settings still
+    /// apply (until 2.1.0 a master switch that turned them off too).
     public var enabled: Bool
     /// Minutes of sleep before hibernating: 0 = immediately, `never` (-1) = never hibernate.
     /// With separate battery settings, this is the power adapter delay.
@@ -162,10 +164,10 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
     /// Behavior on the given power source.
     public func profile(onPowerAdapter: Bool) -> PowerSourceProfile {
         guard separateBatterySettings else {
-            return PowerSourceProfile(enabled: true, hibernateDelayMinutes: hibernateDelayMinutes)
+            return PowerSourceProfile(enabled: enabled, hibernateDelayMinutes: hibernateDelayMinutes)
         }
         return onPowerAdapter
-            ? PowerSourceProfile(enabled: onPowerAdapterEnabled, hibernateDelayMinutes: hibernateDelayMinutes)
+            ? PowerSourceProfile(enabled: enabled && onPowerAdapterEnabled, hibernateDelayMinutes: hibernateDelayMinutes)
             : battery
     }
 }

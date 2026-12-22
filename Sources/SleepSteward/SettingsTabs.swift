@@ -50,7 +50,7 @@ struct StayAwakeTab: View {
                         }
                     }
                     // Like the watched apps: agents keep nothing awake while Sleep Steward is off.
-                    .disabled(!model.serviceRunning || !model.settings.enabled)
+                    .disabled(!model.serviceRunning)
                     // Same rows as the watched apps: name, then what the agent does now.
                     // Only agents with the hook: the others cannot report anything.
                     ForEach(model.agentsFound.filter { model.agentHookStates[$0] == .installed }, id: \.self) { agent in
@@ -225,7 +225,7 @@ private struct BatteryLevelSection: View {
                             .toggleStyle(.switch)
                     }
                 }
-                .disabled(!model.serviceRunning || !model.settings.enabled)
+                .disabled(!model.serviceRunning)
             }
         }
     }

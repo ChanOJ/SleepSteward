@@ -89,9 +89,12 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(decide(s, onBattery) == .sleep(hibernateAfter: 300, reason: "lid closed"))
     }
 
-    @Test func masterSwitchOffIgnoresRules() {
+    /// General "Do what macOS does" is the lid action when no rule matches, not a master switch
+    /// (owner, 2026-12-22): "When no rule matches, the settings of the General tab apply".
+    @Test func rulesApplyWhenGeneralDoesWhatMacOSDoes() {
         let s = SleepStewardSettings(enabled: false, rules: [deskRule])
-        #expect(decide(s, desk) == .leaveAlone(reason: "Sleep Steward off"))
+        #expect(decide(s, desk) == .keepAwake)
+        #expect(decide(s, PowerContext()) == .leaveAlone(reason: "off on power adapter"))
     }
 
     @Test func safetyGuardsWinOverStayAwake() {
@@ -109,15 +112,20 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(decide(low, empty) == .sleep(hibernateAfter: 0, reason: "battery at 20 %"))
     }
 
-    /// As the README and the spec say: a "do what macOS does" rule leaves the lid to macOS, before
-    /// the low battery hibernation, menu sessions and agents.
-    @Test func macOSRuleComesBeforeLowBatteryAndSessions() {
+    /// A "do what macOS does" rule leaves the lid to macOS when nothing works. Sessions and agents
+    /// win over it (owner, 2026-12-22; until 2.1.0 the rule came first), and then the low battery
+    /// hibernation still comes first.
+    @Test func macOSRuleGivesWayToWorkNotToLowBattery() {
         let hands = Rule(power: .battery, action: .macOS)
         let s = SleepStewardSettings(lowBatteryHibernation: true, lowBatteryPercent: 30, onlyWhileCharging: false,
                                  rules: [hands])
         let empty = PowerContext(onPowerAdapter: false, batteryPercent: 10)
-        #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: true, sessionActive: true)
+        #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: false)
             == .leaveAlone(reason: "rule: do what macOS does"))
+        #expect(SleepPolicy.decide(settings: s, context: empty, agentsWorking: true, sessionActive: true)
+            == .sleep(hibernateAfter: 0, reason: "battery at 10 %"))
+        let full = PowerContext(onPowerAdapter: false, batteryPercent: 80)
+        #expect(SleepPolicy.decide(settings: s, context: full, agentsWorking: false, sessionActive: true) == .keepAwake)
     }
 }
 

@@ -88,6 +88,12 @@ plugged in" chosen, and some audio playing (Music).
 
 ## C. Extra modules (only when the area changed)
 
+- **"Do what macOS does" with work** (`SleepPolicy` or the lid action changed; portable only). General
+  set to "Do what macOS does" by the assistant, no screen plugged in; the assistant simulates a
+  working agent; close the lid 1 min, then the assistant ends the agent; wait 1 min, open.
+  Checks: the Mac stayed awake while the agent worked, then slept (journal); Settings shows the
+  agents switch, Rules and the battery section enabled.
+
 - **Hibernation with the lid open** (`PowerController` sleep, wake or deadline changed; portable
   only). Lid open, the assistant sets a 2-minute delay and puts the Mac to sleep; touch nothing for
   3 min, then wake it with a key. Again, but wake it with a key after 1 min.

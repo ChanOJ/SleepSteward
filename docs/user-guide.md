@@ -18,7 +18,9 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 
 ### Lid and hibernation (General)
 
-- What happens when you close the lid: sleep, or do what macOS does.
+- What happens when you close the lid: sleep, or do what macOS does. "Do what macOS does" is the
+  lid only: AI agents, your chosen apps, Stay Awake and rules still keep the Mac awake, within the
+  Safety guards.
 - The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook, and on a
   desktop Mac where hybrid sleep is unavailable). The delay counts from any sleep, lid open or
   closed; waking the Mac before it ends cancels the hibernation. "Immediately" hibernates as the
@@ -132,8 +134,10 @@ or a command by the name of its program (`wget`) or of its Python or Node.js scr
 - Conditions: power adapter or battery, external screen plugged in or not, time of day and days of
   the week.
 - Action: sleep (with its own hibernation delay), stay awake, or do what macOS does.
-- The first matching rule applies; the Safety guards and the low battery hibernation come first,
-  except under a rule that does what macOS does. Without a matching rule, the General tab applies.
+- The first matching rule applies; the Safety guards and the low battery hibernation come first.
+  AI agents, your chosen apps and Stay Awake win over a rule that does what macOS does. Without a
+  matching rule, the General tab (or the battery settings) applies, also when General does what
+  macOS does.
 
 Conditions are checked when the lid closes. While the Mac stays awake with the lid closed,
 unplugging the screen or the power adapter, or the end of a time window, puts it to sleep (screen
@@ -142,8 +146,8 @@ sleeping Mac.
 
 A **stay awake** rule costs nothing with both an external screen and the power adapter: macOS then
 stays awake by itself. In any other case Sleep Steward has to block sleep (`pmset disablesleep`) as
-long as the rule applies, even with the lid open: the Mac does not sleep when idle and Apple menu
-> Sleep does nothing. **Sleep Now** in the Sleep Steward menu works.
+long as the rule applies, even with the lid open: the Mac still sleeps when idle (after macOS's
+own idle delay, unless an app holds it off), but Apple menu > Sleep does nothing. **Sleep Now** in the Sleep Steward menu works.
 
 ### Safety
 

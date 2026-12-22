@@ -23,13 +23,9 @@ struct RulesTab: View {
                     RuleRow(model: model, rule: rule, index: index, count: settings.rules.count)
                 }
             } footer: {
-                if !settings.enabled {
-                    Footnote("The General tab is set to \"Do what macOS does\": rules are not used.")
-                } else {
-                    Footnote("When no rule matches, the settings of the General tab apply.")
-                }
+                Footnote("When no rule matches, the settings of the General tab apply.")
             }
-            .disabled(!model.serviceRunning || !settings.enabled)
+            .disabled(!model.serviceRunning)
         }
         .sheet(item: $model.ruleDraft) { _ in
             RuleEditor(model: model)
@@ -225,7 +221,7 @@ struct RuleEditor: View {
         }
         // Nothing is held for a rule the guard stops anyway, nor with a screen and the adapter.
         if !(draft.power == .adapter && draft.display == .connected), !(neverOnBattery && draft.power == .battery) {
-            warning("Without both a screen and the power adapter, your Mac does not go to sleep by itself while this rule applies, even with the lid open, and Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu.")
+            warning("Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu.")
         }
     }
 

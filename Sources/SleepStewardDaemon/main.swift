@@ -56,9 +56,9 @@ final class DaemonService {
         }
     }
 
-    /// Watch the chosen apps only while Sleep Steward is on and the app runs.
+    /// Watch the chosen apps while the app runs ("Do what macOS does" is only the lid action).
     func updateApps() {
-        apps.update(watched: settings.watchedApps, active: settings.enabled && controller.appRunning)
+        apps.update(watched: settings.watchedApps, active: controller.appRunning)
     }
 
     /// The running apps, one per account session that runs Sleep Steward (`AppSessions`).
