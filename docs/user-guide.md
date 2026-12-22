@@ -20,7 +20,9 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 
 - What happens when you close the lid: sleep, or do what macOS does.
 - The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook, and on a
-  desktop Mac where hybrid sleep is unavailable).
+  desktop Mac where hybrid sleep is unavailable). The delay counts from any sleep, lid open or
+  closed; waking the Mac before it ends cancels the hibernation. "Immediately" hibernates as the
+  lid closes, and one minute after a sleep with the lid open.
 - Different settings on battery: sleep or not, and another delay.
 - The menu bar icon.
 

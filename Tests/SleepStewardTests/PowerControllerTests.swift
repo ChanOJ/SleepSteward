@@ -64,10 +64,74 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(c.state.phase == .idle)
     }
 
-    @Test func noWakeWhenSleepingWithLidOpen() {
-        let (c, e, _) = makeController()
+    /// "After this time asleep": any sleep counts, whatever the lid (idle sleep with the lid
+    /// open, MacBook 2026-12-22: no hibernation in 8 hours).
+    @Test func schedulesWakeOnSleepWithLidOpen() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        c.systemWillSleep()
+        #expect(e.scheduled.count == 1)
+        #expect(abs(e.scheduled[0].timeIntervalSince(e.clock) - 600) <= 1)
+        #expect(c.state.phase == .awaitingHibernation)
+    }
+
+    @Test func lidOpenDarkWakesKeepPlanThenDeadlineHibernates() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        c.systemWillSleep()
+        let wake = e.scheduled[0]
+        e.advance(200)
+        c.systemDidWake(fullWake: false)  // maintenance wake, lid open
+        #expect(c.state.phase == .awaitingHibernation)
+        #expect(e.scheduled == [wake])
+        e.advance(400)  // deadline timer, in a dark wake
+        #expect(c.state.phase == .hibernating)
+        #expect(e.hibernateMode == 25)
+    }
+
+    @Test func lidOpenFullWakeBeforeDeadlineCancelsPlan() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        c.systemWillSleep()
+        e.advance(200)
+        c.systemDidWake()  // keyboard or trackpad: the person is here
+        #expect(c.state == PersistedState())
+        #expect(e.scheduled.isEmpty)
+        #expect(e.hibernateMode == 3)
+    }
+
+    @Test func lidOpenScheduledWakeHibernates() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        c.systemWillSleep()
+        e.timers.removeAll()
+        e.advance(600)
+        c.systemDidWake()  // the scheduled wake may light the screen with the lid open
+        #expect(c.state.phase == .hibernating)
+    }
+
+    @Test func lidOpenedAtTheDeadlineCancelsPlan() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        closeLidAndSleep(c, e)
+        e.timers.removeAll()
+        e.advance(600)
+        e.lidClosed = false
+        c.lidChanged(closed: false)  // the person opens the lid as the deadline comes
+        c.deadlineCheck(trigger: "timer")
+        c.systemDidWake()
+        #expect(c.state == PersistedState())
+        #expect(e.hibernateMode == 3)
+    }
+
+    /// "Immediately" cannot switch the mode while macOS waits on "will sleep": the shortest delay.
+    @Test func lidOpenSleepWithImmediateHibernationWaitsTheMinimum() {
+        let (c, e, _) = makeController(delayMinutes: 0)
+        c.systemWillSleep()
+        #expect(e.scheduled == [e.clock.addingTimeInterval(PowerController.asleepHibernationMinimum)])
+        #expect(c.state.phase == .awaitingHibernation)
+    }
+
+    @Test func lidOpenSleepWithHibernationNeverSchedulesNothing() {
+        let (c, e, _) = makeController(delayMinutes: SleepStewardSettings.never)
         c.systemWillSleep()
         #expect(e.scheduled.isEmpty)
+        #expect(c.state.phase == .idle)
     }
 
     @Test func scheduledWakeWithLidClosedHibernatesThenRestores() {
