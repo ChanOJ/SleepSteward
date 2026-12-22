@@ -3,7 +3,7 @@ import SleepStewardAppCore
 import SleepStewardShared
 
 extension AppModel {
-    /// Development aid (`--preview-settings [--tab name] [--on-battery | --single-profile]`, with
+    /// Development aid (`--preview-settings [--tab name] [--on-battery | --single-profile] [--lid-macos]`, with
     /// `--snapshot`): the settings with sample values and a working agent, without the background
     /// service. `--single-profile`: the same settings on battery, no external display (the
     /// website's and README's screenshot).
@@ -11,7 +11,7 @@ extension AppModel {
 
     func startSettingsPreview() {
         let singleProfile = CommandLine.arguments.contains("--single-profile")
-        let settings = SleepStewardSettings(hibernateDelayMinutes: 60, separateBatterySettings: !singleProfile,
+        var settings = SleepStewardSettings(hibernateDelayMinutes: 60, separateBatterySettings: !singleProfile,
                                         battery: PowerSourceProfile(enabled: true, hibernateDelayMinutes: 15),
                                         lowBatteryHibernation: true, lowBatteryPercent: 10, rules: [
                                             Rule(power: .adapter, display: .connected, action: .stayAwake),
@@ -24,6 +24,8 @@ extension AppModel {
                                             WatchedApp(name: "Ollama", bundlePath: "/Applications/Ollama.app",
                                                        executables: ["ollama"]),
                                         ])
+        // `--lid-macos`: General "When I close the lid" set to "Do what macOS does".
+        if CommandLine.arguments.contains("--lid-macos") { settings.enabled = false }
         let onBattery = CommandLine.arguments.contains("--on-battery")
         // `--preview-session`: a Stay Awake session of 30 minutes running (menu, header).
         let session = CommandLine.arguments.contains("--preview-session")
