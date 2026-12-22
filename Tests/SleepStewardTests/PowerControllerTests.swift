@@ -133,7 +133,40 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         let (c, e, _) = makeController(delayMinutes: 0)
         e.lidClosed = true
         c.systemWillSleep()
-        #expect(e.scheduled == [e.clock.addingTimeInterval(PowerController.asleepHibernationMinimum)])
+        #expect(e.scheduled == [e.clock.addingTimeInterval(2 * PowerController.asleepHibernationMinimum)])
+    }
+
+    /// Review 2026-12-22: the 60 s tolerance covered the whole "Immediately" delay, so a key 10 s
+    /// after an idle sleep hibernated the Mac under the person's hands.
+    @Test func keyWakeSoonAfterALidOpenSleepCancels() {
+        let (c, e, _) = makeController(delayMinutes: 0)
+        c.systemWillSleep()
+        e.advance(10)
+        c.systemDidWake()
+        #expect(c.state == PersistedState())
+        #expect(e.hibernateMode == 3)
+    }
+
+    @Test func keyWakeInTheLastMinuteWithTheLidOpenCancels() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        c.systemWillSleep()
+        e.timers.removeAll()
+        e.advance(600 - 30)
+        c.systemDidWake()
+        #expect(c.state == PersistedState())
+    }
+
+    /// Clamshell: a key on the external keyboard soon after an "Immediately" sleep keeps the plan
+    /// (lid closed), and the person who stays awake past the deadline cancels it.
+    @Test func keyWakeSoonAfterALidClosedSleepFromElsewhereDoesNotHibernate() {
+        let (c, e, _) = makeController(delayMinutes: 0)
+        e.lidClosed = true
+        c.systemWillSleep()
+        e.advance(10)
+        c.systemDidWake()
+        #expect(c.state.phase != .hibernating)
+        e.advance(PowerController.asleepHibernationMinimum * 2 + PowerController.missedDeadlineGrace)
+        #expect(c.state == PersistedState())
     }
 
     @Test func lidOpenSleepWithHibernationNeverSchedulesNothing() {

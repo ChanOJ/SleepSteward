@@ -17,7 +17,11 @@ followed on 2026-12-10). Design notes per feature live in
   (`docs/test-plans/manual-full.md`, C) on the MacBook. Minor findings left: low battery
   hibernation switch active under "Do what macOS does" on battery, Safety header wording, user
   guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, the
-  lid picker vs `onPowerAdapterEnabled`, quitting the app turns everything off silently.
+  lid picker vs `onPowerAdapterEnabled`, quitting the app turns everything off silently. From
+  the code review of the same day: the General Hibernate picker is greyed under "Do what macOS
+  does" while a stay-awake rule still uses its delay; the menu hibernation line and the audio
+  pause still read `settings.enabled`; `lastLidOpenedInSleep` can outlive a return to sleep that
+  sends no "will sleep" (unlikely on Apple silicon).
 
 ## 2.1.0 (released 2026-12-21)
 

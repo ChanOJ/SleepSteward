@@ -103,6 +103,42 @@ import Testing
         #expect(e.sleepRequests == 0)  // macOS keeps a Mac with a screen and power awake
     }
 
+    /// Review 2026-12-22: "Do what macOS does" with a screen and the power adapter, an agent at
+    /// work, the time limit passes: macOS would keep the Mac awake, so a guard only lets go.
+    @Test func guardUnderDoWhatMacOSDoesWithAScreenAndPowerLetsGo() {
+        var s = SleepStewardSettings(enabled: false)
+        s.maxAwakeHours = 1
+        let (c, e) = controller(s)
+        e.context = PowerContext(onPowerAdapter: true, externalDisplay: true)
+        c.agentsChanged(working: true)
+        closeLid(c, e)
+        e.advance(3601)
+        #expect(e.sleepRequests == 0)
+        #expect(!e.sleepDisabled)
+    }
+
+    /// Review 2026-12-22: an uninstall cancelled after `restoreDefaults` left the daemon deaf to
+    /// every later setting until it restarted.
+    @Test func settingsAppliedAfterRestoreDefaultsWorkAgain() {
+        let (c, e) = controller()
+        c.restoreDefaults()
+        c.apply(settings: SleepStewardSettings(hibernateDelayMinutes: 10))
+        closeLid(c, e)
+        #expect(e.sleepRequests == 1)
+    }
+
+    /// Review 2026-12-22: the lid closing during a dark wake held by work must let it go at once
+    /// (a Mac in a bag), not at the next probe tick.
+    @Test func lidClosedDuringAHeldDarkWakeLetsGo() {
+        let (c, e) = controller()
+        c.systemWillSleep()
+        c.appsChanged(working: true)
+        #expect(e.sleepDisabled)
+        e.lidClosed = true
+        c.lidChanged(closed: true)
+        #expect(!e.sleepDisabled)
+    }
+
     /// A lid-open sleep plans the hibernation too: work in a dark wake puts the plan off, and
     /// its end starts the full delay again ("after this time asleep").
     @Test func workInADarkWakeWithTheLidOpenPutsTheHibernationOff() {

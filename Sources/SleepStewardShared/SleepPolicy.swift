@@ -61,8 +61,13 @@ public enum SleepPolicy {
             if plan.rule != nil { return .leaveAlone(reason: "rule: do what macOS does") }
             return .leaveAlone(reason: context.onPowerAdapter ? "off on power adapter" : "off on battery")
         }
-        // macOS would not hibernate: a guard that ends the work then only sleeps.
+        // macOS would not hibernate: a guard that ends the work then only sleeps, and with a
+        // screen and the power adapter, where macOS keeps the Mac awake, it only lets go.
         let after = plan.action == .macOS ? nil : plan.hibernateDelay
+        let macOSKeepsAwake = plan.action == .macOS && context.externalDisplay && context.onPowerAdapter
+        func guardEnd(_ reason: String) -> LidDecision {
+            macOSKeepsAwake ? .leaveAlone(reason: reason) : .sleep(hibernateAfter: after, reason: reason)
+        }
         // Protecting the battery comes first.
         if settings.lowBatteryHibernation, !context.onPowerAdapter, let percent = context.batteryPercent,
            percent <= settings.lowBatteryPercent {
@@ -71,18 +76,17 @@ public enum SleepPolicy {
         if mayStayAwake, wanted {
             // Safety guards (spec section E).
             if agentTimeUp {
-                return .sleep(hibernateAfter: after, reason: "time limit reached")
+                return guardEnd("time limit reached")
             }
             if settings.heatGuard, context.thermalPressure {
-                return .sleep(hibernateAfter: after, reason: "Mac too hot")
+                return guardEnd("Mac too hot")
             }
             if !context.onPowerAdapter {
                 if settings.onlyWhileCharging {
-                    return .sleep(hibernateAfter: after, reason: "on battery")
+                    return guardEnd("on battery")
                 }
                 if let percent = context.batteryPercent, percent < settings.batteryFloorPercent {
-                    return .sleep(hibernateAfter: after,
-                                  reason: "battery below \(settings.batteryFloorPercent) %")
+                    return guardEnd("battery below \(settings.batteryFloorPercent) %")
                 }
             }
             return .keepAwake

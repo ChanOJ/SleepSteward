@@ -35,7 +35,8 @@ matching rule, else the power-source profile), low battery hibernation, then age
 "stay awake" rules within the Safety guards (time limit, heat, power adapter only, battery floor).
 "Do what macOS does" (General `enabled` false, the battery profile or a rule) is the lid action
 only: agents, watched apps and sessions win over it, and a guard that ends them only sleeps (no
-hibernation, as macOS). When that work ends with the lid closed, the daemon asks for the sleep
+hibernation, as macOS), or only lets go with a screen and the power adapter, where macOS keeps
+the Mac awake. When that work ends with the lid closed, the daemon asks for the sleep
 macOS would have chosen (none with a screen and the power adapter): macOS does not look at the lid
 again. Until 2.1.0 `enabled` false was a master switch that also turned off agents, apps, rules
 and low battery hibernation, against its text (audit, owner's choices, 2026-12-22);
@@ -53,7 +54,11 @@ everything:
   check). Work that holds a dark wake with the lid open puts the plan off, and its end plans the
   full delay again (the return to sleep from a dark wake sends no "will sleep"). On a sleep Sleep Steward did not act on (lid
   open, or lid closed after the Apple menu or Sleep Now with a screen), "Immediately" waits
-  `asleepHibernationMinimum` (60 s): `pmset` cannot run while macOS
+  `asleepHibernationMinimum` (60 s; twice that with the lid closed, so that a key on an external
+  keyboard in the first minute is outside `wakeTolerance` and keeps the plan). A full wake with
+  the lid open counts as the scheduled one only within `fullWakeLidOpenTolerance` (10 s) of it,
+  not the 60 s `wakeTolerance` of dark wakes: a key soon after an idle sleep hibernated the Mac
+  under the person's hands (review, 2026-12-22): `pmset` cannot run while macOS
   waits on the "will sleep" reply. This is the
   same rule as the desktop fallback below (decided 2026-12-22). The mode saved before comes back on a user wake, after
   hibernation or at uninstall, which leaves a mode Sleep Steward did not change. When the current mode
