@@ -78,6 +78,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         Self.fill(menu, model: model, openSettings: { [weak self] in self?.openSettings() },
                   openUntil: { [weak self] in self?.openUntil() })
+        // For the next time the menu opens: macOS's own sleep setting may have changed.
+        if !Mac.hasLid { Task { await model.readHealthFacts() } }
     }
 
     /// `--dump-menu`: the menu as text, one item per line (title, shortcut, disabled, submenu

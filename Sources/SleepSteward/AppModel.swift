@@ -252,6 +252,8 @@ final class AppModel: ObservableObject {
         #endif
         updateOutdatedAgentHooks()
         refresh()
+        // The menu of a desktop Mac says whether macOS lets it sleep on its own.
+        Task { await readHealthFacts() }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification,
                                                           object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in
@@ -598,17 +600,17 @@ final class AppModel: ObservableObject {
     // MARK: Quit
 
     /// "Quit Sleep Steward" from the menu. Once the app has quit the daemon does nothing (it watches the
-    /// app's process), so a running session ends too. While Stay Awake is on, ask first (spec section 5, "Menu bar
-    /// menu"), unless "Do not ask again" was checked.
+    /// app's process), so what keeps the Mac awake ends too: ask first while something does (spec section 5,
+    /// "Menu bar menu"), unless "Do not ask again" was checked.
     func quit() {
-        guard status?.session != nil, !UserDefaults.standard.bool(forKey: DefaultsKey.skipQuitConfirmation) else {
+        guard texts.asksBeforeQuitting, !UserDefaults.standard.bool(forKey: DefaultsKey.skipQuitConfirmation) else {
             NSApp.terminate(nil)
             return
         }
         let alert = NSAlert()
-        alert.messageText = String(localized: "Quit Sleep Steward and turn off Stay Awake?")
+        alert.messageText = String(localized: "Quit Sleep Steward while it keeps your Mac awake?")
         alert.informativeText = Edition.current.hasBackgroundService && !Mac.hasLid
-            ? String(localized: "Until you open Sleep Steward again, your \(Mac.name) sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps.")
+            ? String(localized: "Until you open Sleep Steward again, your \(Mac.name) sleeps as macOS decides: no staying awake for AI agents or apps.")
             : Edition.current.hasBackgroundService
             ? String(localized: "Until you open Sleep Steward again, your Mac sleeps as macOS decides: no sleep with the lid closed when a screen is plugged in, no hibernation, no staying awake for AI agents or apps.")
             : String(localized: "Until you open Sleep Steward again, your Mac sleeps as macOS decides, also when you close the lid with a screen plugged in.")

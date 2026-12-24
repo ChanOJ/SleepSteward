@@ -197,17 +197,25 @@ struct GeneralTab: View {
     /// macOS sleeps the Mac when its screen turns off; the delay is in Lock Screen settings,
     /// which the person did not find on the Mac mini (2026-12-08). Its value shows on the row.
     private var inactiveRow: some View {
-        OptionRow(title: "Sleep when inactive",
-                  note: Mac.hasLid
+        let system = model.healthFacts.system
+        let never = system?.neverSleepsWhenInactive == true
+        return OptionRow(title: "Sleep when inactive",
+                  note: never
+                      ? (Mac.hasLid
+                         ? "With the lid open, your Mac does not sleep on its own: Battery settings prevent it."
+                         : "Your \(Mac.name) does not sleep on its own: Energy settings prevent it.")
+                      : Mac.hasLid
                       ? "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings."
                       : "Your \(Mac.name) sleeps when its screen turns off, as set in Lock Screen settings: \"Turn display off when inactive\".") {
             HStack(spacing: 10) {
-                if let minutes = model.healthFacts.system?.displaySleepMinutes {
+                if let minutes = never ? 0 : system?.displaySleepMinutes {
                     Text(Self.inactiveDelay(minutes)).foregroundStyle(.secondary)
                 }
                 // Short, so that the value fits beside it; the note names Lock Screen settings.
-                Button("Change…") { model.openLockScreenSettings() }
-                    .help(String(localized: "Open Lock Screen Settings"))
+                Button("Change…") { never ? model.openPowerSettings() : model.openLockScreenSettings() }
+                    .help(never
+                          ? (Mac.hasLid ? String(localized: "Open Battery Settings") : String(localized: "Open Energy Settings"))
+                          : String(localized: "Open Lock Screen Settings"))
             }
         }
     }
@@ -223,7 +231,7 @@ struct GeneralTab: View {
 
     /// With separate battery settings, this delay applies on power adapter only.
     private var hibernateTitle: LocalizedStringKey {
-        settings.separateBatterySettings && Mac.hasLid ? "Hibernate on power adapter" : "Hibernate"
+        settings.separateBatterySettings ? "Hibernate on power adapter" : "Hibernate"
     }
 
     var body: some View {
@@ -271,11 +279,7 @@ struct GeneralTab: View {
                         )) {
                             delayOptions(current: model.delayMinutes)
                         }
-                        if Mac.hasLid {
-                            Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
-                        } else {
-                            Footnote("After this time asleep, your \(Mac.name) saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer.")
-                        }
+                        Footnote("After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).")
                     }
                     .disabled(!visibility.isEnabled(.hibernateDelay))
                 }
@@ -519,8 +523,7 @@ struct DonationLink: View {
 
 /// Hibernation delays offered, plus the current value if it was set some other way; "Never" last.
 func delayChoices(current: Int) -> [Int] {
-    // A desktop Mac hibernates at once with `hibernatemode 25`, its own setting: not offered.
-    var choices = SleepStewardSettings.delayChoices.filter { Mac.hasLid || $0 != 0 }
+    var choices = SleepStewardSettings.delayChoices
     if !choices.contains(current) {
         choices.insert(current, at: choices.firstIndex { $0 > current } ?? choices.count - 1)
     }

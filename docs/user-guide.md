@@ -21,8 +21,7 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
 - What happens when you close the lid: sleep, or do what macOS does. "Do what macOS does" is the
   lid only: AI agents, your chosen apps, Stay Awake and rules still keep the Mac awake, within the
   Safety guards, and low battery hibernation still applies.
-- The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook, and on a
-  desktop Mac where hybrid sleep is unavailable). The delay counts from any sleep, lid open or
+- The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook). The delay counts from any sleep, lid open or
   closed; waking the Mac before it ends cancels the hibernation. "Immediately" hibernates as the
   lid closes, and one minute after a sleep with the lid open.
 - Different settings on battery: sleep or not, and another delay.
@@ -222,8 +221,9 @@ of the session at the screen. Sleep Steward stays active while it runs in any ac
 ### App and notifications
 
 - App tab: opening at login, the language, the keyboard shortcuts, updates and Uninstall. About tab: version, links and credits.
-- Sleep Steward works only while the app runs. Once you quit it (it asks first while Stay Awake is on),
-  your Mac sleeps as macOS decides, as if Sleep Steward were not installed, until you open it again.
+- Sleep Steward works only while the app runs. Once you quit it (it asks first while it
+  keeps your Mac awake), your Mac sleeps as macOS decides, as if Sleep Steward were not installed,
+  until you open it again.
 - Notifications: when a Stay Awake session ends on its own, when a Safety guard puts the Mac to
   sleep (shown when it wakes), and when the background service needs your approval. Turn them off
   in System Settings > Notifications.

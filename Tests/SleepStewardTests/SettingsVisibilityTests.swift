@@ -70,9 +70,8 @@ private func adopted(_ settings: SleepStewardSettings = SleepStewardSettings(hib
         var off = expected
         off[.app]?.insert(.hibernateShortcut)
         #expect(shown(visibility(.fullDesktop, adopted(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never)))) == off)
-        // Not taken over: the delay instead of the switch.
+        // Not taken over: the Mac only sleeps, nothing to choose.
         off[.general]?.remove(.hybridSleep)
-        off[.general]?.insert(.hibernateDelay)
         #expect(shown(visibility(.fullDesktop)) == off)
         #expect(shown(visibility(.fullDesktop, nil)) == off)
     }
@@ -121,13 +120,48 @@ private func adopted(_ settings: SleepStewardSettings = SleepStewardSettings(hib
         func enabled(_ setting: Setting, on variant: MacVariant = .fullPortable, _ settings: SleepStewardSettings) -> Bool {
             visibility(variant, appStatus(settings)).isEnabled(setting)
         }
-        // "Do what macOS does": no hibernation. A desktop has no lid switch: the delay alone decides.
+        // "Do what macOS does": no hibernation.
         #expect(!enabled(.hibernateDelay, SleepStewardSettings(enabled: false)))
-        #expect(enabled(.hibernateDelay, on: .fullDesktop, SleepStewardSettings(enabled: false)))
         #expect(!enabled(.batteryHibernateDelay, SleepStewardSettings(
             separateBatterySettings: true, battery: PowerSourceProfile(enabled: false))))
         #expect(!enabled(.lowBatteryLevel, SleepStewardSettings(lowBatteryHibernation: false)))
         #expect(enabled(.lowBatteryHibernation, SleepStewardSettings(lowBatteryHibernation: false)))
+    }
+
+    /// A "Stay awake" rule has no delay of its own: it uses the power source's when it ends.
+    @Test func aStayAwakeRuleUsesTheDelayUnderDoWhatMacOSDoes() {
+        func enabled(_ rule: Rule, separate: Bool = false) -> [Setting] {
+            let settings = SleepStewardSettings(enabled: false, separateBatterySettings: separate,
+                                                battery: PowerSourceProfile(enabled: false), rules: [rule])
+            return [.hibernateDelay, .batteryHibernateDelay].filter {
+                visibility(.fullPortable, appStatus(settings)).isEnabled($0)
+            }
+        }
+        #expect(enabled(Rule(action: .stayAwake)) == [.hibernateDelay])
+        #expect(enabled(Rule(power: .battery, action: .stayAwake)) == [.hibernateDelay])
+        #expect(enabled(Rule(action: .stayAwake), separate: true) == [.hibernateDelay, .batteryHibernateDelay])
+        #expect(enabled(Rule(power: .adapter, action: .stayAwake), separate: true) == [.hibernateDelay])
+        #expect(enabled(Rule(power: .battery, action: .stayAwake), separate: true) == [.batteryHibernateDelay])
+        #expect(enabled(Rule(enabled: false, action: .stayAwake), separate: true) == [])
+        // These have their own delay, or none.
+        #expect(enabled(Rule(action: .sleep), separate: true) == [])
+        #expect(enabled(Rule(action: .macOS), separate: true) == [])
+    }
+
+    /// Safety: under "Do what macOS does", the guards end staying awake and macOS does the rest.
+    @Test func guardsLeaveTheRestToMacOS() {
+        func leaves(_ settings: SleepStewardSettings, on variant: MacVariant = .fullPortable) -> Bool {
+            visibility(variant, appStatus(settings)).guardsLeaveSleepToMacOS
+        }
+        let macOSRule = Rule(power: .battery, action: .macOS)
+        for variant in [MacVariant.fullPortable, .litePortable] {
+            #expect(!leaves(SleepStewardSettings(), on: variant))
+            #expect(leaves(SleepStewardSettings(enabled: false), on: variant))
+            #expect(leaves(SleepStewardSettings(rules: [macOSRule]), on: variant))
+        }
+        #expect(!leaves(SleepStewardSettings(rules: [Rule(enabled: false, action: .macOS)])))
+        #expect(!leaves(SleepStewardSettings(battery: PowerSourceProfile(enabled: false))))
+        #expect(leaves(SleepStewardSettings(separateBatterySettings: true, battery: PowerSourceProfile(enabled: false))))
     }
 
     @Test func menuBarSettingsNeedTheIcon() {

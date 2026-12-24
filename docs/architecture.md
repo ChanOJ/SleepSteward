@@ -520,9 +520,8 @@ macOS greys out the Sleep item of the Apple menu: the window says so under the "
 section, and the menu header carries the same line (after the Apple logo) - use Sleep Now in the
 Sleep Steward menu. Each grey line of the menu header starts with a monochrome SF Symbol: the
 menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and, for the
-hibernation line, the battery on a MacBook, a shield (`bolt.shield`) for hybrid sleep on a desktop
-Mac, or a snowflake for delayed hibernation on a desktop where hybrid sleep is unavailable
-(`MenuHeader.Line`, owner's choices 2026-12-09; shield 2026-12-18).
+hibernation line, the battery on a MacBook or a shield (`bolt.shield`) for hybrid sleep on a
+desktop Mac (`MenuHeader.Line`, owner's choices 2026-12-09; shield 2026-12-18).
 
 ### Diagnostics and problem reports (spec H4)
 
@@ -627,15 +626,17 @@ reset).
 - macOS sleeps a desktop when its screen turns off (System Settings > Lock Screen > "Turn display
   off when inactive", `displaysleep`; Energy > "Prevent automatic sleeping when the display is
   off" sets `sleep 0`). General says so and opens Lock Screen settings (both kinds of Mac; the
-  owner could not find the setting on the Mac mini). Sleep Steward does not write `sleep` or
+  owner could not find the setting on the Mac mini). With `sleep 0`
+  (`SystemSleepState.neverSleepsWhenInactive`), the row says "Never" and opens Battery or Energy
+  settings, and a desktop's summary and menu say the Mac does not sleep on its own; the app reads
+  it at launch, with the settings and each time a desktop's menu opens (seen the next time). Sleep Steward does not write `sleep` or
   `displaysleep`. The About tagline
   uses it on a desktop; the website and the App Store stay generic.
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
   lid closed; none of them acts on a desktop: the heat guard is for a closed laptop working in
   a bag, so `PowerController.guardSettings` leaves it out without a lid, dark wakes included,
-  and macOS's own protections apply, owner 2026-12-24), the lid picker, the battery section, the journal's Battery column, and
-  "Immediately" among the delays of the hibernation picker shown when hybrid sleep is unavailable
-  (`delayChoices`). "Require password after screen sleep" moves to General.
+  and macOS's own protections apply, owner 2026-12-24), the lid picker, the hibernation delay, the
+  battery section and the journal's Battery column. "Require password after screen sleep" moves to General.
 - **Hybrid sleep** (2.1.0, spec `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`):
   a Mac mini loses power about 1 minute after it sleeps, and at the macOS desktop default
   (`hibernatemode 0`) its memory is lost then. General has a "Hybrid sleep" switch (tag
@@ -658,8 +659,9 @@ reset).
   - Uninstall puts back the original mode ("Defaults restored on uninstall").
 - Menu header: "Sleeps when its screen turns off" and "Hybrid sleep: survives a power cut" (it
   follows the real mode, `DaemonStatus.hibernateMode` 25, so it never claims a protection another
-  tool removed), and no such line with the switch off. Where hybrid sleep is not available
-  (`hibernatemode` unreadable): "Hibernates after …" as in 2.0.x.
+  tool removed), and no such line with the switch off or where hybrid sleep is not available
+  (`hibernatemode` unreadable): the Mac then only sleeps, and General shows neither the switch nor
+  a delay (owner, 2026-12-24).
 - Development runs: `--desktop` shows the desktop variant (name "Mac mini"); other previews show a
   laptop ("MacBook"). `--export-diagnostics` reads the real Mac.
 - Not done yet: ClamStop Lite on a desktop (after Apple approves Lite).

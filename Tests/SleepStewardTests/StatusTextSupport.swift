@@ -41,8 +41,9 @@ func blocker(_ name: String, since: Date = t0) -> AwakeList.Holder {
 /// The sentences `minutes` after `t0`.
 func text(_ status: DaemonStatus?, on variant: MacVariant = .fullPortable, service: ServiceState = .running,
           externalDisplay: Bool = false, hooks: Bool = false, blockers: [AwakeList.Holder] = [],
-          awakeSince: Date? = nil, minutes: Double = 0) -> StatusText {
+          neverSleeps: Bool = false, awakeSince: Date? = nil, minutes: Double = 0) -> StatusText {
     StatusText(variant: variant, serviceState: service, status: status, externalDisplay: externalDisplay,
                agentHooksInstalled: hooks, aiAppNames: ["Ollama"], sleepBlockers: blockers,
+               neverSleepsWhenInactive: neverSleeps,
                awakeSince: awakeSince, now: t0 + minutes * 60)
 }
