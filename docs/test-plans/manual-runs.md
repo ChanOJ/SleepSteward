@@ -40,10 +40,10 @@ Machines ([../testing.md](../testing.md#test-machines)): **MacBook** = MacBook P
 | B2. Stay Awake | partly, dev #25, 2026-11-28 | - | Built-in screen dark, then back on open; sessions and Turn Off: dev #15 |
 | B3. Unplug everything | partly, 2.1.1 ad-hoc (298), 2026-12-24 | - | On the adapter: awake for the agent, asleep about 100 s after; on battery: no record |
 | B4. Keyboard | partly, 2.1.0-rc.2 (286), 2026-12-20 | see D4, D5 | Sleep Now by a custom shortcut; Hibernate Now failed on 1.1.0-rc.2 (#151), no full run recorded since |
-| B5. Lid hibernation | partly, 2.0.1-rc.3 (229), 2026-12-12 | - | With a 60 min delay; "Immediately": 2026-12-04, build not recorded |
+| B5. Lid hibernation | partly, 2.1.1 ad-hoc (303), 2026-12-24 | - | "Immediately", on battery; with a 60 min delay: 2.0.1-rc.3 (229), 2026-12-12 |
 | B6. Notifications and menu bar | partly, dev #55, 2026-11-28 | no record | Reminder tried and accepted; its sound came later (#125), no record |
 | C. "Do what macOS does" with work | passed, 2.1.1 ad-hoc (298), 2026-12-24 | - | |
-| C. Hibernation with the lid open | partly, 2.1.1 ad-hoc (298), 2026-12-24 | - | Second try: the plan was cancelled by an agent, not by the key |
+| C. Hibernation with the lid open | passed, 2.1.1 ad-hoc (303), 2026-12-24 | - | Screen at the scheduled wake: on for about 1 s in the power log, not seen by eye |
 | C. Windows over a full-screen app | partly, dev #256, 2026-12-13 | no record | Settings only; Sleep Journal and "What Keeps My Mac Awake?" left |
 | C. External disks and Hibernate Now | failed, 1.1.0-rc.2 (130), 2026-12-04 | partly, 2.0.2-rc.4 (264), 2026-12-17 | MacBook: the app aborted, fixed in #151. Mac mini: encrypted disk, no "Disk Not Ejected Properly"; disk in use, Cancel and Deny not recorded |
 | C. Install and approval | partly, 2.0.0-rc.2 (181), 2026-12-09 | see desktop plan, 1 | Approval enough to start the service; 4 s delay seen on dev #25 |
@@ -135,6 +135,7 @@ MacBook only, on local sandboxed builds. The run of build 79 had no external scr
 | Sleep report times match the journal | passed, 2.0.1-rc.2 or rc.3, by 2026-12-12 | no record |
 | Custom shortcut recorded and used | passed, 2.1.0-rc.2 (286), 2026-12-20 | no record |
 | Menu line "On battery: stops using the battery after..." | passed, 2.1.1 ad-hoc (298), 2026-12-24 | - |
+| Confirmation before quitting while awake | passed, 2.1.1 ad-hoc (303), 2026-12-24 | no record |
 | "Stay Awake ended" notice | passed, dev #16, 2026-11-27 | no record |
 | Menu while a command holds `disablesleep` | no record | no record |
 | No removable-volume prompt after an update | no record | passed, 2.1.0-rc.1 (280), 2026-12-20 |
@@ -145,6 +146,16 @@ What each run showed beyond its line above, newest first.
 
 ### MacBook
 
+- **2026-12-24, 2.1.1 ad-hoc (303)**, `main` at 50631dd, on battery, `hibernatemode` 3:
+  - Lid closed, "Immediately", no agent working: hibernation asked at once, "Wake from Hibernate" at
+    the lid opening 1 min 45 later, `hibernatemode` back to 3, no Sleep Steward wake left.
+  - Lid open, "Immediately": Sleep Now, scheduled wake 61 s later, hibernated, woken from disk by a
+    key, `hibernatemode` back to 3. The power log has the screen on for about 1 s at the scheduled
+    wake.
+  - Lid open, 5 minutes, Wi-Fi off: a key after about 1 min cancelled the plan ("user wake with lid
+    open, 232 s before deadline"), no hibernation, no scheduled wake left.
+  - Quitting during a Stay Awake session asks to confirm. Quit: the session ends and the Mac may
+    sleep again. Cancel: the app and the session go on. "Do not ask again" was not tried.
 - **2026-12-24, 2.1.1 ad-hoc (298)**, `main` at 139ee46, `hibernatemode` 3; only what changed since
   2.1.0 (#313, #314, #315):
   - Lid open, "Immediately": Sleep Now, scheduled wake 60 s later, hibernated ("Wake from
