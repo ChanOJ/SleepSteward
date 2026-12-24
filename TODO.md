@@ -62,64 +62,8 @@ followed on 2026-12-10). Design notes per feature live in
   release run needed reruns twice (rc.5's "Build and sign", the final's CodeQL Swift job: no macOS
   runner within about 15 min). Website deployed by the release; `site/` rebuilt in
   ChanOJ/SleepSteward-site#11. A later 2.0.x fix cannot land on `main` without the 2.1.0 work.
-- 2026-12-18, `v2.0.2-rc.5` (a watched app or agent working in a dark wake, lid open, holds
-  `disablesleep` again, as in 2.0.1): passed on the MacBook by day (details in
-  `docs/macos-behavior.md`, "Staying awake with the lid closed"). rc.4's night of 2026-12-17 to 18 had been void.
-- 2026-12-15, `v2.0.2-rc.3`, idle CPU and memory fixes (#265): checked on the MacBook the same
-  day (build 248, installed from the DMG: Sparkle does not offer candidates), with
-  KeepingYouAwake, Amphetamine and the Adrafinil and goguma apps quit (their background helpers
-  still ran): over 3 min at rest, Settings open, app 0.04 %, daemon 0.11 %,
-  `backgroundtaskmanagementd` and `smd` 0.0 %, about 0.15 % in all against 1.1 % on 2.0.2; 2 BTM
-  requests a minute from the app (36 before); app wakeups 0.24/s (1.4 before). Memory, Settings
-  open 1 h: footprint 45 MB throughout, heap +130 KB (+5 MB/h before), no more
-  `ObservationTracking` growth. Fixed.
-- 2026-12-15: memory growth and idle CPU, measured on the owner's MacBook against KeepingYouAwake,
-  Amphetamine, Adrafinil and Goguma (5 min at rest, `footprint`). Investigated and fixed in #265
-  (`v2.0.2-rc.3`, checked on the MacBook the same day, see above); the measurements stay as the record:
-  - the app (not the daemon) weighed 187 MB (127 MB of it compressed) after 1.8 days of uptime,
-    against 21 MB right after a launch: probable leak or unbounded growth (one reading, to confirm
-    with `footprint` over hours; find what grows, e.g. with `leaks` or `vmmap`);
-  - follow-up 2026-12-15 (2.0.2, app launched 2 h before): no growth at rest. `footprint` and
-    `heap` every 10 min for 1 h stayed at 28 MB and 71,221 allocations; `leaks` found none. The
-    21 -> 28 MB of the first two hours is warm-up. **Growth found with the Settings window
-    open**: 28 -> 50 MB in about an hour, heap +166 KB per 2 min at rest (SwiftUI
-    `ObservationTracking` dictionaries, `Set<AnyKeyPath>`, closure contexts; reopening the
-    window adds CoreSVG symbol objects, ~30 KB each time). Probable cause: every 5 s refresh
-    published equal values (`status`, `serviceState`, `launchAtLogin`, `sleepBlockers`), so
-    SwiftUI re-evaluated the open window each time and kept tracking state. `perf/idle-cpu`
-    publishes only changes; check on a real Mac: Settings open for 1 h, `heap <pid>` every
-    10 min, then close it and see whether memory comes back. A preview run cannot show it (the
-    off-screen window is not redrawn).
-  - follow-up 2026-12-15: idle cost measured over 60 s was app 0.3 %, daemon 0.2 %, plus
-    `backgroundtaskmanagementd` 0.5 % and `smd` 0.1 % caused by the app: each
-    `SMAppService.status` (three every 5 s) makes BTM verify the app's signature again (log:
-    `effectiveItemDispositionWithAuditToken pid=<app>`, 12 in 20 s). Fixed on branch
-    `perf/idle-cpu`: registrations read every 60 s while the service answers, refresh timer at
-    5 s instead of 1 s at rest, `@Published` values and the menu bar image set only when they
-    change, AI apps folder scan every 5 min instead of 20 s. To check on a real Mac after
-    install: 5 min at rest, `top -stats pid,command,cpu,idlew` for the app, the daemon,
-    `backgroundtaskmanagementd` and `smd`, and BTM's log (one request per minute expected).
-  - idle CPU, app plus daemon, was 0.46 to 0.53 % on a fresh launch over two runs, against
-    under 0.05 % for KeepingYouAwake and Amphetamine: find what wakes up while nothing is
-    happening. Profiled 2026-12-15 (app only, 90 s, 412 ms of CPU; the daemon runs as root and
-    could not be sampled, about 0.1 % in `top`): a 10 ms burst every 5 s is `AppModel.refresh()`
-    (two `SMAppService.status` XPC calls to `smd` on the main thread, the assertion read, the hook
-    check, the daemon status request), about 45 %; four bursts of 2 s at 16 ms/s, about 35 %, show
-    `NSStatusItem _updateReplicants` and `refreshButton()` (cause not proven, other menu bar apps
-    may add to it). Probable cause, read in the code: `StatusMenu.swift` calls `refreshButton()` on
-    every `model.objectWillChange`, and `status`, `launchAtLogin` and `sleepBlockers` are assigned
-    every 5 s even when equal, so the icon image is rebuilt and macOS redraws the status item (the
-    `MenuBarIcon.swift` comment measured 4.5 % of a core for such swaps). Ideas, to try in this
-    order: set the button image only when the icon state or style changed; assign a `@Published`
-    only when the value differs; read `SMAppService.status` less often or off the main thread.
-    Check again with 5 min at rest (`footprint` and CPU) against KeepingYouAwake and Amphetamine.
-  Until the growth is explained, public text does not call Sleep Steward "lightweight".
-- 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Sparkle offered it to rc.3 on
-  the MacBook and installed it; the daemon binary was the same as rc.3's (same cdhash), so no
-  takeover. Its website job failed (environment `website` allowed `main` only, fixed with a `v*`
-  tag rule), then ran: the site shows 2.0.1. A long hibernation on the MacBook (2 h 16 m, 13:35
-  to 15:51) was consistent with `pmset -g log`; a journal copied in the 15 s after the wake does
-  not show the power log's dates and causes yet (expected).
+- 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Its website job failed (environment
+  `website` allowed `main` only, fixed with a `v*` tag rule), then ran: the site shows 2.0.1.
 - 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
   with Apple App Review support: 103036158995 (contact form
   <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
@@ -162,24 +106,8 @@ followed on 2026-12-10). Design notes per feature live in
   "Desktop Mac"): delayed hibernation after any sleep, Rules and Safety hidden, lid and battery
   settings hidden, texts naming the Mac, Mac mini 2.0.0-rc.2 bugs fixed (welcome, menu header,
   journal Battery column and Copy button, sleep report times, keychain warning, Sparkle keys at
-  uninstall). Left: run [docs/test-plans/manual-desktop-mac-mini.md](docs/test-plans/manual-desktop-mac-mini.md)
-  on `2.0.0-adhoc.4` (adhoc.3 passed on 2026-12-08 except the Mac name, fixed); ClamStop Lite on a desktop (decide after Lite's approval: 4 variants,
-  full or Lite on a laptop or a desktop).
-- Mac mini (2026-12-09): launchd refused the daemon (exit 78, "needs LWCR update") because older
-  copies were in the Trash; emptying it fixed it (details in
-  [docs/macos-behavior.md](docs/macos-behavior.md)). The app now shows that case and forgets
-  stale copies; the welcome no longer lets hooks in before its choice; uninstall copies the
-  restore command only on Copy Command. Left there: sections 3, 3b, the raised hand and 6 of the
-  Mac mini plan on the signed 0.0.0 build (running); later, an install with an old copy in the
-  Trash to see the note (manual-full "Old copy in the Trash"); on the MacBook the case did not
-  happen (same daemon binary, the service started at once, 2026-12-09).
-- Uninstall on the MacBook (2026-12-09): app to the Trash with no prompt, service, hooks, wakes,
-  Library leftovers gone, `hibernatemode 3`; an empty preferences file (42 bytes) stays in
-  ~/Library/Preferences (none on the Mac mini). Hooks arrive only at the welcome's Done.
-- Sleep journal and raised hand badge (checked on the MacBook 2026-12-08): screen times match
-  `pmset -g log`, Hibernate Now requested then cancelled is journaled, the Touch ID wake comes
-  before the unlock, no app shows the hand all the time. The power button wake reads "Power
-  button" (#185): Mac mini 2.0.1-rc.1 (2026-12-11) and MacBook rc.3 (2026-12-12).
+  uninstall). Left: ClamStop Lite on a desktop (decide after Lite's approval: 4 variants, full or
+  Lite on a laptop or a desktop).
 - AI agents (research of 2026-12-08, [docs/research/ai-agents-2026-12.md](docs/research/ai-agents-2026-12.md)):
   hooks for Factory Droid, Qwen Code and Auggie (Claude Code-like formats), then Devin CLI, Junie,
   Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
@@ -217,20 +145,6 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Later
 
-- 2026-12-20, custom shortcuts (2.1.0): tried by hand on the MacBook with rc.2 (AZERTY and
-  Japanese input). When it ships, answer discussion 49 (show the text first).
-- 2026-12-20, several accounts on the Mac mini, `2.1.0-rc.2` (286) over rc.1 (by DMG; the
-  replaced app did not relaunch, as on the MacBook): steps 1-6 passed (no screen line on a
-  switch, ⚠️ and "Uninstalling…" seen, B closed 4.6 s after the request, welcome "Step 1 of 1"),
-  except B's preferences: cleared, then written back empty by cfprefsd 8 s after B quit. Fixed
-  on `fix/rc2-minors` (wait for that write, then delete; limit 25 s). Minor: A's journal read
-  "launched 2.1.0" without "updated" after the DMG install (manual launch).
-- 2026-12-21, Mac mini, `2.1.0-rc.3` (287), step 5 re-run: B's and A's preferences files gone
-  and still gone 30 s and 60 s later; B closed 13.4 s after the request. The uninstall took about
-  20 s (B's cfprefsd wait, then A's): A now clears its domain first, so both waits overlap
-  (#307, in 2.1.0); duration to measure at the next Mac mini run. Welcome after the
-  reinstall read "Step 1 of 2" (rc.2: "1 of 1"): not a regression, the same 8.5 s
-  `lsregister -dump` before registering ran in both; the owner clicked sooner this time.
 - 2026-12-18, to test on the Mac mini (rarely used, so it sleeps for days): after a sleep of
   24 h or more, the "While your Mac slept" notification names the days ("Dec 12 at 9:20 AM - Dec
   18 at 1:12 PM"), and from 48 h it reads "6 d 4 h asleep" (owner's choice; not seen on a Mac yet).
@@ -253,41 +167,6 @@ followed on 2026-12-10). Design notes per feature live in
   the app (Adobe apps, Final Cut Pro, Logic Pro, Compressor, DaVinci Resolve, Cinema 4D, MATLAB,
   VMware Fusion, DxO PhotoLab, Parallels Desktop, Backblaze, Unsloth Studio) and drop their
   `nameFallback`.
-- 2026-12-24, last passing manual run on the MacBook (macOS 27, hibernatemode 3), only what changed
-  since 2.1.0 (#313, #314, #315): ad-hoc build of `main` at 139ee46, 2.1.1 (298).
-  - Lid open, "Immediately": Sleep Now, scheduled wake 60 s later, hibernated ("Wake from
-    Hibernate"), `hibernatemode` back to 3, no scheduled wake left.
-  - Lid open, 5 minutes: woken after about 1 min, no hibernation, no scheduled wake left; the plan
-    was cancelled by an agent's work in a dark wake, not by the key.
-  - "Do what macOS does", lid closed on the power adapter: awake while Claude Code worked, asleep
-    about 100 s after its turn ended, no hibernation planned.
-  - "Do what macOS does" with battery settings on "Sleep", on battery: the menu header reads "On
-    battery: stops using the battery after 1 hour asleep".
-  - Not run: the "Stay Awake ended" notice (`NoticeTests`), the signed build.
-- 2026-12-20, previous passing manual run on the MacBook (owner's, macOS 27, hibernatemode 3): build
-  `2.1.0-rc.2` (286), installed from the DMG over 2.0.2 (269). The replaced app did not relaunch
-  by itself (opened by hand); the daemon took over at its first connection. Custom shortcut
-  ⌃⌥⌘J recorded with Japanese input (Romaji) on, Sleep Now through it, sleep report at
-  "Immediately" posted 21 s after the wake (it read "0 min asleep" for 23 s: fixed to "1 min").
-  ⌃⌥⌘S first did nothing: LayoutKeeper holds it, and macOS gives another app's hot key the keys
-  first, so the field never sees them. Lid closed with agents working stayed awake, then "no
-  longer keeping awake" at the lid opening; the plain lid sleep was not run (another agent
-  session worked; lid code unchanged on a portable since 2.0.2). Safety's screen lock row reads
-  "After 5 seconds" as macOS; menu, diagnostics checked by snapshot. Japanese layouts checked
-  offline on 264 layouts: input methods use the ASCII layout behind them; JIS 英数 and かな keys
-  had no name (fixed).
-- 2026-12-20, last passing manual run on the Mac mini (Intel 2018, macOS 15.8.4, hibernatemode 25),
-  build `2.1.0-rc.1` (280), installed from the DMG over 2.0.2-rc.4 (264): takeover at the first
-  launch, hybrid sleep on with the delay normalized to 0, Sleep Steward's own `hibernatemode`
-  changes not journaled (a manual `pmset` one is), uninstall back to the original 25, welcome
-  "Step 1 of 1", windows and texts on a desktop, agents switch, Hibernate Now with hybrid sleep
-  off, Sleep Now with it on, the switch against a manual mode 3, and a real power cut during
-  sleep (resumed, WakeTime 4.9 s). Store edition: `verify-appstore.sh` passed (this MacBook). Not
-  run: About, App tab, badge contrast, section 4. The next run there starts from this build
-  ([test-plans/README.md](docs/test-plans/README.md#run-only-what-changed)).
-- 2026-12-18: several accounts on one Mac is built (branch `feature/multi-session`, spec
-  `docs/superpowers/specs/2026-12-18-multi-session-design.md`). To run on a Mac with two accounts:
-  the "Several accounts" module of `docs/test-plans/manual-full.md` (five steps).
 - 2026-12-18, minors left by the several-accounts final review (`feature/multi-session`):
   - The close limit of an uninstall (25 s since 2.1.0) may still be shorter than a background
     session's poll if App Nap delays it; `SIGTERM` then leaves that account's hooks pointing to a
@@ -335,7 +214,7 @@ followed on 2026-12-10). Design notes per feature live in
   long answer or a research; if it does, offer it as an AI app watched while the switch is on.
 - Permission prompts may not pause an agent (not checked).
 - Watched apps on the GPU (done 2026-12-08; an Ollama run alone kept the MacBook awake on
-  2026-12-10, see "Tests not run yet"): see the GPU reason once (Ollama was always caught by its processor time first). The Intel Mac
+  2026-12-10, [docs/test-plans/manual-runs.md](docs/test-plans/manual-runs.md)): see the GPU reason once (Ollama was always caught by its processor time first). The Intel Mac
   mini publishes `accumulatedGPUTime` (12 entries, 2026-12-08).
 - Document the "Disk Not Ejected Properly" behavior in [docs/macos-behavior.md](docs/macos-behavior.md)
   if it is not there.
@@ -346,6 +225,9 @@ followed on 2026-12-10). Design notes per feature live in
   `cloudd` (iCloud) kept the Mac awake from 02:35 to 04:40, not Sleep Steward.
 
 ## Tests not run yet
+
+Records of manual runs (Mac, build, date, result) and the steps with no record:
+[docs/test-plans/manual-runs.md](docs/test-plans/manual-runs.md). Only tests still wanted are here.
 
 - Any Mac, 2.0.2, added 2026-12-18 (#268, in the 2.0.2 release notes; no record of a run): with
   sleep turned off by a command (`sudo pmset disablesleep 1`, then `sudo pmset disablesleep 0`),
@@ -358,47 +240,20 @@ followed on 2026-12-10). Design notes per feature live in
   "Windows over a full-screen app" of [docs/test-plans/manual-full.md](docs/test-plans/manual-full.md):
   Settings, the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings
   checked with a local build only; rc.2 still opened it over the app).
-- Next candidate (2.0.1-rc.2), added 2026-12-10, from the Mac mini's rc.1 report: with "Lock the
-  screen when your Mac sleeps" on, Sleep Now journals "Sleep Now requested" before "Session
-  locked", once; with the sleep report at 2 minutes, the notification's duration and times match
-  the journal's "Woke up" line (the report now waits for `pmset -g log`, up to about a minute).
-  On the MacBook too. rc.1 on the Mac mini (2026-12-10): sections 3, 3b, 6, the raised hand and the
-  screen lock passed; the update from 2.0.0 took over the daemon by itself; "Old copy in the
-  Trash" not run (the app was replaced in the Finder).
-- MacBook, rc.1 (2026-12-10): installed over 2.0.0, the daemon took over by itself. Music pause
-  and resume and the screen lock before Sleep Now passed, but on the power adapter with another
-  session's `caffeinate -is` running, so the Mac never really slept (`docs/testing.md` "Test
-  machines"). Left for 2026-12-11, without that `caffeinate`: a real sleep, then the power button
-  wake reads "Power button" (#185), then the rc.2 checks above. The rc.1 order bug was seen there too
-  ("Session locked" 21:38:29, "Sleep Now requested" 21:38:30).
-  Passed the same evening (ModelsBenchmarks night run, 2026-12-10 21:49 to 2026-12-11 00:21, no
-  `caffeinate`): the watched Ollama app kept the Mac awake on the power adapter, the daemon's
-  "Watched apps at work" assertion held without a break, no sleep in `pmset -g log`.
-- Mac mini (`hibernatemode 25`), night of 2026-12-10, rc.1: passed. The journal reads "Hibernated",
-  the sleep report ends with "hibernated" (PR #218), and the power button wake reads "Power button"
-  (#185). `hibernatemode` 25 and no Sleep Steward wake after the night. All Mac mini rc.1 checks are
-  done.
-- MacBook, rc.2 (2026-12-11) and rc.3 (2026-12-12): passed. Each installed over the previous
-  candidate, the daemon took over by itself. "Sleep Now requested" comes before "Session locked"
-  (five times); the sleep report's times match the journal; an idle sleep of 5 h 47 min kept
-  "Inactivity" (the 3-hour read fixed in rc.2); the lid closed 1.9 s after Sleep Now's "will
-  sleep" logged "lid closed while going to sleep" and scheduled the hibernation wake (rc.2
-  scheduled none, 2026-12-11 16:27 to 17:33); a lid-closed sleep of 1 h 15 min hibernated after
-  60 min and resumed from disk, `hibernatemode` back to 3; the power button wake reads "Power
-  button" (Touch ID also unlocked the session). No Sleep Steward wake left.
-- Next Mac mini test (rc.3 and 2.0.1 moved the will-sleep scheduling into `planHibernation`; the
-  desktop tests cover it): a sleep still schedules the hibernation wake.
-- rc.2, Mac mini, added 2026-12-11: after a night asleep, the idle sleep reads "Inactivity" at
-  the time of `pmset -g log`'s "Idle Sleep", not at screen-off, and the sleep report shows the
-  journal's duration. rc.1 and 2.0.0 left any sleep longer than 3 hours unread (the power log read
-  looked only 3 hours back).
-- In a future candidate on an Intel desktop Mac: encrypted disk unmount and remount, Hibernate
-  Now Cancel, power button wake.
-- `brew uninstall` from the tap (module "Hooks around a Homebrew removal" of
+- Mac mini, added 2026-12-10 and 2026-12-11 (2.0.1-rc.2 changes, passed on the MacBook): the sleep
+  report's duration and times match the journal's "Woke up" line; after a night asleep, the idle
+  sleep reads "Inactivity" at the time of `pmset -g log`'s "Idle Sleep", not at screen-off (rc.1 and
+  2.0.0 left any sleep longer than 3 hours unread: the power log read looked only 3 hours back).
+- Mac mini, added 2026-12-09: an install with an old copy in the Trash, to see the note (manual-full
+  "Old copy in the Trash").
+- Intel desktop Mac, added 2026-12-06: Hibernate Now Cancel with an encrypted disk, and the disk
+  mounted again after the wake (the unmount passed on 2.0.2-rc.4, 2026-12-17).
+- Added 2026-12-06: `brew uninstall` from the tap (module "Hooks around a Homebrew removal" of
   [docs/test-plans/manual-full.md](docs/test-plans/manual-full.md)).
-- Codex hooks module (needs the ChatGPT app); Vibe and Kiro: Esc, app renamed, Remove Hooks,
-  subagent; caller checks for fast user switching; Open at login and language after a restart.
-- No native reading of the German, Spanish, Japanese and Chinese texts.
+- Added 2026-12-06: Codex hooks module (needs the ChatGPT app); Vibe and Kiro: Esc, app renamed,
+  Remove Hooks, subagent; caller checks for fast user switching; Open at login and language after a
+  restart.
+- Added 2026-12-06: no native reading of the German, Spanish, Japanese and Chinese texts.
 
 ## After Lite's approval
 
@@ -442,5 +297,5 @@ Pinning the announcement is manual; not confirmed done.
 - PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
   Lite); revisit only if Apple flags it (ITMS-91053).
 - Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep
-  report after a real 4 h sleep or a hibernation; the screen lock that must not happen with an
+  report after a real 4 h sleep; the screen lock that must not happen with an
   external screen.

@@ -16,6 +16,7 @@ Mac must not run both (two root daemons).
 | What macOS was seen doing (lid, pmset, hibernation, heat, windows) | `docs/macos-behavior.md` |
 | Tests, CI, CodeQL, GitHub settings, when each check runs | `docs/testing.md` |
 | UI test plans and manual tests | `docs/test-plans/` |
+| Last run of each manual step, by Mac and build (update it with every run) | `docs/test-plans/manual-runs.md` |
 | Signing, notarization, releases | `docs/signing.md` |
 | Installing a build on a real Mac, development flags, screenshots | `docs/dev-workflow.md` |
 | Sparkle updates, daemon takeover | `docs/updates.md` |
