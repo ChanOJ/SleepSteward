@@ -79,7 +79,7 @@ button: Safety
 button: Diagnostics
 button: App
 button: About
-heading: These settings apply when the lid is closed
+heading: While staying awake with the lid closed
 text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
 switch: Sleep when the Mac gets hot = on
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.

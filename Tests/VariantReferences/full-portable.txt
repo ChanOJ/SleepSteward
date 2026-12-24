@@ -48,13 +48,13 @@ button: App
 button: About
 text: Screens while staying awake, For Stay Awake from the menu. With the lid closed, the built-in screen always turns off.
 picker: Screens while staying awake = Let them sleep
-text: Stay awake while AI agents work, Claude Code, Codex, Cursor and others. Your Mac sleeps about 90 seconds after they are all done, in case one starts again.
+text: Stay awake while AI agents work, Claude Code, Codex, Cursor and others. Your Mac can sleep again about 90 seconds after they are all done, in case one starts again.
 button: About AI agents
 switch: Stay awake while AI agents work = on
 text: Ollama
 text: Idle
 text: With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.
-text: Stay awake while these apps work, While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about 90 seconds after they are all done, in case one starts again.
+text: Stay awake while these apps work, While one of them is busy, your Mac stays awake, even with the lid closed. It can sleep again about 90 seconds after they are all done, in case one starts again.
 menu: Add App…
 text: HandBrake
 text: Working now
@@ -101,7 +101,7 @@ button: Safety
 button: Diagnostics
 button: App
 button: About
-heading: These settings apply when the lid is closed
+heading: While staying awake with the lid closed
 text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
 switch: Sleep when the Mac gets hot = on
 text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
@@ -110,7 +110,7 @@ text: Longest time to stay awake, Ends staying awake with the lid closed after t
 picker: Longest time to stay awake = No limit
 text: Sleep when the battery falls below, Recommended, Ends staying awake with the lid closed, to keep enough battery.
 picker: Sleep when the battery falls below = 20%
-text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake.
+text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.
 picker: Battery level for hibernation = 10%
 switch: Hibernate when the battery is low = on
 heading: Screen lock
@@ -262,7 +262,7 @@ picker: Do what macOS does
 button: Why Sleep Steward?
 text: macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake.
 text: Hibernate on power adapter
-picker: After 1 hour (dimmed)
+picker: After 1 hour
 text: After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).
 heading: On battery
 text: Different settings on battery, Choose another lid action and hibernation delay when unplugged.
