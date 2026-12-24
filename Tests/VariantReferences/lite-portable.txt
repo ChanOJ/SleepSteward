@@ -228,6 +228,23 @@ button: Edit rule: Every day 11:00 PM-7:00 AM
 button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
 
+=== settings, safety, --lid-macos
+window: ClamStop Lite Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
+text: With "Do what macOS does", these settings only end staying awake: macOS then decides whether your Mac sleeps.
+
 === menu, --lid-macos
 [header] Rule: stays awake when you close the lid
 ---
@@ -305,6 +322,22 @@ button: Move down: Every day 11:00 PM-7:00 AM (help: Move down) (dimmed)
 button: Edit rule: Every day 11:00 PM-7:00 AM
 button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
+
+=== settings, safety, --on-battery
+window: ClamStop Lite Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
 
 === menu, --on-battery
 [header] Sleeps when you close the lid

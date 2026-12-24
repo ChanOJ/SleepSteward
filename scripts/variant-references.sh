@@ -20,7 +20,7 @@ COPY_ID=io.github.chanoj.sleepsteward.references
 # sections <variant>: "<file name>|<title>|<flags>", one per line. The tabs whose texts do not depend
 # on the lid action or the power source are captured in the default state only.
 sections() {
-    local tabs="general sessions rules safety diagnostics app about" changing="general rules"
+    local tabs="general sessions rules safety diagnostics app about" changing="general rules safety"
     local mac="" state tab
     case $1 in
         *-desktop)

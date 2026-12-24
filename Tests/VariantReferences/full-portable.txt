@@ -308,6 +308,36 @@ button: Edit rule: Every day 11:00 PM-7:00 AM
 button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
 
+=== settings, safety, --lid-macos
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
+switch: Sleep when the power adapter is unplugged = off
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
+text: With "Do what macOS does", these settings only end staying awake: macOS then decides whether your Mac sleeps.
+text: Sleep when the battery falls below, Recommended, Ends staying awake with the lid closed, to keep enough battery.
+picker: Sleep when the battery falls below = 20%
+text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.
+picker: Battery level for hibernation = 10%
+switch: Hibernate when the battery is low = on
+heading: Screen lock
+text: Require password after screen sleep, As set in Lock Screen settings: "Require password after screen saver begins or display is turned off".
+text: After 5 seconds
+button: Change… (help: Open Lock Screen Settings)
+text: Lock the screen when the lid closes, While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.
+switch: Lock the screen when the lid closes = off
+
 === menu, --lid-macos
 [header] Sleep prevented for 1 min
 [header] (sparkles) Staying awake while Claude Code works
@@ -400,6 +430,35 @@ button: Move down: Every day 11:00 PM-7:00 AM (help: Move down) (dimmed)
 button: Edit rule: Every day 11:00 PM-7:00 AM
 button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
+
+=== settings, safety, --on-battery
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
+switch: Sleep when the power adapter is unplugged = off
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
+text: Sleep when the battery falls below, Recommended, Ends staying awake with the lid closed, to keep enough battery.
+picker: Sleep when the battery falls below = 20%
+text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.
+picker: Battery level for hibernation = 10%
+switch: Hibernate when the battery is low = on
+heading: Screen lock
+text: Require password after screen sleep, As set in Lock Screen settings: "Require password after screen saver begins or display is turned off".
+text: After 5 seconds
+button: Change… (help: Open Lock Screen Settings)
+text: Lock the screen when the lid closes, While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.
+switch: Lock the screen when the lid closes = off
 
 === menu, --on-battery
 [header] Sleep prevented for 1 min

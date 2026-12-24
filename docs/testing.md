@@ -89,7 +89,7 @@ not a test failure.
 `Tests/VariantReferences/` holds what each variant shows, in English, one file per edition (full,
 Lite) and kind of Mac (portable, desktop): every settings tab and the menu bar menu in the sample
 state of `--preview-settings`, then what depends on the lid action or the power source (General,
-Rules, menu) with `--lid-macos` and `--on-battery`. CI fails when the app shows anything else, so a
+Rules, Safety, menu) with `--lid-macos` and `--on-battery`. CI fails when the app shows anything else, so a
 pull request that changes a text or a setting shown updates these files, and its diff says which
 variants changed. Lite on a desktop Mac is not a supported product yet: its file only records what
 it shows today.
