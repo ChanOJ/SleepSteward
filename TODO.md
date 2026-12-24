@@ -7,14 +7,15 @@ followed on 2026-12-10). Design notes per feature live in
 ## Next release
 
 - 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
-  lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. To do before release:
-  run "Hibernation with the lid open" (`docs/test-plans/manual-full.md`, C) on the MacBook, and
-  note in `docs/macos-behavior.md` whether the scheduled wake lights the screen with the lid open.
+  lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with
+  the lid open" run on the MacBook on 2026-12-24 (record below). Left, minor: a key that wakes the
+  Mac before the deadline was not seen cancelling the plan on a real Mac: in both tries an agent
+  resumed in a dark wake and put the hibernation off first (unit tests cover the key).
 - 2026-12-22: **Settings do what their labels say** (audit of every label against the code):
   "Do what macOS does" in General is the lid action only, work (agents, apps, Stay Awake) wins over
   it everywhere, the stay-awake rule warning says the Mac still sleeps when idle, "Immediately"
-  hibernates after any sleep. Changes the daemon. To do before release: run the "Do what macOS does" with work module
-  (`docs/test-plans/manual-full.md`, C) on the MacBook. Low battery hibernation now
+  hibernates after any sleep. Changes the daemon. The "Do what macOS does" with work module passed
+  on the MacBook on 2026-12-24 (record below). Low battery hibernation now
   comes before "Do what macOS does" too (Safety first). Minor findings left: Safety header wording, user
   guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, the
   lid picker vs `onPowerAdapterEnabled`, quitting the app turns everything off silently. From
@@ -252,7 +253,18 @@ followed on 2026-12-10). Design notes per feature live in
   the app (Adobe apps, Final Cut Pro, Logic Pro, Compressor, DaVinci Resolve, Cinema 4D, MATLAB,
   VMware Fusion, DxO PhotoLab, Parallels Desktop, Backblaze, Unsloth Studio) and drop their
   `nameFallback`.
-- 2026-12-20, last passing manual run on the MacBook (owner's, macOS 27, hibernatemode 3): build
+- 2026-12-24, last passing manual run on the MacBook (macOS 27, hibernatemode 3), only what changed
+  since 2.1.0 (#313, #314, #315): ad-hoc build of `main` at 139ee46, 2.1.1 (298).
+  - Lid open, "Immediately": Sleep Now, scheduled wake 60 s later, hibernated ("Wake from
+    Hibernate"), `hibernatemode` back to 3, no scheduled wake left.
+  - Lid open, 5 minutes: woken after about 1 min, no hibernation, no scheduled wake left; the plan
+    was cancelled by an agent's work in a dark wake, not by the key.
+  - "Do what macOS does", lid closed on the power adapter: awake while Claude Code worked, asleep
+    about 100 s after its turn ended, no hibernation planned.
+  - "Do what macOS does" with battery settings on "Sleep", on battery: the menu header reads "On
+    battery: stops using the battery after 1 hour asleep".
+  - Not run: the "Stay Awake ended" notice (`NoticeTests`), the signed build.
+- 2026-12-20, previous passing manual run on the MacBook (owner's, macOS 27, hibernatemode 3): build
   `2.1.0-rc.2` (286), installed from the DMG over 2.0.2 (269). The replaced app did not relaunch
   by itself (opened by hand); the daemon took over at its first connection. Custom shortcut
   ⌃⌥⌘J recorded with Japanese input (Romaji) on, Sleep Now through it, sleep report at
