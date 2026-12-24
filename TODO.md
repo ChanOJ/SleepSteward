@@ -6,20 +6,17 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next release
 
-- 2026-12-24, **scope of 2.1.1** (owner): fix the minor findings of the three items below before
-  any `v2.1.1-rc.1`; a candidate without them has no point. The release notes
-  (`docs/release-notes/2.1.1.md`) are a draft: complete them with what users will notice, and only
-  against 2.1.0 (bugs that came and went after 2.1.0 are left out). Owner's choices of 2026-12-24:
-  quitting asks for confirmation only while Sleep Steward keeps the Mac awake (sparkles, hourglass
-  or cup in the menu bar); "Do what macOS does" keeps its behavior (no delayed hibernation); no
-  delayed hibernation on a desktop Mac; the three test items at the end of the list come before
-  rc.1 too, each in its own pull request.
+- 2026-12-24, **2.1.1 ready for its candidate**: the minor findings of the three items below are
+  fixed or ruled out, the three test items are merged (#318, #319, #320), the release notes are
+  final (`docs/release-notes/2.1.1.md`) and the MacBook tests passed on build 303 (record in
+  `docs/test-plans/manual-runs.md`). Left: the tag `v2.1.1-rc.1`, with the owner's OK. Owner's
+  choices of 2026-12-24: quitting asks for confirmation only while Sleep Steward keeps the Mac
+  awake (sparkles, hourglass or cup in the menu bar); "Do what macOS does" keeps its behavior (no
+  delayed hibernation); no delayed hibernation on a desktop Mac.
 - 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
   lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with the
-  lid open" run on the MacBook on 2026-12-24 (record in `docs/test-plans/manual-runs.md`). Left,
-  minor: a key that wakes the Mac before the deadline was not seen cancelling the plan on a real
-  Mac: in both tries an agent resumed in a dark wake and put the hibernation off first (unit tests
-  cover the key).
+  lid open" passed on the MacBook on 2026-12-24, the key that cancels the plan included (record in
+  `docs/test-plans/manual-runs.md`).
 - 2026-12-22: **Settings do what their labels say** (audit of every label against the code): "Do
   what macOS does" in General is the lid action only, work (agents, apps, Stay Awake) wins over it
   everywhere, the stay-awake rule warning says the Mac still sleeps when idle, "Immediately"
@@ -42,11 +39,8 @@ followed on 2026-12-10). Design notes per feature live in
   hibernation texts of a desktop Mac, footnote on the guards under "Do what macOS does". Ruled out
   (owner): that setting keeps its behavior, no delayed hibernation, Sleep Now included; both
   pickers are greyed. Not checked on a Mac: macOS's "Prevent automatic sleeping" on (`sleep 0`).
-  Left:
-  - Tests to add: the summary, menu lines and "which setting shows in which variant" moved to
-    `SleepStewardAppCore` and tested ("a hidden setting does nothing"); in CI,
-    `--dump-accessibility` and `--dump-menu` of the four variants against reference files; a
-    ledger of manual runs (machine x step x build) (done: PR 318, moved texts: PR 320).
+  Tests added: the texts and "which setting shows" in `SleepStewardAppCore` (#320), the four
+  variants against reference files in CI (#319), a ledger of manual runs (#318).
 
 ## 2.1.0 (released 2026-12-21)
 
