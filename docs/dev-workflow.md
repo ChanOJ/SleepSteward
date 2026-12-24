@@ -28,7 +28,9 @@ Any change in `SleepStewardShared` changes the daemon.
 A signed (Developer ID) app cannot be overwritten from the agent's shell: macOS App Management
 refuses `ditto` ("Operation not permitted", the app stays intact; never ask to grant it). Quit
 Sleep Steward, `open` the DMG, ask the user to drag Sleep Steward to Applications > Replace, then
-`open /Applications/SleepSteward.app --args --reinstall-service`.
+`open /Applications/SleepSteward.app --args --reinstall-service`. The other way round, a signed build
+over an ad-hoc one, `ditto` works from the shell (2.1.1-rc.1, 2026-12-24); the user approves the
+service once.
 
 A release candidate (Sparkle offers none): `gh release download v<version>-rc.N --pattern
 'SleepSteward-*.dmg*'`, compare the `.sha256`, `spctl -a -t open --context
