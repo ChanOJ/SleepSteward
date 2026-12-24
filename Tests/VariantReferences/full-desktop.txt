@@ -38,6 +38,11 @@ picker: Screens while staying awake = Let them sleep
 text: Stay awake while AI agents work, Claude Code, Codex, Cursor and others. Your Mac can sleep again about 90 seconds after they are all done, in case one starts again.
 button: About AI agents
 switch: Stay awake while AI agents work = on
+text: Claude Code
+text: Working now
+text: Codex
+button: Sleep Steward has not heard from Codex yet.
+text: Idle
 text: Ollama
 text: Idle
 text: Stay awake while these apps work, While one of them is busy, your Mac stays awake. It can sleep again about 90 seconds after they are all done, in case one starts again.

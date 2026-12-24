@@ -174,6 +174,8 @@ extension AppModel {
     /// - Parameter force: now, rather than at most every `agentHookCheckInterval` (an agent
     ///   installed meanwhile gets its hook within that time).
     func refreshAgentHooks(force: Bool = false) {
+        // Previews keep their sample agents, whatever this Mac has.
+        guard !Self.previewSettings else { return }
         // The sandbox does not reach the agents' settings.
         guard Edition.current.hasBackgroundService else { return }
         let now = Date()
