@@ -74,24 +74,14 @@ locale_of() {
     esac
 }
 
-# run_app <language> <flags...>: starts the app in that language. The preferences it shares with
-# the installed app are overridden for this run only (arguments are not saved): every key of
-# `DefaultsKey.preferences` (AppModel.swift) gets its default, so the shots never show this Mac's
-# choices. Two exceptions, chosen for the pictures: the app icon in the menu bar, and a badge that
-# does not animate. A new preference gets its default here too.
-# The default shortcuts, ⌃⌘S and ⇧⌃⌘S (`KeyShortcut`), with integer values.
-SLEEP_SHORTCUT='<dict><key>keyCode</key><integer>1</integer><key>modifiers</key><integer>4352</integer></dict>'
-HIBERNATE_SHORTCUT='<dict><key>keyCode</key><integer>1</integer><key>modifiers</key><integer>4864</integer></dict>'
+# run_app <language> <flags...>: starts the app in that language, with the preferences of
+# PREVIEW_PREFERENCES (lib.sh).
 run_app() {
     local language=$1 locale
     locale=$(locale_of "$language")
     shift
     "$BINARY" "$@" -AppleLanguages "($language)" -AppleLocale "$locale" \
-        -showMenuBarIcon YES -menuBarIconStyle appIcon -showTimeLeftInMenuBar NO \
-        -animateMenuBarBadge NO -lockOnLidClose NO -sleepReport NO \
-        -sleepKeyboardShortcuts YES -skipQuitConfirmation NO \
-        -sleepNowShortcut "$SLEEP_SHORTCUT" -hibernateNowShortcut "$HIBERNATE_SHORTCUT" \
-        -SUEnableAutomaticChecks YES >"$WORK/log" 2>&1 &
+        "${PREVIEW_PREFERENCES[@]}" >"$WORK/log" 2>&1 &
     PID=$!
 }
 

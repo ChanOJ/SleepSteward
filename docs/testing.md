@@ -7,6 +7,7 @@ checks has changed, so that merges do not wait for nothing.
 |---|---|---|
 | Unit tests | sleep policy, rules, hibernation plan, agents, journal, hooks, reports, settings decoding | `Tests/`, `scripts/test.sh` |
 | CI build | both editions build, tests, translations, bundles, DMG | `.github/workflows/ci.yml` |
+| Variant references | texts and settings shown by each edition on a portable and a desktop Mac, compared with committed files | `Tests/VariantReferences/`, `scripts/variant-references.sh` (a step of the CI build) |
 | Code scanning | CodeQL: workflows, Python, Swift | `.github/workflows/codeql.yml` |
 | Website | in its own repository, ChanOJ/SleepSteward-site (its README: build check, deployment, smoke tests) | `release.yml` job "Update the website" starts its deployment |
 | UI test plans | every window, both editions, six languages, from screenshots | [test-plans/](test-plans/README.md) |
@@ -69,8 +70,8 @@ xcrun llvm-cov report .build/debug/SleepStewardTests.xctest/Contents/MacOS/Sleep
 The required check **Build, test, package** (do not rename it: the `main` ruleset names it) runs
 on a macOS runner: pinned dependencies, build, unit tests, translations
 (`scripts/localization.py`), the Mac App Store edition (`build-appstore.sh`, including
-`verify-appstore.sh`), the full app (`build-app.sh`, `verify-app.sh`) and its DMG, kept 14 days as
-an artifact.
+`verify-appstore.sh`), the full app (`build-app.sh`, `verify-app.sh`), the
+[variant references](#variant-references) and the DMG, kept 14 days as an artifact.
 
 The job "What changed" runs it only when a change touches a file of its inclusion list (in
 `ci.yml`): `Package.swift`, `Package.resolved`, `Sources/`, `Tests/`, `Resources/`,
@@ -82,6 +83,44 @@ pull request (`AGENTS.md` "Pull requests").
 GitHub's macOS arm64 runners are sometimes saturated: a job that gets no runner within 15 minutes
 is cancelled ("not acquired by Runner of type hosted", seen 2026-11-30). Run it again later; it is
 not a test failure.
+
+## Variant references
+
+`Tests/VariantReferences/` holds what each variant shows, in English, one file per edition (full,
+Lite) and kind of Mac (portable, desktop): every settings tab and the menu bar menu in the sample
+state of `--preview-settings`, then what depends on the lid action or the power source (General,
+Rules, menu) with `--lid-macos` and `--on-battery`. CI fails when the app shows anything else, so a
+pull request that changes a text or a setting shown updates these files, and its diff says which
+variants changed. Lite on a desktop Mac is not a supported product yet: its file only records what
+it shows today.
+
+Update them after a change, from both apps built again (then read the diff before committing it):
+
+```bash
+NATIVE_ARCH=1 scripts/build-app.sh
+```
+
+```bash
+NATIVE_ARCH=1 scripts/build-appstore.sh
+```
+
+```bash
+scripts/variant-references.sh update
+```
+
+`scripts/variant-references.sh check` is what CI runs (about 15 seconds). It refuses an app older
+than the sources.
+
+- The script runs copies of the two built apps, signed again without the sandbox and with their own
+  bundle identifier: nothing shows on screen, and the installed app and its preferences are not
+  touched.
+- The texts are read by a small library loaded into the copies (`scripts/accessibility-text.m`), not
+  by `--dump-accessibility`: the Lite binary does not have that flag, and must not
+  (`verify-appstore.sh`).
+- Left out, because they vary: the app's version, images, scroll bars, class names and nesting. The
+  preferences are fixed by `PREVIEW_PREFERENCES` (`scripts/lib.sh`).
+- Not covered: the choices inside a closed picker, the other windows (welcome, journal, help) and
+  the other languages (`scripts/localization.py`, UI test plans).
 
 ## Code scanning (`codeql.yml`)
 

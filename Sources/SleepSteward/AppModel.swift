@@ -52,7 +52,7 @@ enum DefaultsKey {
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
                       sleepNowShortcut, hibernateNowShortcut, heardFromCodex, suspendedAgentHooks, keychainWarningShown, AppLanguage.key]
     /// The user's choices, removed by "Reset Settings" (the other keys are state, not settings).
-    /// `scripts/screenshots.sh` (`run_app`) gives each its default: add a new one there too.
+    /// `PREVIEW_PREFERENCES` (`scripts/lib.sh`) gives each its default: add a new one there too.
     static let preferences = [showMenuBarIcon, menuBarIconStyle, skipQuitConfirmation, showTimeLeft,
                               animateBadge, sleepReport, sleepReportMinimumMinutes, lockOnLidClose,
                               keyboardShortcuts, sleepNowShortcut, hibernateNowShortcut, AppLanguage.key]

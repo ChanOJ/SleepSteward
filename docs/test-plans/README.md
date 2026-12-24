@@ -41,6 +41,9 @@ touches what one edition shows (`Edition.current`, `#if APPSTORE`). They catch t
 match an edition's behavior, controls shown in the wrong edition, missing translations and
 truncated or overlapping text. They cannot check behavior: see "Manual checklist" in each plan.
 
+A pull request that changes a text or a setting shown also updates the reference files CI compares,
+with `scripts/variant-references.sh update`: [../testing.md](../testing.md#variant-references).
+
 ### How to run
 
 1. Capture the screenshots (builds the edition, about 5 minutes for the build and 5 for the
