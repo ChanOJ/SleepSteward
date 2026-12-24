@@ -25,6 +25,9 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
    portables, 0 on desktops per `man pmset`; not read on a fresh desktop).
    Not verified: the scheduled wake with the lid closed, and whether the re-sleep happens before
    the display wakes.
+   With the lid open the scheduled wake lights the screen (MacBook, macOS 27, power adapter,
+   2026-12-24): a full wake ("Wake from Deep Idle ... rtc/HID Activity"), the lock screen shows for
+   about 1 s, then the display turns off and the Mac hibernates.
 5. **Sandboxed app, no root** (2026-11-26, `spike/store-sandbox/`): the lid notification and
    `IOPMSleepSystem` work with only `com.apple.security.app-sandbox` (lid test passed in clamshell
    mode); `IOPMSchedulePowerEvent` and `hibernatemode` need root, so no hibernation.

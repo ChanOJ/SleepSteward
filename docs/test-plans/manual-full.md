@@ -95,8 +95,10 @@ plugged in" chosen, and some audio playing (Music).
   agents switch, Rules and the battery section enabled.
 
 - **Hibernation with the lid open** (`PowerController` sleep, wake or deadline changed; portable
-  only). Lid open, the assistant sets a 2-minute delay and puts the Mac to sleep; touch nothing for
-  3 min, then wake it with a key. Again, but wake it with a key after 1 min.
+  only). Lid open, Hibernate on "Immediately" (60 s with the lid open), no agent working in any
+  session, the assistant's included (its turn over for 2 min): work in a dark wake puts the
+  hibernation off. ⌃⌘S, touch nothing for 3 min, then wake it with a key. Again with "After 5
+  minutes", but wake it with a key after 1 min (Wi-Fi off, so that no agent resumes in a dark wake).
   Checks: the first sleep hibernates ("resumed from disk"; whether the screen lit at the scheduled
   wake is by eye), the second does not and leaves no scheduled wake; `hibernatemode` as noted.
 
