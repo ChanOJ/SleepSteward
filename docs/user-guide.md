@@ -101,10 +101,10 @@ How it works:
 - Every 15 seconds, only while a task runs, it checks that the agent process still exists and is
   still busy: its transcript is written, or the processes it started use the CPU (a long build).
   A task counts as finished 90 seconds after the agent's turn ends, or after 30 minutes without
-  any sign of work. The Cursor and Antigravity apps are always busy: for them, only the hooks and
+  any sign of work: the Mac can then sleep again. The Cursor and Antigravity apps are always busy: for them, only the hooks and
   the transcript count.
-- With the lid closed, the Safety guards apply: by default the Mac only stays awake for agents on
-  power adapter, and sleeps when it gets hot. On battery (guard turned off), it sleeps below 20 %.
+- With the lid closed, the Safety guards apply: by default the Mac sleeps when it gets very hot
+  and, on battery, below 20 %. It can also stay awake on the power adapter only (off by default).
   With the lid open, agents keep it from sleeping when idle, on battery too.
 
 The hooks follow the formats each agent documents (read on 2026-12-01). Cursor became Grok Build
@@ -123,7 +123,7 @@ or a command by the name of its program (`wget`) or of its Python or Node.js scr
   assertion) or uses more than 5 % of a processor core. Sleep Steward checks every 15 seconds while the
   list is not empty.
 - The Mac then stays awake: with the lid open in any case, with the lid closed within the Safety
-  guards. It goes to sleep 90 seconds after the work ends.
+  guards. It can sleep again 90 seconds after the work ends.
 - An app that blocks sleep all the time keeps the Mac awake as long as it runs: the list shows
   "Working now", and you can remove it.
 
@@ -153,18 +153,19 @@ own idle delay, unless an app holds it off), but Apple menu > Sleep does nothing
 
 Guards that end staying awake with the lid closed:
 
-- heat;
+- heat (from "very hot");
 - power adapter unplugged (off by default; on in ClamStop Lite);
 - longest time (no limit by default);
-- battery below a level (20 % by default, can be disabled; it also ends Stay Awake from the menu
-  with the lid open).
+- battery below a level (20 % by default, can be disabled).
 
-With the lid open, AI agents and watched apps keep the Mac awake whatever these guards say.
+With the lid open, Stay Awake, AI agents and watched apps keep the Mac awake whatever these guards
+say. When the lid action is "Do what macOS does" and an external screen and the power adapter are
+plugged in, the guards only end staying awake: macOS then keeps the Mac awake on its own.
 
 Also in this tab:
 
-- Hibernate at once on battery below a level, when the lid closes or while the Mac stays awake
-  with the lid closed.
+- Hibernate at once on battery, at or below a level: as soon as the lid closes, also while the Mac
+  stays awake with the lid closed, and one minute after a sleep with the lid open.
 - Require password after screen sleep: shows the macOS setting "Require password after screen saver
   begins or display is turned off" and opens Lock Screen settings to change it.
 - Lock the screen when the lid closes (off by default): while Sleep Steward keeps the Mac awake with

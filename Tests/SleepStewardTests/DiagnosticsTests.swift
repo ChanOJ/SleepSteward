@@ -151,10 +151,20 @@ private var desktopSettings: SleepStewardSettings {
         """
         let state = SystemSleepState(pmsetOutput: output)
         #expect(state.displaySleepMinutes == 10)
+        #expect(state.idleSleepMinutes == 1)
+        #expect(!state.neverSleepsWhenInactive)
         #expect(state.sleepDisabled == true)
         #expect(state.hibernateMode == 25)
         #expect(SystemSleepState(pmsetOutput: "Currently in use:\n hibernatemode 3").sleepDisabled == false)
         #expect(SystemSleepState(pmsetOutput: "").sleepDisabled == nil)
+    }
+
+    /// macOS "Prevent automatic sleeping when the display is off" sets `sleep 0`: the screen turns
+    /// off and the Mac stays awake.
+    @Test func sleepZeroNeverSleepsWhenInactive() {
+        #expect(SystemSleepState(pmsetOutput: " sleep                0\n displaysleep         10").neverSleepsWhenInactive)
+        // Not read: nothing to say.
+        #expect(!SystemSleepState(pmsetOutput: "").neverSleepsWhenInactive)
     }
 }
 
