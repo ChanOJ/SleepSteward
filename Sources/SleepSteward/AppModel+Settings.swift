@@ -9,15 +9,18 @@ extension AppModel {
     var settings: SleepStewardSettings { status?.settings ?? SleepStewardSettings() }
     var serviceRunning: Bool { serviceState == .running }
 
-    /// Another app or a command set `pmset disablesleep`: macOS refuses every sleep, so Sleep Now
-    /// and Hibernate Now are dimmed in the menu and their shortcuts do nothing.
-    var sleepDisabledByOther: Bool {
-        guard let status else { return false }
-        return status.sleepDisabled && status.sleepDisabledBySleepSteward != true
+    /// Which tabs and settings show on this Mac, and which can be changed.
+    var visibility: SettingsVisibility {
+        SettingsVisibility(variant: Mac.variant, serviceState: serviceState, status: status,
+                           menuBarIconShown: UserDefaults.standard.object(forKey: DefaultsKey.showMenuBarIcon) as? Bool ?? true)
     }
 
+    /// Another app or a command set `pmset disablesleep`: macOS refuses every sleep, so Sleep Now
+    /// and Hibernate Now are dimmed in the menu and their shortcuts do nothing.
+    var sleepDisabledByOther: Bool { texts.sleepDisabledByOther }
+
     /// Sleep Now and Hibernate Now can work.
-    var canSleepNow: Bool { serviceRunning && !sleepDisabledByOther }
+    var canSleepNow: Bool { texts.canSleepNow }
 
     /// Change some settings and send them all to the daemon.
     func changeSettings(_ change: (inout SleepStewardSettings) -> Void) {
@@ -40,7 +43,7 @@ extension AppModel {
         guard var rule = ruleDraft, rule.isValid else { return }
         ruleDraft = nil
         // Mac App Store edition: a closed Mac stays awake only with the adapter and a screen.
-        if rule.action == .stayAwake, !Edition.current.hasBackgroundService {
+        if visibility.locksPowerAndScreen(for: rule.action) {
             rule.power = .adapter
             rule.display = .connected
         }
@@ -398,7 +401,7 @@ extension AppModel {
         }
         if shortcut == Shortcuts.current(action) { return nil }
         // A hidden Hibernate Now (Store edition, hybrid sleep on) holds no keys.
-        let hibernateInUse = Edition.current.hasBackgroundService && !hybridSleepChosen
+        let hibernateInUse = visibility.shows(.hibernateShortcut)
         let other = action == .sleep ? (hibernateInUse ? Shortcuts.current(.hibernate) : nil) : Shortcuts.current(.sleep)
         switch KeyShortcut.validate(shortcut, other: other) {
         case .needsModifier: return String(localized: "Add ⌘, ⌃ or ⌥")

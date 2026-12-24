@@ -22,6 +22,10 @@ enum Mac {
         return MacModel.familyName(productName: productName, modelIdentifier: SystemProbe.hardwareModel)
     }()
 
+    /// This edition on this Mac, for the logic of `SleepStewardAppCore`.
+    static let variant = MacVariant(hasLid: hasLid, macName: name,
+                                    hasBackgroundService: Edition.current.hasBackgroundService)
+
     /// The displays macOS knows, including ones that sleep (at most 16).
     static var onlineDisplays: [CGDirectDisplayID] {
         var count: UInt32 = 0

@@ -76,14 +76,14 @@ struct AwakeView: View {
                 if !list.system.isEmpty {
                     DisclosureGroup(isExpanded: $model.showSystemHolders) {
                         VStack(alignment: .leading, spacing: 0) {
-                            ForEach(list.system) { holderRow($0, name: Self.serviceName($0.name)) }
+                            ForEach(list.system) { holderRow($0, name: AwakeList.localizedServiceName($0.name)) }
                         }
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("macOS (\(list.system.count))")
                                 .font(.subheadline.weight(.semibold))
                             if !model.showSystemHolders {
-                                Text(list.system.map { Self.serviceName($0.name) }.formatted(.list(type: .and, width: .narrow)))
+                                Text(list.system.map { AwakeList.localizedServiceName($0.name) }.formatted(.list(type: .and, width: .narrow)))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(2)
@@ -126,21 +126,6 @@ struct AwakeView: View {
                             note: names.formatted(.list(type: .and)), since: nil)
         case .rule:
             return AwakeRow(icon: icon, title: String(localized: "A rule says to stay awake"), note: nil, since: nil)
-        }
-    }
-
-    /// The readable names `AwakeList` gives macOS services, translated (the diagnostics keep
-    /// the English ones).
-    static func serviceName(_ name: String) -> String {
-        switch name {
-        case "Time Machine backup": String(localized: "Time Machine backup")
-        case "Handoff and sharing": String(localized: "Handoff and sharing")
-        case "Power management": String(localized: "Power management")
-        case "Sound": String(localized: "Sound")
-        case "Contacts sync": String(localized: "Contacts sync")
-        case "Widgets and app extensions": String(localized: "Widgets and app extensions")
-        case "Software update": String(localized: "Software update")
-        default: name
         }
     }
 

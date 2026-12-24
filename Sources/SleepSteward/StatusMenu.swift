@@ -92,12 +92,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private static func describe(_ menu: NSMenu, indent: String) -> String {
         menu.items.map { item in
             if item.isSeparatorItem { return indent + "---" }
-            if let header = item.view as? NSHostingView<MenuHeaderView> {
-                let view = header.rootView
-                let lines: [String] = view.lines.map { (line: MenuHeaderView.Line) -> String in
+            if let view = item.view as? NSHostingView<MenuHeaderView> {
+                let header = view.rootView.header
+                let lines: [String] = header.lines.map { (line: MenuHeader.Line) -> String in
                     indent + "[header] " + (line.symbol.map { "(\($0)) " } ?? "") + line.text
                 }
-                return ([indent + "[header] " + view.title] + lines)
+                return ([indent + "[header] " + header.title] + lines)
                     .joined(separator: "\n")
             }
             var line = indent + item.title
@@ -116,24 +116,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private static func fill(_ menu: NSMenu, model: AppModel, openSettings: @escaping () -> Void,
                              openUntil: @escaping () -> Void) {
         menu.removeAllItems()
-        // Header: while the Mac is kept awake (by Sleep Steward or another app), "Sleep prevented
-        // for 12 min", then the session, the agents or apps, the other apps and the lid line (left
-        // out when they override it); otherwise the lid line and hibernation.
-        let header: MenuHeaderView
-        if let title = model.sleepPreventedTitle {
-            let lines: [MenuHeaderView.Line?] = [
-                model.sessionLine.map { .init(symbol: AwakeReason.session.badgeSymbol, text: $0) },
-                model.awakeLine.map { .init(symbol: model.awakeLineSymbol, text: $0) },
-                model.blockersLine.map { .init(symbol: AwakeReason.others.badgeSymbol, text: $0) },
-                model.lidLineOverridden ? nil : .init(symbol: model.statusLineSymbol, text: model.statusLine),
-                model.sleepMenuLine.map { .init(symbol: "apple.logo", text: $0) },
-                model.menuDetail.map { .init(symbol: model.menuDetailSymbol, text: $0) },
-            ]
-            header = MenuHeaderView(title: title, lines: lines.compactMap { $0 })
-        } else {
-            header = MenuHeaderView(title: model.statusLine,
-                                    lines: [model.menuDetail.map { .init(symbol: model.menuDetailSymbol, text: $0) }].compactMap { $0 })
-        }
+        let header = MenuHeaderView(header: model.texts.menuHeader)
         let headerItem = NSMenuItem()
         let view = NSHostingView(rootView: header)
         view.frame.size = view.fittingSize
@@ -180,8 +163,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         sleep.isEnabled = model.canSleepNow
         sleep.setKeyEquivalent(Shortcuts.current(.sleep))
         menu.addItem(sleep)
-        // Hybrid sleep already saves the memory at each sleep: no Hibernate Now (spec).
-        if Edition.current.hasBackgroundService, !model.hybridSleepChosen {
+        if model.visibility.shows(.hibernateShortcut) {
             let hibernate = ActionMenuItem(String(localized: "Hibernate Now")) { [model] in
                 model.confirmHibernateNow()
             }
@@ -238,20 +220,14 @@ private final class MenuAction: NSObject {
 /// smaller grey lines, each after a symbol in one grey like the menu bar's (no color). Not an
 /// action.
 struct MenuHeaderView: View {
-    struct Line {
-        let symbol: String?
-        let text: String
-    }
-
-    let title: String
-    let lines: [Line]
+    let header: MenuHeader
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: title)
+            Text(verbatim: header.title)
                 .font(.system(size: NSFont.menuFont(ofSize: 0).pointSize, weight: .semibold))
             VStack(alignment: .leading, spacing: 1) {
-                ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                ForEach(Array(header.lines.enumerated()), id: \.offset) { _, line in
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Image(systemName: line.symbol ?? "circle")
                             .symbolRenderingMode(.monochrome)

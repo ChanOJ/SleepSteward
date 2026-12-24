@@ -1,4 +1,5 @@
 import SwiftUI
+import SleepStewardAppCore
 import SleepStewardShared
 
 /// Rules: "when conditions are true, do this when the lid closes" (spec D1). The General tab
@@ -25,7 +26,7 @@ struct RulesTab: View {
             } footer: {
                 Footnote("When no rule matches, the settings of the General tab apply.")
             }
-            .disabled(!model.serviceRunning)
+            .disabled(!model.visibility.isEnabled(.rules))
         }
         .sheet(item: $model.ruleDraft) { _ in
             RuleEditor(model: model)
@@ -100,7 +101,7 @@ struct RuleEditor: View {
     private var draft: Rule {
         var rule = model.ruleDraft ?? Rule()
         // Shown as saved by `AppModel.saveRuleDraft` (Mac App Store edition).
-        if rule.action == .stayAwake, !Edition.current.hasBackgroundService {
+        if model.visibility.locksPowerAndScreen(for: rule.action) {
             rule.power = .adapter
             rule.display = .connected
         }
@@ -116,13 +117,13 @@ struct RuleEditor: View {
     /// Mac App Store edition: a closed Mac stays awake only with the power adapter and an external
     /// screen, so a "Stay awake" rule takes both conditions and they cannot be changed.
     private var liteStaysAwake: Bool {
-        !Edition.current.hasBackgroundService && draft.action == .stayAwake
+        model.visibility.locksPowerAndScreen(for: draft.action)
     }
 
     private var actionField: Binding<Rule.Action> {
         Binding(get: { draft.action }, set: { action in
             model.ruleDraft?.action = action
-            if action == .stayAwake, !Edition.current.hasBackgroundService {
+            if model.visibility.locksPowerAndScreen(for: action) {
                 model.ruleDraft?.power = .adapter
                 model.ruleDraft?.display = .connected
             }
@@ -172,7 +173,7 @@ struct RuleEditor: View {
                         Text("Stay awake").tag(Rule.Action.stayAwake)
                         Text("Do what macOS does").tag(Rule.Action.macOS)
                     }
-                    if draft.action == .sleep, Edition.current.hasBackgroundService {
+                    if draft.action == .sleep, model.visibility.shows(.ruleHibernateDelay) {
                         Picker("Hibernate", selection: field(\.hibernateDelayMinutes)) {
                             ForEach(delayChoices(current: draft.hibernateDelayMinutes), id: \.self) { minutes in
                                 Text(AppModel.delayTitle(minutes)).tag(minutes)

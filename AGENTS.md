@@ -35,7 +35,8 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 
 - `Sources/SleepSteward`: menu bar app, entry `Main.swift` / `SleepStewardApp.swift`; UI, `AppModel*` (all
   view state), `DaemonClient`, `Store/` (Lite edition), `Localization/<lang>.lproj`.
-- `Sources/SleepStewardAppCore`: app-only logic (hooks, health check, reports, journal); tested.
+- `Sources/SleepStewardAppCore`: app-only logic (hooks, health check, reports, journal), the
+  sentences of the menu and General (`StatusText`), which settings show (`SettingsVisibility`); tested.
 - `Sources/SleepStewardShared`: what the daemon links (XPC protocol, identifiers, settings, power
   logic, `SleepPolicy`); any change here changes the daemon.
 - `Sources/SleepStewardDaemon`: root LaunchDaemon (`XPCServer`, `PowerController`, `SelfUpdate`).

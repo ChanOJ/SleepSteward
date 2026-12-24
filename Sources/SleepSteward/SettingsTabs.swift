@@ -29,13 +29,13 @@ struct StayAwakeTab: View {
                     .labelsHidden()
                     .fixedSize()
                 }
-                .disabled(!model.serviceRunning)
+                .disabled(!model.visibility.isEnabled(.keepScreensOn))
             } footer: {
                 if !Edition.current.hasBackgroundService {
                     Footnote("With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in.")
                 }
             }
-            if Edition.current.hasBackgroundService {
+            if model.visibility.shows(.agents) {
                 Section {
                     OptionRow(title: "Stay awake while AI agents work",
                               note: "Claude Code, Codex, Cursor and others. Your Mac sleeps about \(Int(AgentTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
@@ -50,7 +50,7 @@ struct StayAwakeTab: View {
                         }
                     }
                     // Like the watched apps: agents keep nothing awake while Sleep Steward is off.
-                    .disabled(!model.serviceRunning)
+                    .disabled(!model.visibility.isEnabled(.agents))
                     // Same rows as the watched apps: name, then what the agent does now.
                     // Only agents with the hook: the others cannot report anything.
                     ForEach(model.agentsFound.filter { model.agentHookStates[$0] == .installed }, id: \.self) { agent in
@@ -83,8 +83,8 @@ struct StayAwakeTab: View {
                         }
                     }
                 }
-                WatchedAppsSection(model: model)
             }
+            if model.visibility.shows(.watchedApps) { WatchedAppsSection(model: model) }
         }
     }
 
@@ -125,8 +125,7 @@ struct SafetyTab: View {
                         HeatGuardWarning()
                     }
                 }
-                // Always so in the Store edition: a closed lid cannot be held on battery.
-                if Edition.current.hasBackgroundService {
+                if model.visibility.shows(.onlyWhileCharging) {
                     ToggleRow(title: "Sleep when the power adapter is unplugged",
                               note: "Only while staying awake with the lid closed.",
                               isOn: setting(model, \.onlyWhileCharging))
@@ -144,10 +143,9 @@ struct SafetyTab: View {
             } header: {
                 Text("These settings apply when the lid is closed")
             }
-            .disabled(!model.serviceRunning)
-            // Mac App Store edition: with the lid closed it stays awake only on the power adapter.
-            if Edition.current.hasBackgroundService { BatteryLevelSection(model: model) }
-            if Edition.current == .full {
+            .disabled(!model.visibility.isEnabled(.heatGuard))
+            if model.visibility.shows(.batteryFloor) { BatteryLevelSection(model: model) }
+            if model.visibility.shows(.lockOnLidClose) {
                 Section {
                     ScreenLockRow(model: model)
                     ToggleRow(title: "Lock the screen when the lid closes",
@@ -209,8 +207,8 @@ private struct BatteryLevelSection: View {
                     .fixedSize()
                 }
             }
-            .disabled(!model.serviceRunning)
-            if Edition.current.hasBackgroundService {
+            .disabled(!model.visibility.isEnabled(.batteryFloor))
+            if model.visibility.shows(.lowBatteryHibernation) {
                 OptionRow(title: "Hibernate when the battery is low",
                           note: "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake.") {
                     HStack {
@@ -219,13 +217,13 @@ private struct BatteryLevelSection: View {
                         }
                         .labelsHidden()
                         .fixedSize()
-                        .disabled(!model.settings.lowBatteryHibernation)
+                        .disabled(!model.visibility.isEnabled(.lowBatteryLevel))
                         Toggle("Hibernate when the battery is low", isOn: setting(model, \.lowBatteryHibernation))
                             .labelsHidden()
                             .toggleStyle(.switch)
                     }
                 }
-                .disabled(!model.serviceRunning)
+                .disabled(!model.visibility.isEnabled(.lowBatteryHibernation))
             }
         }
     }
