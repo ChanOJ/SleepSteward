@@ -54,7 +54,7 @@ capture() {
     esac
     # shellcheck disable=SC2086 # the flags are separate words
     DYLD_INSERT_LIBRARIES="$WORK/accessibility-text.dylib" \
-        "$WORK/${variant%-*}.app/Contents/MacOS/$APP_NAME" $flags --appearance light \
+        "$WORK/${variant%-*}/Contents/MacOS/$APP_NAME" $flags --appearance light \
         $output -AppleLanguages "(en)" -AppleLocale en_US "${PREVIEW_PREFERENCES[@]}" \
         >"$out.texts" 2>"$out.log" &
     pid=$!
@@ -92,11 +92,9 @@ esac
 
 WORK=$(mktemp -d)
 export WORK
-lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 cleanup() {
     local edition
     for edition in full lite; do
-        [ ! -x "$lsregister" ] || "$lsregister" -u "$WORK/$edition.app" 2>/dev/null || true
         # Also the empty file macOS leaves.
         defaults delete "$COPY_ID.$edition" >/dev/null 2>&1 || true
         rm -f "$HOME/Library/Preferences/$COPY_ID.$edition.plist"
@@ -106,9 +104,11 @@ cleanup() {
 trap cleanup EXIT
 
 # prepare <edition> <app>: the copy that runs. Signed again without the sandbox and the hardened
-# runtime, which would refuse the library and the output files.
+# runtime, which would refuse the library and the output files. A plain folder, not an .app: macOS
+# registers every .app that runs, and each registration makes it index all Shortcuts again
+# (siriactionsd at 95 % CPU for minutes, MacBook, macOS 27, 2026-12-24).
 prepare() {
-    local app=$2 binary="$2/Contents/MacOS/$APP_NAME" copy="$WORK/$1.app" newer
+    local app=$2 binary="$2/Contents/MacOS/$APP_NAME" copy="$WORK/$1" newer
     [ -x "$binary" ] || die "$app not found (run scripts/build-app.sh and scripts/build-appstore.sh first)"
     newer=$(find "$ROOT/Sources" "$ROOT/Resources" -type f -newer "$binary" ! -name .DS_Store | head -1)
     [ -z "$newer" ] || die "$app is older than ${newer#"$ROOT"/}: build it again"

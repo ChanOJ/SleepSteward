@@ -113,7 +113,8 @@ than the sources.
 
 - The script runs copies of the two built apps, signed again without the sandbox and with their own
   bundle identifier: nothing shows on screen, and the installed app and its preferences are not
-  touched.
+  touched. The copies are plain folders without `.app`, which macOS does not register: registering
+  one makes it index all Shortcuts again (`siriactionsd` busy for minutes, seen 2026-12-24).
 - The texts are read by a small library loaded into the copies (`scripts/accessibility-text.m`), not
   by `--dump-accessibility`: the Lite binary does not have that flag, and must not
   (`verify-appstore.sh`).
