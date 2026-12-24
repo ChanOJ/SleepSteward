@@ -7,20 +7,6 @@ import os
 
 private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "service")
 
-/// State of the background service as seen by the app.
-enum ServiceState: Equatable {
-    case checking
-    /// Registered and answering over XPC.
-    case running
-    /// Registered, waiting for approval in System Settings > General > Login Items.
-    case requiresApproval
-    case notRegistered
-    /// The daemon plist is missing: the app does not run from a complete SleepSteward.app bundle.
-    case notFound
-    /// Registered and approved but not answering.
-    case notResponding
-}
-
 /// The app's UserDefaults keys: `all` is what uninstall removes, `preferences` what Reset Settings
 /// removes.
 enum DefaultsKey {
@@ -238,9 +224,7 @@ final class AppModel: ObservableObject {
 
     var enabled: Bool { status?.settings.enabled ?? false }
     var delayMinutes: Int { status?.settings.hibernateDelayMinutes ?? SleepStewardSettings.defaultDelayMinutes }
-    /// Desktop Mac with the "Hybrid sleep" switch (the daemon recorded its original mode).
-    var hybridSleepAvailable: Bool { HybridSleep.isAvailable(hasLid: Mac.hasLid, status: status) }
-    /// The switch is on: Hibernate Now and its shortcut go away.
+    /// The "Hybrid sleep" switch of a desktop Mac is on: Hibernate Now and its shortcut go away.
     var hybridSleepChosen: Bool { HybridSleep.isChosen(hasLid: Mac.hasLid, status: status) }
 
     /// Development aid (`--preview-approval`, with `--snapshot`): show the approval state

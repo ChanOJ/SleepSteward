@@ -93,18 +93,8 @@ private struct HeightCap: Layout {
     }
 }
 
-/// Tabs of the settings window.
-enum SettingsTab: String, CaseIterable, Identifiable {
-    case general
-    case sessions
-    case rules
-    case safety
-    case diagnostics
-    case app
-    case about
-
-    var id: String { rawValue }
-
+/// The tabs' titles and symbols; which ones show: `SettingsVisibility`.
+extension SettingsTab {
     /// Shown in the tab bar and spoken by VoiceOver.
     var title: String {
         switch self {
@@ -138,12 +128,8 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         return tab
     }
 
-    /// The tabs of this Mac: on a desktop Mac (no lid), rules choose a lid action and every
-    /// Safety guard applies with the lid closed, so neither tab is shown; its screen lock moves to
-    /// General.
-    static var shown: [SettingsTab] {
-        Mac.hasLid ? allCases : allCases.filter { $0 != .rules && $0 != .safety }
-    }
+    /// The tabs of this Mac.
+    static var shown: [SettingsTab] { SettingsVisibility.tabs(hasLid: Mac.hasLid) }
 }
 
 /// Tab bar at the top of the settings window, in the style of macOS settings toolbars.
@@ -206,6 +192,7 @@ struct GeneralTab: View {
     @AppStorage(DefaultsKey.animateBadge) private var animateBadge = true
 
     private var settings: SleepStewardSettings { model.settings }
+    private var visibility: SettingsVisibility { model.visibility }
 
     /// macOS sleeps the Mac when its screen turns off; the delay is in Lock Screen settings,
     /// which the person did not find on the Mac mini (2026-12-08). Its value shows on the row.
@@ -247,8 +234,8 @@ struct GeneralTab: View {
 
             Section {
                 // First, on every Mac: when it sleeps (owner, Mac mini 2026-12-09).
-                if Edition.current == .full { inactiveRow }
-                if Mac.hasLid {
+                if visibility.shows(.sleepWhenInactive) { inactiveRow }
+                if visibility.shows(.lidAction) {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
                             Picker("When I close the lid", selection: Binding(
@@ -266,16 +253,17 @@ struct GeneralTab: View {
                                  // The Store edition has no AI agents or watched apps.
                                  : "macOS decides when you close the lid. Stay Awake still keeps your Mac awake.")
                     }
-                    .disabled(!model.serviceRunning)
+                    .disabled(!visibility.isEnabled(.lidAction))
                 }
-                if Edition.current.hasBackgroundService, model.hybridSleepAvailable {
+                if visibility.shows(.hybridSleep) {
                     ToggleRow(title: "Hybrid sleep",
                               note: "Your \(Mac.name) also saves its memory to disk as it goes to sleep, so your work survives a power cut.",
                               recommended: true,
                               isOn: Binding(get: { model.hybridSleepChosen },
                                             set: { model.setDelay(minutes: HybridSleep.settingsDelay(on: $0)) }))
-                        .disabled(!model.serviceRunning)
-                } else if Edition.current.hasBackgroundService {
+                        .disabled(!visibility.isEnabled(.hybridSleep))
+                }
+                if visibility.shows(.hibernateDelay) {
                     VStack(alignment: .leading, spacing: 4) {
                         Picker(hibernateTitle, selection: Binding(
                             get: { model.delayMinutes },
@@ -289,15 +277,14 @@ struct GeneralTab: View {
                             Footnote("After this time asleep, your \(Mac.name) saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer.")
                         }
                     }
-                    // A desktop Mac has no lid switch: the delay alone decides.
-                    .disabled(!model.serviceRunning || (Mac.hasLid && !settings.enabled))
+                    .disabled(!visibility.isEnabled(.hibernateDelay))
                 }
-                if Edition.current == .full, !Mac.hasLid {
+                if visibility.tab(of: .screenLock) == .general {
                     ScreenLockRow(model: model)
                 }
             }
 
-            if Mac.hasLid { BatterySection(model: model) }
+            if visibility.shows(.separateBattery) { BatterySection(model: model) }
 
             Section {
                 Toggle(isOn: $showMenuBarIcon) {
@@ -316,13 +303,13 @@ struct GeneralTab: View {
                         .tag(style)
                     }
                 }
-                .disabled(!showMenuBarIcon)
+                .disabled(!visibility.isEnabled(.menuBarIconStyle))
                 Toggle("Show the time left of Stay Awake", isOn: $showTimeLeft)
                     .toggleStyle(.switch)
-                    .disabled(!showMenuBarIcon)
+                    .disabled(!visibility.isEnabled(.timeLeft))
                 Toggle("Animate the icon while staying awake", isOn: $animateBadge)
                     .toggleStyle(.switch)
-                    .disabled(!showMenuBarIcon)
+                    .disabled(!visibility.isEnabled(.badgeAnimation))
             } header: {
                 Text("Menu bar")
             } footer: {
@@ -410,6 +397,7 @@ private struct BatterySection: View {
     @ObservedObject var model: AppModel
 
     private var settings: SleepStewardSettings { model.settings }
+    private var visibility: SettingsVisibility { model.visibility }
 
     var body: some View {
         Section {
@@ -418,21 +406,21 @@ private struct BatterySection: View {
                           ? "Choose another lid action and hibernation delay when unplugged."
                           : "Choose another lid action when unplugged.",
                       isOn: setting(model, \.separateBatterySettings))
-            if settings.separateBatterySettings {
+            if visibility.shows(.batteryLidAction) {
                 Picker("On battery, when I close the lid", selection: setting(model, \.battery.enabled)) {
                     lidActionOptions()
                 }
-                if Edition.current.hasBackgroundService {
-                    Picker("Hibernate on battery", selection: setting(model, \.battery.hibernateDelayMinutes)) {
-                        delayOptions(current: settings.battery.hibernateDelayMinutes)
-                    }
-                    .disabled(!settings.battery.enabled)
+            }
+            if visibility.shows(.batteryHibernateDelay) {
+                Picker("Hibernate on battery", selection: setting(model, \.battery.hibernateDelayMinutes)) {
+                    delayOptions(current: settings.battery.hibernateDelayMinutes)
                 }
+                .disabled(!visibility.isEnabled(.batteryHibernateDelay))
             }
         } header: {
             Text("On battery")
         }
-        .disabled(!model.serviceRunning)
+        .disabled(!visibility.isEnabled(.separateBattery))
     }
 }
 
@@ -642,7 +630,7 @@ private struct ShortcutRows: View {
         VStack(alignment: .leading, spacing: 6) {
             row(.sleep, title: "Sleep Now shortcut", accessibility: String(localized: "Sleep Now shortcut"))
             // Same rule as the menu: Hibernate Now only where it exists.
-            if Edition.current.hasBackgroundService, !model.hybridSleepChosen {
+            if model.visibility.shows(.hibernateShortcut) {
                 row(.hibernate, title: "Hibernate Now shortcut", accessibility: String(localized: "Hibernate Now shortcut"))
             }
             Footnote("In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels.")

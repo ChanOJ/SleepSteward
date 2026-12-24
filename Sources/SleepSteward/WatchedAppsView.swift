@@ -35,7 +35,7 @@ struct WatchedAppsSection: View {
                      ? "An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply."
                      : "An app works when it keeps your Mac awake on its own or uses the processor or the GPU.")
         }
-        .disabled(!model.serviceRunning)
+        .disabled(!model.visibility.isEnabled(.watchedApps))
         .onAppear { model.findKnownApps() }
     }
 }
@@ -206,7 +206,7 @@ enum KnownApps {
                   commandFiles: ["/Applications/Xcode.app", "/Library/Developer/CommandLineTools/usr/bin/swift-build"]),
     ]
 
-    private static let aiNames = Set(candidates.filter(\.ai).map(\.name))
+    static let aiNames = Set(candidates.filter(\.ai).map(\.name))
 
     /// One of the AI apps handled by "Stay awake while AI agents work".
     static func isAI(_ app: WatchedApp) -> Bool { aiNames.contains(app.name) }

@@ -73,7 +73,7 @@ private struct JournalSection: View {
                               : "What your Mac did: sleep and wake, and screens. Kept for 30 days, on this Mac only.")) {
                 Button("Show…") { model.onShowJournal() }
                     .accessibilityLabel("Show the sleep journal")
-                    .disabled(!model.serviceRunning)
+                    .disabled(!model.visibility.isEnabled(.sleepJournal))
             }
             OptionRow(title: "Sleep report",
                       note: Self.portable ? "After this time asleep, a notification says how long your Mac slept and the battery used."

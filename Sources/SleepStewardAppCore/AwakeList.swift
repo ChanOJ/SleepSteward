@@ -213,3 +213,20 @@ public struct AwakeList: Equatable, Sendable {
         return reasons
     }
 }
+
+extension AwakeList {
+    /// The readable names it gives macOS services, translated (the diagnostics keep
+    /// the English ones).
+    public static func localizedServiceName(_ name: String) -> String {
+        switch name {
+        case "Time Machine backup": String(localized: "Time Machine backup")
+        case "Handoff and sharing": String(localized: "Handoff and sharing")
+        case "Power management": String(localized: "Power management")
+        case "Sound": String(localized: "Sound")
+        case "Contacts sync": String(localized: "Contacts sync")
+        case "Widgets and app extensions": String(localized: "Widgets and app extensions")
+        case "Software update": String(localized: "Software update")
+        default: name
+        }
+    }
+}

@@ -13,7 +13,7 @@ SwiftPM package, no Xcode project.
 | `Sleep Steward` | Menu bar app (SwiftUI, AppKit menu) |
 | `SleepStewardDaemon` | Root LaunchDaemon, registered with `SMAppService` |
 | `SleepStewardShared` | What the daemon needs: XPC protocol, identifiers, settings model, power logic |
-| `SleepStewardAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming |
+| `SleepStewardAppCore` | App-only logic, testable without the UI: health check, reports, journal, hooks, screen dimming, the app's sentences, which settings show |
 | `SleepStewardTests` | Unit tests ([testing.md](testing.md)) |
 
 App bundle (assembled by `scripts/build-app.sh`, templates in `Resources/`):
@@ -522,7 +522,7 @@ Sleep Steward menu. Each grey line of the menu header starts with a monochrome S
 menu bar badge of what keeps the Mac awake, then the lid line, the Apple logo and, for the
 hibernation line, the battery on a MacBook, a shield (`bolt.shield`) for hybrid sleep on a desktop
 Mac, or a snowflake for delayed hibernation on a desktop where hybrid sleep is unavailable
-(`MenuHeaderView.Line`, owner's choices 2026-12-09; shield 2026-12-18).
+(`MenuHeader.Line`, owner's choices 2026-12-09; shield 2026-12-18).
 
 ### Diagnostics and problem reports (spec H4)
 
@@ -671,12 +671,22 @@ reset).
 - Settings window: seven tabs (`SettingsTab`, `SettingsRootView` in `SettingsView.swift`, the
   other tabs in `SettingsTabs.swift` and `DiagnosticsTab.swift`; rows and cards in
   `Components.swift`). Only settings with real behavior are shown.
+- Which tab and setting shows, and which can be changed, is decided in one place:
+  `SettingsVisibility` (`SleepStewardAppCore`), from the edition and kind of Mac (`MacVariant`), the
+  service state and its status. The views ask it (`AppModel.visibility`): a new setting gets a case
+  in `Setting`, and `HiddenSettingsTests` checks that a hidden one changes nothing in
+  `PowerController`. The notes and titles that differ by variant are still written in the views.
+- The status line, icon state and session texts (`StatusText.swift`), the menu header
+  (`MenuHeader.swift`) and the sentence of the General tab (`GeneralSummary.swift`) are written in
+  `StatusText` (`SleepStewardAppCore`), which takes every input as a value, the time included;
+  `AppModel.texts` fills it in. `String(localized:)` reads the main bundle there too, so the
+  tables stay in the app; in the tests it gives the English keys.
 - Menu bar menu: AppKit `NSStatusItem` (`StatusMenuController`, `StatusMenu.swift`, adapted from
   DigUp, MIT), rebuilt on each opening; the header is a SwiftUI view.
 - Menu bar icon: template images only (`MenuBarIconStyle`, `MenuBarIcon.swift`; default `appIcon`
   since 2026-11-30), so macOS tints them for every menu bar. The clam is drawn in code
   (`ClamGlyph`, isometric line art). Crossed-out variants mean a service problem, or `pmset
-  disablesleep` set by another app or a command (`AppModel.sleepDisabledByOther`: macOS refuses
+  disablesleep` set by another app or a command (`StatusText.sleepDisabledByOther`: macOS refuses
   every sleep, so Sleep Now and Hibernate Now are dimmed and their shortcuts do nothing; owner's
   choice, 2026-12-15); "Do what macOS does" keeps the plain icon (user's choice, 2026-11-29).
 - Badge (`AwakeReason`), first that applies: Stay Awake session (cup), AI agents (sparkles), a
