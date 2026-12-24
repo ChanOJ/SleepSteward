@@ -26,7 +26,8 @@ followed on 2026-12-10). Design notes per feature live in
   notifies "Your Mac went to sleep"; the menu hibernation line and the audio pause follow the lid
   plan, not General's lid action; Lite no longer names AI agents and chosen apps under "Do what
   macOS does". Tests: every `SleepPolicy` combination (1 536 cases), the Store limits on each, the
-  Safety settings on a desktop. Changes the daemon. Left, minor:
+  Safety settings on a desktop. The heat guard no longer applies on a desktop Mac (it sent a very
+  hot Mac working in a dark wake back to sleep; owner, 2026-12-24). Changes the daemon. Left, minor:
   - "Hibernate when the battery is low" says "once the lid is closed"; since "hibernation after
     any sleep", a lid-open sleep under the level hibernates after 1 minute too.
   - "Do what macOS does" means no hibernation at all (Sleep Now included): greyed picker, said nowhere.
@@ -34,8 +35,6 @@ followed on 2026-12-10). Design notes per feature live in
     lasting choice.
   - Desktop: the quit alert says "no hibernation" while hybrid sleep (`hibernatemode 25`) stays;
     when the takeover fails, the default 60 minutes give a delayed hibernation nobody chose.
-  - Owner to decide: should the heat guard, hidden on a desktop, still send a very hot Mac
-    working in a dark wake back to sleep (kept as it was)?
   - Lite under "Do what macOS does": "Sleep when the Mac gets hot" and "Longest time to stay
     awake" only end Stay Awake, since macOS keeps the Mac awake (label still says "goes to sleep").
   - Stale comments: `AppModel.turnOnWithoutLid` and `StayAwakeTab` ("master switch").

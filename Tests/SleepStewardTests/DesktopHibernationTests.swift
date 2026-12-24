@@ -400,16 +400,15 @@ import Testing
 
     // MARK: Safety guards (their tab is hidden on a desktop Mac)
 
-    /// The heat guard stays on (its default; no switch on a desktop Mac). Screen on, work keeps
-    /// the Mac from idle sleep whatever the heat; the guard only gives up `disablesleep`, so that
-    /// a very hot Mac working in a dark wake goes back to sleep (`docs/architecture.md`).
-    @Test func heatGuardOnlyLetsGoOfDisablesleepWithoutALid() {
+    /// The heat guard is for a closed laptop working in a bag: it never applies without a lid,
+    /// where macOS's own protections are enough (owner, 2026-12-24). Its switch is not shown there.
+    @Test func heatGuardDoesNotApplyWithoutALid() {
         let (c, e, _) = desktop()
         c.agentsChanged(working: true)
         #expect(e.sleepDisabled)
         e.context.thermalPressure = true
         c.reevaluate(trigger: "agent check")
-        #expect(!e.sleepDisabled)
+        #expect(e.sleepDisabled)
         #expect(e.idleSleepReason == .agents)
         #expect(e.sleepRequests == 0)
         #expect(c.notices.isEmpty)

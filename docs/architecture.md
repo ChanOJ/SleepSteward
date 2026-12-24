@@ -107,7 +107,7 @@ everything:
   (decided 2026-12-18). 2.0.2-rc.1 to rc.4 refused it after a MacBook was held 5 h 30 in a dark
   wake (2026-12-12); a night of Ollama then ran in 900 to 1830 s cycles instead of 10 s answers,
   because macOS cut each maintenance dark wake on "thermal level heavy", a plateau any long job
-  reaches (`docs/macos-behavior.md`). The heat guard, when on, still applies there (sleep from "very hot").
+  reaches (`docs/macos-behavior.md`). On a portable the heat guard, when on, still applies there (sleep from "very hot").
   Not taken in a dark wake with the lid closed (a MacBook in a bag): only a full wake lets work
   hold it.
 - **`pmset` calls** run on the daemon's main queue through `Subprocess.run`, killed after 10 s so
@@ -634,9 +634,9 @@ reset).
   `displaysleep`. The About tagline
   uses it on a desktop; the website and the App Store stay generic.
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
-  lid closed; none of them acts on a desktop, except the heat guard, which stays on, its
-  default: screen on, work keeps the Mac awake whatever the heat, and in a dark wake a very hot
-  Mac goes back to sleep, as on a portable), the lid picker, the battery section, the journal's Battery column, and
+  lid closed; none of them acts on a desktop: the heat guard is for a closed laptop working in
+  a bag, so `PowerController.guardSettings` leaves it out without a lid, dark wakes included,
+  and macOS's own protections apply, owner 2026-12-24), the lid picker, the battery section, the journal's Battery column, and
   "Immediately" among the delays of the hibernation picker shown when hybrid sleep is unavailable
   (`delayChoices`). "Require password after screen sleep" moves to General.
 - **Hybrid sleep** (2.1.0, spec `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`):
