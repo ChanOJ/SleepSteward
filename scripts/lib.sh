@@ -76,6 +76,22 @@ retry_transient() {
 
 NETWORK_ERRORS='timed? ?out|could not connect|connection (was )?(lost|reset|refused|closed)|network|offline|NSURLErrorDomain|internal ?server ?error|service (is )?(temporarily )?unavailable|HTTP( status code:)? ?5[0-9][0-9]|TLS handshake|EOF'
 
+# Arguments that override, for one development run, the preferences the app shares with the installed
+# one (arguments are not saved): every key of `DefaultsKey.preferences` (AppModel.swift) gets its
+# default, so that screenshots and texts never show this Mac's choices. Two exceptions, chosen for
+# the pictures: the app icon in the menu bar, and a badge that does not animate. A new preference
+# gets its default here too.
+# The default shortcuts, ⌃⌘S and ⇧⌃⌘S (`KeyShortcut`), with integer values.
+# shellcheck disable=SC2034 # used by the scripts that source this file
+PREVIEW_PREFERENCES=(
+    -showMenuBarIcon YES -menuBarIconStyle appIcon -showTimeLeftInMenuBar NO
+    -animateMenuBarBadge NO -lockOnLidClose NO -sleepReport NO
+    -sleepKeyboardShortcuts YES -skipQuitConfirmation NO
+    -sleepNowShortcut '<dict><key>keyCode</key><integer>1</integer><key>modifiers</key><integer>4352</integer></dict>'
+    -hibernateNowShortcut '<dict><key>keyCode</key><integer>1</integer><key>modifiers</key><integer>4864</integer></dict>'
+    -SUEnableAutomaticChecks YES
+)
+
 # sign <path> [codesign options...]
 # Developer ID (hardened runtime, secure timestamp) when SIGN_IDENTITY is set, else ad-hoc.
 sign() {

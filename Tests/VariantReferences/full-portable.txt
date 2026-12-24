@@ -1,0 +1,495 @@
+=== settings, general
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: A rule applies now. When you close the lid, your Mac stays awake.
+text: Sleep when inactive, With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings.
+text: 10 minutes
+button: Change… (help: Open Lock Screen Settings)
+text: When I close the lid
+picker: Sleep, even with a screen plugged in
+button: Why Sleep Steward?
+text: Like a MacBook with nothing connected: close the lid and it sleeps.
+text: Hibernate on power adapter
+picker: After 1 hour
+text: After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).
+heading: On battery
+text: Different settings on battery, Choose another lid action and hibernation delay when unplugged.
+switch: Different settings on battery = on
+text: On battery, when I close the lid
+picker: Sleep, even with a screen plugged in
+text: Hibernate on battery
+picker: After 15 minutes
+heading: Menu bar
+text: Show in the menu bar, Recommended
+switch: = on
+text: Menu bar icon
+picker: Sleep Steward
+text: Show the time left of Stay Awake
+switch: = off
+text: Animate the icon while staying awake
+switch: = off
+
+=== settings, sessions
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: Screens while staying awake, For Stay Awake from the menu. With the lid closed, the built-in screen always turns off.
+picker: Screens while staying awake = Let them sleep
+text: Stay awake while AI agents work, Claude Code, Codex, Cursor and others. Your Mac can sleep again about 90 seconds after they are all done, in case one starts again.
+button: About AI agents
+switch: Stay awake while AI agents work = on
+text: Claude Code
+text: Working now
+text: Codex
+button: Sleep Steward has not heard from Codex yet.
+text: Idle
+text: Ollama
+text: Idle
+text: With the lid closed, your Mac can get hot: the Safety tab puts it to sleep if it gets too hot.
+text: Stay awake while these apps work, While one of them is busy, your Mac stays awake, even with the lid closed. It can sleep again about 90 seconds after they are all done, in case one starts again.
+menu: Add App…
+text: HandBrake
+text: Working now
+button: Remove HandBrake from the list (help: Remove from the list)
+text: ffmpeg
+text: Not running
+button: Remove ffmpeg from the list (help: Remove from the list)
+text: An app works when it keeps your Mac awake on its own or uses the processor or the GPU. With the lid closed, the guards of the Safety tab apply.
+
+=== settings, rules
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day.
+text: Rules, The first rule that matches applies.
+button: Add Rule…
+switch: Use this rule: With an external screen · On power adapter = on
+text: With an external screen · On power adapter, Stay awake, Applies now
+button: Move up: With an external screen · On power adapter (help: Move up) (dimmed)
+button: Move down: With an external screen · On power adapter (help: Move down)
+button: Edit rule: With an external screen · On power adapter
+button: Delete rule: With an external screen · On power adapter (help: Delete rule)
+switch: Use this rule: Every day 11:00 PM-7:00 AM = on
+text: Every day 11:00 PM-7:00 AM, Sleep and hibernate immediately
+button: Move up: Every day 11:00 PM-7:00 AM (help: Move up)
+button: Move down: Every day 11:00 PM-7:00 AM (help: Move down) (dimmed)
+button: Edit rule: Every day 11:00 PM-7:00 AM
+button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
+text: When no rule matches, the settings of the General tab apply.
+
+=== settings, safety
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
+switch: Sleep when the power adapter is unplugged = off
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
+text: Sleep when the battery falls below, Recommended, Ends staying awake with the lid closed, to keep enough battery.
+picker: Sleep when the battery falls below = 20%
+text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.
+picker: Battery level for hibernation = 10%
+switch: Hibernate when the battery is low = on
+heading: Screen lock
+text: Require password after screen sleep, As set in Lock Screen settings: "Require password after screen saver begins or display is turned off".
+text: After 5 seconds
+button: Change… (help: Open Lock Screen Settings)
+text: Lock the screen when the lid closes, While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.
+switch: Lock the screen when the lid closes = off
+
+=== settings, diagnostics
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics = Warning
+button: App
+button: About
+text: Health check, What could stop Sleep Steward from working on this Mac.
+button: Check Again
+text: OK, Sleep Steward is in the Applications folder
+text: OK, Background service running
+text: OK, No leftover setting blocks sleep
+text: OK, Hibernation mode as expected
+text: OK, No leftover wake-up
+text: OK, Notifications allowed
+text: Warning, AI agents without Sleep Steward's hook, Sleep Steward cannot know when these work: Cursor.
+button: Install Hooks
+text: OK, Sleep Steward opens at login
+text: OK, Menu bar icon shown
+text: What keeps my Mac awake?, The apps and services that stop your Mac from sleeping on its own, and since when.
+button: Show what keeps my Mac awake
+text: Sleep journal, What your Mac did: lid, sleep, wake and hibernation, screens, power adapter, disks, startups and shutdowns, and the battery used. Kept for 30 days, on this Mac only.
+button: Show the sleep journal
+text: Sleep report, After this time asleep, a notification says how long your Mac slept and the battery used.
+picker: Sleep report = Never
+heading: Report a problem
+text: The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it.
+text: GitHub needs an account, and its issues are public.
+button: Report on GitHub…
+button: Report by Email…
+button: Copy Diagnostics
+text: Reset settings, Go back to the settings of a new installation.
+button: Reset…
+
+=== settings, app
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: App
+text: Open at login, Recommended
+switch: = on
+text: Language
+picker: System Language
+text: Sleep Now shortcut
+button: Sleep Now shortcut
+text: Hibernate Now shortcut
+button: Hibernate Now shortcut
+text: In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels.
+heading: Updates
+text: Automatically check for updates, Recommended
+switch: Automatically check for updates = on
+text: Version <version>
+button: Check for Updates…
+text: Sleep Steward checks GitHub once a week. Nothing about this Mac is sent.
+heading: Suggest an improvement
+text: Vote for the ideas in GitHub Discussions, or propose your own there or by email.
+text: GitHub needs an account, and its discussions are public.
+button: Suggest on GitHub…
+button: Suggest by Email…
+text: Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind.
+button: Uninstall…
+text: Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.
+link: Buy me a coffee
+
+=== settings, about
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: Sleep Steward
+text: Version <version>
+text: Fine-tune how your MacBook sleeps or stays awake when you close the lid, plug in an external screen, or leave long tasks running.
+link: Website
+link: Source code
+link: Vote for features
+text: Sleep Steward is free and open source. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.
+link: Buy me a coffee
+text: AI agent support is based on ideas from clamshut by Ishaan Chamoli (MIT license).
+link: clamshut
+text: © 2026 ChanOJ · MIT License
+
+=== menu
+[header] Sleep prevented for 1 min
+[header] (sparkles) Staying awake while Claude Code works
+[header] (list.bullet.rectangle) Rule: stays awake when you close the lid
+[header] (apple.logo) > Sleep is greyed out: use Sleep Now
+---
+Stay Awake
+    Until I Turn It Off
+    ---
+    For 5 Minutes
+    For 10 Minutes
+    For 15 Minutes
+    For 30 Minutes
+    For 1 Hour
+    For 2 Hours
+    For 5 Hours
+    For 8 Hours
+    ---
+    Until…
+Sleep Now  [⌃⌘S]
+Hibernate Now  [⌃⇧⌘S]
+---
+Buy me a coffee…
+---
+Settings…  [⌘,]
+Check for Updates…
+Quit Sleep Steward  [⌘Q]
+
+=== settings, general, --lid-macos
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: A rule applies now. When you close the lid, your Mac stays awake.
+text: Sleep when inactive, With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings.
+text: 10 minutes
+button: Change… (help: Open Lock Screen Settings)
+text: When I close the lid
+picker: Do what macOS does
+button: Why Sleep Steward?
+text: macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake.
+text: Hibernate on power adapter
+picker: After 1 hour
+text: After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).
+heading: On battery
+text: Different settings on battery, Choose another lid action and hibernation delay when unplugged.
+switch: Different settings on battery = on
+text: On battery, when I close the lid
+picker: Sleep, even with a screen plugged in
+text: Hibernate on battery
+picker: After 15 minutes
+heading: Menu bar
+text: Show in the menu bar, Recommended
+switch: = on
+text: Menu bar icon
+picker: Sleep Steward
+text: Show the time left of Stay Awake
+switch: = off
+text: Animate the icon while staying awake
+switch: = off
+
+=== settings, rules, --lid-macos
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day.
+text: Rules, The first rule that matches applies.
+button: Add Rule…
+switch: Use this rule: With an external screen · On power adapter = on
+text: With an external screen · On power adapter, Stay awake, Applies now
+button: Move up: With an external screen · On power adapter (help: Move up) (dimmed)
+button: Move down: With an external screen · On power adapter (help: Move down)
+button: Edit rule: With an external screen · On power adapter
+button: Delete rule: With an external screen · On power adapter (help: Delete rule)
+switch: Use this rule: Every day 11:00 PM-7:00 AM = on
+text: Every day 11:00 PM-7:00 AM, Sleep and hibernate immediately
+button: Move up: Every day 11:00 PM-7:00 AM (help: Move up)
+button: Move down: Every day 11:00 PM-7:00 AM (help: Move down) (dimmed)
+button: Edit rule: Every day 11:00 PM-7:00 AM
+button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
+text: When no rule matches, the settings of the General tab apply.
+
+=== settings, safety, --lid-macos
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
+switch: Sleep when the power adapter is unplugged = off
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
+text: With "Do what macOS does", these settings only end staying awake: macOS then decides whether your Mac sleeps.
+text: Sleep when the battery falls below, Recommended, Ends staying awake with the lid closed, to keep enough battery.
+picker: Sleep when the battery falls below = 20%
+text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.
+picker: Battery level for hibernation = 10%
+switch: Hibernate when the battery is low = on
+heading: Screen lock
+text: Require password after screen sleep, As set in Lock Screen settings: "Require password after screen saver begins or display is turned off".
+text: After 5 seconds
+button: Change… (help: Open Lock Screen Settings)
+text: Lock the screen when the lid closes, While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.
+switch: Lock the screen when the lid closes = off
+
+=== menu, --lid-macos
+[header] Sleep prevented for 1 min
+[header] (sparkles) Staying awake while Claude Code works
+[header] (list.bullet.rectangle) Rule: stays awake when you close the lid
+[header] (apple.logo) > Sleep is greyed out: use Sleep Now
+---
+Stay Awake
+    Until I Turn It Off
+    ---
+    For 5 Minutes
+    For 10 Minutes
+    For 15 Minutes
+    For 30 Minutes
+    For 1 Hour
+    For 2 Hours
+    For 5 Hours
+    For 8 Hours
+    ---
+    Until…
+Sleep Now  [⌃⌘S]
+Hibernate Now  [⌃⇧⌘S]
+---
+Buy me a coffee…
+---
+Settings…  [⌘,]
+Check for Updates…
+Quit Sleep Steward  [⌘Q]
+
+=== settings, general, --on-battery
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in. After 15 minutes asleep, it stops using the battery completely (hibernation). While AI agents or your chosen apps work, it stays awake.
+text: Sleep when inactive, With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings.
+text: 10 minutes
+button: Change… (help: Open Lock Screen Settings)
+text: When I close the lid
+picker: Sleep, even with a screen plugged in
+button: Why Sleep Steward?
+text: Like a MacBook with nothing connected: close the lid and it sleeps.
+text: Hibernate on power adapter
+picker: After 1 hour
+text: After this time asleep, your Mac saves its memory to disk and stops using the battery completely (hibernation).
+heading: On battery
+text: Different settings on battery, Choose another lid action and hibernation delay when unplugged.
+switch: Different settings on battery = on
+text: On battery, when I close the lid
+picker: Sleep, even with a screen plugged in
+text: Hibernate on battery
+picker: After 15 minutes
+heading: Menu bar
+text: Show in the menu bar, Recommended
+switch: = on
+text: Menu bar icon
+picker: Sleep Steward
+text: Show the time left of Stay Awake
+switch: = off
+text: Animate the icon while staying awake
+switch: = off
+
+=== settings, rules, --on-battery
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+text: Rules choose what happens when you close the lid in a given situation: with a screen plugged in, on battery, or at certain times of day.
+text: Rules, The first rule that matches applies.
+button: Add Rule…
+switch: Use this rule: With an external screen · On power adapter = on
+text: With an external screen · On power adapter, Stay awake
+button: Move up: With an external screen · On power adapter (help: Move up) (dimmed)
+button: Move down: With an external screen · On power adapter (help: Move down)
+button: Edit rule: With an external screen · On power adapter
+button: Delete rule: With an external screen · On power adapter (help: Delete rule)
+switch: Use this rule: Every day 11:00 PM-7:00 AM = on
+text: Every day 11:00 PM-7:00 AM, Sleep and hibernate immediately
+button: Move up: Every day 11:00 PM-7:00 AM (help: Move up)
+button: Move down: Every day 11:00 PM-7:00 AM (help: Move down) (dimmed)
+button: Edit rule: Every day 11:00 PM-7:00 AM
+button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
+text: When no rule matches, the settings of the General tab apply.
+
+=== settings, safety, --on-battery
+window: Sleep Steward Settings
+group: Settings tabs
+button: General
+button: Stay Awake
+button: Rules
+button: Safety
+button: Diagnostics
+button: App
+button: About
+heading: While staying awake with the lid closed
+text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets hot = on
+text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
+switch: Sleep when the power adapter is unplugged = off
+text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
+picker: Longest time to stay awake = No limit
+text: Sleep when the battery falls below, Recommended, Ends staying awake with the lid closed, to keep enough battery.
+picker: Sleep when the battery falls below = 20%
+text: Hibernate when the battery is low, On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.
+picker: Battery level for hibernation = 10%
+switch: Hibernate when the battery is low = on
+heading: Screen lock
+text: Require password after screen sleep, As set in Lock Screen settings: "Require password after screen saver begins or display is turned off".
+text: After 5 seconds
+button: Change… (help: Open Lock Screen Settings)
+text: Lock the screen when the lid closes, While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it.
+switch: Lock the screen when the lid closes = off
+
+=== menu, --on-battery
+[header] Sleep prevented for 1 min
+[header] (sparkles) Staying awake while Claude Code works
+[header] (apple.logo) > Sleep is greyed out: use Sleep Now
+[header] (battery.75percent) On battery: stops using the battery after 15 minutes asleep
+---
+Stay Awake
+    Until I Turn It Off
+    ---
+    For 5 Minutes
+    For 10 Minutes
+    For 15 Minutes
+    For 30 Minutes
+    For 1 Hour
+    For 2 Hours
+    For 5 Hours
+    For 8 Hours
+    ---
+    Until…
+Sleep Now  [⌃⌘S]
+Hibernate Now  [⌃⇧⌘S]
+---
+Buy me a coffee…
+---
+Settings…  [⌘,]
+Check for Updates…
+Quit Sleep Steward  [⌘Q]
+

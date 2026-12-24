@@ -96,8 +96,9 @@ the build and a reading. Anything with logic goes to `SleepStewardAppCore` and i
   uninstall").
 - Development runs start without a menu bar item: add new development flags to
   `developmentRunFlags` (`Main.swift`). A UI or text change that alters what an edition shows
-  updates its test plan in the same pull request; a new window gets a shot in
-  `scripts/screenshots.sh`.
+  updates its test plan in the same pull request, and the files CI compares
+  (`scripts/variant-references.sh update`, `docs/testing.md` "Variant references"); a new window
+  gets a shot in `scripts/screenshots.sh`.
 
 ## Pull requests
 
