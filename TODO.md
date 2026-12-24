@@ -6,13 +6,19 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next release
 
-- 2026-12-24, **2.1.1 ready for its candidate**: the minor findings of the three items below are
-  fixed or ruled out, the three test items are merged (#318, #319, #320), the release notes are
-  final (`docs/release-notes/2.1.1.md`) and the MacBook tests passed on build 303 (record in
-  `docs/test-plans/manual-runs.md`). Left: the tag `v2.1.1-rc.1`, with the owner's OK. Owner's
-  choices of 2026-12-24: quitting asks for confirmation only while Sleep Steward keeps the Mac
-  awake (sparkles, hourglass or cup in the menu bar); "Do what macOS does" keeps its behavior (no
-  delayed hibernation); no delayed hibernation on a desktop Mac.
+- 2026-12-24, **2.1.1-rc.1 published** (build 305, tag on 178358d), signed build installed and
+  healthy on the MacBook (record in `docs/test-plans/manual-runs.md`). The minor findings of the
+  three items below are fixed or ruled out and the release notes are final
+  (`docs/release-notes/2.1.1.md`). Left before the tag `v2.1.1`:
+  - Mac mini, once the owner is home (from 2027-01-03): rc.1 by DMG over the installed build
+    (takeover by the new daemon), then only what 2.1.1 changes on a desktop, its texts (quit alert,
+    delayed hibernation, Safety); the heat guard, off on desktops, is covered by unit tests.
+  - "Release rules" of `docs/signing.md`: the site's texts against the app, `scripts/screenshots.sh`.
+  - The owner's OK for the tag.
+
+  Owner's choices of 2026-12-24: quitting asks for confirmation only while Sleep Steward keeps the
+  Mac awake (sparkles, hourglass or cup in the menu bar); "Do what macOS does" keeps its behavior
+  (no delayed hibernation); no delayed hibernation on a desktop Mac.
 - 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
   lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with the
   lid open" passed on the MacBook on 2026-12-24, the key that cancels the plan included (record in

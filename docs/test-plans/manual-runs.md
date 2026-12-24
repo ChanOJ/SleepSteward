@@ -31,9 +31,9 @@ Machines ([../testing.md](../testing.md#test-machines)): **MacBook** = MacBook P
 
 | Step | MacBook | Mac mini | Note |
 |---|---|---|---|
-| A. Signed build | passed, 0.1.0, 2026-11-28 | no record | Downloaded DMG and app (`docs/signing.md`) |
-| A. Daemon running, same version | partly, 2.1.0-rc.2 (286), 2026-12-20 | partly, 2.1.0-rc.1 (280), 2026-12-20 | Takeover by the new daemon seen; version comparison not recorded |
-| A. Diagnostics report | partly, 2.1.0-rc.2 (286), 2026-12-20 | see desktop plan, 3.3 | By snapshot; all OK on an installed copy: 1.1.0, 2026-12-06 |
+| A. Signed build | passed, 2.1.1-rc.1 (305), 2026-12-24 | no record | Downloaded DMG and app (`docs/signing.md`) |
+| A. Daemon running, same version | passed, 2.1.1-rc.1 (305), 2026-12-24 | partly, 2.1.0-rc.1 (280), 2026-12-20 | Mac mini: takeover by the new daemon seen; version comparison not recorded |
+| A. Diagnostics report | passed, 2.1.1-rc.1 (305), 2026-12-24 | see desktop plan, 3.3 | Exported from the installed copy, every health check OK |
 | A. Agent hooks in each file | partly, 1.1.0 (146), 2026-12-06 | see desktop plan, 3b | Hooks put back after `brew reinstall`; links and backups not recorded |
 | A. Watchdog | passed, dev #28, 2026-11-28 | no record | Let go after 35 s; lid closed, sleep asked after about 37 s |
 | B1. Lid with screen and adapter | partly, 2.0.1-rc.3 (229), 2026-12-12 | - | Lid-closed sleep and journal, screen and adapter not recorded; music pause: 2.0.1-rc.1, 2026-12-10, without a real sleep |
@@ -46,7 +46,7 @@ Machines ([../testing.md](../testing.md#test-machines)): **MacBook** = MacBook P
 | C. Hibernation with the lid open | passed, 2.1.1 ad-hoc (303), 2026-12-24 | - | Screen at the scheduled wake: on for about 1 s in the power log, not seen by eye |
 | C. Windows over a full-screen app | partly, dev #256, 2026-12-13 | no record | Settings only; Sleep Journal and "What Keeps My Mac Awake?" left |
 | C. External disks and Hibernate Now | failed, 1.1.0-rc.2 (130), 2026-12-04 | partly, 2.0.2-rc.4 (264), 2026-12-17 | MacBook: the app aborted, fixed in #151. Mac mini: encrypted disk, no "Disk Not Ejected Properly"; disk in use, Cancel and Deny not recorded |
-| C. Install and approval | partly, 2.0.0-rc.2 (181), 2026-12-09 | see desktop plan, 1 | Approval enough to start the service; 4 s delay seen on dev #25 |
+| C. Install and approval | partly, 2.1.1-rc.1 (305), 2026-12-24 | see desktop plan, 1 | Service running about 5 s after the approval; Reinstall Background Service button not recorded |
 | C. Update | passed, 2.0.1 (230), 2026-12-12 | partly, 2.1.0-rc.1 (280), 2026-12-20 | MacBook: by Sparkle, same daemon; takeover by DMG: 2.1.0-rc.2 (286). Mac mini: by DMG with takeover; by Sparkle: no record |
 | C. Safety guards | no record | - | |
 | C. Rules | partly, dev #22, 2026-11-27 | - | Screen, adapter and time window; "Applies now" and turning off not recorded |
@@ -146,6 +146,13 @@ What each run showed beyond its line above, newest first.
 
 ### MacBook
 
+- **2026-12-24, 2.1.1-rc.1 (305)**, signed, over the ad-hoc build 303 (so no takeover, and no update
+  from 2.1.0 tried):
+  - Checksum, `codesign`, `spctl` ("Notarized Developer ID") and the stapled ticket checked.
+  - `--reinstall-service`: exit 78 (EX_CONFIG) until the approval, with an older copy of the app in
+    the Trash. Once switched on, the service did not answer at first; the app registered it again by
+    itself and it ran about 5 s after the approval, the Trash left as it was.
+  - Settings kept, every health check OK, `hibernatemode` 3, no Sleep Steward wake.
 - **2026-12-24, 2.1.1 ad-hoc (303)**, `main` at 50631dd, on battery, `hibernatemode` 3:
   - Lid closed, "Immediately", no agent working: hibernation asked at once, "Wake from Hibernate" at
     the lid opening 1 min 45 later, `hibernatemode` back to 3, no Sleep Steward wake left.
