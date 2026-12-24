@@ -6,6 +6,10 @@ followed on 2026-12-10). Design notes per feature live in
 
 ## Next release
 
+- 2026-12-24, **scope of 2.1.1** (owner): fix the minor findings of the three items below before
+  any `v2.1.1-rc.1`; a candidate without them has no point. The release notes
+  (`docs/release-notes/2.1.1.md`) are a draft: complete them with what users will notice, and only
+  against 2.1.0 (bugs that came and went after 2.1.0 are left out).
 - 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
   lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with
   the lid open" run on the MacBook on 2026-12-24 (record below). Left, minor: a key that wakes the
@@ -39,6 +43,10 @@ followed on 2026-12-10). Design notes per feature live in
   - Lite under "Do what macOS does": "Sleep when the Mac gets hot" and "Longest time to stay
     awake" only end Stay Awake, since macOS keeps the Mac awake (label still says "goes to sleep").
   - Stale comments: `AppModel.turnOnWithoutLid` and `StayAwakeTab` ("master switch").
+  - `onPowerAdapterEnabled` has no control on screen but is still read (`Models.swift`).
+  - "Sleep when inactive" assumes the Mac sleeps when its screen turns off: wrong with macOS's
+    "Prevent automatic sleeping" on (`sleep 0`; not checked on a Mac).
+  - `docs/test-plans/manual-desktop-mac-mini.md`: its header still speaks of the 2.0.0 builds.
   - Tests to add: the summary, menu lines and "which setting shows in which variant" moved to
     `SleepStewardAppCore` and tested ("a hidden setting does nothing"); in CI,
     `--dump-accessibility` and `--dump-menu` of the four variants against reference files; a
