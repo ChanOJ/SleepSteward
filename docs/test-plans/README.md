@@ -8,13 +8,14 @@ A manual run covers only what changed since the last passing run on the same mac
 whole plan again. The owner has asked for this several times; do not ask them to re-test a step
 whose area was not touched.
 
-1. Find the last passing run of this plan on this machine (its record in `TODO.md` or the release
-   notes of the run; none found: ask the owner, do not assume a full run).
+1. Find the last run of each step on this machine in the ledger, [manual-runs.md](manual-runs.md)
+   ("no record": ask the owner, do not assume a full run).
 2. List what changed since that build: `git diff --stat <that tag or commit> origin/main -- Sources scripts`.
 3. Run the steps whose area is listed below, plus any step the diff clearly touches. Say which
    steps you skip and why (area untouched since the run of <date>, build <n>).
 4. Anything the assistant can read alone (signature, daemon, diagnostics, `pmset`, assertions,
    journal) is run every time: it costs the owner nothing.
+5. Update the ledger's lines (build, date, result) in the same pull request.
 
 | Area changed (files) | Steps to run |
 |---|---|

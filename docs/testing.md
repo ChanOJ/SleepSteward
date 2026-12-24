@@ -10,7 +10,7 @@ checks has changed, so that merges do not wait for nothing.
 | Code scanning | CodeQL: workflows, Python, Swift | `.github/workflows/codeql.yml` |
 | Website | in its own repository, ChanOJ/SleepSteward-site (its README: build check, deployment, smoke tests) | `release.yml` job "Update the website" starts its deployment |
 | UI test plans | every window, both editions, six languages, from screenshots | [test-plans/](test-plans/README.md) |
-| Manual tests | lid, sleep, hibernation, service, notifications, installs, updates; desktop Macs (no lid) for 2.0.0 | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md), [manual-desktop-mac-mini.md](test-plans/manual-desktop-mac-mini.md) |
+| Manual tests | lid, sleep, hibernation, service, notifications, installs, updates; desktop Macs (no lid) for 2.0.0 | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md), [manual-desktop-mac-mini.md](test-plans/manual-desktop-mac-mini.md); last run of each step: [manual-runs.md](test-plans/manual-runs.md) |
 
 ## When each one runs
 
@@ -120,6 +120,8 @@ CodeQL is not a required check.
   required check.
 
 ## Test machines
+
+What last ran on each one, step by step: [test-plans/manual-runs.md](test-plans/manual-runs.md).
 
 - The author's MacBook Pro (Apple silicon, macOS 27) reaches its external display only through a
   Dell WD19S dock. macOS 27 has a known bug there: the external display flickers for about 2

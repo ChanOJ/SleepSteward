@@ -8,6 +8,7 @@ after each, the assistant reads the evidence (same commands as in
 
 - **Core run** (before every upload meant for review, about 10 minutes): parts A and B.
 - **Extra modules** (part C): only when the area changed.
+- Last run of each step: [manual-runs.md](manual-runs.md).
 
 Lite keeps a closed Mac awake only with the power adapter and an external screen; macOS sleeps it
 otherwise. The run checks that the app says so where it cannot.
