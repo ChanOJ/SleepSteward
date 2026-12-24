@@ -353,13 +353,17 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(e.scheduled == [e.clock.addingTimeInterval(delay)])
     }
 
-    @Test func offOnPowerAdapter() {
-        let s = SleepStewardSettings(separateBatterySettings: true, onPowerAdapterEnabled: false)
-        let (c, e) = controller(s, context: PowerContext(onPowerAdapter: true))
-        closeLid(c, e)
-        #expect(e.sleepRequests == 0)
-        c.systemWillSleep()  // macOS sleeps by itself (no display): no hibernation either
-        #expect(e.scheduled.isEmpty)
+    /// Saved by an earlier version, with no control on screen: the lid picker (`enabled`) now shows
+    /// what the power adapter does.
+    @Test(arguments: [(true, false), (false, true)])
+    func anOldOffOnPowerAdapterGoesIntoTheLidPicker(separate: Bool, enabled: Bool) throws {
+        let json = #"{"enabled":true,"separateBatterySettings":\#(separate),"onPowerAdapterEnabled":false}"#
+        let s = try JSONDecoder().decode(SleepStewardSettings.self, from: Data(json.utf8))
+        #expect(s.enabled == enabled)
+        #expect(s.profile(onPowerAdapter: true).enabled == enabled)
+        #expect(s.battery.enabled)
+        let saved = String(decoding: try JSONEncoder().encode(s), as: UTF8.self)
+        #expect(!saved.contains("onPowerAdapterEnabled"))
     }
 
     /// Also when the daemon runs with `--delay-seconds` (`delayOverride`).

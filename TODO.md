@@ -9,7 +9,11 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-24, **scope of 2.1.1** (owner): fix the minor findings of the three items below before
   any `v2.1.1-rc.1`; a candidate without them has no point. The release notes
   (`docs/release-notes/2.1.1.md`) are a draft: complete them with what users will notice, and only
-  against 2.1.0 (bugs that came and went after 2.1.0 are left out).
+  against 2.1.0 (bugs that came and went after 2.1.0 are left out). Owner's choices of 2026-12-24:
+  quitting asks for confirmation only while Sleep Steward keeps the Mac awake (sparkles, hourglass
+  or cup in the menu bar); "Do what macOS does" keeps its behavior (no delayed hibernation); no
+  delayed hibernation on a desktop Mac; the three test items at the end of the list come before
+  rc.1 too, each in its own pull request.
 - 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
   lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with
   the lid open" run on the MacBook on 2026-12-24 (record below). Left, minor: a key that wakes the
@@ -21,11 +25,11 @@ followed on 2026-12-10). Design notes per feature live in
   hibernates after any sleep. Changes the daemon. The "Do what macOS does" with work module passed
   on the MacBook on 2026-12-24 (record below). Low battery hibernation now
   comes before "Do what macOS does" too (Safety first). Minor findings left: Safety header wording, user
-  guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, the
-  lid picker vs `onPowerAdapterEnabled`, quitting the app turns everything off silently. From
+  guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, quitting the app turns everything off silently. From
   the code review of the same day: the General Hibernate picker is greyed under "Do what macOS
-  does" while a stay-awake rule still uses its delay; `lastLidOpenedInSleep` can outlive a return to sleep that
-  sends no "will sleep" (unlikely on Apple silicon).
+  does" while a stay-awake rule still uses its delay. Fixed 2026-12-24 (changes the daemon): a lid
+  opened in a dark wake no longer blocks the hibernation after a return to sleep without "will
+  sleep"; `onPowerAdapterEnabled` (no control on screen) goes into the lid picker when read.
 - 2026-12-22: **Settings against the code, in the four variants** (edition x kind of Mac). Fixed:
   a guard that lets go without a sleep ("Do what macOS does", screen and power adapter) no longer
   notifies "Your Mac went to sleep"; the menu hibernation line and the audio pause follow the lid
@@ -38,15 +42,14 @@ followed on 2026-12-10). Design notes per feature live in
   - "Do what macOS does" means no hibernation at all (Sleep Now included): greyed picker, said nowhere.
   - The menu line "macOS decides when you close the lid, for now" also shows for General's
     lasting choice.
-  - Desktop: the quit alert says "no hibernation" while hybrid sleep (`hibernatemode 25`) stays;
-    when the takeover fails, the default 60 minutes give a delayed hibernation nobody chose.
+  - Desktop: the quit alert says "no hibernation" while hybrid sleep (`hibernatemode 25`) stays.
+    The delayed hibernation nobody chose, when the takeover fails, is gone (2026-12-24); its picker
+    and texts are still to remove.
   - Lite under "Do what macOS does": "Sleep when the Mac gets hot" and "Longest time to stay
     awake" only end Stay Awake, since macOS keeps the Mac awake (label still says "goes to sleep").
-  - Stale comments: `AppModel.turnOnWithoutLid` and `StayAwakeTab` ("master switch").
-  - `onPowerAdapterEnabled` has no control on screen but is still read (`Models.swift`).
+  - Stale comment: `StayAwakeTab` ("while Sleep Steward is off").
   - "Sleep when inactive" assumes the Mac sleeps when its screen turns off: wrong with macOS's
     "Prevent automatic sleeping" on (`sleep 0`; not checked on a Mac).
-  - `docs/test-plans/manual-desktop-mac-mini.md`: its header still speaks of the 2.0.0 builds.
   - Tests to add: the summary, menu lines and "which setting shows in which variant" moved to
     `SleepStewardAppCore` and tested ("a hidden setting does nothing"); in CI,
     `--dump-accessibility` and `--dump-menu` of the four variants against reference files; a

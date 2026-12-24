@@ -119,6 +119,35 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(e.hibernateMode == 3)
     }
 
+    /// A lid opened then closed again in a dark wake: the return to sleep sends no "will sleep",
+    /// and the opening must not block the hibernation at the deadline.
+    @Test func aLidClosedAgainInADarkWakeStillHibernates() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        closeLidAndSleep(c, e)
+        e.advance(570)
+        e.lidClosed = false
+        c.lidChanged(closed: false)
+        e.advance(10)
+        closeLid(c, e)
+        e.advance(20)  // deadline
+        #expect(c.state.phase == .hibernating)
+    }
+
+    /// A lid opened long before the deadline, with no full wake: the Mac slept on, the opening is
+    /// no longer "the person is waking it".
+    @Test func aLidOpenedLongBeforeTheDeadlineStillHibernates() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        closeLidAndSleep(c, e)
+        e.advance(100)
+        e.lidClosed = false
+        c.lidChanged(closed: false)
+        e.advance(200)
+        c.systemDidWake(fullWake: false)
+        #expect(c.state.phase == .awaitingHibernation)
+        e.advance(300)  // deadline
+        #expect(c.state.phase == .hibernating)
+    }
+
     /// "Immediately" cannot switch the mode while macOS waits on "will sleep": the shortest delay.
     @Test func lidOpenSleepWithImmediateHibernationWaitsTheMinimum() {
         let (c, e, _) = makeController(delayMinutes: 0)

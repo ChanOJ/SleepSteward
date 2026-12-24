@@ -5,14 +5,13 @@
 > steps its changes touch, not the whole plan again.
 
 What screenshots ([full.md](full.md)) and unit tests cannot check on a Mac with no lid and no
-internal battery: the 2.0.0 desktop detection (`HibernateMode.isPortable`, an internal battery in
+internal battery: the desktop detection (`HibernateMode.isPortable`, an internal battery in
 `IOPSCopyPowerSourcesList`) that removes every lid wording and lid option. Machine: the Mac mini
 2018 (Intel, macOS 15.8.3, standard non-admin account: `log show` is refused, so the evidence comes
 from `pmset`, the app's journal and the diagnostics report), see "Test machines" in
-[../testing.md](../testing.md). Run this plan on each 2.0.0 build (ad-hoc builds
-`2.0.0-adhoc.N`, then release candidates), before the final tag. Lid, battery and clamshell behavior stays covered on the MacBook by
-[manual-full.md](manual-full.md); section D of that plan remains for the desktop checks that predate
-2.0.0.
+[../testing.md](../testing.md). Run it on release candidates and on ad-hoc builds that change what a
+desktop Mac does, before the final tag. Lid, battery and clamshell behavior stays covered on the MacBook by
+[manual-full.md](manual-full.md); section D of that plan keeps the older desktop checks.
 
 Do one step at a time; after each, the assistant reads the evidence and says pass or fail. The
 external disk "Photos CS" is the owner's: ask before any step that touches a disk. Before
@@ -45,9 +44,9 @@ pmset -g log | grep -E "Entering Sleep|Wake from|DarkWake" | tail -4
 End of the run: `hibernatemode` back to the value noted before the run, no `SleepDisabled`, no
 Sleep Steward wake in `pmset -g sched`.
 
-## 1. Install the 2.0.0 build
+## 1. Install the build
 
-Use the DMG of the build under test (`SleepSteward-2.0.0-adhoc.N.dmg` or `-rc.N.dmg`). An ad-hoc
+Use the DMG of the build under test (`SleepSteward-<version>-adhoc.N.dmg` or `-rc.N.dmg`). An ad-hoc
 build has no Developer ID: skip the `spctl` check of step 2 (it says "rejected") and open the app
 once with Control-click > Open.
 
@@ -227,9 +226,8 @@ pmset -g sched
 
 ## 6b. Hybrid sleep (2.1.0)
 
-No delayed hibernation on a desktop any more: Sleep Steward schedules no wake after a sleep (only
-where `hibernatemode` cannot be read or set, as on some Apple silicon Mac minis, the 2.0.x delay
-picker and delayed hibernation stay).
+No delayed hibernation on a desktop any more: Sleep Steward schedules no wake after a sleep,
+also where `hibernatemode` cannot be read or set.
 
 1. Right after the first launch of the new build (record the mode before it with `pmset -g`): the
    mode is 25 and General shows "Hybrid sleep" on, unless the mode was not 25 and the delay was
