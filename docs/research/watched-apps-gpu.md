@@ -54,8 +54,8 @@ GPU's time, 90 s grace.
 - Ollama only: `GET http://localhost:11434/api/ps` not empty (a model is loaded), or open
   connections to port 11434.
 
-## Gaps to cover
+## Gaps between requests
 
 The GPU is idle between two requests and while Ollama unloads and reloads a model (about 8 s;
-the ModelsBenchmarks runner unloads on purpose every few dozen requests). Keep the Mac awake for
-a grace period after the last GPU activity, for example 1 minute (several 15 s checks).
+the ModelsBenchmarks runner unloads on purpose every few dozen requests). Covered by the 90 s
+grace period after the last activity (`WatchedApps.gracePeriod`).

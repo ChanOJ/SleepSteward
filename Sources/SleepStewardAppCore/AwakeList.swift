@@ -122,8 +122,9 @@ public struct AwakeList: Equatable, Sendable {
     /// choice, 2026-12-08). A macOS helper working for an app counts as that app.
     static let countedServices: Set<String> = ["backupd", "backupd-helper"]
 
-    /// Sleep Steward's processes: their assertions show as Sleep Steward's reasons instead.
-    static let ownProcesses: Set<String> = ["Sleep Steward", "SleepStewardDaemon"]
+    /// Sleep Steward's processes, by executable name (the same in both editions): their assertions
+    /// show as Sleep Steward's reasons instead.
+    static let ownProcesses: Set<String> = ["SleepSteward", "SleepStewardDaemon"]
 
     /// Readable names for the macOS services met most often.
     static let systemNames: [String: String] = [

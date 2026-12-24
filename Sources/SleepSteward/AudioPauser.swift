@@ -26,7 +26,7 @@ final class AudioPauser {
     /// Time given to the player before the sleep goes on.
     private static let pauseDelay: TimeInterval = 0.5
 
-    /// Decides at sleep time whether pausing applies (setting on, Sleep Steward on, hibernation not "never").
+    /// Decides at sleep time whether pausing applies (Sleep Steward on, hibernation not "never").
     var shouldPause: () -> Bool = { false }
 
     private var pausedByUs = false

@@ -69,11 +69,12 @@ edition (sandbox), F+S = both. **Prio** M = first public release, 1 = next relea
 L = later or to be validated. **Tech** notes requirements: root (daemon), private API, hardware.
 "Seen in" names tools from the appendix that offer the feature.
 
-**Status on 2026-12-04** (`main` before v1.1.0): built, except A3, A6, A7, B6, C6, C8, C9, D3,
-D4, D5, F3, F4, G1, H6 and I2 to I4 (not built), and A2 (screens off only), A4 (no re-sleep
+**Status on 2026-12-25** (2.1.1): built, except A3, A6, A7, B6, C6, C8, C9, D3,
+D4, D5, F3, F4, G1, H6, I2 and I4 (not built), and A2 (screens off only), A4 (no re-sleep
 guard: a wake with the lid closed keeps the hibernation plan only), C1 (no custom or default
-duration, no left-click toggle), C7 (no OpenCode) and I1 (⌃⌘S Sleep Now and ⇧⌃⌘S Hibernate Now;
-no shortcut to start or stop a session), which are partly built. Struck-through
+duration, no left-click toggle), C7 (no OpenCode), I1 (⌃⌘S Sleep Now and ⇧⌃⌘S Hibernate Now;
+no shortcut to start or stop a session) and I3 (`--get`, `--suspend-agent-hooks` and the
+daemon's `--restore-defaults` only, `docs/user-guide.md`), which are partly built. Struck-through
 items were dropped. Features to come are put to a vote in the repository's Discussions.
 
 ### A. Lid close (core)
@@ -105,12 +106,12 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
 | C1 | Stay awake now ("Activate for duration"): until turned off (default), 5, 10, 15, 30 min, 1, 2, 5, 8 h, custom, or until a time; default duration in settings; left-click on the icon toggles it (option), right-click opens the menu. Lid open: idle sleep only; lid closed: see C2 | F+S | M | Power assertions | KeepingYouAwake, Amphetamine, Caffeine, Insomnio, Sleep Expert, InsomniaZ, Tazzina, Awayke |
-| C2 | Keep working with the lid closed during a session (on power; on battery in the full edition) | F (S: power only, to verify) | M | `disablesleep` (root); Lidwork claims a sandboxed method, to verify | Insomnia (krishhgg), Lidless, Sleepless, ClamDown, double-shot, Lidwork, NeverFold, InsomniaZ, MacMiniMode, dozens more |
+| C2 | Keep working with the lid closed during a session (on power; on battery in the full edition) | F (S: on power with a screen) | M | `disablesleep` (root); Store: assertions, no sandboxed method works on battery (tested 2026-11-26) | Insomnia (krishhgg), Lidless, Sleepless, ClamDown, double-shot, Lidwork, NeverFold, InsomniaZ, MacMiniMode, dozens more |
 | C3 | Screen policy during a session: let screens sleep, keep them on, or switch the built-in screen off when the lid is closed | F+S | M | Display assertions; brightness 0 | Amphetamine, Capsomnia, MacMiniMode, agent-lid-closed, LidSleepToggle |
 | C4 | Session end: reminder 5 min before (sessions over 10 min), "+30 min" on the reminder and in the menu; with the lid closed the Mac sleeps at the end, no option needed (2026-11-28) | F+S | 1 | | Insomnio, Insomnia (krishhgg), Capsomnia |
-| C5 | Stay awake while a chosen app or command works (by name, path or PID): it is busy when it keeps the Mac awake on its own (power assertion) or uses more than 5 % of the processor or of the GPU (starting values, to tune); then the Mac stays awake, even with the lid closed, until none is true, with a ready-made list of known long jobs: HandBrake, Final Cut Pro, Compressor, DaVinci Resolve, Premiere Pro, Blender, ffmpeg, Xcode builds, Ollama, LM Studio, and the photo, audio, backup, sync, development, virtual machine and download apps of `KnownApps` (`WatchedAppsView.swift`) | F+S | M | Process list (sandbox: to verify for CLI processes) | Amphetamine, Lchika, Fermata, Insomnio, LidAwake (Vladimir-Podgornyi) |
+| C5 | Stay awake while a chosen app or command works (by name, path or PID): it is busy when it keeps the Mac awake on its own (power assertion) or uses more than 5 % of the processor or of the GPU (starting values, to tune); then the Mac stays awake, even with the lid closed, until none is true, with a ready-made list of known long jobs: HandBrake, Final Cut Pro, Compressor, DaVinci Resolve, Premiere Pro, Blender, ffmpeg, Xcode builds, Ollama, LM Studio, and the photo, audio, backup, sync, development, virtual machine and download apps of `KnownApps` (`WatchedAppsView.swift`) | F | M | Process list | Amphetamine, Lchika, Fermata, Insomnio, LidAwake (Vladimir-Podgornyi) |
 | C6 | Stay awake while a download or upload is in progress | F+S | 1 | Network throughput | Amphetamine, Insomnio, LidAwake (Vladimir-Podgornyi) |
-| C7 | Stay awake while AI coding agents work, then sleep when they all wait or finish: hooks for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Copilot CLI, Mistral Vibe, Kiro CLI, OpenCode (not yet); Aider, without a hook for the start of a task, through C5; leases that expire if an agent is killed | F (S: to verify) | M (in progress) | Agent hooks + process activity | clamshut, adrafinil, double-shot, LidSleepToggle, agent-lid-closed, Lidless, Lockpaw, No Sleep for AI, Keep Awake: AI Agents, lidsleep (DerekYeh) |
+| C7 | Stay awake while AI coding agents work, then sleep when they all wait or finish: hooks for Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Copilot CLI, Mistral Vibe, Kiro CLI, OpenCode (not yet); Aider, without a hook for the start of a task, through C5; leases that expire if an agent is killed | F | M | Agent hooks + process activity | clamshut, adrafinil, double-shot, LidSleepToggle, agent-lid-closed, Lidless, Lockpaw, No Sleep for AI, Keep Awake: AI Agents, lidsleep (DerekYeh) |
 | C8 | "Sleep when idle" ending: stay awake while work happens (processor busy, another app holding sleep, input), then sleep | F+S | 1 | Load, assertions, HID idle | LidAwake (Vladimir-Podgornyi), Sleep Expert (Force Sleep) |
 | C9 | Physical switch: Caps Lock or a hotkey turns a session on and off | F+S | L | Event tap (Accessibility permission) | Capsomnia, CapsAwake, No Sleep for AI, PeachPocket |
 
@@ -128,7 +129,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
-| E1 | Battery floor: with the lid closed, end staying awake and sleep below a level on battery (default 20 %, minimum 5 %, can be disabled) | F+S | M | | nearly all keep-awake tools |
+| E1 | Battery floor: with the lid closed, end staying awake and sleep below a level on battery (default 20 %, minimum 5 %, can be disabled) | F | M | | nearly all keep-awake tools |
 | E2 | Heat guard: end a lid-closed session when the Mac gets very hot (a hot Mac is normal under a large load, decided 2026-11-28) | F+S | M | Thermal pressure level, `ProcessInfo.thermalState` | clamshut, double-shot, ClamDown, Lidless, Lidwork |
 | E3 | Only while charging: end a lid-closed session when the power adapter is disconnected (option, default off; on in the Store edition) | F+S | M | | MacMiniMode, Lidless, turnintoserver, Insomnio |
 | E4 | Crash recovery: a watchdog in the daemon restores normal sleep within seconds if the app quits, crashes or hangs; the next launch undoes leftovers | F | M | Daemon heartbeat | Lidless, double-shot, Insomnia (krishhgg), ClamshellToggle, StayAwake, PeachPocket, Lidwork |
@@ -141,7 +142,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 | ID | Feature | Ed. | Prio | Tech | Seen in |
 |---|---|---|---|---|---|
 | F1 | Pause audio and video while the Mac sleeps, resume on wake: automatic and hidden (no setting), only to avoid the half second of sound during the wake that leads to hibernation | F | M (exists) | MediaRemote (private) | Sleep Steward, Insomnia (krishhgg, mute), Latch |
-| F2 | Lock the screen when the lid closes while Sleep Steward keeps the Mac awake (option, off by default; not with an external screen) | F+S | 1 | Private lock call, fallback display sleep | ClamshellToggle, ClamDown, SleeperX, mac-autolock, Lockpaw |
+| F2 | Lock the screen when the lid closes while Sleep Steward keeps the Mac awake (option, off by default; not with an external screen) | F | 1 | Private lock call, fallback display sleep | ClamshellToggle, ClamDown, SleeperX, mac-autolock, Lockpaw |
 | F3 | Run a Shortcut or a script on lid close, lid open, sleep, wake | F+S | 1 | Shortcuts; scripts sandbox-limited | sleepwatcher, Latch, clamshell (treydempsey), Fermata |
 | F4 | Disconnect chosen Bluetooth devices on sleep, reconnect on wake | F | L | | BlueBed |
 
@@ -158,7 +159,7 @@ items were dropped. Features to come are put to a vote in the repository's Discu
 |---|---|---|---|---|---|
 | H1 | Menu bar icon with clear states (normal, staying awake, lid hold, paused, another app keeping the Mac awake), optional remaining time; can be hidden | F+S | M (exists) | | all |
 | H2 | "What keeps my Mac awake?": apps and processes holding sleep off now, and since when; while Sleep Steward itself holds `disablesleep`, says that the Apple menu's Sleep is greyed out then | F+S | 1 | `IOPMCopyAssertionsByProcess` | Sleep Expert (Sleep Inspector), LidSleepToggle (Awake Radar) |
-| H3 | Sleep journal: lid opened and closed, slept, woke (with reason, from disk or memory, dark wakes), hibernated, battery used, thermal level; since 1.1.0 startups and shutdowns, screens, session lock, Sleep Now and Hibernate Now requested or cancelled, sleep and wake causes, power adapter, external disks, `hibernatemode` changes, Sleep Steward starts, updates and crashes, sleep prevented by apps | F+S | M | Unified log + own records | Latch, LidSleepToggle, LidAwake (Vladimir-Podgornyi) |
+| H3 | Sleep journal: lid opened and closed, slept, woke (with reason, from disk or memory, dark wakes), hibernated, battery used, thermal level; since 1.1.0 startups and shutdowns, screens, session lock, Sleep Now and Hibernate Now requested or cancelled, sleep and wake causes, power adapter, external disks, `hibernatemode` changes, Sleep Steward starts, updates and crashes, sleep prevented by apps | F+S | M | `pmset -g log` + own records | Latch, LidSleepToggle, LidAwake (Vladimir-Podgornyi) |
 | H4 | Health check, "Copy diagnostics" and "Report a problem" (prefilled GitHub issue or e-mail, sent by the user) for support (service state, settings, recent events) | F+S | 1 | | MacMiniMode |
 | H5 | Notifications: session ended, safety stop and why, background service needs approval | F+S | M | | double-shot, Insomnio, clamshut |
 | H6 | Phone notifications through ntfy, Pushover or a webhook | F+S | L | Network | Lockpaw, LidSleepToggle, continuity-control, turnintoserver |
@@ -231,9 +232,12 @@ reads "Step 1 of 1"). A desktop's hybrid sleep (B1b) is on from the start, with 
 
 ### Menu bar menu
 
-Status line, *Stay awake* submenu (Until I turn it off, 5, 10, 15, 30 min, 1, 2, 5, 8 h,
-Until..., While an app runs...), *Sleep now*, *What keeps my Mac awake...*, *Settings...*, *Buy me a coffee...* (full edition),
-*Quit Sleep Steward*. Optional: left-click on the icon starts or stops a session with the default duration, as in KeepingYouAwake. Remaining time shown when a session
+Status lines, *Stay Awake* submenu (Until I Turn It Off, 5, 10, 15, 30 min, 1, 2, 5, 8 h,
+Until...), *Sleep Now*, *Hibernate Now* (full edition), *Buy me a coffee...* (full edition),
+*Settings...*, *Check for Updates...* (full edition), *Quit Sleep Steward*. "What keeps my Mac
+awake?" is in Settings > Diagnostics. Not built: "While an app runs..." in the submenu, and a
+left-click on the icon that starts or stops a session with the default duration, as in
+KeepingYouAwake (C1). Remaining time shown when a session
 runs. Quitting while a session or lid hold is active asks once and restores normal sleep.
 
 ### Wording and accessibility
@@ -253,7 +257,8 @@ runs. Quitting while a session or lid hold is active asks once and restores norm
 | Keep working with a screen on battery, lid-closed sessions on battery, delay after close (A2, A3, C2) | yes (`pmset disablesleep`, root) | no on battery (tested 2026-11-26: no sandboxed method works); on power, assertions while a display is connected |
 | Schedules, wake at a time (D3, D4) | yes | no |
 | Low Power Mode, crash watchdog in a daemon (B6, E4) | yes | no (sessions use assertions, released by macOS when the app quits) |
-| CLI, agent hook installer (I3, I5) | yes | no (URL scheme and Shortcuts instead) |
+| CLI, agent hook installer (I3, I5) | yes | no |
+| AI agents, watched apps, battery floor, lock on lid close (C7, C5, E1, F2) | yes | no |
 | Price | free | free |
 | "Buy me a coffee" link | About tab, bottom of the first settings tab, menu bar menu, website | none in the app (guideline 3.1.1: tips only through In-App Purchase); no mention of the full edition |
 | Link to the website | anywhere | App Store listing (marketing and support URLs) may point to the home page; inside the app only a neutral "Help" link to a help page, never to a download or donation page, and no text pointing to the full edition |

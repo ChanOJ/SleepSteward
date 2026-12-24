@@ -19,6 +19,18 @@ import Testing
         #expect(e.sleepRequests == 1)  // lid closed: sleep as usual
     }
 
+    /// Awake with the lid closed (external display and keyboard), under "Do what macOS does".
+    @Test func aSessionStartedWithTheLidClosedHoldsItAtOnce() {
+        let (c, e) = controller(SleepStewardSettings(enabled: false),
+                                context: PowerContext(onPowerAdapter: true, externalDisplay: true))
+        closeLid(c, e)
+        #expect(!c.keepingAwake)
+        c.startSession(until: nil)
+        #expect(c.keepingAwake)
+        #expect(e.sleepDisabled)
+        #expect(e.sleepRequests == 0)
+    }
+
     @Test func sessionEndsAtItsTime() {
         let (c, e) = controller()
         c.startSession(until: e.clock.addingTimeInterval(1800))

@@ -105,17 +105,16 @@ struct HookInput: Sendable, CustomTestStringConvertible {
 }
 
 @Suite struct AgentHookTargetTests {
-    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
 
     private func merged(_ target: AgentHookTarget, into settings: [String: Any], path: String? = nil) -> [String: Any] {
         AgentHookSettings.merging(into: settings, layout: target.layout, events: target.events) {
-            target.command(executable: path ?? executable, event: $0)
+            target.command(executable: path ?? appExecutable, event: $0)
         }
     }
 
     private func state(_ target: AgentHookTarget, _ settings: [String: Any]) -> AgentHookSettings.State {
         AgentHookSettings.state(of: settings, layout: target.layout, events: target.events) {
-            target.command(executable: executable, event: $0)
+            target.command(executable: appExecutable, event: $0)
         }
     }
 
@@ -184,7 +183,7 @@ struct HookInput: Sendable, CustomTestStringConvertible {
             let stop = ((twice["hooks"] as? [String: Any])?["Stop"] as? [[String: Any]] ?? [])
                 .flatMap { $0["hooks"] as? [[String: Any]] ?? [] }
                 .compactMap { $0["command"] as? String }
-            #expect(stop == ["say done", target.command(executable: executable, event: "Stop")])
+            #expect(stop == ["say done", target.command(executable: appExecutable, event: "Stop")])
         }
         let removed = AgentHookSettings.removing(from: twice, layout: target.layout)
         #expect(NSDictionary(dictionary: removed).isEqual(to: user))

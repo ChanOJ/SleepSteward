@@ -43,8 +43,8 @@ Settings; agents cannot close it (no Accessibility access to the app), so ask th
 Check with `launchctl print system/io.github.chanoj.sleepsteward.daemon` and the log
 (`/usr/bin/log show --predicate 'subsystem == "io.github.chanoj.sleepsteward"'`; the app's `service`
 lines are `notice`, kept; `info` lines disappear within minutes). Do not run `sfltool dumpbtm`
-(administrator prompt at every call). End real-Mac tests with `hibernatemode 3` and no stray
-Sleep Steward wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a running
+(administrator prompt at every call). End real-Mac tests with the `hibernatemode` noted before the
+install and no stray Sleep Steward wake (`pmset -g`, `pmset -g sched`). Quitting the app to install ends a running
 "Stay Awake" session and releases `disablesleep`.
 
 ## Development runs, screenshots and UI checks
@@ -53,7 +53,7 @@ Sleep Steward wake (`pmset -g`, `pmset -g sched`). Quitting the app to install e
   (`Main.swift`): they share the installed app's preferences, and a hidden item there made the
   installed app's icon disappear. Add new development flags to `developmentRunFlags`.
 - Settings: `--preview-settings --tab general|sessions|rules|safety|diagnostics|app|about`
-  (+ `--snapshot <png>`, `--show-help agent|history`, `--welcome 1|2|3 [agents]`, `--until`,
+  (+ `--snapshot <png>`, `--show-help [agent|codex]`, `--welcome 1|2|3 [agents]`, `--until`,
   `--awake`, `--journal`, `--lid-macos`; `--desktop` shows the desktop Mac variant). Both appearances: `--preview-approval [--old-copy-in-trash] --appearance light|dark
   --snapshot <png>` (no registration, no Screen Recording permission). Add `--dump-accessibility`
   to a `--snapshot` run to print what VoiceOver gets.

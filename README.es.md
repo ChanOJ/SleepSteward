@@ -22,9 +22,11 @@ elijas, y luego puede entrar en reposo cuando terminan. Cerrar la tapa puede pon
 incluso con una pantalla externa, y un Mac en reposo puede hibernar para ahorrar batería. Las
 reglas y las protecciones (temperatura, adaptador de corriente, batería) se encargan del resto.
 
-Una sola app para lo que normalmente requiere varias. Gratis, con todas sus funciones.
+Una sola app para lo que normalmente requiere varias. Ligera, gratis con todas sus funciones.
 Certificada ante notario por Apple, que comprueba que no contiene software
 malicioso.
+
+En un Mac mini, Mac Studio o iMac, el reposo híbrido conserva tu trabajo si se corta la corriente.
 
 Requiere macOS 14 Sonoma o posterior (chip de Apple o Intel).
 

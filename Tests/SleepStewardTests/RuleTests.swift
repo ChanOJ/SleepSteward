@@ -2,12 +2,6 @@ import Foundation
 import Testing
 @testable import SleepStewardShared
 
-private let utc: Calendar = {
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = TimeZone(identifier: "UTC")!
-    return calendar
-}()
-
 /// Friday 2027-01-15, 08:00 UTC (`FakeEffects` starts there).
 private let friday = 6
 private let saturday = 7
@@ -145,6 +139,12 @@ private func change(_ c: PowerController, _ e: FakeEffects, _ context: PowerCont
         #expect(c.currentPlan?.rule?.id == stay.id)
         c.setAppRunning(false)
         #expect(c.currentPlan == nil)
+    }
+
+    @Test func theCurrentPlanOfDoWhatMacOSDoesIsMacOS() {
+        let (c, _) = controller(SleepStewardSettings(enabled: false))
+        #expect(c.currentPlan?.action == .macOS)
+        #expect(c.currentPlan?.rule == nil)
     }
 
     @Test func screenAndPowerNeedNoSleepPrevention() {

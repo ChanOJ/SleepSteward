@@ -5,7 +5,6 @@ import Testing
 
 /// Sleep Steward's block in Mistral Vibe's `hooks.toml`.
 @Suite struct AgentHookBlockTests {
-    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let vibe = AgentHookTarget.all.first { $0.agent == .vibe }!
     private let fm = FileManager.default
     private let user = """
@@ -17,7 +16,7 @@ import Testing
 
         """
 
-    private var block: String { vibe.block(executable: executable) }
+    private var block: String { vibe.block(executable: appExecutable) }
 
     @Test func oneTablePerEvent() {
         #expect(block.components(separatedBy: "[[hooks]]").count - 1 == vibe.events.count)
@@ -65,8 +64,8 @@ import Testing
         let file = home.appendingPathComponent("hooks.toml")
         let backup = AgentHookFile.backup(of: file)
         try Data(user.utf8).write(to: file)
-        try AgentHookFile.install(vibe, at: file, executable: executable)
-        #expect(AgentHookFile.state(vibe, at: file, executable: executable) == .installed)
+        try AgentHookFile.install(vibe, at: file, executable: appExecutable)
+        #expect(AgentHookFile.state(vibe, at: file, executable: appExecutable) == .installed)
         #expect(try String(contentsOf: backup, encoding: .utf8) == user)
         try AgentHookFile.uninstall(vibe, at: file)
         #expect(try String(contentsOf: file, encoding: .utf8) == user)
@@ -77,12 +76,12 @@ import Testing
         let home = try temporaryFolder()
         defer { try? fm.removeItem(at: home) }
         let file = home.appendingPathComponent("hooks.toml")
-        #expect(AgentHookFile.state(vibe, at: file, executable: executable) == .notInstalled)
-        try AgentHookFile.install(vibe, at: file, executable: executable)
+        #expect(AgentHookFile.state(vibe, at: file, executable: appExecutable) == .notInstalled)
+        try AgentHookFile.install(vibe, at: file, executable: appExecutable)
         try AgentHookFile.uninstall(vibe, at: file)
         #expect(!fm.fileExists(atPath: file.path))
         try Data("hooks = []\n".utf8).write(to: file)
-        #expect(throws: (any Error).self) { try AgentHookFile.install(vibe, at: file, executable: executable) }
+        #expect(throws: (any Error).self) { try AgentHookFile.install(vibe, at: file, executable: appExecutable) }
         #expect(!fm.fileExists(atPath: AgentHookFile.backup(of: file).path))
         try AgentHookFile.uninstall(vibe, at: file)
         #expect(try String(contentsOf: file, encoding: .utf8) == "hooks = []\n")

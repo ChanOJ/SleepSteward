@@ -12,8 +12,6 @@ private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "se
 enum DefaultsKey {
     static let showMenuBarIcon = "showMenuBarIcon"
     static let hasLaunchedBefore = "hasLaunchedBefore"
-    /// No longer a setting (audio pause is automatic, spec F1); listed so uninstall removes it.
-    static let pauseAudio = "pauseAudioWhileAsleep"
     static let menuBarIconStyle = "menuBarIconStyle"
     /// Date of the newest daemon notice already turned into a notification.
     static let lastNoticeDate = "lastNoticeDate"
@@ -47,7 +45,7 @@ enum DefaultsKey {
     static let keychainWarningShown = "keychainWarningShown"
 
     /// Every key, removed on uninstall.
-    static let all = [showMenuBarIcon, hasLaunchedBefore, pauseAudio, menuBarIconStyle, lastNoticeDate,
+    static let all = [showMenuBarIcon, hasLaunchedBefore, menuBarIconStyle, lastNoticeDate,
                       skipQuitConfirmation, showTimeLeft, animateBadge, savedScreenBrightness, sleepReport,
                       lastSleepReport, sleepReportMinimumMinutes, lockOnLidClose, lockBeforeSleep, keyboardShortcuts,
                       sleepNowShortcut, hibernateNowShortcut, heardFromCodex, suspendedAgentHooks, keychainWarningShown, AppLanguage.key]

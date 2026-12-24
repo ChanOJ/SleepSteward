@@ -184,7 +184,7 @@ final class DaemonClient {
         // sleeps anyway: the journal says so instead of "Staying awake".
         if kind == .keptAwake {
             let context = effects.powerContext()
-            if !(context.externalDisplay && context.onPowerAdapter) { detail = JournalDetail.cannotStayAwake }
+            if !(context.externalDisplay && context.onPowerAdapter) { detail = SleepLog.cannotStayAwake }
         }
         let battery = StoreEffects.battery()
         var wake = kind != .wake ? nil : WakeReason(

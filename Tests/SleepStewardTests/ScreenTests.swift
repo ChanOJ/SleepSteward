@@ -83,6 +83,20 @@ private func dimmer() -> (ScreenDimmer, FakeScreen, MemoryLevel) {
         #expect(screen.value == 0.6)
     }
 
+    /// The screen did not answer when the lid opened: a second "lid open" message puts the level back.
+    @Test func aRepeatedLidOpenMessagePutsTheLevelBack() {
+        let (d, screen, store) = dimmer()
+        d.lidChanged(closed: true)
+        d.update(keptAwake: true)
+        screen.value = nil
+        d.lidChanged(closed: false)
+        #expect(store.savedLevel == 0.6)
+        screen.value = 0
+        d.lidChanged(closed: false)
+        #expect(screen.value == 0.6)
+        #expect(store.savedLevel == nil)
+    }
+
     @Test func aCrashIsRepairedAtTheNextStartWithTheLidOpen() {
         let screen = FakeScreen()
         screen.value = 0

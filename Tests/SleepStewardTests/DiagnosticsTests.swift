@@ -301,6 +301,12 @@ private var desktopSettings: SleepStewardSettings {
         #expect(url.absoluteString.count < 2000)
     }
 
+    /// Folded, and fenced with four tildes: the diagnostics hold backticks and may hold `~~~`.
+    @Test func gitHubBlockFoldsTheDiagnosticsAsPlainText() {
+        let block = ProblemReport.gitHubBlock("line 1\n```\nline 3")
+        #expect(block == "<details><summary>Diagnostics</summary>\n\n~~~~text\nline 1\n```\nline 3\n~~~~\n\n</details>\n")
+    }
+
     @Test func mail() throws {
         let url = try #require(report.mailtoURL(address: "bugs@example.org", diagnostics: .inBody("one\ntwo")))
         #expect(url.absoluteString.hasPrefix("mailto:bugs@example.org?subject="))

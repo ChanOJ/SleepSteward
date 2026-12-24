@@ -160,7 +160,7 @@ private struct JournalRow: View {
             entry.event.detail == SleepLog.wakeLidClosed ? String(localized: "Woke up with the lid closed")
                 : String(localized: "Woke up")
         case .keptAwake:
-            entry.event.detail == JournalDetail.cannotStayAwake
+            entry.event.detail == SleepLog.cannotStayAwake
                 ? String(localized: "Could not stay awake with the lid closed")
                 : String(localized: "Staying awake with the lid closed")
         case .keepAwakeEnded: String(localized: "Stopped staying awake")
@@ -250,7 +250,7 @@ private struct JournalRow: View {
         case .diskMounted, .diskUnmounted, .diskRemoved, .displayConnected, .displayDisconnected:
             if let name = names.first { parts.append(name) }
         case .keptAwake:
-            if detail == JournalDetail.cannotStayAwake {
+            if detail == SleepLog.cannotStayAwake {
                 parts.append(String(localized: "Needs an external screen and the power adapter"))
             } else if let reason = KeepAwakeReason(rawValue: detail) { parts.append(text(reason)) }
         case .keepAwakeEnded:
@@ -328,10 +328,4 @@ private struct JournalRow: View {
         let minutes = max(1, (end.timeIntervalSince(start) / 60).rounded())
         return abbreviatedDuration(minutes * 60) ?? "-"
     }
-}
-
-/// Journal details written by the app alone (the Mac App Store edition), next to the daemon's.
-enum JournalDetail {
-    /// The edition cannot keep a Mac awake with the lid closed without a screen and the adapter.
-    static let cannotStayAwake = SleepLog.cannotStayAwake
 }

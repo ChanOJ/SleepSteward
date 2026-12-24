@@ -4,7 +4,6 @@ import Foundation
 import Testing
 
 @Suite struct AgentHookFileTests {
-    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let claude = AgentHookTarget.all.first { $0.agent == .claude }!
     private let fm = FileManager.default
 
@@ -19,7 +18,7 @@ import Testing
         let link = home.appendingPathComponent("settings.json")
         try Data(#"{"model":"opus"}"#.utf8).write(to: real)
         try fm.createSymbolicLink(atPath: link.path, withDestinationPath: "real.json")
-        try AgentHookFile.install(claude, at: link, executable: executable)
+        try AgentHookFile.install(claude, at: link, executable: appExecutable)
         #expect(isLink(link))
         #expect(AgentHookFile.read(real)?["hooks"] != nil)
         let backup = AgentHookFile.backup(of: link)
@@ -37,7 +36,7 @@ import Testing
         defer { try? fm.removeItem(at: home) }
         let link = home.appendingPathComponent("settings.json")
         try fm.createSymbolicLink(atPath: link.path, withDestinationPath: "later.json")
-        try AgentHookFile.install(claude, at: link, executable: executable)
+        try AgentHookFile.install(claude, at: link, executable: appExecutable)
         #expect(isLink(link))
         #expect(AgentHookFile.read(home.appendingPathComponent("later.json"))?["hooks"] != nil)
     }
@@ -50,7 +49,7 @@ import Testing
         try Data("{ not json".utf8).write(to: file)
         try Data("{}".utf8).write(to: backup)
         #expect(throws: (any Error).self) {
-            try AgentHookFile.install(claude, at: file, executable: executable)
+            try AgentHookFile.install(claude, at: file, executable: appExecutable)
         }
         try AgentHookFile.uninstall(claude, at: file)
         #expect(try String(contentsOf: file, encoding: .utf8) == "{ not json")
@@ -71,8 +70,8 @@ import Testing
         let data = output.fileHandleForReading.readDataToEndOfFile()
         shell.waitUntilExit()
         #expect(String(decoding: data, as: UTF8.self).split(separator: "\n").first.map(String.init) == path)
-        #expect(claude.command(executable: executable, event: "Stop")
-            == "\"\(executable)\" --agent-hook claude")
+        #expect(claude.command(executable: appExecutable, event: "Stop")
+            == "\"\(appExecutable)\" --agent-hook claude")
     }
 
     @Test func onlyAnInstalledCopyRepointsHooks() {

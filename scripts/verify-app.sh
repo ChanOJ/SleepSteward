@@ -40,7 +40,7 @@ plutil -lint -s "$CONTENTS/Resources/PrivacyInfo.xcprivacy" || die "missing or i
 [ -s "$CONTENTS/Resources/THIRD_PARTY_NOTICES.md" ] || die "missing THIRD_PARTY_NOTICES.md"
 
 log "Localizations"
-for lproj in "$ROOT/Sources/SleepSteward/Localization"/*.lproj "$ROOT"/Resources/*.lproj; do
+for lproj in "$ROOT/Sources/SleepSteward/Localization"/*.lproj; do
     [ -d "$lproj" ] || continue
     for source in "$lproj"/*; do
         [ -f "$source" ] || continue
@@ -54,7 +54,7 @@ log "Executables"
 for name in "$APP_NAME" "$DAEMON_NAME"; do
     binary="$CONTENTS/MacOS/$name"
     [ -x "$binary" ] || die "missing executable $binary"
-    for arch in arm64 x86_64; do
+    for arch in "${ARCHS[@]}"; do
         lipo "$binary" -verify_arch "$arch" || die "$name: missing $arch slice"
         minos=$(vtool -arch "$arch" -show-build "$binary" | awk '$1 == "minos" { print $2 }')
         [ "$minos" = "$MIN_MACOS" ] ||

@@ -43,7 +43,6 @@ public final class ExternalDisks {
     private var unmountedHere: Set<String> = []
     private let session: DASession
 
-    public var allUnmounted: Bool { volumes.allSatisfy { states[$0.bsdName] == .unmounted } }
 
     /// A FileVault volume locks once unmounted: waking it asks for the keychain, so the person is
     /// warned before the first dialog when there is one.
@@ -78,7 +77,7 @@ public final class ExternalDisks {
         ExternalVolume.isExternal(description)
     }
 
-    /// Tries every volume still mounted; safe to call again until `allUnmounted`.
+    /// Tries every volume still mounted; safe to call again until every volume is unmounted.
     public func unmount() {
         for volume in volumes where states[volume.bsdName] != .unmounted && states[volume.bsdName] != .unmounting {
             // Ejected by hand in the meantime.

@@ -1,4 +1,4 @@
-// Verification probe for points 1 and 3: lid close detection through IOKit
+// Verification probe: lid close detection through IOKit
 // (no polling) and forced sleep despite "prevent sleep" assertions.
 // Usage: probe [--sleep]   (logs to stdout; --sleep runs `pmset sleepnow` on lid close)
 

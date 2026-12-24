@@ -7,7 +7,7 @@
 What screenshots ([full.md](full.md)) and unit tests cannot check on a Mac with no lid and no
 internal battery: the desktop detection (`HibernateMode.isPortable`, an internal battery in
 `IOPSCopyPowerSourcesList`) that removes every lid wording and lid option. Machine: the Mac mini
-2018 (Intel, macOS 15.8.3, standard non-admin account: `log show` is refused, so the evidence comes
+2018 (Intel, macOS 15, standard non-admin account: `log show` is refused, so the evidence comes
 from `pmset`, the app's journal and the diagnostics report), see "Test machines" in
 [../testing.md](../testing.md). Run it on release candidates and on ad-hoc builds that change what a
 desktop Mac does, before the final tag. Lid, battery and clamshell behavior stays covered on the MacBook by
@@ -129,7 +129,7 @@ The welcome opens at the first launch of the fresh install.
    `theFixProposesTheHibernatemodeOfThisMacKind`). The "disablesleep" row's message, when it
    appears, says "your Mac cannot sleep" with no lid mention.
 5. Walk every settings tab and the menu bar menu. Expected on a desktop: five tabs (no Rules, no
-   Safety); General has no lid picker and no battery section, "Immediately" is not among the
+   Safety); General has no lid picker, no battery section and no
    hibernation delay picker (a "Hybrid sleep" switch with the "Recommended" tag instead, and its
    note about a power cut), and "Require password after screen sleep" is in General; the menu header
    says "Sleeps when its screen turns off" (with no agent working: an agent's hook replaces that
@@ -146,7 +146,7 @@ The welcome opens at the first launch of the fresh install.
    (System Settings > Appearance): the tab badge and every row symbol stay readable in both
    (WCAG AA since #171). By eye.
 
-## 3b. AI agents switch (2.0.0-adhoc.5)
+## 3b. AI agents switch
 
 1. Settings > Stay Awake: no "AI agent hooks" row and no Install or Remove Hooks button. With the
    welcome's agents choice, Claude Code is listed with its state, and Ollama too when it is
@@ -271,12 +271,6 @@ launchctl print system/io.github.chanoj.sleepsteward.daemon
 
    "Bad request." or "Could not find service": the service is gone (macOS 15 prints the first
    one for a label it does not know).
-
-```bash
-ls /Library/LaunchDaemons/io.github.chanoj.sleepsteward.daemon.plist
-```
-
-   No such file.
 
 ```bash
 defaults read io.github.chanoj.sleepsteward

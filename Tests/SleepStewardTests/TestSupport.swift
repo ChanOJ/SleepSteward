@@ -7,6 +7,16 @@ import Foundation
 /// A fixed date for tests that need one (also where `FakeEffects`'s clock starts).
 let t0 = Date(timeIntervalSince1970: 1_800_000_000)
 
+/// The Gregorian calendar in UTC, for tests whose result depends on the day or the hour.
+let utc: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    return calendar
+}()
+
+/// Where the hook tests say the app is installed.
+let appExecutable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
+
 final class FakeEffects: PowerEffects {
     var clock = Date(timeIntervalSince1970: 1_800_000_000)
     var lidClosed = false

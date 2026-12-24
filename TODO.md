@@ -1,14 +1,12 @@
 # To do
 
-Open work after 2.0.0 (released 2026-12-09; Homebrew cask `sleep-steward` and the mach73.eu card
-followed on 2026-12-10). Design notes per feature live in
-[docs/architecture.md](docs/architecture.md); ideas open to votes are on GitHub Discussions.
+Open work. Design notes per feature live in [docs/architecture.md](docs/architecture.md); ideas
+open to votes are on GitHub Discussions. Done work is in the release notes and the git history.
 
-## Next release
+## Next release (2.1.1)
 
 - 2026-12-24, **2.1.1-rc.1 published** (build 305, tag on 178358d), signed build installed and
-  healthy on the MacBook (record in `docs/test-plans/manual-runs.md`). The minor findings of the
-  three items below are fixed or ruled out and the release notes are final
+  healthy on the MacBook (record in `docs/test-plans/manual-runs.md`); the release notes are final
   (`docs/release-notes/2.1.1.md`). Left before the tag `v2.1.1`:
   - Mac mini, once the owner is home (from 2027-01-03): rc.1 by DMG over the installed build
     (takeover by the new daemon), then only what 2.1.1 changes on a desktop, its texts (quit alert,
@@ -19,133 +17,53 @@ followed on 2026-12-10). Design notes per feature live in
   Owner's choices of 2026-12-24: quitting asks for confirmation only while Sleep Steward keeps the
   Mac awake (sparkles, hourglass or cup in the menu bar); "Do what macOS does" keeps its behavior
   (no delayed hibernation); no delayed hibernation on a desktop Mac.
-- 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
-  lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with the
-  lid open" passed on the MacBook on 2026-12-24, the key that cancels the plan included (record in
-  `docs/test-plans/manual-runs.md`).
-- 2026-12-22: **Settings do what their labels say** (audit of every label against the code): "Do
-  what macOS does" in General is the lid action only, work (agents, apps, Stay Awake) wins over it
-  everywhere, the stay-awake rule warning says the Mac still sleeps when idle, "Immediately"
-  hibernates after any sleep. Changes the daemon. The "Do what macOS does" with work module passed
-  on the MacBook on 2026-12-24 (record in `docs/test-plans/manual-runs.md`). Low battery
-  hibernation now comes before "Do what macOS does" too (Safety first). The minor findings of both
-  reviews are fixed (2026-12-24): Safety header, "90 seconds" notes, low battery note, `sleep 0`,
-  confirmation before quitting, Hibernate picker with a stay-awake rule. Fixed 2026-12-24 (changes
-  the daemon): a lid opened in a dark wake no longer blocks the hibernation after a return to
-  sleep without "will sleep"; `onPowerAdapterEnabled` (no control on screen) goes into the lid
-  picker when read.
-- 2026-12-22: **Settings against the code, in the four variants** (edition x kind of Mac). Fixed:
-  a guard that lets go without a sleep ("Do what macOS does", screen and power adapter) no longer
-  notifies "Your Mac went to sleep"; the menu hibernation line and the audio pause follow the lid
-  plan, not General's lid action; Lite no longer names AI agents and chosen apps under "Do what
-  macOS does". Tests: every `SleepPolicy` combination (1 536 cases), the Store limits on each, the
-  Safety settings on a desktop. The heat guard no longer applies on a desktop Mac (it sent a very
-  hot Mac working in a dark wake back to sleep; owner, 2026-12-24). Changes the daemon. The minor
-  findings are fixed (2026-12-24): "for now" only when it is temporary, quit alert and delayed
-  hibernation texts of a desktop Mac, footnote on the guards under "Do what macOS does". Ruled out
-  (owner): that setting keeps its behavior, no delayed hibernation, Sleep Now included; both
-  pickers are greyed. Not checked on a Mac: macOS's "Prevent automatic sleeping" on (`sleep 0`).
-  Tests added: the texts and "which setting shows" in `SleepStewardAppCore` (#320), the four
-  variants against reference files in CI (#319), a ledger of manual runs (#318).
+- 2026-12-25, repository review after rc.1 (docs, tests, scripts). One app fix came out of it: on
+  a desktop Mac, ⌘3 and ⌘4 opened the hidden Rules and Safety tabs (the keys now follow the tabs
+  shown). It is not in rc.1: it needs a new candidate, or waits for the next release.
+- 2026-12-25, texts the review found looser than the code, for the owner to decide (each is a
+  string in six languages):
+  - Uninstall "restores the default sleep settings": it puts back only what Sleep Steward changed.
+  - "Sleep when the Mac gets hot": the guard acts from "very hot"; the journal has a separate
+    "Mac hot" level.
+  - AI agents: "Your messages and the agent's answers are never sent or read": the hook reads its
+    input (the prompt is in it) and keeps only the event; "never kept or sent" is exact.
+  - The notification "Stay Awake ended" is also posted when a guard lets go of agents, apps or a
+    rule, with no session.
+  - "The battery fell to N %, so your Mac hibernated" gives the level set, not the level read;
+    "Your Mac will sleep soon (at N % battery)": it sleeps below N %.
+  - The Diagnostics footnote leaves out the versions, the Mac model and the `pmset` values the
+    report holds (the user guide lists them).
+  - The in-app AI agents help does not say a task with no activity for 30 minutes is dropped.
 
-## 2.1.0 (released 2026-12-21)
+## Open work
 
-- 2026-12-21: **2.1.0 released** (build 291, tag on f0a7230). Notes in
-  `docs/release-notes/2.1.0.md`. The release run's CodeQL Swift job got no macOS runner within
-  about 15 min (as for 2.0.2) and was rerun; `ci-unstick` watches branch CI, not tag runs.
-  Website deployed by the release; `site/` rebuilt in ChanOJ/SleepSteward-site. Released without
-  the Apple silicon hybrid sleep report (item under "Later"). To do: measure the two-account
-  uninstall (about 14 s expected, 20 s in rc.3) at the next Mac mini run. Discussion 49 answered
-  on 2026-12-21 (left open for a Stay Awake shortcut).
-
-## 2.0.2 (released 2026-12-18) and earlier
-
-- 2026-12-18: **2.0.2 released** (build 269, tag on 0316ff0, the rc.5 commit: `main` already
-  carried 2.1.0 work). Fixes since 2.0.1, notes in `docs/release-notes/2.0.2.md`. The final
-  build has the same version and build number as rc.5, so Sparkle offers nothing to rc.5. The
-  release run needed reruns twice (rc.5's "Build and sign", the final's CodeQL Swift job: no macOS
-  runner within about 15 min). Website deployed by the release; `site/` rebuilt in
-  ChanOJ/SleepSteward-site#11. A later 2.0.x fix cannot land on `main` without the 2.1.0 work.
-- 2026-12-12: **2.0.1 released** (build 230, after rc.1 to rc.3). Its website job failed (environment
-  `website` allowed `main` only, fixed with a `v*` tag rule), then ran: the site shows 2.0.1.
-- 2026-12-07: ClamStop Lite 1.0.0 (build 81) still "Waiting for Review" since 2026-11-30; case
-  with Apple App Review support: 103036158995 (contact form
-  <https://developer.apple.com/contact/topic/SC1103/subtopic/select>). Follow up if no answer.
-  2026-12-14: still "Waiting for Review" (the version history no longer shows dates), no reply to
-  that case; follow-up sent, new case 103042876467. App Compliance lists missing China mainland
-  items only (the country is excluded from availability). Do not cancel the submission.
-- 2026-12-08: renamed to **Sleep Steward** (code, identifiers, docs, website; #166, #167; SwiftPM
-  targets and folders, Sparkle feed, release workflow paths, ClamStop warning in this change). The
-  Mac App Store edition keeps the name ClamStop Lite until Apple approves it.
-  - Decided 2026-12-08: a separate app, no migration from ClamStop 1.x. Sleep Steward warns while
-    ClamStop is installed (`FormerApp`); its feed is `sleepsteward-appcast.xml`, so ClamStop 1.x
-    never offers it.
-  - Ad-hoc test builds are named `2.0.0-adhoc.N` from the next one (rc.1 and rc.2 were local
-    ad-hoc DMGs, never tagged); `rc` is kept for signed tags.
-  - 2026-12-09: repository renamed to ChanOJ/SleepSteward (GitHub redirects git, web and release
-    downloads); the former site's pages redirect from `ClamStop/` in ChanOJ.github.io (the Lite
-    listing links to `ClamStop/help/` and `ClamStop/privacy/`); links updated in the app, the site,
-    the docs, the Homebrew tap, mach73.eu and `ci-unstick.sh`.
-  - Done 2026-12-10: Search Console (domain property `mach73.eu`: sitemap submitted, indexing
-    requested for `/` and `/fr/`) and Bing (same) for `https://sleepsteward.mach73.eu/`.
-    Reviewed 2026-12-17: Google indexes 41 pages of the `mach73.eu` domain (1 redirect, 0 duplicate
-    canonical), the four guides are indexed; both sitemaps still showed "Couldn't fetch" with no
-    read date although they answer 200 in valid XML, so they were resubmitted (also
-    `chanoj.github.io/sitemap.xml`; `/ClamStop/sitemap.xml` removed). Bing read both sitemaps
-    (42 and 10 URLs, Success) and the four guides were submitted. Check the Search Console sitemap
-    status again at the 4-week review (2027-01-15).
-  - 2026-12-17: Keyword Planner volumes (private SEO plan, §6.1) postponed: creating a Google Ads
-    account from the owner's Google account goes through a Smart campaign tied to an unrelated
-    Business Profile, with no Expert Mode link. Retry from a Google account without a Business
-    Profile.
-  - Left: `appstore-metadata.swift` once Lite is approved.
-    Done 2026-12-10: local folder `~/Code/ClamStop` moved to `~/Code/SleepSteward` (worktrees
-    repaired, `install.sh` run, `~/.vibe/local_projects.toml` updated, scheduled tasks' folder,
-    prompts and titles updated); `~/Code/ClamStop-private` became `SleepSteward-private`. Stripe Payment Link renamed
-    by the owner on 2026-12-08 (checked: "A voluntary tip for Sleep Steward, the free app.").
-  - After Lite's approval: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`; show it again on the website (`LITE_ON_SALE` in ChanOJ/SleepSteward-site's `src/build.py`) and in `SECURITY.md` (commented out).
-  - On the author's MacBook, ClamStop 1.1.0 and an ad-hoc Sleep Steward both run their daemon:
-    uninstall one before the next lid tests.
-- 2026-12-08: desktop Mac variant (design in [docs/architecture.md](docs/architecture.md)
-  "Desktop Mac"): delayed hibernation after any sleep, Rules and Safety hidden, lid and battery
-  settings hidden, texts naming the Mac, Mac mini 2.0.0-rc.2 bugs fixed (welcome, menu header,
-  journal Battery column and Copy button, sleep report times, keychain warning, Sparkle keys at
-  uninstall). Left: ClamStop Lite on a desktop (decide after Lite's approval: 4 variants, full or
-  Lite on a laptop or a desktop).
 - AI agents (research of 2026-12-08, [docs/research/ai-agents-2026-12.md](docs/research/ai-agents-2026-12.md)):
   hooks for Factory Droid, Qwen Code and Auggie (Claude Code-like formats), then Devin CLI, Junie,
   Kimi and goose; each needs a real payload first. Check what the Claude Code hook does when
   Continue CLI or Devin CLI runs it (no Claude Code process above it).
-- Mac App Store edition: next build with the description and keywords of
-  [docs/brand.md](docs/brand.md) section 8 (locked while 1.0.0 is in review). Same pass: the
-  Lite subtitle (30 characters at most) should name both sides, e.g. "Awake or asleep, your
-  choice" / "Allumé ou en veille, au choix".
+- 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
+  reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
+  the network).
 - 2026-12-15: AlternativeTo listing, locked until AlternativeTo validates it. Then align it with
   [docs/brand.md](docs/brand.md) section 7: add the tags `external-monitor` and `ai-agents`
   (current tags: keep-mac-awake, hibernate, keep-awake, awake-when-lid-closed, Sleep Mode,
   clamshell-mode, power-management, open source; features: Ad-free, Works Offline, Dark Mode, Sits
   in the menu bar, Battery Saving; properties: Privacy focused, No registration required, No
-  Tracking) and tick the feature "Lightweight" if AlternativeTo offers it (not among the current ones;
-  only once 2.0.2 final is out). Add the listing to section 10 of brand.md (row "Directories").
-- 2026-12-15: brand.md changed (#270). Done in the pull request that follows: the lead "sleeps or
-  stays awake" in the About tagline (full edition, six languages) and the README lead, and "and it
-  will stay free" dropped from the README summaries. Left: "lightweight" in the README summaries
-  (with the 2.0.2 final: public text must not call the app lightweight until then); the Lite
-  About tagline and the Lite subtitle (with Apple's approval); the website, which picks the new
-  lead at the next release tag (rebuild ChanOJ/SleepSteward-site); the Homebrew cask `desc` and
-  the GitHub description (one line, two lines; "let it sleep afterwards", "lightweight" in the
-  two lines).
-- 2026-12-08: OpenCode and Amp have JavaScript plugins only (no shell hook): a small plugin that
-  reports working and done, like a hook, would beat watching their CPU (an agent mostly waits on
-  the network).
-- 2026-12-09: README shortened (centered top, install in the style of
-  [hidden](https://github.com/consolelabs/hidden), short feature list), settings, command line and
-  uninstall moved to `docs/user-guide.md`, building to `docs/building.md`. Done 2026-12-10: a
-  README in each language of the app (`README.<lang>.md`, links at the top, like
-  [opencode](https://github.com/anomalyco/opencode/)); a native-speaker reading of de, es, ja and
-  zh-Hans is still open, as for the app. Left: an animated image like [clamshut](https://github.com/IshaanChamoli/clamshut)'s showing what Sleep
-  Steward does (done 2026-12-10: the menu bar and open menu, then the settings, an animated PNG
-  made by `scripts/menu-animation.sh` of ChanOJ/SleepSteward-site in six languages, for the README, the website and mach73.eu); the Mac App Store edition under Install (first, with its badge) once Apple approves it.
+  Tracking) and tick the feature "Lightweight" if AlternativeTo offers it. Add the listing to
+  section 10 of brand.md (row "Directories").
+- 2026-12-15, surfaces not aligned with brand.md yet: the website, which picks the lead at the
+  next release tag (rebuild ChanOJ/SleepSteward-site); the Homebrew cask `desc` and the GitHub
+  description (one line, two lines; "let it sleep afterwards", "lightweight" in the two lines).
+  The README summaries carry "lightweight" and the hybrid sleep line since 2026-12-25.
+- Website (ChanOJ/SleepSteward-site): check the Search Console sitemap status at the 4-week review
+  (2027-01-15; both sitemaps showed "Couldn't fetch" on 2026-12-17 and were resubmitted).
+  Keyword Planner volumes (private SEO plan, §6.1): retry from a Google account without a
+  Business Profile (2026-12-17). The de, es, fr, ja and zh-Hans search texts get one translation
+  review at the end (owner's choice, 2026-12-10). `SITE_TOKEN` (environment `website`) expires on
+  2027-12-10: regenerate it before then. Sleep Steward 2.0.0 links to
+  `chanoj.github.io/SleepSteward/`: those pages redirect to the new host until 2.0.0 is gone.
+- 2026-12-09, left from the code review of that day (`docs/reviews/2026-12-09-code-review.md`,
+  "Still disagreed"): `.task(id:)` in place of `readsHealthFacts`; a code of conduct.
 
 ## Later
 
@@ -185,8 +103,7 @@ followed on 2026-12-10). Design notes per feature live in
   - After `closeForUninstallElsewhere`, the status handling goes on (a harmless `setSettings`).
   - Two accounts changing the AI agents switch before a poll: the first app keeps its request and
     shows "on" while the service says off.
-  - The `XPCProtocol.swift` comment names `closeOtherAppsLimit` (it is `CloseOtherApps.limit`); the
-    confirmation says "another account" when several run the app.
+  - The confirmation says "another account" when several run the app.
   - Removing hooks has no `AgentHookRetry`: an unwritable file shows its error at each 20 s check.
 - 2026-12-12, owner's request: a website FAQ question (ChanOJ/SleepSteward-site, six languages,
   from `docs/brand.md`): why the battery can read higher after a sleep or a hibernation on battery
@@ -196,15 +113,6 @@ followed on 2026-12-10). Design notes per feature live in
   into a full wake that the daemon did not see, so the "no sleep since" check never ran for it.
 - 2026-12-10, Mac mini rc.1: after Hibernate Now, the raw journal had a "sleep" with no cause 15 s
   before the real sleep, and a wake with no `darkWakes`; the window showed it right. Not looked into.
-- 2026-12-10: website moved to its own repository, ChanOJ/SleepSteward-site, served by bunny.net
-  since that day (same URLs, HTTP headers); this repository's GitHub Pages is unpublished. 2.0.1
-  (2026-12-12) was the first release to start its Deploy through `SITE_TOKEN`. `SITE_TOKEN` (environment `website`) expires on 2027-12-10: regenerate it before then.
-  Sleep Steward 2.0.0 links to `chanoj.github.io/SleepSteward/` (website, help, privacy): those
-  pages redirect to the new host from ChanOJ.github.io (`SleepSteward/`) until 2.0.0 is gone.
-- 2026-12-10: website search work (plan in the private notes, `plan-seo.md`). English first; the
-  de, es, fr, ja and zh-Hans texts written for it (tab title, FAQ questions battery, agents,
-  caffeinate, Macs) get one translation review at the end (owner's choice). 2026-12-10: custom
-  domain `sleepsteward.mach73.eu`; since then in its own repository, ChanOJ/SleepSteward-site.
 - Mac mini freeze (2026-12-09, `docs/macos-behavior.md` "Login window loop after a hibernation"):
   watch for it again; if it comes back, run the control test (Apple menu > Sleep in
   `hibernatemode 25`, keyboard wake) and, if macOS alone does it, say in the app or the user guide
@@ -217,9 +125,8 @@ followed on 2026-12-10). Design notes per feature live in
 - Chat apps (Claude's Chat tab, ChatGPT): check whether the app holds a sleep assertion during a
   long answer or a research; if it does, offer it as an AI app watched while the switch is on.
 - Permission prompts may not pause an agent (not checked).
-- Watched apps on the GPU (done 2026-12-08; an Ollama run alone kept the MacBook awake on
-  2026-12-10, [docs/test-plans/manual-runs.md](docs/test-plans/manual-runs.md)): see the GPU reason once (Ollama was always caught by its processor time first). The Intel Mac
-  mini publishes `accumulatedGPUTime` (12 entries, 2026-12-08).
+- Watched apps on the GPU: see the GPU reason once on a Mac (an Ollama run was always caught by
+  its processor time first, 2026-12-10).
 - Document the "Disk Not Ejected Properly" behavior in [docs/macos-behavior.md](docs/macos-behavior.md)
   if it is not there.
 - Website wording leftovers: `features.*.text` fragments, `privacy.rights.text_html`.
@@ -227,6 +134,36 @@ followed on 2026-12-10). Design notes per feature live in
 - 2026-12-10, MacBook: four sleep and "DarkWake from Hibernate" cycles in 40 s at 04:40 (cause
   "lid IOPortFeatureLDCM.measurement"), then a normal sleep; not looked into. The night before,
   `cloudd` (iCloud) kept the Mac awake from 02:35 to 04:40, not Sleep Steward.
+
+- 2026-12-25, code tidying the repository review listed and left (none changes behavior for the
+  person; those in `SleepStewardShared` or the daemon change the daemon):
+  - The daemon and the Store edition repeat `battery()`, `rootDomainProperty`, `run(at:)`,
+    `powerSourceChanged()`, the journal `record` rules, the 7-day session cap and the full-wake
+    test (`SystemPower.swift`, `main.swift`, `StoreEffects.swift`, `StoreDaemonClient.swift`); the
+    IOKit message constants are declared three times. One copy in `SleepStewardShared`.
+  - `ServiceHealth` and `ServiceState` are the same six cases; `daemonStateFolder` (`AppModel`)
+    repeats `FileStore.defaultDirectory`; `setEnabled` and `setHibernateDelay` double `setSettings`.
+  - Four subprocess runners; `DiskMount`'s `diskutil` call has no timeout, and `SystemProbe.run`
+    returns `DiagnosticsReport.LogUnavailable` for every command.
+  - Logic in the untested app target: the journal row texts (`JournalView.swift`), the
+    `audioPauser.shouldPause` decision (`SleepStewardApp.swift`). `JournalSeverity` is app-only
+    but sits in `SleepStewardShared`.
+  - Comments about ClamStop-era versions that no Sleep Steward install can come from ("files from
+    0.1", "Since 1.1.0", "Versions up to 1.0.0": `Models.swift`, `SleepLog.swift`,
+    `Persistence.swift`, daemon `main.swift`); the development flag lists in
+    `AppDelegate+Development.swift` miss `--export-menu-header`, `--dump-menu`,
+    `--hibernate-confirm` and `--dump-accessibility`.
+  - `DefaultsKey.all` is removed key by key before the whole domain is; `journalAppVersion`
+    (`StoreDaemonClient`) is outside it. Check an uninstall on a Mac before simplifying.
+  - Tests: the unmount state machine of `ExternalDisks` and `GPUUsage.secondsByProcess()` have no
+    test (they need a seam first); no Store-edition test run in CI; shell scripts are not linted;
+    the Python helpers have no tests; coverage is not measured in CI.
+  - CI captures eight desktop sections that cannot differ from the default one
+    (`scripts/variant-references.sh`, lid action and power source on a Mac without a lid): keep
+    them as a guard and say so, or drop them.
+  - Release titles, the appcast title and the DMG volume are named "SleepSteward" (the executable),
+    not "Sleep Steward"; `scripts/dmg-requirements.txt` has no update path (Dependabot watches
+    Actions only).
 
 ## Tests not run yet
 
@@ -237,9 +174,8 @@ Records of manual runs (Mac, build, date, result) and the steps with no record:
   sleep turned off by a command (`sudo pmset disablesleep 1`, then `sudo pmset disablesleep 0`),
   the menu shows "Sleep is disabled on this Mac (pmset disablesleep)", the icon is crossed out,
   Sleep Now and Hibernate Now are dimmed and their shortcuts do nothing; all back once it is
-  undone. Only the preview (`--preview-disablesleep`) was planned, as F-MNU-7 of
-  [docs/test-plans/full.md](docs/test-plans/full.md), which gives that ID to two checks: renumber
-  one.
+  undone. Only the preview (`--preview-disablesleep`) is planned, as F-MNU-8 of
+  [docs/test-plans/full.md](docs/test-plans/full.md).
 - MacBook, rc.5, added 2026-12-13 (#256, in candidates since rc.3; no record of a run): module
   "Windows over a full-screen app" of [docs/test-plans/manual-full.md](docs/test-plans/manual-full.md):
   Settings, the Sleep Journal and "What Keeps My Mac Awake?" open on a desktop Space (Settings
@@ -257,16 +193,30 @@ Records of manual runs (Mac, build, date, result) and the steps with no record:
 - Added 2026-12-06: Codex hooks module (needs the ChatGPT app); Vibe and Kiro: Esc, app renamed,
   Remove Hooks, subagent; caller checks for fast user switching; Open at login and language after a
   restart.
-- Added 2026-12-06: no native reading of the German, Spanish, Japanese and Chinese texts.
+- No native-speaker reading of the German, Spanish, Japanese and Chinese texts yet
+  ([docs/localization.md](docs/localization.md) "Open points").
+- Mac mini, added 2026-12-21: measure the two-account uninstall (about 14 s expected, 20 s in
+  2.1.0-rc.3).
+- Any Mac, added 2026-12-24: the "Sleep when inactive" row with macOS's "Prevent automatic
+  sleeping" on (`sleep 0`), not checked on a Mac.
 
 ## After Lite's approval
 
-ClamStop Lite 1.0.0 (build 81) was submitted on 2026-11-30 with manual release; its review status
-was still "Waiting for Review" on 2026-12-06 (a request to App Review support is open; do not cancel
-the submission, it would go back to the end of the queue). Check App Store Connect before acting. Steps once approved: "After approval" in
+ClamStop Lite 1.0.0 (build 81) was submitted on 2026-11-30 with manual release; still "Waiting for
+Review" on 2026-12-14 (cases with Apple App Review support: 103036158995, then 103042876467; no
+reply). Do not cancel the submission: it would go back to the end of the queue. Check App Store
+Connect before acting. Steps once approved: "After approval" in
 [docs/app-store-edition.md](docs/app-store-edition.md). Publishing the site for the App Store link
 also publishes what `main` describes: check what is released first.
 
+- Rename: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`, the site
+  address in `scripts/appstore-metadata.swift` (the former `chanoj.github.io/ClamStop/`, which
+  redirects); show it again on the website (`LITE_ON_SALE` in ChanOJ/SleepSteward-site's
+  `src/build.py`), in `SECURITY.md` (commented out) and in the README under Install (first, with
+  its badge).
+- Next build: the description and keywords of [docs/brand.md](docs/brand.md) section 8 (locked
+  while 1.0.0 is in review); the Lite About tagline and the Lite subtitle (30 characters at most)
+  should name both sides, e.g. "Awake or asleep, your choice" / "Allumé ou en veille, au choix".
 - 2026-12-22, ClamStop Lite on a desktop, what the review found to do: the welcome asks the lid
   question with no card selected (`firstRunChoice` is `.agents` there); lid or MacBook wording in
   the Stay Awake footnote, the quit alert and the About tagline; General holds only the menu bar
@@ -293,11 +243,6 @@ Pinning the announcement is manual; not confirmed done.
 
 ## Other
 
-- Tests left from the code review of 2026-12-09 (full report in ChanOJ/ModelsBenchmarks,
-  `code-review/2026-12-09-sleep-steward.md`). Done 2026-12-10: daemon tests (`FileStore` with
-  damaged files, refused `XPCServer` calls), the hook's exit 0 for every agent, the
-  `delayOverride` comment, the merges and deletions of the review's test assessment. An accepted
-  `XPCServer` call stays untested (owner's decision of 2026-12-10, `docs/testing.md`).
 - PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
   Lite); revisit only if Apple flags it (ITMS-91053).
 - Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep

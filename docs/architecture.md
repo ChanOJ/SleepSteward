@@ -42,16 +42,14 @@ not a `safetyStop` ("Your Mac went to sleep"). In the Store edition, where a clo
 awake only with both, the Safety guards therefore never sleep the Mac under "Do what macOS
 does". When that work ends with the lid closed, the daemon asks for the sleep
 macOS would have chosen (none with a screen and the power adapter): macOS does not look at the lid
-again. Until 2.1.0 `enabled` false was a master switch that also turned off agents, apps, rules
-and low battery hibernation, against its text (audit, owner's choices, 2026-12-22);
-`restoreDefaults` now stops everything with its own flag.
+again. `enabled` false is not a master switch: agents, apps, rules and low battery hibernation
+keep working (owner's choices, 2026-12-22); `restoreDefaults` stops everything with its own flag.
 `PowerController` (`SleepStewardShared`) applies the decision through `PowerEffects` (real in the
 daemon, fake in the tests) and persists its state, so that a restart or an uninstall can undo
 everything:
 
 - **Delayed hibernation**: on any sleep, lid open or closed (the setting reads "after this time
-  asleep"; until 2.1.0 only a lid-close sleep, so an idle sleep with the lid open never
-  hibernated, MacBook 2026-12-22), a wake is scheduled after the delay; on that wake (or at the
+  asleep"), a wake is scheduled after the delay; on that wake (or at the
   deadline in a dark wake), `hibernatemode 25` and sleep again. Dark wakes keep the plan; a full
   wake before the deadline with the lid open, or a lid opened less than `lidOpenWakeWindow` (60 s)
   before the wake, is the person and cancels it (an older opening, or one followed by a close, does
@@ -92,19 +90,15 @@ everything:
   (`mayChangeAgentHooksAlone`).
 - **Desktop Mac** (`PowerEffects.hasLid` false, from `HibernateMode.isPortable`: no internal
   battery; there is no lid, `AppleClamshellState` stays false): hybrid sleep, see "Desktop Mac"
-  below. No delayed hibernation is ever scheduled on a desktop (`planHibernation`). Up to 2.1.0,
-  where `hibernatemode` could not be read or set, the 2.0.x delayed hibernation was kept with the
-  default 60 minutes, which nobody had chosen and which needs the same refused mode: removed
-  (owner, 2026-12-24). The app sets the lid picker's value to "sleep" once on a desktop
+  below. No delayed hibernation is ever scheduled on a desktop (`planHibernation`), also where
+  `hibernatemode` cannot be read or set (owner, 2026-12-24). The app sets the lid picker's value to "sleep" once on a desktop
   (`AppModel.turnOnWithoutLid`), since nothing on screen could change it there.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledBySleepSteward`. Taken in a dark wake too (display off,
   CPU on: the controller sees no difference from a full wake) when the lid is open:
   an agent or a watched app that works there keeps the Mac out of sleep, as the person asked
-  (decided 2026-12-18). 2.0.2-rc.1 to rc.4 refused it after a MacBook was held 5 h 30 in a dark
-  wake (2026-12-12); a night of Ollama then ran in 900 to 1830 s cycles instead of 10 s answers,
-  because macOS cut each maintenance dark wake on "thermal level heavy", a plateau any long job
-  reaches (`docs/macos-behavior.md`). On a portable the heat guard, when on, still applies there (sleep from "very hot").
+  (decided 2026-12-18; what refusing it cost: `docs/macos-behavior.md`, "Staying awake with the lid
+  closed"). On a portable the heat guard, when on, still applies there (sleep from "very hot").
   Not taken in a dark wake with the lid closed (a MacBook in a bag): only a full wake lets work
   hold it.
 - **`pmset` calls** run on the daemon's main queue through `Subprocess.run`, killed after 10 s so
@@ -353,6 +347,8 @@ at launch by `FormerLockMigration`, then removed: when it was on and macOS does 
 password within a minute (off, unknown, or a longer delay), one notification opens Lock Screen
 settings.
 
+### Hibernate Now and external disks
+
 Hibernation cuts the ports' power, so an external disk comes back "not ejected properly" (seen
 2026-12-02). "Hibernate Now" unmounts external volumes first (`ExternalDisks`, DiskArbitration,
 from the app): `HibernateConfirm` lists them with their icons, names the apps holding a busy one (`lsof`),
@@ -377,9 +373,10 @@ administrator needed), never keeping or logging it. macOS asks for the login pas
 Allow, twice at every wake; with "Always Allow", once, then never (the app joins the item's
 access list, next to Disk Utility and APFSUserAgent); Deny gives `errSecUserCanceled`. A locked
 volume is not tried again. The window's row for an encrypted volume says to click "Always
-Allow". Before the first keychain dialog of any kind (that read at wake, DiskArbitration while
-unmounting one, the screen lock), the app posts a one-time notification that "Always Allow" is the
-answer to give (`KeychainWarning`, `DefaultsKey.keychainWarningShown`). Tried with an ad-hoc test
+Allow". Before the first keychain dialog of any kind, the app posts a one-time notification that "Always
+Allow" is the answer to give (`KeychainWarning`, `DefaultsKey.keychainWarningShown`): at "Hibernate
+Now" with an encrypted external disk, at the keychain read at wake (`DiskMount`), and when "Lock
+the screen when the lid closes" is turned on. Tried with an ad-hoc test
 binary only: the dialog for the signed app, and whether the access survives an update, are not
 checked. Network shares and disk images are left alone. Automatic hibernations (lid,
 delay) do not unmount yet.
@@ -494,7 +491,9 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
   Screen and app names go into the diagnostics report too: the person reads it before sending
   (decided 2026-12-04). Volume names do not (`names="[volume]"`; owner, 2026-12-17): the report
   goes to public tickets and a volume's name is the person's.
-- Sleep report (app only): on `didWakeNotification` and on lid open, 5 s and 30 s later,
+- Sleep report (app only): on `didWakeNotification`, on lid open and on unlock, `checkSleepReport`
+  looks 5, 20, 35 and 65 s later (the service reads `pmset -g log` 15 s after the wake; the last
+  look reports even without it), never while the screen is locked (the unlock reports then):
   `SleepReport.latest` reads the journal (newest sleep at least as long as the "Sleep report"
   picker's delay, ended less than 1 h ago, once). The picker (`SleepReportDelay`, 2.1.0, owner's
   choice) offers Never, Immediately and 5 minutes to 8 hours, as the hibernation delay; it keeps
@@ -665,8 +664,9 @@ reset).
 - Development runs: `--desktop` shows the desktop variant (name "Mac mini"); other previews show a
   laptop ("MacBook"). `--export-diagnostics` reads the real Mac.
 - Not done yet: ClamStop Lite on a desktop (after Apple approves Lite).
-- The keychain warning is posted when a lock or disk switch is turned on, not at the lock (the
-  Mac sleeps at once, so nobody saw it on the Mac mini).
+- The keychain warning for the lid lock is posted when its switch is turned on, not at the lock
+  (the Mac sleeps at once, so nobody saw it on the Mac mini); the other cases are under
+  "Hibernate Now and external disks".
 
 ## App and UI
 

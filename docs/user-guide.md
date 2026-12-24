@@ -6,7 +6,7 @@ What each setting does, the command line, and how to uninstall. Installing:
 - [Features](#features): [Lid and hibernation](#lid-and-hibernation-general) ·
   [Stay Awake](#stay-awake) · [AI agents](#ai-agents) · [Apps that work](#apps-that-work) ·
   [Rules](#rules) · [Safety](#safety) · [Diagnostics](#diagnostics) ·
-  [App and notifications](#app-and-notifications)
+  [Several accounts](#several-accounts-on-one-mac) · [App and notifications](#app-and-notifications)
 - [Command line](#command-line)
 - [Uninstall](#uninstall)
 - [Support](#support)
@@ -14,7 +14,8 @@ What each setting does, the command line, and how to uninstall. Installing:
 ## Features
 
 The settings window has seven tabs (⌘ with the keys 1 to 7 of the top row, on any keyboard
-layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
+layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About. A desktop Mac has no
+Rules or Safety tab (five tabs, ⌘ with the keys 1 to 5).
 
 ### Lid and hibernation (General)
 
@@ -23,8 +24,10 @@ layout): General, Stay Awake, Rules, Safety, Diagnostics, App and About.
   Safety guards, and low battery hibernation still applies.
 - The hibernation delay: immediately, after 5 minutes to 4 hours, or never (on a MacBook). The delay counts from any sleep, lid open or
   closed; waking the Mac before it ends cancels the hibernation. "Immediately" hibernates as the
-  lid closes, and one minute after a sleep with the lid open.
+  lid closes, and one to two minutes after a sleep that Sleep Steward did not start.
 - Different settings on battery: sleep or not, and another delay.
+- Sleep when inactive: shows macOS's own delay ("Never" when macOS does not let the Mac sleep on
+  its own); **Change…** opens the macOS settings that hold it.
 - The menu bar icon.
 
 On a Mac mini, Mac Studio, iMac or Mac Pro (no lid), General has a **Hybrid sleep** switch instead
@@ -33,7 +36,8 @@ it goes to sleep, so your work survives a power cut, and it wakes as fast as fro
 Off, it only sleeps. Hibernate Now and ⇧⌃⌘S are hidden while the switch is on. After an update from
 2.0.x, it is on unless you had chosen "Never" for hibernation. Uninstalling Sleep Steward puts back
 the `hibernatemode` your Mac had before. If something else changes `hibernatemode`, Diagnostics
-says so and Sleep Steward does not change it back.
+says so and Sleep Steward does not change it back. "Require password after screen sleep"
+([Safety](#safety)) is in General there.
 
 Playback pauses while the Mac sleeps for hibernation and resumes on wake.
 
@@ -119,7 +123,7 @@ Final Cut Pro, Lightroom, Logic Pro, Carbon Copy Cloner, ffmpeg, Xcode builds...
 or a command by the name of its program (`wget`) or of its Python or Node.js script.
 
 - An app works while it, or a process it started, keeps the Mac from sleeping on its own (a power
-  assertion) or uses more than 5 % of a processor core. Sleep Steward checks every 15 seconds while the
+  assertion) or uses more than 5 % of a processor core or of the GPU. Sleep Steward checks every 15 seconds while the
   list is not empty.
 - The Mac then stays awake: with the lid open in any case, with the lid closed within the Safety
   guards. It can sleep again 90 seconds after the work ends.
@@ -155,7 +159,9 @@ Guards that end staying awake with the lid closed:
 - heat (from "very hot");
 - power adapter unplugged (off by default; on in ClamStop Lite);
 - longest time (no limit by default);
-- battery below a level (20 % by default, can be disabled).
+- battery below a level (20 % by default, can be disabled). Five points above it, with an external
+  screen plugged in, a notification warns that the Mac will sleep soon; its **Don't Sleep** button
+  sets the level aside until the power adapter is back or nothing keeps the Mac awake any more.
 
 With the lid open, Stay Awake, AI agents and watched apps keep the Mac awake whatever these guards
 say. When the lid action is "Do what macOS does" and an external screen and the power adapter are
@@ -224,8 +230,8 @@ of the session at the screen. Sleep Steward stays active while it runs in any ac
 - Sleep Steward works only while the app runs. Once you quit it (it asks first while it
   keeps your Mac awake), your Mac sleeps as macOS decides, as if Sleep Steward were not installed,
   until you open it again.
-- Notifications: when a Stay Awake session ends on its own, when a Safety guard puts the Mac to
-  sleep (shown when it wakes), and when the background service needs your approval. Turn them off
+- Notifications: when a Stay Awake session ends on its own, before the battery guard puts the Mac
+  to sleep, when a Safety guard has put it to sleep (shown when it wakes), and when the background service needs your approval. Turn them off
   in System Settings > Notifications.
 
 ## Command line
@@ -248,15 +254,8 @@ They exist in this edition only.
 - `--reinstall-service` (with `open /Applications/SleepSteward.app --args`): registers the
   background service again ([Updating an unsigned build](building.md#updating-an-unsigned-build)).
 
-The background service has one command of its own, run with `sudo`:
-
-```bash
-sudo /Applications/SleepSteward.app/Contents/MacOS/SleepStewardDaemon --restore-defaults
-```
-
-It puts back the hibernation mode Sleep Steward changed (on a desktop Mac, the one it had before
-hybrid sleep), cancels the wakes it scheduled and deletes
-the service's files ([Uninstall](#uninstall)).
+The background service has one command of its own, `--restore-defaults`, run with `sudo`: see
+[Uninstall](#uninstall).
 
 ## Uninstall
 
@@ -282,7 +281,7 @@ brew uninstall --zap --cask sleep-steward
 ```
 
 If the background service was not responding during step 2, run this before step 3. It puts back the
-hibernation mode Sleep Steward changed, cancels the wakes scheduled by Sleep Steward and deletes the files of
+hibernation mode Sleep Steward changed (on a desktop Mac, the one it had before hybrid sleep), cancels the wakes scheduled by Sleep Steward and deletes the files of
 the service (the command also helps whenever the sleep settings look wrong):
 
 ```bash

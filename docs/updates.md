@@ -28,22 +28,20 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
   bundle id, daemon and preferences. ClamStop 1.x reads `appcast.xml` from the same repository
   (renamed from ChanOJ/ClamStop, GitHub redirects the old URL), so Sleep Steward's feed has its own
   asset name and ClamStop never offers it. Sparkle would refuse it anyway: the new app does not
-  satisfy the installed app's designated requirement (other identifier). The URL resolves once
-  the repository is renamed; ad-hoc builds never check it.
+  satisfy the installed app's designated requirement (other identifier). Ad-hoc builds never check the feed.
 - The app accepts an update only if its EdDSA signature matches `SUPublicEDKey` (from
   `Resources/sparkle-public-ed-key.txt`) **and** its code signature satisfies the installed app's
   designated requirement. It also requires a signed feed (`SURequireSignedFeed`) and checks a
   download before opening it (`SUVerifyUpdateBeforeExtraction`). If the feed signature kept
   failing for 20 days, Sparkle would fall back to a restricted mode (no release notes or links),
-  so that a key rotation stays possible. v0.1.0 ignores the feed signature.
+  so that a key rotation stays possible.
 - The root daemon runs from the app bundle, but launchd keeps the old process after the bundle
-  is replaced. When the updated app connects, a daemon that has `DaemonTakeover` (after v0.1.0)
+  is replaced. When the updated app connects, the daemon (`DaemonTakeover`)
   compares its code with the file on disk: a valid Developer ID build of the same team that
   differs makes it restore normal sleep and exit, and launchd (`KeepAlive`) starts the new one.
-  Ad-hoc builds keep the old daemon (see the README, "Updating an unsigned build"). The v0.1.0
-  daemon has no takeover: after that update the health check shows "The background service is
-  from another version of Sleep Steward" until the Mac restarts. The takeover was
-  verified between two signed builds on 2026-11-29 (rc.2 -> rc.3).
+  Ad-hoc builds keep the old daemon
+  ([building.md](building.md#updating-an-unsigned-build)). The takeover was verified between two
+  signed builds on 2026-11-29 (rc.2 -> rc.3).
 - The takeover waits for a new app to connect. Sparkle quits and relaunches the app, so the
   daemon changes within seconds. A bundle replaced by hand (DMG drag, copy) while the app runs
   keeps the old daemon until the new app starts. Seen on the Mac mini on 2026-12-17: rc.4 (264)
@@ -52,13 +50,9 @@ The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (p
 - Settings: "Automatically check for updates" (Sparkle asks once, at the second launch) and
   "Check for Updates…", also in the menu. Background checks never pop up a window: the menu shows
   "Update Available…" instead (Sparkle's gentle reminders). Sparkle sends no system profile.
-- Privacy permissions (such as "access files on a removable volume", asked at the first "Hibernate
-  Now" with an external disk) follow the app's designated requirement. A Developer ID build's
-  requirement names the bundle id and the team, not the build, so an update keeps them; an ad-hoc
-  build's names its own code hash, so each new ad-hoc build asks again. The prompt seen on the
-  Mac mini after rc.4 (2026-12-17) was most likely the first such access by a Developer ID build
-  there (its earlier disk tests, from 2026-12-02, ran ClamStop or ad-hoc builds); see [macos-behavior.md](macos-behavior.md), "External disks and
-  hibernation".
+- Privacy permissions (such as "access files on a removable volume") follow the app's designated
+  requirement: a Developer ID update keeps them, each new ad-hoc build asks again
+  ([macos-behavior.md](macos-behavior.md#external-disks-and-hibernation), point 6).
 
 ## Homebrew
 

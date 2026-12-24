@@ -34,7 +34,7 @@ import Foundation
     /// `appQuit` when it quits normally. Replies with empty `Data` once recorded.
     func appEvent(_ event: Data, reply: @escaping (Data) -> Void)
     /// Before an uninstall: every other running app removes its account's traces and quits.
-    /// Replies with the status once they ended, or after `closeOtherAppsLimit` (the rest are
+    /// Replies with the status once they ended, or after `CloseOtherApps.limit` (the rest are
     /// ended). Daemons before 2.1 lack it: call it only when the status has `appCount`.
     func closeOtherApps(reply: @escaping (Data) -> Void)
 }

@@ -8,6 +8,9 @@ import Testing
 /// binary is not signed like the release, so an installed daemon refuses it.
 ///
 /// The well-formed input ends a session that does not exist: harmless if a daemon took it.
+///
+/// The trait only serves a local run with `CLAMSTOP_EDITION=appstore`: no script or workflow
+/// runs the tests with that edition.
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["CLAMSTOP_EDITION"] != "appstore",
                 "the Store edition has no agent hook"))
 struct AgentHookExitTests {

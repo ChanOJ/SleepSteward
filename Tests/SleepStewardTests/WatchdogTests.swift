@@ -13,10 +13,7 @@ import Testing
     private func pass(_ seconds: Int, _ controller: PowerController, _ effects: FakeEffects, reporting: Bool = false) {
         for _ in 0..<(seconds / 5) {
             if reporting { controller.appHeartbeat() }
-            effects.clock += 5
-            let due = effects.timers.filter { $0.0 <= effects.clock }
-            effects.timers.removeAll { $0.0 <= effects.clock }
-            due.forEach { $0.1() }
+            effects.advance(5)
         }
     }
 
@@ -62,6 +59,22 @@ import Testing
         controller.appHeartbeat()
         pass(120, controller, effects)
         #expect(controller.appRunning)
+    }
+
+    /// The watch stops with the session, and a later session is watched again.
+    @Test func theWatchEndsWithTheSessionAndStartsAgainWithTheNext() {
+        let (controller, effects) = setUp()
+        controller.appHeartbeat()
+        controller.startSession(until: nil)
+        controller.stopSession()
+        pass(60, controller, effects)
+        #expect(controller.appRunning)
+        controller.startSession(until: nil)
+        pass(30, controller, effects)  // the first check still sees the last report
+        #expect(controller.appRunning)
+        pass(5, controller, effects)
+        #expect(!controller.appRunning)
+        #expect(controller.appUnresponsive)
     }
 
     @Test func withoutAnyReportTheAppIsNotWatched() {

@@ -23,8 +23,10 @@ can sleep once they are done. Closing the lid can put it to sleep, even with an 
 and a sleeping Mac can hibernate to spare the battery. Rules and safety guards (heat, power
 adapter, battery) handle the rest.
 
-One app for what usually takes several. Free, with every feature.
+One app for what usually takes several. Lightweight, free with every feature.
 Notarized by Apple, which checks it for malicious software.
+
+On a Mac mini, Mac Studio or iMac, hybrid sleep keeps your work through a power cut.
 
 Requires macOS 14 Sonoma or later (Apple silicon or Intel).
 

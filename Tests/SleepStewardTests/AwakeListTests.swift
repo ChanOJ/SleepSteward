@@ -21,6 +21,8 @@ private let processes: [Int32: ProcessIdentity] = [
     // already attributed to them by the reader.
     12: ProcessIdentity(name: "Web App", path: "/System/Volumes/Preboot/Cryptexes/App/System/Library/CoreServices/Web App.app/Contents/MacOS/Web App", appName: "YT Music"),
     13: ProcessIdentity(name: "Web App", path: "/System/Volumes/Preboot/Cryptexes/App/System/Library/CoreServices/Web App.app/Contents/MacOS/Web App", appName: "Mail Web"),
+    // The app holds its own assertions in the Mac App Store edition; its executable has no space.
+    14: ProcessIdentity(name: "SleepSteward", path: "/Applications/ClamStop Lite.app/Contents/MacOS/SleepSteward"),
 ]
 
 private func assertion(_ pid: Int32, _ type: String = "PreventUserIdleSystemSleep", _ name: String = "",
@@ -85,7 +87,7 @@ private func status(session: StayAwakeSession? = nil, sleepDisabled: Bool = fals
 
     @Test func otherAssertionsAndOurOwnAreLeftOut() {
         let result = list([assertion(1, "UserIsActive"), assertion(1, "BackgroundTask"),
-                           assertion(1, "ExternalMedia"), assertion(6)])
+                           assertion(1, "ExternalMedia"), assertion(6), assertion(14)])
         #expect(result.isEmpty)
     }
 

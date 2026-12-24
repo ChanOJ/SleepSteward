@@ -19,7 +19,7 @@ public enum DaemonTakeover {
     /// - `onDiskValid`: the file on disk passes the Developer ID requirement of the running
     ///   daemon's team (checked by the caller).
     /// Developer ID builds only: an ad-hoc daemon that changed needs the user to turn the
-    /// service on again (README "Updating an unsigned build"), and launchd may refuse to start
+    /// service on again (docs/building.md "Updating an unsigned build"), and launchd may refuse to start
     /// it until then, so the old one keeps running.
     public static func shouldRestart(running: Identity?, onDisk: Identity?, onDiskValid: Bool) -> Bool {
         guard let running, let team = running.teamID, let onDisk, onDiskValid else { return false }
