@@ -20,7 +20,7 @@ public enum Setting: CaseIterable, Sendable {
     /// "Sleep when inactive": macOS's own delay, shown.
     case sleepWhenInactive
     case lidAction
-    /// Desktop Mac the service took over; otherwise `hibernateDelay`.
+    /// Desktop Mac the service took over.
     case hybridSleep
     case hibernateDelay
     case separateBattery
@@ -103,7 +103,7 @@ public struct SettingsVisibility {
         case .hybridSleep:
             return full && HybridSleep.isAvailable(hasLid: hasLid, status: status) ? .general : nil
         case .hibernateDelay:
-            return full && !HybridSleep.isAvailable(hasLid: hasLid, status: status) ? .general : nil
+            return full && hasLid ? .general : nil
         case .batteryLidAction:
             return hasLid && settings.separateBatterySettings ? .general : nil
         case .batteryHibernateDelay:
@@ -143,11 +143,12 @@ public struct SettingsVisibility {
             return true
         case .menuBarIconStyle, .timeLeft, .badgeAnimation:
             return menuBarIconShown
-        // A desktop Mac has no lid switch: the delay alone decides.
+        // Without separate battery settings, General's delay serves both power sources.
         case .hibernateDelay:
-            return running && (!variant.hasLid || settings.enabled)
+            return running && (settings.enabled
+                || stayAwakeRuleUsesDelay(notOnlyOn: settings.separateBatterySettings ? .battery : nil))
         case .batteryHibernateDelay:
-            return running && settings.battery.enabled
+            return running && (settings.battery.enabled || stayAwakeRuleUsesDelay(notOnlyOn: .adapter))
         case .lowBatteryLevel:
             return running && settings.lowBatteryHibernation
         case .lidAction, .hybridSleep, .separateBattery, .batteryLidAction, .keepScreensOn, .agents, .watchedApps,
@@ -155,6 +156,21 @@ public struct SettingsVisibility {
              .lowBatteryHibernation, .sleepJournal:
             return running
         }
+    }
+
+    /// A "Stay awake" rule has no delay of its own: when it ends, the Mac hibernates after the
+    /// delay of the power source (`lidPlan`), also under "Do what macOS does".
+    private func stayAwakeRuleUsesDelay(notOnlyOn other: Rule.Power?) -> Bool {
+        settings.rules.contains { rule in
+            rule.enabled && rule.action == .stayAwake && (other == nil || rule.power != other)
+        }
+    }
+
+    /// "Do what macOS does" is chosen somewhere (General, battery or a rule): the Safety guards
+    /// then end staying awake and macOS decides whether the Mac sleeps.
+    public var guardsLeaveSleepToMacOS: Bool {
+        !settings.enabled || (settings.separateBatterySettings && !settings.battery.enabled)
+            || settings.rules.contains { $0.enabled && $0.action == .macOS }
     }
 
     /// Mac App Store edition: a closed Mac stays awake only with the power adapter and an external

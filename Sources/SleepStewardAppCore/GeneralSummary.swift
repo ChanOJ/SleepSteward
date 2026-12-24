@@ -70,20 +70,11 @@ extension StatusText {
 
     /// `summary` on a desktop Mac: no lid, no battery, no rules.
     private func desktopSummary(_ s: SleepStewardSettings) -> String {
-        var parts = [String(localized: "Your \(variant.macName) sleeps when its screen turns off.")]
-        if HybridSleep.isAvailable(hasLid: variant.hasLid, status: status) {
-            if HybridSleep.isChosen(hasLid: variant.hasLid, status: status) {
-                parts.append(String(localized: "With hybrid sleep, it also saves its memory to disk, so your work survives a power cut."))
-            }
-        } else {
-            switch s.hibernateDelayMinutes {
-            case ...0: break
-            case 60: parts.append(String(localized: "After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)."))
-            case let m where m % 60 == 0:
-                parts.append(String(localized: "After \(m / 60) hours asleep, it saves its memory to disk and turns itself off (hibernation)."))
-            case let m:
-                parts.append(String(localized: "After \(m) minutes asleep, it saves its memory to disk and turns itself off (hibernation)."))
-            }
+        var parts = [neverSleepsWhenInactive
+            ? String(localized: "Your \(variant.macName) does not sleep on its own: Energy settings prevent it.")
+            : String(localized: "Your \(variant.macName) sleeps when its screen turns off.")]
+        if HybridSleep.isChosen(hasLid: variant.hasLid, status: status) {
+            parts.append(String(localized: "With hybrid sleep, it also saves its memory to disk, so your work survives a power cut."))
         }
         if let sentence = workSentence(s, adapterOnly: false) { parts.append(sentence) }
         return Self.joinedSentences(parts)

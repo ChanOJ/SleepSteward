@@ -9,7 +9,8 @@ extension AppModel {
                    // Only the Mac App Store edition's lid line depends on it.
                    externalDisplay: !Edition.current.hasBackgroundService && Mac.externalDisplayConnected,
                    agentHooksInstalled: agentHooksInstalled, aiAppNames: KnownApps.aiNames,
-                   sleepBlockers: sleepBlockers, awakeSince: awakeSince, now: Date())
+                   sleepBlockers: sleepBlockers,
+                   neverSleepsWhenInactive: systemState?.neverSleepsWhenInactive ?? false, awakeSince: awakeSince, now: Date())
     }
 
     /// One-line status for the menu and the settings window.

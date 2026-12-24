@@ -109,16 +109,11 @@ import Testing
         #expect(summary(delay: SleepStewardSettings.never) == "Your Mac mini sleeps when its screen turns off.")
     }
 
-    @Test(arguments: [
-        (SleepStewardSettings.never, ""),
-        (0, ""),
-        (60, " After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)."),
-        (120, " After 2 hours asleep, it saves its memory to disk and turns itself off (hibernation)."),
-        (15, " After 15 minutes asleep, it saves its memory to disk and turns itself off (hibernation)."),
-    ])
-    func desktopWithoutHybridSleep(delay: Int, sentence: String) {
+    /// The service could not take the Mac over: it only sleeps, whatever delay is stored.
+    @Test(arguments: [SleepStewardSettings.never, 0, 15, 60, 120])
+    func desktopWithoutHybridSleep(delay: Int) {
         #expect(text(appStatus(SleepStewardSettings(hibernateDelayMinutes: delay)), on: .fullDesktop).summary
-            == "Your Mac mini sleeps when its screen turns off." + sentence)
+            == "Your Mac mini sleeps when its screen turns off.")
     }
 
     /// No lid: neither the plan nor "only on the power adapter" shows.

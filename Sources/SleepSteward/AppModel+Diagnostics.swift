@@ -89,6 +89,8 @@ extension AppModel {
             systemState = SystemSleepState(sleepDisabled: Edition.current.hasBackgroundService,
                                            hibernateMode: HibernateMode.default(),
                                            portable: Mac.hasLid, displaySleepMinutes: 10,
+                                           // Development aid: macOS set not to sleep on its own.
+                                           idleSleepMinutes: CommandLine.arguments.contains("--never-sleeps") ? 0 : 1,
                                            screenLock: .after(seconds: 5))
             // Development aid (`--notifications-denied`): the warning signs next to the settings.
             notificationAccess = CommandLine.arguments.contains("--notifications-denied") ? .denied : .allowed
@@ -149,6 +151,13 @@ extension AppModel {
     /// Where macOS sets when the screen turns off, after which the Mac sleeps.
     func openLockScreenSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.Lock-Screen-Settings.extension") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    /// Battery settings, "Energy" on a desktop Mac: "Prevent automatic sleeping…".
+    func openPowerSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.Battery-Settings.extension") {
             NSWorkspace.shared.open(url)
         }
     }

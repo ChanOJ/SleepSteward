@@ -101,7 +101,7 @@
 "Sleep Steward stopped responding" = "Sleep Steward 停止响应";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward 仅在运行时起作用：它的图标位于菜单栏中。";
 "Sleep Steward's background service is not responding." = "Sleep Steward 的后台服务无响应。";
-"Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursor 等。所有任务完成约 %lld 秒后，你的 Mac 进入睡眠，以防有任务再次开始。";
+"Claude Code, Codex, Cursor and others. Your Mac can sleep again about %lld seconds after they are all done, in case one starts again." = "Claude Code、Codex、Cursor 等。所有任务完成约 %lld 秒后，你的 Mac 才可以再次睡眠，以防有任务再次开始。";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时合上盖子：你的 Mac 会保持唤醒直到任务结束，然后照常睡眠。";
 "Collecting the diagnostics" = "正在收集诊断信息";
 "Command copied" = "命令已拷贝";
@@ -220,7 +220,7 @@
 /* macOS zh-Hans uses 拷贝, 存储 and 好. */
 "OK" = "好";
 "On battery" = "使用电池时";
-"On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "使用电池时，若电量处于或低于此值，合盖后你的 Mac 将完全停止消耗电池电量，即使它正保持唤醒。";
+"On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake." = "使用电池时，若电量处于或低于此值，你的 Mac 睡眠或合盖后将完全停止消耗电池电量，即使它正保持唤醒。";
 "On battery, when I close the lid" = "使用电池时合盖";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "使用电池时合盖，即使连接了显示器，你的 Mac 也会进入睡眠。";
 "On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "使用电池时，你的 Mac 仍会睡眠：\"安全\"标签页中的\"断开电源适配器时睡眠\"已打开。";
@@ -247,7 +247,7 @@
 "Quick wake-ups during the day, a full battery the next morning." = "白天唤醒迅速，第二天早上电量依然充足。";
 "Quit" = "退出";
 "Quit Sleep Steward" = "退出 Sleep Steward";
-"Quit Sleep Steward and turn off Stay Awake?" = "要退出 Sleep Steward 并关闭\"保持唤醒\"吗？";
+"Quit Sleep Steward while it keeps your Mac awake?" = "Sleep Steward 正让你的 Mac 保持唤醒，要退出吗？";
 "Reading" = "正在读取";
 "Recommended" = "推荐";
 "Reinstall Background Service" = "重新安装后台服务";
@@ -393,7 +393,7 @@
 "While AI agents work, it stays awake." = "AI 代理工作时，它保持唤醒。";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "当 Sleep Steward 让你的 Mac 合盖保持唤醒时。连接外接显示器时不锁定：你可能正在使用它。";
 "While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "当 Sleep Steward 让你的 Mac 保持唤醒时，苹果菜单 >\"睡眠\"会变灰。请使用 Sleep Steward 菜单中的\"立即睡眠\"。";
-"While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，即使合盖，你的 Mac 也保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";
+"While one of them is busy, your Mac stays awake, even with the lid closed. It can sleep again about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，即使合盖，你的 Mac 也保持唤醒。全部完成约 %lld 秒后才可以再次睡眠，以防有任务再次开始。";
 "While your Mac slept" = "你的 Mac 睡眠期间";
 "While your chosen apps work, it stays awake." = "所选 App 工作时，它保持唤醒。";
 "Why Sleep Steward?" = "为什么用 Sleep Steward？";
@@ -437,6 +437,7 @@
 "longest time reached" = "达到最长时间";
 "macOS (%lld)" = "macOS（%lld）";
 "macOS decides when you close the lid, for now" = "目前合盖时由 macOS 决定";
+"macOS decides when you close the lid" = "合盖时由 macOS 决定";
 "macOS setting" = "macOS 设置";
 "macOS will ask for your keychain" = "macOS 将请求访问你的钥匙串";
 "network" = "网络";
@@ -479,7 +480,8 @@
 "With a screen plugged in, your Mac keeps working with the lid closed, even on battery. It still goes to sleep after the idle time set in macOS, unless an app or Sleep Steward keeps it awake." = "连接了显示器时，合盖后 Mac 继续工作，使用电池时也一样。但如果没有 App 或 Sleep Steward 让它保持唤醒，它仍会在 macOS 设定的闲置时间后睡眠。";
 
 /* Global keyboard shortcuts */
-"These settings apply when the lid is closed" = "这些设置在合盖时生效";
+"While staying awake with the lid closed" = "合盖保持唤醒期间";
+"With \"Do what macOS does\", these settings only end staying awake: macOS then decides whether your Mac sleeps." = "选择\"按 macOS 默认行为\"时，这些设置只会结束保持唤醒，之后你的 Mac 是否睡眠由 macOS 决定。";
 
 /* Battery warning */
 "Don't Sleep" = "不要睡眠";
@@ -586,34 +588,32 @@
 "Not Now" = "以后";
 
 /* Desktop Mac (2.0.0) */
-"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 %lld 小时后，它会将内存存储到磁盘并关机（休眠）。";
-"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 %lld 分钟后，它会将内存存储到磁盘并关机（休眠）。";
-"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "睡眠 1 小时后，它会将内存存储到磁盘并关机（休眠）。";
 "After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "睡眠达到这个时长后，会有通知显示你的 Mac 何时睡眠、睡眠了多久以及是否进入了休眠。";
-"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "睡眠超过这段时间后，你的 %@ 会将内存存储到磁盘并关机（休眠）。唤醒时会稍慢一些。";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "当某个 App 自行阻止 Mac 睡眠或占用处理器或 GPU 时，即视为正在工作。";
 "Copy" = "拷贝";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "精细调整你的 %@ 如何睡眠、休眠，以及在耗时任务运行时保持唤醒。";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "适用于 Claude Code、Codex、Cursor 等：你的 %@ 会继续工作直到它们完成，然后照常睡眠。";
 "For Stay Awake from the menu." = "用于菜单中的\"保持唤醒\"。";
-"Hibernates after %lld hours asleep" = "睡眠 %lld 小时后休眠";
-"Hibernates after %lld minutes asleep" = "睡眠 %lld 分钟后休眠";
-"Hibernates after 1 hour asleep" = "睡眠 1 小时后休眠";
 "Journal copied" = "日志已拷贝";
 "Should your %@ stay awake while AI agents work?" = "AI 代理工作时，你的 %@ 是否应保持唤醒？";
 "Sleep as usual" = "照常睡眠";
 "To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "为了让你的 %@ 睡眠并在断电时保留工作，Sleep Steward 使用一个小型后台服务。macOS 只会请你允许一次。";
-"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "在你重新打开 Sleep Steward 之前，你的 %@ 按 macOS 默认方式睡眠：不休眠，也不会为 AI 代理或 App 保持唤醒。";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no staying awake for AI agents or apps." = "在你重新打开 Sleep Steward 之前，你的 %@ 按 macOS 默认方式睡眠：不会为 AI 代理或 App 保持唤醒。";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "AI 代理工作时，你的 %@ 会保持唤醒直到任务结束，然后照常睡眠。";
-"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，你的 Mac 就保持唤醒。全部完成约 %lld 秒后照常睡眠，以防有任务再次开始。";
+"While one of them is busy, your Mac stays awake. It can sleep again about %lld seconds after they are all done, in case one starts again." = "只要其中一个仍在忙碌，你的 Mac 就保持唤醒。全部完成约 %lld 秒后才可以再次睡眠，以防有任务再次开始。";
 
 /* Desktop Mac fixes (2.0.0-adhoc.4) */
 "Sleep when inactive" = "不活跃时睡眠";
 "Open Lock Screen Settings" = "打开\"锁屏\"设置";
+"Open Energy Settings" = "打开\"能耗\"设置";
+"Open Battery Settings" = "打开\"电池\"设置";
 "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "开盖时，你的 Mac 会在显示器关闭时睡眠，时间在\"锁屏\"设置中设定。";
 "Your %@ sleeps when its screen turns off, as set in Lock Screen settings: \"Turn display off when inactive\"." = "你的 %@ 会在显示器关闭时睡眠，时间在\"锁屏\"设置的\"不活跃时关闭显示器\"中设定。";
 "Sleeps when its screen turns off" = "显示器关闭时睡眠";
 "Your %@ sleeps when its screen turns off." = "你的 %@ 会在显示器关闭时睡眠。";
+"With the lid open, your Mac does not sleep on its own: Battery settings prevent it." = "开盖时，你的 Mac 不会自动睡眠：\"电池\"设置阻止了它。";
+"Your %@ does not sleep on its own: Energy settings prevent it." = "你的 %@ 不会自动睡眠：\"能耗\"设置阻止了它。";
+"Does not sleep on its own" = "不会自动睡眠";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "你的 %@ 会在显示器关闭时睡眠，除非有 App 阻止。";
 
 /* Simpler AI agent setup (2.0.0) */

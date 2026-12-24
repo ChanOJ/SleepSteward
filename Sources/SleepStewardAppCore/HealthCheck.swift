@@ -25,15 +25,19 @@ public struct SystemSleepState: Equatable, Sendable {
     public var portable: Bool
     /// "Turn display off when inactive" for the power source in use, in minutes; 0 is never.
     public var displaySleepMinutes: Int?
+    /// macOS's idle sleep delay (`sleep`) for the power source in use; 0 is never.
+    public var idleSleepMinutes: Int?
     /// "Require password after screen saver begins or display is turned off"; nil until read.
     public var screenLock: ScreenLockDelay?
 
     public init(sleepDisabled: Bool? = nil, hibernateMode: Int? = nil, scheduledWakes: [Date] = [],
-                portable: Bool = true, displaySleepMinutes: Int? = nil, screenLock: ScreenLockDelay? = nil) {
+                portable: Bool = true, displaySleepMinutes: Int? = nil, idleSleepMinutes: Int? = nil,
+                screenLock: ScreenLockDelay? = nil) {
         self.sleepDisabled = sleepDisabled
         self.screenLock = screenLock
         self.hibernateMode = hibernateMode
         self.displaySleepMinutes = displaySleepMinutes
+        self.idleSleepMinutes = idleSleepMinutes
         self.scheduledWakes = scheduledWakes
         self.portable = portable
     }
@@ -52,8 +56,13 @@ public struct SystemSleepState: Equatable, Sendable {
         self.init(sleepDisabled: values.isEmpty ? nil : values["SleepDisabled"] == "1",
                   hibernateMode: values["hibernatemode"].flatMap(Int.init),
                   scheduledWakes: scheduledWakes, portable: portable,
-                  displaySleepMinutes: values["displaysleep"].flatMap(Int.init))
+                  displaySleepMinutes: values["displaysleep"].flatMap(Int.init),
+                  idleSleepMinutes: values["sleep"].flatMap(Int.init))
     }
+
+    /// macOS is set not to sleep on its own ("Prevent automatic sleeping when the display is off",
+    /// `sleep 0`): turning the screen off does not put the Mac to sleep.
+    public var neverSleepsWhenInactive: Bool { idleSleepMinutes == 0 }
 }
 
 public struct HealthFacts: Sendable {

@@ -172,14 +172,10 @@ import Testing
         #expect(detail(enabled: false).menuDetail == nil)
     }
 
-    @Test(arguments: [
-        (SleepStewardSettings.never, nil), (0, nil), (60, "Hibernates after 1 hour asleep"),
-        (120, "Hibernates after 2 hours asleep"), (15, "Hibernates after 15 minutes asleep"),
-    ])
-    func desktopWithoutHybridSleep(delay: Int, detail: String?) {
-        let text = text(appStatus(SleepStewardSettings(hibernateDelayMinutes: delay)), on: .fullDesktop)
-        #expect(text.menuDetail == detail)
-        #expect(text.menuDetailSymbol == "snowflake")
+    /// Not taken over by the service: the Mac only sleeps, whatever delay is stored.
+    @Test(arguments: [SleepStewardSettings.never, 0, 15, 60, 120])
+    func desktopWithoutHybridSleep(delay: Int) {
+        #expect(text(appStatus(SleepStewardSettings(hibernateDelayMinutes: delay)), on: .fullDesktop).menuDetail == nil)
     }
 
     // MARK: macOS services

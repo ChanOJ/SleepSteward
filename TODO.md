@@ -15,45 +15,38 @@ followed on 2026-12-10). Design notes per feature live in
   delayed hibernation on a desktop Mac; the three test items at the end of the list come before
   rc.1 too, each in its own pull request.
 - 2026-12-22: **Hibernation after any sleep, lid open or closed** (the MacBook slept 8 h with the
-  lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with
-  the lid open" run on the MacBook on 2026-12-24 (record below). Left, minor: a key that wakes the
-  Mac before the deadline was not seen cancelling the plan on a real Mac: in both tries an agent
-  resumed in a dark wake and put the hibernation off first (unit tests cover the key).
-- 2026-12-22: **Settings do what their labels say** (audit of every label against the code):
-  "Do what macOS does" in General is the lid action only, work (agents, apps, Stay Awake) wins over
-  it everywhere, the stay-awake rule warning says the Mac still sleeps when idle, "Immediately"
+  lid open on 2026-12-21 to 22 and never hibernated). Changes the daemon. "Hibernation with the
+  lid open" run on the MacBook on 2026-12-24 (record in `docs/test-plans/manual-runs.md`). Left,
+  minor: a key that wakes the Mac before the deadline was not seen cancelling the plan on a real
+  Mac: in both tries an agent resumed in a dark wake and put the hibernation off first (unit tests
+  cover the key).
+- 2026-12-22: **Settings do what their labels say** (audit of every label against the code): "Do
+  what macOS does" in General is the lid action only, work (agents, apps, Stay Awake) wins over it
+  everywhere, the stay-awake rule warning says the Mac still sleeps when idle, "Immediately"
   hibernates after any sleep. Changes the daemon. The "Do what macOS does" with work module passed
-  on the MacBook on 2026-12-24 (record below). Low battery hibernation now
-  comes before "Do what macOS does" too (Safety first). Minor findings left: Safety header wording, user
-  guide battery floor line, agents "90 seconds" note, "Sleep when inactive" ignores `sleep 0`, quitting the app turns everything off silently. From
-  the code review of the same day: the General Hibernate picker is greyed under "Do what macOS
-  does" while a stay-awake rule still uses its delay. Fixed 2026-12-24 (changes the daemon): a lid
-  opened in a dark wake no longer blocks the hibernation after a return to sleep without "will
-  sleep"; `onPowerAdapterEnabled` (no control on screen) goes into the lid picker when read.
+  on the MacBook on 2026-12-24 (record in `docs/test-plans/manual-runs.md`). Low battery
+  hibernation now comes before "Do what macOS does" too (Safety first). The minor findings of both
+  reviews are fixed (2026-12-24): Safety header, "90 seconds" notes, low battery note, `sleep 0`,
+  confirmation before quitting, Hibernate picker with a stay-awake rule. Fixed 2026-12-24 (changes
+  the daemon): a lid opened in a dark wake no longer blocks the hibernation after a return to
+  sleep without "will sleep"; `onPowerAdapterEnabled` (no control on screen) goes into the lid
+  picker when read.
 - 2026-12-22: **Settings against the code, in the four variants** (edition x kind of Mac). Fixed:
   a guard that lets go without a sleep ("Do what macOS does", screen and power adapter) no longer
   notifies "Your Mac went to sleep"; the menu hibernation line and the audio pause follow the lid
   plan, not General's lid action; Lite no longer names AI agents and chosen apps under "Do what
   macOS does". Tests: every `SleepPolicy` combination (1 536 cases), the Store limits on each, the
   Safety settings on a desktop. The heat guard no longer applies on a desktop Mac (it sent a very
-  hot Mac working in a dark wake back to sleep; owner, 2026-12-24). Changes the daemon. Left, minor:
-  - "Hibernate when the battery is low" says "once the lid is closed"; since "hibernation after
-    any sleep", a lid-open sleep under the level hibernates after 1 minute too.
-  - "Do what macOS does" means no hibernation at all (Sleep Now included): greyed picker, said nowhere.
-  - The menu line "macOS decides when you close the lid, for now" also shows for General's
-    lasting choice.
-  - Desktop: the quit alert says "no hibernation" while hybrid sleep (`hibernatemode 25`) stays.
-    The delayed hibernation nobody chose, when the takeover fails, is gone (2026-12-24); its picker
-    and texts are still to remove.
-  - Lite under "Do what macOS does": "Sleep when the Mac gets hot" and "Longest time to stay
-    awake" only end Stay Awake, since macOS keeps the Mac awake (label still says "goes to sleep").
-  - Stale comment: `StayAwakeTab` ("while Sleep Steward is off").
-  - "Sleep when inactive" assumes the Mac sleeps when its screen turns off: wrong with macOS's
-    "Prevent automatic sleeping" on (`sleep 0`; not checked on a Mac).
+  hot Mac working in a dark wake back to sleep; owner, 2026-12-24). Changes the daemon. The minor
+  findings are fixed (2026-12-24): "for now" only when it is temporary, quit alert and delayed
+  hibernation texts of a desktop Mac, footnote on the guards under "Do what macOS does". Ruled out
+  (owner): that setting keeps its behavior, no delayed hibernation, Sleep Now included; both
+  pickers are greyed. Not checked on a Mac: macOS's "Prevent automatic sleeping" on (`sleep 0`).
+  Left:
   - Tests to add: the summary, menu lines and "which setting shows in which variant" moved to
     `SleepStewardAppCore` and tested ("a hidden setting does nothing"); in CI,
     `--dump-accessibility` and `--dump-menu` of the four variants against reference files; a
-    ledger of manual runs (machine x step x build) in place of the free lines below.
+    ledger of manual runs (machine x step x build) (done: PR 318, moved texts: PR 320).
 
 ## 2.1.0 (released 2026-12-21)
 

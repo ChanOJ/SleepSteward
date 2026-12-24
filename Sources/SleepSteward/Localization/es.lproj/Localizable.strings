@@ -106,7 +106,7 @@
 "Sleep Steward stopped responding" = "Sleep Steward dejó de responder";
 "Sleep Steward works while it runs: look for its icon in the menu bar." = "Sleep Steward funciona mientras está abierto: busca su icono en la barra de menús.";
 "Sleep Steward's background service is not responding." = "El servicio en segundo plano de Sleep Steward no responde.";
-"Claude Code, Codex, Cursor and others. Your Mac sleeps about %lld seconds after they are all done, in case one starts again." = "Claude Code, Codex, Cursor y otros. Tu Mac entra en reposo unos %lld segundos después de que todos terminen, por si alguno vuelve a empezar.";
+"Claude Code, Codex, Cursor and others. Your Mac can sleep again about %lld seconds after they are all done, in case one starts again." = "Claude Code, Codex, Cursor y otros. Tu Mac puede volver a entrar en reposo unos %lld segundos después de que todos terminen, por si alguno vuelve a empezar.";
 "Close the lid while an AI agent is working: your Mac stays awake until the task ends, then goes to sleep as usual." = "Cierra la tapa mientras trabaja un agente de IA: tu Mac se mantiene activo hasta que termina la tarea y después entra en reposo como siempre.";
 "Collecting the diagnostics" = "Recopilando el diagnóstico";
 "Command copied" = "Comando copiado";
@@ -224,7 +224,7 @@
 "Notifications not allowed yet" = "Notificaciones aún no permitidas";
 "OK" = "OK";
 "On battery" = "Con batería";
-"On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake." = "Con batería, a partir de este nivel, tu Mac deja de gastar batería por completo con la tapa cerrada, aunque se estuviera manteniendo activo.";
+"On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake." = "Con batería, a partir de este nivel, tu Mac deja de gastar batería por completo en cuanto entra en reposo o cierras la tapa, aunque se estuviera manteniendo activo.";
 "On battery, when I close the lid" = "Con batería, al cerrar la tapa";
 "On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in." = "Con batería, cuando cierras la tapa, tu Mac entra en reposo, incluso con una pantalla conectada.";
 "On battery, your Mac still goes to sleep: \"Sleep when the power adapter is unplugged\" is on in the Safety tab." = "Con batería, tu Mac entra en reposo igualmente: \"Reposo al desconectar el adaptador\" está activado en la pestaña Seguridad.";
@@ -252,7 +252,7 @@
 "Quick wake-ups during the day, a full battery the next morning." = "Reactivación rápida durante el día y batería llena a la mañana siguiente.";
 "Quit" = "Salir";
 "Quit Sleep Steward" = "Salir de Sleep Steward";
-"Quit Sleep Steward and turn off Stay Awake?" = "¿Salir de Sleep Steward y desactivar \"Mantener activo\"?";
+"Quit Sleep Steward while it keeps your Mac awake?" = "¿Salir de Sleep Steward mientras mantiene activo tu Mac?";
 "Reading" = "Leyendo";
 "Recommended" = "Recomendado";
 "Reinstall Background Service" = "Reinstalar el servicio";
@@ -401,7 +401,7 @@
 "While AI agents work, it stays awake." = "Mientras trabajan los agentes de IA, se mantiene activo.";
 "While Sleep Steward keeps your Mac awake with the lid closed. Not with an external screen: you may be working on it." = "Mientras Sleep Steward mantiene tu Mac activo con la tapa cerrada. No con una pantalla externa: puede que la estés usando.";
 "While Sleep Steward keeps your Mac awake, Apple menu > Sleep is greyed out. Use Sleep Now in the Sleep Steward menu." = "Mientras Sleep Steward mantenga tu Mac activo, la opción Reposo del menú Apple aparece desactivada. Usa \"Reposo ahora\" en el menú de Sleep Steward.";
-"While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo, incluso con la tapa cerrada. Entra en reposo como siempre unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";
+"While one of them is busy, your Mac stays awake, even with the lid closed. It can sleep again about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo, incluso con la tapa cerrada. Puede volver a entrar en reposo unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";
 "While your Mac slept" = "Mientras tu Mac estaba en reposo";
 "While your chosen apps work, it stays awake." = "Mientras trabajan las apps elegidas, se mantiene activo.";
 "Why Sleep Steward?" = "¿Por qué Sleep Steward?";
@@ -445,6 +445,7 @@
 "longest time reached" = "tiempo máximo alcanzado";
 "macOS (%lld)" = "macOS (%lld)";
 "macOS decides when you close the lid, for now" = "Por ahora, macOS decide al cerrar la tapa";
+"macOS decides when you close the lid" = "macOS decide al cerrar la tapa";
 "macOS setting" = "Ajuste de macOS";
 "macOS will ask for your keychain" = "macOS pedirá acceso a tu llavero";
 "network" = "red";
@@ -492,7 +493,8 @@
 
 /* Global keyboard shortcuts */
 /* macOS's Spanish term. */
-"These settings apply when the lid is closed" = "Estos ajustes se aplican con la tapa cerrada";
+"While staying awake with the lid closed" = "Mientras se mantiene activo con la tapa cerrada";
+"With \"Do what macOS does\", these settings only end staying awake: macOS then decides whether your Mac sleeps." = "Con \"Como macOS\", estos ajustes solo dejan de mantenerlo activo: después, macOS decide si tu Mac entra en reposo.";
 
 /* Battery warning */
 /* Describes the Mac's state; \"No reposar\" read as an order to a person. */
@@ -598,34 +600,32 @@
 "Not Now" = "Ahora no";
 
 /* Desktop Mac (2.0.0) */
-"After %lld hours asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras %lld horas en reposo, guarda la memoria en el disco y se apaga (hibernación).";
-"After %lld minutes asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras %lld minutos en reposo, guarda la memoria en el disco y se apaga (hibernación).";
-"After 1 hour asleep, it saves its memory to disk and turns itself off (hibernation)." = "Tras 1 hora en reposo, guarda la memoria en el disco y se apaga (hibernación).";
 "After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated." = "Tras este tiempo en reposo, una notificación indica cuándo y cuánto tiempo ha estado en reposo tu Mac, y si ha hibernado.";
-"After this time asleep, your %@ saves its memory to disk and turns itself off (hibernation). Waking it up then takes a little longer." = "Pasado este tiempo en reposo, tu %@ guarda la memoria en el disco y se apaga (hibernación). Al reactivarlo, tarda un poco más.";
 "An app works when it keeps your Mac awake on its own or uses the processor or the GPU." = "Una app trabaja cuando mantiene activo el Mac por sí misma o usa el procesador o la GPU.";
 "Copy" = "Copiar";
 "Fine-tune how your %@ sleeps, hibernates, and stays awake while long tasks run." = "Ajusta con precisión cómo tu %@ entra en reposo, hiberna y se mantiene activo durante las tareas largas.";
 "For Claude Code, Codex, Cursor and others: your %@ keeps working until they are done, then sleeps as usual." = "Para Claude Code, Codex, Cursor y otros: tu %@ sigue trabajando hasta que terminan y después entra en reposo como siempre.";
 "For Stay Awake from the menu." = "Para \"Mantener activo\" desde el menú.";
-"Hibernates after %lld hours asleep" = "Hiberna tras %lld horas en reposo";
-"Hibernates after %lld minutes asleep" = "Hiberna tras %lld minutos en reposo";
-"Hibernates after 1 hour asleep" = "Hiberna tras 1 hora en reposo";
 "Journal copied" = "Registro copiado";
 "Should your %@ stay awake while AI agents work?" = "¿Debe tu %@ mantenerse activo mientras trabajan los agentes de IA?";
 "Sleep as usual" = "Reposo como siempre";
 "To put your %@ to sleep and keep your work through a power cut, Sleep Steward uses a small background service. macOS asks you to allow it once." = "Para poner tu %@ en reposo y conservar tu trabajo si se corta la luz, Sleep Steward usa un pequeño servicio en segundo plano. macOS te pide permiso una sola vez.";
-"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no hibernation, no staying awake for AI agents or apps." = "Hasta que vuelvas a abrir Sleep Steward, tu %@ entra en reposo según macOS: sin hibernación y sin mantenerse activo para agentes de IA o apps.";
+"Until you open Sleep Steward again, your %@ sleeps as macOS decides: no staying awake for AI agents or apps." = "Hasta que vuelvas a abrir Sleep Steward, tu %@ entra en reposo según macOS: sin mantenerse activo para agentes de IA o apps.";
 "While an AI agent is working, your %@ stays awake until the task ends, then goes to sleep as usual." = "Mientras trabaja un agente de IA, tu %@ se mantiene activo hasta que termina la tarea y después entra en reposo como siempre.";
-"While one of them is busy, your Mac stays awake. It sleeps as usual about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo. Entra en reposo como siempre unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";
+"While one of them is busy, your Mac stays awake. It can sleep again about %lld seconds after they are all done, in case one starts again." = "Mientras alguna de ellas esté ocupada, tu Mac se mantiene activo. Puede volver a entrar en reposo unos %lld segundos después de que todas terminen, por si alguna vuelve a empezar.";
 
 /* Desktop Mac fixes (2.0.0-adhoc.4) */
 "Sleep when inactive" = "Reposo por inactividad";
 "Open Lock Screen Settings" = "Abrir los ajustes de Pantalla de bloqueo";
+"Open Energy Settings" = "Abrir los ajustes de Energía";
+"Open Battery Settings" = "Abrir los ajustes de Batería";
 "With the lid open, your Mac sleeps when its screen turns off, as set in Lock Screen settings." = "Con la tapa abierta, tu Mac entra en reposo cuando se apaga su pantalla, según los ajustes de Pantalla de bloqueo.";
 "Your %@ sleeps when its screen turns off, as set in Lock Screen settings: \"Turn display off when inactive\"." = "Tu %@ entra en reposo cuando se apaga su pantalla, según los ajustes de Pantalla de bloqueo: \"Apagar la pantalla cuando el ordenador permanezca inactivo\".";
 "Sleeps when its screen turns off" = "Entra en reposo cuando se apaga la pantalla";
 "Your %@ sleeps when its screen turns off." = "Tu %@ entra en reposo cuando se apaga su pantalla.";
+"With the lid open, your Mac does not sleep on its own: Battery settings prevent it." = "Con la tapa abierta, tu Mac no entra en reposo automáticamente: lo impiden los ajustes de Batería.";
+"Your %@ does not sleep on its own: Energy settings prevent it." = "Tu %@ no entra en reposo automáticamente: lo impiden los ajustes de Energía.";
+"Does not sleep on its own" = "No entra en reposo automáticamente";
 "Your %@ sleeps when its screen turns off, unless an app prevents it." = "Tu %@ entra en reposo cuando se apaga su pantalla, salvo que una app lo impida.";
 
 /* Simpler AI agent setup (2.0.0) */

@@ -173,11 +173,14 @@ Flags: `--preview-settings --tab rules --edit-rule`
 
 Flags: `--preview-settings --tab safety`
 
-- **F-SAF-1** MUST: "These settings apply when the lid is closed"; "Sleep when the Mac gets hot"
+- **F-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets hot"
   (Recommended, on); "Sleep when the power adapter is unplugged"; "Longest time to stay awake"
   ("No limit").
 - **F-SAF-2** MUST: "Sleep when the battery falls below" (Recommended, "20%"); "Hibernate when the
-  battery is low" with "10%" and a switch (on).
+  battery is low" with "10%" and a switch (on), "once it sleeps or you close the lid".
+- **F-SAF-4** MUST (add `--lid-macos`; no shot): under the first section, the footnote 'With "Do
+  what macOS does", these settings only end staying awake: macOS then decides whether your Mac
+  sleeps.'; MUST NOT without that flag.
 - **F-SAF-3** MUST: "Screen lock" section: "Require password after screen sleep" with its value
   ("After 5 seconds" in previews), "Change…" (help: "Open Lock Screen Settings") and the note
   quoting "Require password after screen saver begins or display is turned off"; then "Lock the
@@ -373,6 +376,9 @@ the shot without the suffix. The Mac is named "Mac mini" in the texts.
 - **F-DSK-7** MUST (`general-desktop`, `general`): "Sleep when inactive" with its value ("10
   minutes" in previews) and "Change…" (help: "Open Lock Screen Settings"); first row of the section
   on every Mac; on a desktop its note quotes "Turn display off when inactive".
+- **F-DSK-8** MUST (add `--never-sleeps`; no shot): the row says "Never", its note says Energy
+  settings (Battery on a MacBook) prevent the Mac from sleeping on its own, and "Change…" opens
+  them; on a desktop, the summary and the menu ("Does not sleep on its own") say so too.
 - **F-DSK-6** MUST (`menu-desktop`): header line "Hybrid sleep: survives a power cut" (shield
   symbol, not a snowflake), no lid or battery line, no "Hibernate Now" item.
 

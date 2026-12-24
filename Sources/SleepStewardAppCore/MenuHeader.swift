@@ -131,29 +131,17 @@ extension StatusText {
         return status.lidPlan?.action == .stayAwake ? "list.bullet.rectangle" : "laptopcomputer"
     }
 
-    /// Hibernation: a battery on a portable ("Stops using the battery…"); on a desktop, a shield
-    /// for hybrid sleep, a snowflake for delayed hibernation (no hybrid sleep available).
-    var menuDetailSymbol: String {
-        if variant.hasLid { return "battery.75percent" }
-        return HybridSleep.isAvailable(hasLid: variant.hasLid, status: status) ? "bolt.shield" : "snowflake"
-    }
+    /// Hibernation: a battery on a portable ("Stops using the battery…"), a shield for hybrid
+    /// sleep on a desktop.
+    var menuDetailSymbol: String { variant.hasLid ? "battery.75percent" : "bolt.shield" }
 
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {
         guard serviceRunning, let s = status?.settings else { return nil }
         if !variant.hasLid {
-            guard s.enabled else { return nil }
-            if HybridSleep.isAvailable(hasLid: variant.hasLid, status: status) {
-                // The real mode, not only the switch: another tool may have changed it.
-                return HybridSleep.isActive(hasLid: variant.hasLid, status: status)
-                    ? String(localized: "Hybrid sleep: survives a power cut") : nil
-            }
-            switch s.hibernateDelayMinutes {
-            case ...0: return nil
-            case 60: return String(localized: "Hibernates after 1 hour asleep")
-            case let m where m % 60 == 0: return String(localized: "Hibernates after \(m / 60) hours asleep")
-            case let m: return String(localized: "Hibernates after \(m) minutes asleep")
-            }
+            // The real mode, not only the switch: another tool may have changed it.
+            return s.enabled && HybridSleep.isActive(hasLid: variant.hasLid, status: status)
+                ? String(localized: "Hybrid sleep: survives a power cut") : nil
         }
         // The plan, not the General lid action: with "Do what macOS does" there, the battery
         // settings or a rule can still sleep and hibernate.

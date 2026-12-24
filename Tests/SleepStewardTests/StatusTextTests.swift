@@ -51,7 +51,7 @@ private let otherDisablesSleep: (inout DaemonStatus) -> Void = {
         (Rule.Action?.none, "Sleeps when you close the lid", "laptopcomputer"),
         (.sleep, "Sleeps when you close the lid", "laptopcomputer"),
         (.stayAwake, "Rule: stays awake when you close the lid", "list.bullet.rectangle"),
-        (.macOS, "macOS decides when you close the lid, for now", "laptopcomputer"),
+        (.macOS, "macOS decides when you close the lid", "laptopcomputer"),
     ])
     func portable(action: Rule.Action?, line: String, symbol: String) {
         let status = appStatus { $0.lidPlan = action.map { LidPlan(action: $0, hibernateDelayMinutes: 60) } }
@@ -63,6 +63,51 @@ private let otherDisablesSleep: (inout DaemonStatus) -> Void = {
             #expect(text(status, on: variant).statusLine == "Sleeps when its screen turns off")
             #expect(text(status, on: variant).statusLineSymbol == "display")
         }
+    }
+
+    /// "For now" only when a rule or the other power source would do something else.
+    @Test func macOSDecidesForNow() {
+        func line(_ settings: SleepStewardSettings, rule: Rule? = nil) -> String {
+            text(appStatus(settings) { $0.lidPlan = LidPlan(action: .macOS, hibernateDelayMinutes: 60, rule: rule) }).statusLine
+        }
+        let lasting = "macOS decides when you close the lid"
+        #expect(line(SleepStewardSettings(enabled: false)) == lasting)
+        #expect(line(SleepStewardSettings(enabled: false, separateBatterySettings: true,
+                                          battery: PowerSourceProfile(enabled: false))) == lasting)
+        // Not used without "Different settings on battery".
+        #expect(line(SleepStewardSettings(enabled: false, battery: PowerSourceProfile(enabled: true))) == lasting)
+        #expect(line(SleepStewardSettings(enabled: false, separateBatterySettings: true,
+                                          battery: PowerSourceProfile(enabled: true))) == lasting + ", for now")
+        #expect(line(SleepStewardSettings(), rule: Rule(power: .adapter, action: .macOS)) == lasting + ", for now")
+    }
+
+    /// macOS's "Prevent automatic sleeping when the display is off" (`sleep 0`).
+    @Test func desktopThatNeverSleepsOnItsOwn() {
+        for variant in [MacVariant.fullDesktop, .liteDesktop] {
+            let text = text(appStatus(), on: variant, neverSleeps: true)
+            #expect(text.statusLine == "Does not sleep on its own")
+            #expect(text.summary.hasPrefix("Your Mac mini does not sleep on its own: Energy settings prevent it."))
+        }
+        // The line of a portable is about the lid.
+        #expect(text(appStatus(), neverSleeps: true).statusLine == "Sleeps when you close the lid")
+    }
+}
+
+/// Quitting ends what keeps the Mac awake: asked first only then (owner, 2026-12-24).
+@Suite struct QuitTests {
+    @Test func asksOnlyWhileSleepStewardKeepsTheMacAwake() {
+        #expect(!text(appStatus()).asksBeforeQuitting)
+        #expect(!text(nil).asksBeforeQuitting)
+        #expect(text(appStatus { $0.session = StayAwakeSession(started: t0, until: nil) }).asksBeforeQuitting)
+        #expect(text(appStatus { $0.agents = [agent(.claude)]; $0.keepingAwake = true }).asksBeforeQuitting)
+        #expect(text(appStatus(SleepStewardSettings(watchedApps: [videoApp])) {
+            $0.apps = [activity(videoApp, .working)]
+            $0.keepingAwake = true
+        }).asksBeforeQuitting)
+        // Other apps keep the Mac awake with or without Sleep Steward.
+        #expect(!text(appStatus(), blockers: [blocker("Safari")]).asksBeforeQuitting)
+        // Work that holds nothing.
+        #expect(!text(appStatus { $0.agents = [agent(.claude)] }).asksBeforeQuitting)
     }
 }
 

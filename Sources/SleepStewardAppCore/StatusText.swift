@@ -18,13 +18,15 @@ public struct StatusText {
     public var aiAppNames: Set<String>
     /// Apps and services outside Sleep Steward that keep the Mac awake.
     public var sleepBlockers: [AwakeList.Holder]
+    /// macOS is set not to sleep on its own (`SystemSleepState.neverSleepsWhenInactive`).
+    public var neverSleepsWhenInactive: Bool
     /// Since when the app has seen the Mac kept awake, nil when it has not noted it (yet).
     public var awakeSince: Date?
     public var now: Date
 
     public init(variant: MacVariant, serviceState: ServiceState, status: DaemonStatus?, externalDisplay: Bool,
                 agentHooksInstalled: Bool, aiAppNames: Set<String>, sleepBlockers: [AwakeList.Holder],
-                awakeSince: Date?, now: Date) {
+                neverSleepsWhenInactive: Bool, awakeSince: Date?, now: Date) {
         self.variant = variant
         self.serviceState = serviceState
         self.status = status
@@ -32,6 +34,7 @@ public struct StatusText {
         self.agentHooksInstalled = agentHooksInstalled
         self.aiAppNames = aiAppNames
         self.sleepBlockers = sleepBlockers
+        self.neverSleepsWhenInactive = neverSleepsWhenInactive
         self.awakeSince = awakeSince
         self.now = now
     }
@@ -68,13 +71,26 @@ public struct StatusText {
             }
             // No lid: macOS sleeps a desktop when its screen turns off (Lock Screen settings), unless
             // agents, apps or sessions hold it off.
-            if !variant.hasLid { return String(localized: "Sleeps when its screen turns off") }
+            if !variant.hasLid {
+                return neverSleepsWhenInactive ? String(localized: "Does not sleep on its own")
+                    : String(localized: "Sleeps when its screen turns off")
+            }
             switch status.lidPlan?.action {
             case .stayAwake: return String(localized: "Rule: stays awake when you close the lid")
-            case .macOS: return String(localized: "macOS decides when you close the lid, for now")
+            case .macOS:
+                return macOSDecidesForNow ? String(localized: "macOS decides when you close the lid, for now")
+                    : String(localized: "macOS decides when you close the lid")
             case .sleep, nil: return String(localized: "Sleeps when you close the lid")
             }
         }
+    }
+
+    /// A rule, or settings that differ on battery, make "macOS decides" temporary; General's own
+    /// "Do what macOS does" lasts.
+    private var macOSDecidesForNow: Bool {
+        guard let status else { return false }
+        return status.lidPlan?.rule != nil
+            || (status.settings.separateBatterySettings && status.settings.enabled != status.settings.battery.enabled)
     }
 
     var statusIsOK: Bool {
@@ -103,6 +119,15 @@ public struct StatusText {
         }
         if !sleepBlockers.isEmpty { return .awake(.others) }
         return .active
+    }
+
+    /// Quitting ends what Sleep Steward keeps awake (session, AI agents, watched apps): ask first
+    /// only then (owner, 2026-12-24). Other apps keep the Mac awake without it.
+    public var asksBeforeQuitting: Bool {
+        switch iconState {
+        case .awake(.session), .awake(.agents), .awake(.app): true
+        case .awake(.others), .active, .inactive: false
+        }
     }
 
     /// The session's, the first agent's or the oldest other app's start when known, else now.

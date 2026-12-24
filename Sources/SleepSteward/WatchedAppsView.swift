@@ -12,8 +12,8 @@ struct WatchedAppsSection: View {
         Section {
             OptionRow(title: "Stay awake while these apps work",
                       note: Mac.hasLid
-                          ? "While one of them is busy, your Mac stays awake, even with the lid closed. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again."
-                          : "While one of them is busy, your Mac stays awake. It sleeps as usual about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
+                          ? "While one of them is busy, your Mac stays awake, even with the lid closed. It can sleep again about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again."
+                          : "While one of them is busy, your Mac stays awake. It can sleep again about \(Int(AppTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
                 Menu("Add App…") {
                     // The AI apps come with "Stay awake while AI agents work".
                     ForEach(model.knownApps.filter { known in

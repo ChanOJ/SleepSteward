@@ -38,7 +38,7 @@ struct StayAwakeTab: View {
             if model.visibility.shows(.agents) {
                 Section {
                     OptionRow(title: "Stay awake while AI agents work",
-                              note: "Claude Code, Codex, Cursor and others. Your Mac sleeps about \(Int(AgentTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
+                              note: "Claude Code, Codex, Cursor and others. Your Mac can sleep again about \(Int(AgentTracker.gracePeriod)) seconds after they are all done, in case one starts again.") {
                         HStack(spacing: 6) {
                             HelpButton("About AI agents", isPresented: $model.showAgentHelp) { AgentHelpView() }
                             // Also installs or removes the hooks and the AI apps (spec I5).
@@ -49,7 +49,6 @@ struct StayAwakeTab: View {
                                 .toggleStyle(.switch)
                         }
                     }
-                    // Like the watched apps: agents keep nothing awake while Sleep Steward is off.
                     .disabled(!model.visibility.isEnabled(.agents))
                     // Same rows as the watched apps: name, then what the agent does now.
                     // Only agents with the hook: the others cannot report anything.
@@ -141,7 +140,11 @@ struct SafetyTab: View {
                     .fixedSize()
                 }
             } header: {
-                Text("These settings apply when the lid is closed")
+                Text("While staying awake with the lid closed")
+            } footer: {
+                if model.visibility.guardsLeaveSleepToMacOS {
+                    Footnote("With \"Do what macOS does\", these settings only end staying awake: macOS then decides whether your Mac sleeps.")
+                }
             }
             .disabled(!model.visibility.isEnabled(.heatGuard))
             if model.visibility.shows(.batteryFloor) { BatteryLevelSection(model: model) }
@@ -210,7 +213,7 @@ private struct BatteryLevelSection: View {
             .disabled(!model.visibility.isEnabled(.batteryFloor))
             if model.visibility.shows(.lowBatteryHibernation) {
                 OptionRow(title: "Hibernate when the battery is low",
-                          note: "On battery, at this level or below, your Mac stops using the battery completely once the lid is closed, even if it was staying awake.") {
+                          note: "On battery, at this level or below, your Mac stops using the battery completely once it sleeps or you close the lid, even if it was staying awake.") {
                     HStack {
                         Picker("Battery level for hibernation", selection: setting(model, \.lowBatteryPercent)) {
                             ForEach([5, 10, 15, 20, 25, 30], id: \.self) { Text(verbatim: $0.formatted(.percent)).tag($0) }
