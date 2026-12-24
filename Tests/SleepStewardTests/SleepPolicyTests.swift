@@ -65,4 +65,103 @@ import Testing
         // On power adapter the level does not matter.
         #expect(decide(s, PowerContext(onPowerAdapter: true, batteryPercent: 10)) == .sleep(hibernateAfter: 3600, reason: "lid closed"))
     }
+
+    // MARK: Every combination (review 2026-12-22)
+
+    private struct Case: CustomStringConvertible {
+        var enabled: Bool, adapter: Bool, display: Bool, hot: Bool, onlyWhileCharging: Bool
+        var percent: Int, work: Int, mayStayAwake: Bool, timeUp: Bool
+
+        var settings: SleepStewardSettings {
+            SleepStewardSettings(enabled: enabled, hibernateDelayMinutes: 5, onlyWhileCharging: onlyWhileCharging)
+        }
+        var context: PowerContext {
+            PowerContext(onPowerAdapter: adapter, batteryPercent: percent, thermalPressure: hot, externalDisplay: display)
+        }
+        var working: Bool { work != 0 }
+        /// A Safety guard ends staying awake (defaults: heat guard on, battery floor 20 %).
+        var guardTrips: Bool {
+            timeUp || hot || (!adapter && (onlyWhileCharging || percent < 20))
+        }
+        var decision: LidDecision {
+            SleepPolicy.decide(settings: settings, context: context, agentsWorking: work == 1,
+                               sessionActive: work == 3, agentTimeUp: timeUp, mayStayAwake: mayStayAwake,
+                               appsWorking: work == 2)
+        }
+        var description: String {
+            "enabled \(enabled) adapter \(adapter) display \(display) hot \(hot) charging-only \(onlyWhileCharging) "
+                + "\(percent) % work \(work) mayStayAwake \(mayStayAwake) timeUp \(timeUp)"
+        }
+    }
+
+    /// 1 536 cases: lid action x power x screen x heat x "only on adapter" x battery level x work
+    /// (none, agents, apps, session) x "the Mac is going to sleep anyway" x time limit.
+    private static var cases: [Case] {
+        var all: [Case] = []
+        let bools = [false, true]
+        for enabled in bools { for adapter in bools { for display in bools { for hot in bools {
+            for only in bools { for percent in [80, 15] { for work in 0...3 { for may in bools { for timeUp in bools {
+                all.append(Case(enabled: enabled, adapter: adapter, display: display, hot: hot, onlyWhileCharging: only,
+                                percent: percent, work: work, mayStayAwake: may, timeUp: timeUp))
+            } } } } }
+        } } } }
+        return all
+    }
+
+    /// What each setting's label promises, checked on every combination.
+    @Test func everyCombinationDoesWhatTheLabelsSay() {
+        for c in Self.cases {
+            let staysAwake = c.working && c.mayStayAwake
+            switch c.decision {
+            case .keepAwake:
+                // Only for work, never past a guard, never when the Mac is going to sleep anyway.
+                #expect(staysAwake && !c.guardTrips, "\(c)")
+            case .leaveAlone(let reason):
+                // Only with "Do what macOS does"; with work, only a guard lets go, and only where
+                // macOS itself keeps the Mac awake (a screen and the power adapter).
+                #expect(!c.enabled, "\(c)")
+                if staysAwake {
+                    #expect(c.guardTrips && c.display && c.adapter && Notice.Reason(decisionReason: reason) != nil, "\(c)")
+                }
+            case .sleep(let after, let reason):
+                if c.enabled {
+                    // "Sleep": always the General delay; a guard's reason only when it ended work.
+                    #expect(after == 300, "\(c)")
+                    #expect((reason == "lid closed") == !(staysAwake && c.guardTrips), "\(c)")
+                } else {
+                    // "Do what macOS does" sleeps only when a guard ends work, and never hibernates.
+                    #expect(staysAwake && c.guardTrips && !(c.display && c.adapter) && after == nil, "\(c)")
+                }
+            }
+        }
+    }
+
+    /// "Hibernate when the battery is low" comes before everything, in every combination.
+    @Test func lowBatteryHibernationWinsInEveryCombination() {
+        for c in Self.cases {
+            var s = c.settings
+            s.lowBatteryHibernation = true
+            s.lowBatteryPercent = 20
+            let decision = SleepPolicy.decide(settings: s, context: c.context, agentsWorking: c.work == 1,
+                                              sessionActive: c.work == 3, agentTimeUp: c.timeUp,
+                                              mayStayAwake: c.mayStayAwake, appsWorking: c.work == 2)
+            let low = !c.adapter && c.percent <= 20
+            #expect((decision == .sleep(hibernateAfter: 0, reason: "battery at \(c.percent) %")) == low, "\(c)")
+        }
+    }
+
+    /// The Store edition's limits, in every combination: no hibernation, and on battery nothing
+    /// stays awake with the lid closed.
+    @Test func storeEditionLimitsHoldInEveryCombination() {
+        for c in Self.cases {
+            let s = c.settings.limitedToStoreEdition
+            let decision = SleepPolicy.decide(settings: s, context: c.context, agentsWorking: c.work == 1,
+                                              sessionActive: c.work == 3, agentTimeUp: c.timeUp,
+                                              mayStayAwake: c.mayStayAwake, appsWorking: c.work == 2)
+            if case .sleep(let after, _) = decision { #expect(after == nil, "\(c)") }
+            if !c.adapter { #expect(decision != .keepAwake, "\(c)") }
+            // Agents and watched apps do not exist there: only a session keeps it awake.
+            if c.work == 1 { #expect(decision != .keepAwake, "\(c)") }
+        }
+    }
 }

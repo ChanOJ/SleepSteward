@@ -397,4 +397,33 @@ import Testing
         d.start()
         #expect(lines.contains { $0.contains("cleaning up previous state") })
     }
+
+    // MARK: Safety guards (their tab is hidden on a desktop Mac)
+
+    /// The heat guard is for a closed laptop working in a bag: it never applies without a lid,
+    /// where macOS's own protections are enough (owner, 2026-12-24). Its switch is not shown there.
+    @Test func heatGuardDoesNotApplyWithoutALid() {
+        let (c, e, _) = desktop()
+        c.agentsChanged(working: true)
+        #expect(e.sleepDisabled)
+        e.context.thermalPressure = true
+        c.reevaluate(trigger: "agent check")
+        #expect(e.sleepDisabled)
+        #expect(e.idleSleepReason == .agents)
+        #expect(e.sleepRequests == 0)
+        #expect(c.notices.isEmpty)
+    }
+
+    /// The longest time to stay awake never applies: a session runs until its end.
+    @Test func longestTimeDoesNotEndASessionWithoutALid() {
+        let effects = FakeEffects()
+        effects.hasLid = false
+        let c = PowerController(settings: SleepStewardSettings(maxAwakeHours: 1), effects: effects, store: MemoryStore())
+        c.start()
+        c.startSession(until: nil)
+        effects.advance(2 * 3600)
+        #expect(c.session != nil)
+        #expect(effects.sleepRequests == 0)
+        #expect(c.notices.isEmpty)
+    }
 }

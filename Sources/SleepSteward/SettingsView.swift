@@ -261,7 +261,10 @@ struct GeneralTab: View {
                         }
                         Footnote(settings.enabled
                                  ? "Like a MacBook with nothing connected: close the lid and it sleeps."
-                                 : "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake.")
+                                 : Edition.current.hasBackgroundService
+                                 ? "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake."
+                                 // The Store edition has no AI agents or watched apps.
+                                 : "macOS decides when you close the lid. Stay Awake still keeps your Mac awake.")
                     }
                     .disabled(!model.serviceRunning)
                 }

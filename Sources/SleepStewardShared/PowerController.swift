@@ -228,11 +228,14 @@ public final class PowerController {
 
     /// What to do with the lid closed, now.
     /// The settings the guards use: without the battery floor while the user waived it.
+    /// Without the heat guard on a desktop Mac: it is for a closed laptop working in a bag, its
+    /// switch is not shown there, and macOS's own protections are enough (owner, 2026-12-24).
     private var guardSettings: SleepStewardSettings {
-        guard batteryFloorWaived else { return settings }
-        var waived = settings
-        waived.batteryFloorPercent = SleepStewardSettings.noBatteryFloor
-        return waived
+        guard batteryFloorWaived || !effects.hasLid else { return settings }
+        var applied = settings
+        if batteryFloorWaived { applied.batteryFloorPercent = SleepStewardSettings.noBatteryFloor }
+        if !effects.hasLid { applied.heatGuard = false }
+        return applied
     }
 
     public func decide(agentsWorking working: Bool? = nil, mayStayAwake: Bool = true) -> LidDecision {
@@ -525,7 +528,10 @@ public final class PowerController {
         if let reason = stopReason {
             endSession(reason: reason)
             if let guardReason = Notice.Reason(decisionReason: reason) {
-                notify(.safetyStop, guardReason, value: noticeValue(for: guardReason))
+                // Let go without a sleep (macOS keeps the Mac awake): not "Your Mac went to sleep".
+                var sleeps = false
+                if case .sleep = decision { sleeps = true }
+                notify(sleeps ? .safetyStop : .sessionEnded, guardReason, value: noticeValue(for: guardReason))
             }
         }
         stopKeepingAwake()

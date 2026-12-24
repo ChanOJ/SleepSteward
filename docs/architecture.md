@@ -37,7 +37,10 @@ matching rule, else the power-source profile), low battery hibernation (before a
 "Do what macOS does" (General `enabled` false, the battery profile or a rule) is the lid action
 only: agents, watched apps and sessions win over it, and a guard that ends them only sleeps (no
 hibernation, as macOS), or only lets go with a screen and the power adapter, where macOS keeps
-the Mac awake. When that work ends with the lid closed, the daemon asks for the sleep
+the Mac awake: its notice is then a `sessionEnded` ("Stay Awake ended" with the guard's reason),
+not a `safetyStop` ("Your Mac went to sleep"). In the Store edition, where a closed Mac stays
+awake only with both, the Safety guards therefore never sleep the Mac under "Do what macOS
+does". When that work ends with the lid closed, the daemon asks for the sleep
 macOS would have chosen (none with a screen and the power adapter): macOS does not look at the lid
 again. Until 2.1.0 `enabled` false was a master switch that also turned off agents, apps, rules
 and low battery hibernation, against its text (audit, owner's choices, 2026-12-22);
@@ -104,7 +107,7 @@ everything:
   (decided 2026-12-18). 2.0.2-rc.1 to rc.4 refused it after a MacBook was held 5 h 30 in a dark
   wake (2026-12-12); a night of Ollama then ran in 900 to 1830 s cycles instead of 10 s answers,
   because macOS cut each maintenance dark wake on "thermal level heavy", a plateau any long job
-  reaches (`docs/macos-behavior.md`). The heat guard, when on, still applies there (sleep from "very hot").
+  reaches (`docs/macos-behavior.md`). On a portable the heat guard, when on, still applies there (sleep from "very hot").
   Not taken in a dark wake with the lid closed (a MacBook in a bag): only a full wake lets work
   hold it.
 - **`pmset` calls** run on the daemon's main queue through `Subprocess.run`, killed after 10 s so
@@ -631,7 +634,9 @@ reset).
   `displaysleep`. The About tagline
   uses it on a desktop; the website and the App Store stay generic.
 - Hidden: the Rules and Safety tabs (their settings are about the lid, battery and heat with the
-  lid closed), the lid picker, the battery section, the journal's Battery column, and
+  lid closed; none of them acts on a desktop: the heat guard is for a closed laptop working in
+  a bag, so `PowerController.guardSettings` leaves it out without a lid, dark wakes included,
+  and macOS's own protections apply, owner 2026-12-24), the lid picker, the battery section, the journal's Battery column, and
   "Immediately" among the delays of the hibernation picker shown when hybrid sleep is unavailable
   (`delayChoices`). "Require password after screen sleep" moves to General.
 - **Hybrid sleep** (2.1.0, spec `docs/superpowers/specs/2026-12-18-desktop-hybrid-sleep-design.md`):

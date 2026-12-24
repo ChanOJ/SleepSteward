@@ -315,8 +315,9 @@ extension AppModel {
 
     /// Second line of the menu status, nil when there is nothing to add.
     var menuDetail: String? {
-        guard serviceRunning, let s = status?.settings, s.enabled else { return nil }
+        guard serviceRunning, let s = status?.settings else { return nil }
         if !Mac.hasLid {
+            guard s.enabled else { return nil }
             if hybridSleepAvailable {
                 // The real mode, not only the switch: another tool may have changed it.
                 return HybridSleep.isActive(hasLid: Mac.hasLid, status: status)
@@ -329,8 +330,10 @@ extension AppModel {
             case let m: return String(localized: "Hibernates after \(m) minutes asleep")
             }
         }
+        // The plan, not the General lid action: with "Do what macOS does" there, the battery
+        // settings or a rule can still sleep and hibernate.
         let plan = status?.lidPlan
-        guard plan == nil || plan?.action == .sleep else { return nil }
+        guard plan?.action == .sleep || (plan == nil && s.enabled) else { return nil }
         let battery = usesBatterySettings
         switch plan?.hibernateDelayMinutes ?? s.hibernateDelayMinutes {
         case ..<0: return nil

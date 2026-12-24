@@ -666,4 +666,5 @@
 "When you close the lid, macOS decides." = "ふたを閉じると、macOSが判断します。";
 "On battery, when you close the lid, macOS decides." = "バッテリー使用時にふたを閉じると、macOSが判断します。";
 "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake." = "ふたを閉じると、macOSが判断します。AIエージェント、選んだアプリ、\"スリープ防止\"は引き続きMacのスリープを防ぎます。";
+"macOS decides when you close the lid. Stay Awake still keeps your Mac awake." = "ふたを閉じると、macOSが判断します。\"スリープ防止\"は引き続きMacのスリープを防ぎます。";
 "Without both a screen and the power adapter, Sleep Steward blocks sleep while this rule applies, even with the lid open: your Mac still sleeps when idle, but Apple menu > Sleep does nothing. Use Sleep Now in the Sleep Steward menu." = "ディスプレイと電源アダプタの両方がそろっていないと、このルールの適用中は、ふたを開けていてもSleep Stewardがスリープを止めます。操作がなければMacはスリープしますが、アップルメニュー >\"スリープ\"は機能しません。Sleep Stewardメニューの\"今すぐスリープ\"を使ってください。";

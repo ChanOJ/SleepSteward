@@ -161,7 +161,7 @@ struct WelcomeView: View {
                 ChoiceCard(
                     symbol: "laptopcomputer",
                     title: "Do what macOS does",
-                    detail: "macOS decides when you close the lid. AI agents, your chosen apps and Stay Awake still keep your Mac awake.",
+                    detail: "macOS decides when you close the lid. Stay Awake still keeps your Mac awake.",
                     isSelected: model.firstRunChoice == .macOS
                 ) { model.firstRunChoice = .macOS }
             }
