@@ -45,9 +45,10 @@ normalize() {
         -e 's/ +$//'
 }
 
-# capture <variant> <name> <flags>: one run of the app, to $WORK/<variant>/<name>.
+# capture <variant> <name> <flags>: one run of the app, to $WORK/<variant>/<name>. Fails when the app
+# does not quit by itself or when the reading was cut short.
 capture() {
-    local variant=$1 name=$2 flags=$3 out="$WORK/$1/$2" output pid tries=0 status=0
+    local variant=$1 name=$2 flags=$3 out="$WORK/$1/$2" output pid tries=0
     case $name in
         menu*) output="--dump-menu $out.raw" ;;
         *) output="--snapshot $out.png" ;;
@@ -62,26 +63,31 @@ capture() {
         tries=$((tries + 1))
         if [ "$tries" -gt 300 ]; then
             kill -9 "$pid"
+            echo "the app did not quit within a minute" >>"$out.log"
             break
         fi
         sleep 0.2
     done
-    wait "$pid" || status=$?
+    wait "$pid" || return 1
+    [ "$(tail -n 1 "$out.texts")" = "(end)" ] || return 1
     case $name in
-        menu*) ;;
-        *) mv "$out.texts" "$out.raw" ;;
+        menu*) [ -s "$out.raw" ] || return 1 ;;
+        *) sed '$d' "$out.texts" >"$out.raw" ;;
     esac
-    if [ "$status" -ne 0 ] || [ ! -s "$out.raw" ]; then
-        cat "$out.log" >&2
-        die "$variant, $name: the app gave no text (exit status $status)"
-    fi
     normalize <"$out.raw" >"$out"
 }
 
+# reason <variant> <name>: what the app said, without a line macOS prints for every copy.
+reason() { grep -v sandbox_extension_issue "$WORK/$1/$2.log" | tail -n 3 || true; }
+
 # Called back by xargs below, to run several captures at once.
 if [ "${1:-}" = capture ]; then
-    capture "$2" "$3" "$4"
-    exit 0
+    # Once more when the app gave no complete text (a launch hung on a GitHub runner, 2026-12-24).
+    # Never for a text that differs.
+    capture "$2" "$3" "$4" && exit 0
+    log "$2, $3: no complete text, trying again: $(reason "$2" "$3")"
+    capture "$2" "$3" "$4" && exit 0
+    die "$2, $3: the app gave no complete text: $(reason "$2" "$3")"
 fi
 
 MODE=${1:-}
