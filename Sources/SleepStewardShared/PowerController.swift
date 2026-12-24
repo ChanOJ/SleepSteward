@@ -35,8 +35,8 @@ public protocol PowerEffects: AnyObject {
     func systemIdleSleepDelay() -> TimeInterval?
     /// Another process holds an assertion that stops macOS's idle sleep.
     func othersPreventIdleSleep() -> Bool
-    /// A portable Mac (lid, internal battery). A desktop Mac has no lid: every sleep is left
-    /// alone, so delayed hibernation follows any sleep there.
+    /// A portable Mac (lid, internal battery). A desktop Mac has no lid and no delayed
+    /// hibernation: hybrid sleep instead.
     var hasLid: Bool { get }
     /// `hibernatemode` as macOS publishes it, read without running `pmset` (safe while the Mac
     /// goes to sleep); nil when unknown.
@@ -90,6 +90,9 @@ public final class PowerController {
     /// A full-wake notification this soon after starting hibernation is the same wake, not a
     /// wake from hibernation (the deadline timer can fire before the notification arrives).
     public static let sameWakeWindow: TimeInterval = 30
+    /// A lid opened during the sleep announces the person's wake for this long. A return to sleep
+    /// without that wake may send no "will sleep": the opening must not block a later hibernation.
+    static let lidOpenWakeWindow: TimeInterval = 60
 
     public private(set) var settings: SleepStewardSettings
     public private(set) var state: PersistedState
@@ -153,8 +156,9 @@ public final class PowerController {
     private let store: StateStore
     private let log: (String) -> Void
     private var lastLidClosed = false
-    /// The lid opened since the last "will sleep": the wake that follows is the person's.
-    private var lastLidOpenedInSleep = false
+    /// When the lid opened during the sleep: the wake that follows is the person's
+    /// (`lidJustOpenedInSleep`).
+    private var lidOpenedInSleepAt: Date?
     /// Work held the Mac in a dark wake: when it ends there, the hibernation is planned again.
     private var heldInDarkWake = false
     /// `restoreDefaults` ran: the daemon is about to be removed and must not act again.
@@ -451,7 +455,7 @@ public final class PowerController {
         }
         if !closed {
             if lastLidClosed { record(.lidOpened, nil) }
-            if lastLidClosed, !awake { lastLidOpenedInSleep = true }
+            if lastLidClosed, !awake { lidOpenedInSleepAt = effects.now() }
             keepAwakeReleased = false
             if keepingAwake {
                 log("lid opened: no longer keeping awake")
@@ -468,6 +472,7 @@ public final class PowerController {
             return
         }
         guard !lastLidClosed else { return }  // react only to open -> closed
+        lidOpenedInSleepAt = nil
         record(.lidClosed, nil)
         if !awake {
             // Closed after "will sleep" (Sleep Now, then the lid; MacBook 2026-12-11): the sleep is
@@ -797,7 +802,7 @@ public final class PowerController {
 
     public func systemWillSleep() {
         awake = false
-        lastLidOpenedInSleep = false
+        lidOpenedInSleepAt = nil
         heldInDarkWake = false
         // `sleepPending` stays until the wake: macOS can say "will sleep" and still not sleep
         // (seen on a Mac mini when the display turns off), and disablesleep set again in
@@ -822,8 +827,7 @@ public final class PowerController {
             log("will sleep while keeping awake")
             stopKeepingAwake()
         }
-        // A desktop Mac turns its switch on once (`AppModel.turnOnWithoutLid`); a portable decides by its plan.
-        guard appRunning, !defaultsRestored, effects.hasLid || settings.enabled else { return }
+        guard appRunning, !defaultsRestored else { return }
         switch state.phase {
         case .hibernating:
             log("will sleep: going into hibernation")
@@ -846,13 +850,14 @@ public final class PowerController {
         }
     }
 
-    /// Schedules the hibernation wake of a sleep, lid open or closed (or of a desktop Mac).
+    /// Schedules the hibernation wake of a sleep, lid open or closed. Never on a desktop Mac: it
+    /// has hybrid sleep instead, and where macOS refuses that mode, a delayed hibernation would
+    /// need the same one (owner, 2026-12-24).
     /// - Parameter minimum: the shortest delay; 0 leaves an immediate hibernation to `act`.
     private func planHibernation(planned: TimeInterval??, minimum: TimeInterval = 0) {
+        guard effects.hasLid else { return }
         let delay: TimeInterval?
-        if !effects.hasLid {
-            delay = desktopHibernationDelay(planned: planned)
-        } else if let planned {
+        if let planned {
             delay = planned
         } else if case .sleep(let after, _) = decide(mayStayAwake: false) {
             // Sleep Sleep Steward did not ask for (a Mac without display, the Apple menu).
@@ -873,9 +878,9 @@ public final class PowerController {
         let lidClosed = effects.isLidClosed()
         // The wake can be reported before the lid message, which then finds the lid known open.
         if lastLidClosed && !lidClosed { record(.lidOpened, nil) }
-        if lastLidClosed && !lidClosed && effects.hasLid { lastLidOpenedInSleep = true }
-        let lidOpenedInSleep = lastLidOpenedInSleep
-        if fullWake { lastLidOpenedInSleep = false; heldInDarkWake = false }
+        if lastLidClosed && !lidClosed && effects.hasLid { lidOpenedInSleepAt = effects.now() }
+        let lidOpenedInSleep = lidJustOpenedInSleep
+        if fullWake { lidOpenedInSleepAt = nil; heldInDarkWake = false }
         if fullWake {
             record(.wake, lidClosed ? SleepLog.wakeLidClosed : SleepLog.wakeLidOpen)
         }
@@ -901,20 +906,19 @@ public final class PowerController {
                 return
             }
             let now = effects.now()
-            let lid = effects.hasLid ? (lidClosed ? " with lid closed" : " with lid open") : ""
+            let lid = lidClosed ? " with lid closed" : " with lid open"
             if lidOpenedInSleep {
                 // The lid opened since the sleep (the wake can come before the lid message).
                 log("user wake (lid opened): cancelling hibernation wake")
                 endHibernationPlan()
-            } else if now >= wake.addingTimeInterval(-(fullWake && effects.hasLid && !lidClosed
+            } else if now >= wake.addingTimeInterval(-(fullWake && !lidClosed
                                                        ? Self.fullWakeLidOpenTolerance : Self.wakeTolerance)) {
                 log("scheduled wake\(lid): hibernating")
                 hibernate()
             } else if !fullWake {
                 log("dark wake\(lid), \(Int(wake.timeIntervalSince(now))) s before deadline: keeping plan")
             } else if !lidClosed {
-                // A full wake before the deadline with no lid closed (lid open, or a desktop Mac)
-                // is the person.
+                // A full wake before the deadline with the lid open is the person.
                 log("user wake\(lid), \(Int(wake.timeIntervalSince(now))) s before deadline: cancelling hibernation wake")
                 endHibernationPlan()
             } else {
@@ -927,6 +931,11 @@ public final class PowerController {
                 }
             }
         }
+    }
+
+    /// The lid opened a moment ago during the sleep: its wake is on the way.
+    private var lidJustOpenedInSleep: Bool {
+        lidOpenedInSleepAt.map { effects.now().timeIntervalSince($0) < Self.lidOpenWakeWindow } ?? false
     }
 
     /// After a full wake: take back the sleep prevention a rule or an agent asks for. With the
@@ -946,8 +955,8 @@ public final class PowerController {
         guard state.phase == .awaitingHibernation, let wake = state.pendingWake else { return }
         guard !awake else { return }  // fully awake: the user is here, systemDidWake decides
         guard effects.now() >= wake.addingTimeInterval(-Self.wakeTolerance) else { return }
-        guard !lastLidOpenedInSleep else { return }  // the lid just opened: its wake decides
-        let lid = effects.hasLid ? (effects.isLidClosed() ? " with the lid closed" : " with the lid open") : ""
+        guard !lidJustOpenedInSleep else { return }  // the lid just opened: its wake decides
+        let lid = effects.isLidClosed() ? " with the lid closed" : " with the lid open"
         log("deadline reached (\(trigger)) in a dark wake\(lid): hibernating")
         hibernate()
     }
@@ -1129,21 +1138,6 @@ public final class PowerController {
     }
 
     // MARK: Internals
-
-    /// Delayed hibernation after any sleep of a desktop Mac (no lid, no battery profile, no rule).
-    /// None in `hibernatemode 25`: every sleep already hibernates, and a scheduled wake would
-    /// restore the Mac from disk only to hibernate it again. Immediately is not offered there.
-    /// None once hybrid sleep is set up (original mode recorded): it replaces delayed hibernation.
-    private func desktopHibernationDelay(planned: TimeInterval??) -> TimeInterval? {
-        if hybridSleepAdopted { return nil }
-        if effects.publishedHibernateMode() == HibernateMode.hibernate {
-            log("will sleep: hibernatemode \(HibernateMode.hibernate) already, no hibernation wake")
-            return nil
-        }
-        if let planned { return planned }
-        guard let after = settings.hibernateDelay, after > 0 else { return nil }
-        return delayOverride ?? after
-    }
 
     private func schedule(after delay: TimeInterval) {
         lastDelay = delay

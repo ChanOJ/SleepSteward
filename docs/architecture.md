@@ -53,8 +53,9 @@ everything:
   asleep"; until 2.1.0 only a lid-close sleep, so an idle sleep with the lid open never
   hibernated, MacBook 2026-12-22), a wake is scheduled after the delay; on that wake (or at the
   deadline in a dark wake), `hibernatemode 25` and sleep again. Dark wakes keep the plan; a full
-  wake before the deadline with the lid open, or a lid opened since the sleep, is the person and
-  cancels it; with the lid closed, a full wake keeps it (external keyboard, see the missed-deadline
+  wake before the deadline with the lid open, or a lid opened less than `lidOpenWakeWindow` (60 s)
+  before the wake, is the person and cancels it (an older opening, or one followed by a close, does
+  not: a return to sleep from a dark wake sends no "will sleep" to forget it, 2026-12-24); with the lid closed, a full wake keeps it (external keyboard, see the missed-deadline
   check). Work that holds a dark wake with the lid open puts the plan off, and its end plans the
   full delay again (the return to sleep from a dark wake sends no "will sleep"). On a sleep Sleep Steward did not act on (lid
   open, or lid closed after the Apple menu or Sleep Now with a screen), "Immediately" waits
@@ -91,15 +92,11 @@ everything:
   (`mayChangeAgentHooksAlone`).
 - **Desktop Mac** (`PowerEffects.hasLid` false, from `HibernateMode.isPortable`: no internal
   battery; there is no lid, `AppleClamshellState` stays false): hybrid sleep, see "Desktop Mac"
-  below. Once the daemon has taken the Mac over (recorded the original `hibernatemode`), no
-  delayed hibernation is scheduled on a desktop any more (`desktopHibernationDelay` returns nil).
-  Only when `hibernatemode` cannot be read or set (some Apple silicon Mac minis) is the 2.0.x
-  behavior kept: delayed hibernation follows any sleep, not a lid-close one, with
-  `SleepStewardSettings.hibernateDelay` (no lid plan); a full wake before the deadline cancels the
-  plan (as on a laptop with the lid open), a dark wake keeps it, and when the published mode
-  (`Hibernate Mode` in SCDynamicStore, no `pmset` call while going to sleep) is already 25, no
-  wake is scheduled. The General switch (`enabled`) still gates it there; the app turns it on once on a desktop
-  (`AppModel.turnOnWithoutLid`), since there is no lid setting to turn off.
+  below. No delayed hibernation is ever scheduled on a desktop (`planHibernation`). Up to 2.1.0,
+  where `hibernatemode` could not be read or set, the 2.0.x delayed hibernation was kept with the
+  default 60 minutes, which nobody had chosen and which needs the same refused mode: removed
+  (owner, 2026-12-24). The app sets the lid picker's value to "sleep" once on a desktop
+  (`AppModel.turnOnWithoutLid`), since nothing on screen could change it there.
 - **Staying awake with the lid closed**: `pmset disablesleep 1` (and an idle-sleep assertion),
   recorded in `PersistedState.sleepDisabledBySleepSteward`. Taken in a dark wake too (display off,
   CPU on: the controller sees no difference from a full wake) when the lid is open:
@@ -650,13 +647,12 @@ reset).
   - Takeover (first start with no original recorded: fresh install or update from 2.0.x): the
     daemon reads `hibernatemode` twice, records it as `PersistedState.desktopOriginalHibernateMode`
     (saved at once), then turns hybrid sleep on, unless the delay was `never` and the mode was not
-    25 (then 0). `hibernatemode` unreadable or not settable: nothing is recorded or changed, the
-    app keeps the 2.0.x desktop settings (the "Hibernate" delay picker) and delayed hibernation,
-    and the daemon tries again at the next start. `DaemonStatus.desktopOriginalHibernateMode` tells
+    25 (then 0). `hibernatemode` unreadable or not settable: nothing is recorded or changed,
+    the Mac only sleeps, and the daemon tries again at the next start. `DaemonStatus.desktopOriginalHibernateMode` tells
     the app hybrid sleep is available (`HybridSleep`).
   - The mode is set at takeover and when the switch changes, never on a wake or on another
-    settings change: a mode another tool set is reported by Diagnostics, not fought. The master
-    switch does not change it.
+    settings change: a mode another tool set is reported by Diagnostics, not fought. The lid
+    action does not change it.
   - Hibernate Now and ⇧⌃⌘S are hidden (not dimmed) while the switch is on; with it off, Hibernate
     Now sets a temporary 25 that the next wake puts back (`savedHibernateMode`).
   - Uninstall puts back the original mode ("Defaults restored on uninstall").

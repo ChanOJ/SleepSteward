@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import SleepStewardShared
 
-/// A desktop Mac (no lid): delayed hibernation follows any sleep.
+/// A desktop Mac (no lid): hybrid sleep, never a delayed hibernation.
 @Suite struct DesktopHibernationTests {
     private func desktop(delayMinutes: Int = 10, enabled: Bool = true)
         -> (PowerController, FakeEffects, MemoryStore) {
@@ -17,28 +17,27 @@ import Testing
         return (controller, effects, store)
     }
 
-    @Test func anySleepSchedulesTheHibernationWake() {
-        let (c, e, _) = desktop()
-        c.systemWillSleep()  // idle sleep or Apple menu: no lid
-        #expect(e.scheduled.count == 1)
-        #expect(abs(e.scheduled[0].timeIntervalSince(e.clock) - 600) <= 1)
-        #expect(c.state.phase == .awaitingHibernation)
-    }
-
-    @Test func neverAndImmediatelyScheduleNothing() {
-        for minutes in [SleepStewardSettings.never, 0] {
-            let (c, e, _) = desktop(delayMinutes: minutes)
-            c.systemWillSleep()
-            #expect(e.scheduled.isEmpty)
-            #expect(c.state.phase == .idle)
-        }
-    }
-
-    @Test func noWakeWhenEverySleepAlreadyHibernates() {
-        let (c, e, _) = desktop()
-        e.publishedMode = HibernateMode.hibernate
+    /// Where `hibernatemode` cannot be read or set, hybrid sleep is not available: the default 60
+    /// minutes gave a delayed hibernation nobody had chosen (owner, 2026-12-24).
+    @Test(arguments: [60, 10, 0, SleepStewardSettings.never])
+    func noDelayedHibernationWithoutTheTakeover(minutes: Int) {
+        let (c, e, _) = desktop(delayMinutes: minutes)
+        e.hibernateModeReadFails = true
+        #expect(c.adoptDesktopHibernateMode() == nil)
         c.systemWillSleep()
         #expect(e.scheduled.isEmpty)
+        #expect(c.state.phase == .idle)
+    }
+
+    /// Nor when work held in a dark wake ends there.
+    @Test func noDelayedHibernationAfterWorkInADarkWake() {
+        let (c, e, _) = desktop(delayMinutes: 60)
+        c.systemWillSleep()
+        c.agentsChanged(working: true)
+        #expect(e.sleepDisabled)
+        c.agentsChanged(working: false)
+        #expect(e.scheduled.isEmpty)
+        #expect(c.state.phase == .idle)
     }
 
     /// On a desktop, mode 25 is hybrid sleep: journaled as a sleep.
@@ -65,48 +64,6 @@ import Testing
         kinds = []
         c.systemWillSleep()
         #expect(kinds == [.sleep])
-    }
-
-    @Test func theScheduledWakeHibernatesThenRestoresTheMode() {
-        let (c, e, s) = desktop()
-        c.systemWillSleep()
-        e.advance(600)
-        c.systemDidWake()
-        #expect(c.state.phase == .hibernating)
-        #expect(e.hibernateMode == HibernateMode.hibernate)
-        #expect(s.state.savedHibernateMode == 0)
-        c.systemWillSleep()
-        e.advance(3600)
-        c.systemDidWake()  // wake from hibernation
-        #expect(e.hibernateMode == 0)
-        #expect(c.state == PersistedState())
-    }
-
-    @Test func aFullWakeBeforeTheDeadlineIsThePerson() {
-        let (c, e, _) = desktop()
-        c.systemWillSleep()
-        e.advance(120)
-        c.systemDidWake()
-        #expect(e.scheduled.isEmpty)
-        #expect(c.state.phase == .idle)
-        #expect(e.hibernateMode == 0)
-    }
-
-    @Test func aDarkWakeBeforeTheDeadlineKeepsThePlan() {
-        let (c, e, _) = desktop()
-        c.systemWillSleep()
-        e.advance(120)
-        c.systemDidWake(fullWake: false)
-        #expect(c.state.phase == .awaitingHibernation)
-        #expect(e.scheduled.count == 1)
-    }
-
-    @Test func theDeadlineTimerHibernatesDuringADarkWake() {
-        let (c, e, _) = desktop()
-        c.systemWillSleep()
-        c.systemDidWake(fullWake: false)
-        e.advance(600)  // the timer armed by the schedule fires
-        #expect(c.state.phase == .hibernating)
     }
 
     // MARK: Hybrid sleep (hibernatemode 25 or 0, original recorded at takeover)

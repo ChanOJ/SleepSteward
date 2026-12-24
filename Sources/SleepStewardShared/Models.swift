@@ -38,10 +38,8 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
 
     /// Stay awake with the lid closed while an AI coding agent works.
     public var keepAwakeForAgents: Bool
-    /// Use `onPowerAdapterEnabled` / `battery` instead of the same behavior on both sources.
+    /// Use `battery` on battery; `enabled` and `hibernateDelayMinutes` are then the power adapter's.
     public var separateBatterySettings: Bool
-    /// With separate settings: sleep when the lid closes on power adapter.
-    public var onPowerAdapterEnabled: Bool
     /// With separate settings: behavior on battery.
     public var battery: PowerSourceProfile
     /// Hibernate at once when the lid closes (or while awake for agents) below `lowBatteryPercent`.
@@ -89,7 +87,7 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
 
     public init(enabled: Bool = true, hibernateDelayMinutes: Int = SleepStewardSettings.defaultDelayMinutes,
                 keepAwakeForAgents: Bool = true,
-                separateBatterySettings: Bool = false, onPowerAdapterEnabled: Bool = true,
+                separateBatterySettings: Bool = false,
                 battery: PowerSourceProfile = PowerSourceProfile(),
                 lowBatteryHibernation: Bool = false, lowBatteryPercent: Int = 10,
                 batteryFloorPercent: Int = 20, heatGuard: Bool = true, onlyWhileCharging: Bool = false,
@@ -99,7 +97,6 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
         self.hibernateDelayMinutes = SleepStewardSettings.clampDelay(hibernateDelayMinutes)
         self.keepAwakeForAgents = keepAwakeForAgents
         self.separateBatterySettings = separateBatterySettings
-        self.onPowerAdapterEnabled = onPowerAdapterEnabled
         self.battery = battery
         self.lowBatteryHibernation = lowBatteryHibernation
         self.lowBatteryPercent = SleepStewardSettings.clampPercent(lowBatteryPercent)
@@ -115,9 +112,14 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case enabled, hibernateDelayMinutes, keepAwakeForAgents, separateBatterySettings,
-             onPowerAdapterEnabled, battery, lowBatteryHibernation, lowBatteryPercent,
+             battery, lowBatteryHibernation, lowBatteryPercent,
              batteryFloorPercent, heatGuard, onlyWhileCharging, maxAwakeHours, rules, watchedApps,
              keepScreensOn, chosenAtFirstRun
+    }
+
+    /// Read from older files only, never written.
+    private enum OldKeys: String, CodingKey {
+        case onPowerAdapterEnabled
     }
 
     public init(from decoder: Decoder) throws {
@@ -128,7 +130,6 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
             hibernateDelayMinutes: try c.decodeIfPresent(Int.self, forKey: .hibernateDelayMinutes) ?? d.hibernateDelayMinutes,
             keepAwakeForAgents: try c.decodeIfPresent(Bool.self, forKey: .keepAwakeForAgents) ?? d.keepAwakeForAgents,
             separateBatterySettings: try c.decodeIfPresent(Bool.self, forKey: .separateBatterySettings) ?? d.separateBatterySettings,
-            onPowerAdapterEnabled: try c.decodeIfPresent(Bool.self, forKey: .onPowerAdapterEnabled) ?? d.onPowerAdapterEnabled,
             battery: try c.decodeIfPresent(PowerSourceProfile.self, forKey: .battery) ?? d.battery,
             lowBatteryHibernation: try c.decodeIfPresent(Bool.self, forKey: .lowBatteryHibernation) ?? d.lowBatteryHibernation,
             lowBatteryPercent: try c.decodeIfPresent(Int.self, forKey: .lowBatteryPercent) ?? d.lowBatteryPercent,
@@ -140,6 +141,12 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
             watchedApps: try c.decodeIfPresent([WatchedApp].self, forKey: .watchedApps) ?? d.watchedApps,
             keepScreensOn: try c.decodeIfPresent(Bool.self, forKey: .keepScreensOn) ?? d.keepScreensOn)
         chosenAtFirstRun = try c.decodeIfPresent(Bool.self, forKey: .chosenAtFirstRun)
+        // Up to 2.1.0, "off on power adapter" was a field of its own, without a control on screen:
+        // it goes into the lid picker, which then shows what the Mac does.
+        let old = try decoder.container(keyedBy: OldKeys.self)
+        if separateBatterySettings, try old.decodeIfPresent(Bool.self, forKey: .onPowerAdapterEnabled) == false {
+            enabled = false
+        }
     }
 
     /// At daemon start: settings saved before 2.1 (no `chosenAtFirstRun`) were chosen by an
@@ -163,12 +170,8 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
 
     /// Behavior on the given power source.
     public func profile(onPowerAdapter: Bool) -> PowerSourceProfile {
-        guard separateBatterySettings else {
-            return PowerSourceProfile(enabled: enabled, hibernateDelayMinutes: hibernateDelayMinutes)
-        }
-        return onPowerAdapter
-            ? PowerSourceProfile(enabled: enabled && onPowerAdapterEnabled, hibernateDelayMinutes: hibernateDelayMinutes)
-            : battery
+        separateBatterySettings && !onPowerAdapter
+            ? battery : PowerSourceProfile(enabled: enabled, hibernateDelayMinutes: hibernateDelayMinutes)
     }
 }
 

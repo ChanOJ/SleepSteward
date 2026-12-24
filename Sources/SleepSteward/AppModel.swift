@@ -92,9 +92,8 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// A desktop Mac has no lid switch to show (`SleepStewardSettings.enabled`, also the master
-    /// switch of agents, watched apps and hibernation): keep it on, in case it was turned off
-    /// (settings from a portable, a reset).
+    /// A desktop Mac has no lid picker (`SleepStewardSettings.enabled`): keep it on "sleep", in case
+    /// the settings say otherwise (from a portable, a reset), since nothing on screen could change it.
     private func turnOnWithoutLid() {
         guard !Mac.hasLid, !Self.previewSettings, let status, !status.settings.enabled,
               !turningOnWithoutLid else { return }
