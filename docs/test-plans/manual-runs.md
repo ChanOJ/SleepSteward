@@ -151,8 +151,14 @@ What each run showed beyond its line above, newest first.
   the shell, service running at once with no approval asked. No takeover, as expected: the
   daemon's code hash is the same in both candidates (its code did not change), so the rc.1
   process kept running. Diagnostics exported from the installed copy: 2.1.1 (308), every health
-  check OK, `hibernatemode` 3, no Sleep Steward wake. Not run: the changed texts by eye (the
-  variant references cover the windows), the new notification texts.
+  check OK, `hibernatemode` 3, no Sleep Steward wake.
+  - Changed texts, read by an agent in images rendered by the installed copy (six languages, light
+    appearance): Safety, the AI agents help and the uninstall text of the App tab show the new
+    wordings, nothing cut off. The Diagnostics footnote runs past the bottom of the scrolling
+    window, so it was not seen in full; the uninstall confirmation was not opened.
+  - Not run: the three notifications. "Sleep Steward no longer keeps your Mac awake" and the
+    warning before sleep on battery need an external screen (none at hand that day); the
+    low-battery hibernation needs a battery at 30 % or below (it was at 72 %).
 - **2026-12-24, 2.1.1-rc.1 (305)**, signed, over the ad-hoc build 303 (so no takeover, and no update
   from 2.1.0 tried):
   - Checksum, `codesign`, `spctl` ("Notarized Developer ID") and the stapled ticket checked.

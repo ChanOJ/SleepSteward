@@ -18,9 +18,16 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
   work for 30 minutes counts as ended. The daemon's code is unchanged since rc.1.
 - Left before the tag `v2.1.1`:
   - MacBook: rc.2 (build 308) installed by DMG over rc.1 and healthy on 2026-12-25 (record in
-    `docs/test-plans/manual-runs.md`). Left: the changed texts by eye (Safety, the AI agents help,
-    Diagnostics, Uninstall); the notifications ("Sleep Steward no longer keeps your Mac awake",
-    the battery notices) have not been seen on a Mac.
+    `docs/test-plans/manual-runs.md`); changed texts read in six languages, except the end of the
+    Diagnostics footnote and the uninstall confirmation. Left:
+    - "Sleep Steward no longer keeps your Mac awake", never seen on a Mac: postponed on 2026-12-25
+      until an external screen is at hand. Adapter and screen connected, "Do what macOS does",
+      "Longest time to stay awake" 1 hour, a Stay Awake session until turned off, lid closed for a
+      little over 1 hour; then put the settings back.
+    - Optional (rewordings only, they do not hold the release): the low-battery hibernation notice
+      (battery at 30 % or below, lid closed on the adapter, then unplug) and the warning before
+      sleep (lid closed, a screen that does not power the Mac, battery less than 5 points above the
+      limit, then unplug).
   - Mac mini, once the owner is home (from 2027-01-03): the candidate by DMG over the installed
     build (takeover by the new daemon), then only what 2.1.1 changes on a desktop: ⌘1 to ⌘5 in
     Settings, its texts (quit alert, delayed hibernation, Safety); the heat guard, off on
