@@ -298,6 +298,8 @@
 "Sound" = "声音";
 "Source code" = "源代码";
 "Stay Awake" = "保持唤醒";
+"Sleep Steward no longer keeps your Mac awake" = "Sleep Steward 不再让你的 Mac 保持唤醒";
+"A task with no sign of work for 30 minutes counts as ended." = "30 分钟内没有任何活动迹象的任务将被视为已结束。";
 "Stay Awake ended" = "\"保持唤醒\"已结束";
 "Stay Awake ends at %@" = "\"保持唤醒\"将于 %@ 结束";
 "Stay Awake from the menu" = "菜单中的\"保持唤醒\"";
@@ -330,10 +332,10 @@
 "The background service removes it when it starts." = "后台服务启动时会将其移除。";
 "The background service sees the app" = "后台服务已检测到 App";
 "The battery fell below %lld %%." = "电量低于 %lld%%。";
-"The battery fell to %lld %%, so your Mac hibernated." = "电量降至 %lld%%，因此你的 Mac 已休眠。";
+"The battery was at %lld %% or below, so your Mac hibernated." = "电量为 %lld%% 或更低，因此你的 Mac 已休眠。";
 "The diagnostics are attached." = "诊断信息已作为附件添加。";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置（含所监视的 App 和命令名称）、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含 Sleep Steward 和 macOS 的版本、你的 Mac 型号、睡眠与电池状态、你的设置（含所监视的 App 和命令名称）、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志的最近 50 个事件，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含 Sleep Steward 和 macOS 的版本、你的 Mac 型号、睡眠与电池状态、你的设置、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志的最近 50 个事件，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
 "The power adapter was disconnected while the lid was closed." = "合盖时电源适配器被断开。";
 "Then" = "则";
 "These stop your Mac from sleeping on its own." = "这些项目阻止你的 Mac 自动睡眠。";
@@ -486,7 +488,7 @@
 /* Battery warning */
 "Don't Sleep" = "不要睡眠";
 "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "电池电量接近 %lld%%：届时 Sleep Steward 会让你的 Mac 睡眠。选择\"不要睡眠\"可让它保持唤醒，直到你接上电源适配器。";
-"Your Mac will sleep soon (at %lld %% battery)" = "你的 Mac 即将睡眠（电量 %lld%% 时）";
+"Your Mac will sleep soon (below %lld %% battery)" = "你的 Mac 即将睡眠（电量低于 %lld%% 时）";
 "Menu bar" = "菜单栏";
 "Language" = "语言";
 "System Language" = "系统语言";

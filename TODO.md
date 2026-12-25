@@ -20,16 +20,13 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
 - 2026-12-25, repository review after rc.1 (docs, tests, scripts). One app fix came out of it: on
   a desktop Mac, ⌘3 and ⌘4 opened the hidden Rules and Safety tabs (the keys now follow the tabs
   shown). It is not in rc.1: it needs a new candidate, or waits for the next release.
-- 2026-12-25, texts the review found looser than the code, for the owner to decide (each is a
-  string in six languages; three were changed that day, owner's wording: "restores the original
-  sleep settings", "Sleep when the Mac gets too hot", messages "never kept or sent"):
-  - The notification "Stay Awake ended" is also posted when a guard lets go of agents, apps or a
-    rule, with no session.
-  - "The battery fell to N %, so your Mac hibernated" gives the level set, not the level read;
-    "Your Mac will sleep soon (at N % battery)": it sleeps below N %.
-  - The Diagnostics footnote leaves out the versions, the Mac model and the `pmset` values the
-    report holds (the user guide lists them).
-  - The in-app AI agents help does not say a task with no activity for 30 minutes is dropped.
+- 2026-12-25, seven texts the review found looser than the code were changed that day (owner's
+  choices, six languages): uninstall "restores the original sleep settings"; "Sleep when the Mac
+  gets too hot"; agent messages "never kept or sent"; "Sleep Steward no longer keeps your Mac
+  awake" when a guard lets go without a session; the battery notices ("was at N % or below",
+  "below N % battery"); the Diagnostics footnote names all the report holds; the AI agents help
+  says a task with no sign of work for 30 minutes counts as ended. Not in rc.1 either. The de, es,
+  ja and zh-Hans wordings have had no native-speaker reading.
 
 ## Open work
 

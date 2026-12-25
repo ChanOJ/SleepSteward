@@ -108,7 +108,7 @@ button: Show the sleep journal
 text: Sleep report, After this time asleep, a notification says how long your Mac slept and the battery used.
 picker: Sleep report = Never
 heading: Report a problem
-text: The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and ClamStop Lite's log of the last hour. ClamStop Lite sends nothing by itself: you read the report and send it.
+text: The diagnostics hold the versions of ClamStop Lite and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and ClamStop Lite's log of the last hour. ClamStop Lite sends nothing by itself: you read the report and send it.
 button: Report by Email…
 button: Copy Diagnostics
 text: Reset settings, Go back to the settings of a new installation.

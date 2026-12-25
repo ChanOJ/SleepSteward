@@ -308,6 +308,8 @@
 "Sound" = "Son";
 "Source code" = "Code source";
 "Stay Awake" = "Maintenir en éveil";
+"Sleep Steward no longer keeps your Mac awake" = "Sleep Steward ne maintient plus votre Mac en éveil";
+"A task with no sign of work for 30 minutes counts as ended." = "Une tâche sans signe d'activité pendant 30 minutes est considérée comme terminée.";
 "Stay Awake ended" = "Maintien en éveil terminé";
 "Stay Awake ends at %@" = "Le maintien en éveil se termine à %@";
 "Stay Awake from the menu" = "Maintien en éveil depuis le menu";
@@ -342,10 +344,10 @@
 "The background service removes it when it starts." = "Le service en arrière-plan le supprime à son démarrage.";
 "The background service sees the app" = "Le service en arrière-plan voit l'app";
 "The battery fell below %lld %%." = "La batterie est passée sous %lld %%.";
-"The battery fell to %lld %%, so your Mac hibernated." = "La batterie est descendue à %lld %% : votre Mac est passé en hibernation.";
+"The battery was at %lld %% or below, so your Mac hibernated." = "La batterie était à %lld %% ou moins : votre Mac est passé en hibernation.";
 "The diagnostics are attached." = "Le diagnostic est en pièce jointe.";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages (avec les noms des apps et commandes surveillées), les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de Sleep Steward pour la dernière heure. Sleep Steward n'envoie rien de lui-même : vous lisez le rapport et vous l'envoyez.";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Le diagnostic contient vos réglages, les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, le journal de veille et le journal système de Sleep Steward pour la dernière heure. Sleep Steward n'envoie rien de lui-même : vous lisez le rapport et vous l'envoyez.";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Le diagnostic contient les versions de Sleep Steward et de macOS, le modèle de votre Mac, l'état de sa veille et de sa batterie, vos réglages (avec les noms des apps et commandes surveillées), les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, les 50 derniers événements du journal de veille et le journal système de Sleep Steward pour la dernière heure. Sleep Steward n'envoie rien de lui-même : vous lisez le rapport et vous l'envoyez.";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Le diagnostic contient les versions de Sleep Steward et de macOS, le modèle de votre Mac, l'état de sa veille et de sa batterie, vos réglages, les vérifications ci-dessus, les apps qui maintiennent votre Mac en éveil, les 50 derniers événements du journal de veille et le journal système de Sleep Steward pour la dernière heure. Sleep Steward n'envoie rien de lui-même : vous lisez le rapport et vous l'envoyez.";
 "The power adapter was disconnected while the lid was closed." = "L'adaptateur secteur a été débranché capot fermé.";
 "Then" = "Alors";
 "These stop your Mac from sleeping on its own." = "Ces éléments empêchent votre Mac de se mettre en veille de lui-même.";
@@ -500,7 +502,7 @@
 "Don't Sleep" = "Ne pas suspendre";
 /* \"En éveil\" as everywhere else; avoids the agreeing adjective \"éveillé\". */
 "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "La batterie approche de %lld %% : Sleep Steward laissera alors votre Mac se mettre en veille. Choisissez \"Ne pas suspendre\" pour le maintenir en éveil jusqu'à ce que vous branchiez l'adaptateur secteur.";
-"Your Mac will sleep soon (at %lld %% battery)" = "Votre Mac va bientôt se mettre en veille (à %lld %% de batterie)";
+"Your Mac will sleep soon (below %lld %% battery)" = "Votre Mac va bientôt se mettre en veille (sous %lld %% de batterie)";
 "Menu bar" = "Barre des menus";
 "Language" = "Langue";
 "System Language" = "Langue du système";

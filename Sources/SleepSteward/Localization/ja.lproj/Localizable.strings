@@ -298,6 +298,8 @@
 "Source code" = "ソースコード";
 /* Says what it does (prevents sleep); a literal \"起きたまま\" sounds odd. */
 "Stay Awake" = "スリープ防止";
+"Sleep Steward no longer keeps your Mac awake" = "Sleep StewardによるMacのスリープ防止が終了しました";
+"A task with no sign of work for 30 minutes counts as ended." = "30分間作業の形跡がないタスクは、終了したものとして扱われます。";
 "Stay Awake ended" = "スリープ防止が終了しました";
 "Stay Awake ends at %@" = "スリープ防止は%@に終了します";
 "Stay Awake from the menu" = "メニューからのスリープ防止";
@@ -330,10 +332,10 @@
 "The background service removes it when it starts." = "バックグラウンドサービスが起動時に削除します。";
 "The background service sees the app" = "バックグラウンドサービスはアプリを認識しています";
 "The battery fell below %lld %%." = "バッテリー残量が%lld%%を下回りました。";
-"The battery fell to %lld %%, so your Mac hibernated." = "バッテリー残量が%lld%%まで下がったため、Macはハイバネーションに入りました。";
+"The battery was at %lld %% or below, so your Mac hibernated." = "バッテリー残量が%lld%%以下だったため、Macはハイバネーションに入りました。";
 "The diagnostics are attached." = "診断情報を添付しています。";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、設定（監視中のアプリ名とコマンド名を含む）、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、設定、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、Sleep StewardとmacOSのバージョン、Macの機種、スリープとバッテリーの状態、設定（監視中のアプリ名とコマンド名を含む）、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴の直近50件、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "診断情報には、Sleep StewardとmacOSのバージョン、Macの機種、スリープとバッテリーの状態、設定、上記のチェック結果、Macのスリープを妨げているアプリ、スリープの履歴の直近50件、直近1時間のSleep Stewardのログが含まれます。Sleep Stewardが自動で送信することはありません。レポートを確認してからご自身で送信します。";
 "The power adapter was disconnected while the lid was closed." = "ふたを閉じた状態で電源アダプタが外されました。";
 "Then" = "実行する操作";
 "These stop your Mac from sleeping on its own." = "これらがMacの自動スリープを妨げています。";
@@ -487,7 +489,7 @@
 /* Battery warning */
 "Don't Sleep" = "スリープしない";
 "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "バッテリー残量が%lld%%に近づいています。その時点でSleep StewardはMacをスリープさせます。電源アダプタを接続するまでスリープさせないには、\"スリープしない\"を選んでください。";
-"Your Mac will sleep soon (at %lld %% battery)" = "まもなくMacがスリープします（バッテリー残量%lld%%）";
+"Your Mac will sleep soon (below %lld %% battery)" = "まもなくMacがスリープします（バッテリー残量%lld%%未満）";
 "Menu bar" = "メニューバー";
 "Language" = "言語";
 "System Language" = "システム言語";

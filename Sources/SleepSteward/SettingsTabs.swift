@@ -245,6 +245,7 @@ struct AgentHelpView: View {
             }
             Text("Supported: \(AgentKind.allCases.map(\.displayName).formatted(.list(type: .and))).")
             Text("With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
+            Text("A task with no sign of work for 30 minutes counts as ended.")
             Text("Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below.")
             Text("Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written.")
             Text("Your messages and the agent's answers are never kept or sent, and nothing leaves your Mac.")

@@ -37,7 +37,8 @@ matching rule, else the power-source profile), low battery hibernation (before a
 "Do what macOS does" (General `enabled` false, the battery profile or a rule) is the lid action
 only: agents, watched apps and sessions win over it, and a guard that ends them only sleeps (no
 hibernation, as macOS), or only lets go with a screen and the power adapter, where macOS keeps
-the Mac awake: its notice is then a `sessionEnded` ("Stay Awake ended" with the guard's reason),
+the Mac awake: its notice is then a `sessionEnded` ("Sleep Steward no longer keeps your
+Mac awake" with the guard's reason; "Stay Awake ended" is for a session whose time is up),
 not a `safetyStop` ("Your Mac went to sleep"). In the Store edition, where a closed Mac stays
 awake only with both, the Safety guards therefore never sleep the Mac under "Do what macOS
 does". When that work ends with the lid closed, the daemon asks for the sleep
