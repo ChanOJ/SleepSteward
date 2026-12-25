@@ -125,6 +125,26 @@ import Testing
         #expect(!t.isWorking)
     }
 
+    @Test func anUnknownEventChangesNothing() {
+        let t = AgentTracker()
+        t.handle(message("Notification"), now: t0)
+        #expect(!t.isWorking)
+        t.handle(message("UserPromptSubmit"), now: t0)
+        let before = t.leases
+        t.handle(message("Notification"), now: t0 + 60)
+        #expect(t.leases == before)
+    }
+
+    @Test func removeAllForgetsEverySession() {
+        let t = AgentTracker()
+        t.handle(message("UserPromptSubmit", session: "a"), now: t0)
+        t.handle(message("UserPromptSubmit", session: "b", agent: .codex), now: t0)
+        #expect(t.sessions.count == 2)
+        t.removeAll()
+        #expect(!t.isWorking)
+        #expect(t.sessions.isEmpty)
+    }
+
     @Test func hookInputParsing() throws {
         let json = Data(#"{"session_id":"abc","transcript_path":"/u/.claude/projects/p/abc.jsonl","cwd":"/u","hook_event_name":"UserPromptSubmit","prompt":"hi"}"#.utf8)
         let m = try #require(AgentHookMessage.fromHookInput(json, agent: .claude))

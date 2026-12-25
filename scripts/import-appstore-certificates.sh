@@ -29,7 +29,7 @@ keychain="$RUNNER_TEMP/sleepsteward-appstore.keychain-db"
 keychain_password=$(openssl rand -hex 24)
 p12="$RUNNER_TEMP/sleepsteward-appstore.p12"
 profile_file="$RUNNER_TEMP/sleepsteward.provisionprofile"
-trap 'rm -f "$RUNNER_TEMP/sleepsteward-appstore.p12"' EXIT
+trap 'rm -f "$p12"' EXIT
 (umask 077 && printf '%s' "$certificates" | base64 --decode >"$p12")
 (umask 077 && printf '%s' "$profile" | base64 --decode >"$profile_file")
 
@@ -75,7 +75,7 @@ while IFS= read -r line; do
 done < <(security list-keychains -d user)
 security list-keychains -d user -s "$keychain" ${existing[@]+"${existing[@]}"}
 
-# identity <name pattern> [find-identity options...]: SHA-1 of the first matching identity.
+# find_identity <name pattern> [find-identity options...]: SHA-1 of the first matching identity.
 find_identity() {
     local pattern=$1
     shift

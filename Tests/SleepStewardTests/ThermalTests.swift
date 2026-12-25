@@ -24,13 +24,6 @@ import Testing
         controller.lidChanged(closed: true)
     }
 
-    private func settle(_ effects: FakeEffects) {
-        effects.clock += PowerController.settleDelay
-        let due = effects.timers.filter { $0.0 <= effects.clock }
-        effects.timers.removeAll { $0.0 <= effects.clock }
-        due.forEach { $0.1() }
-    }
-
     @Test func pressureLevels() {
         #expect((0...4).map { ThermalLevel(pressure: $0) } == ThermalLevel.allCases)
         #expect(ThermalLevel(pressure: 99) == .sleeping)
@@ -63,7 +56,7 @@ import Testing
         #expect(controller.keepingAwake)
         effects.context.thermalPressure = true
         controller.thermalChanged(.trapping)
-        settle(effects)
+        effects.advance(PowerController.settleDelay)
         #expect(!controller.keepingAwake)
         #expect(effects.sleepRequests == 1)
         #expect(journal.events.suffix(2).map(\.0) == [.thermalChanged, .keepAwakeEnded])

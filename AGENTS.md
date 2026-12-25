@@ -1,8 +1,8 @@
 # Sleep Steward (formerly ClamStop): project notes
 
 Open source (MIT) macOS menu bar app: on lid close, force sleep even in clamshell mode, then
-hibernate after a configurable delay (on a desktop Mac, after any sleep); stay awake while AI
-agents or chosen apps work. GitHub: `ChanOJ/SleepSteward` (public). Minimum macOS 14 Sonoma.
+hibernate after a configurable delay, counted from any sleep (a desktop Mac has hybrid sleep
+instead); stay awake while AI agents or chosen apps work. GitHub: `ChanOJ/SleepSteward` (public). Minimum macOS 14 Sonoma.
 Two editions: Sleep Steward (Developer ID, root daemon) and ClamStop Lite (Mac App Store,
 sandboxed, keeps its name until Apple approves it). Renamed from ClamStop on 2026-12-08 as a
 separate app: no migration from ClamStop 1.1.0 (other bundle id, daemon, preferences, hooks); a
@@ -12,7 +12,7 @@ Mac must not run both (two root daemons).
 
 | Topic | File |
 |---|---|
-| Targets, decisions, each feature's design (hooks, journal, desktop Mac), XPC and `CallerPolicy` | `docs/architecture.md` |
+| Targets, decisions, each feature's design (hooks, journal, desktop Mac), XPC and who may call | `docs/architecture.md` |
 | What macOS was seen doing (lid, pmset, hibernation, heat, windows) | `docs/macos-behavior.md` |
 | Tests, CI, CodeQL, GitHub settings, when each check runs | `docs/testing.md` |
 | UI test plans and manual tests | `docs/test-plans/` |
@@ -25,6 +25,7 @@ Mac must not run both (two root daemons).
 | Translation format, tooling and glossary | `docs/localization.md` |
 | Product spec (spec IDs such as C1) | `docs/functional-spec.md` |
 | Prompts of scheduled agent tasks (monthly AI agent check) | `docs/routines/` |
+| Dated research and measurements; download counts | `docs/research/`, `docs/download-counts.md` |
 | Website (its own repository, [ChanOJ/SleepSteward-site](https://github.com/ChanOJ/SleepSteward-site)) | its `README.md` |
 | What users read: settings, command line, uninstall; building from source | `docs/user-guide.md`, `docs/building.md` |
 
@@ -50,7 +51,7 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 - Public text (README, code comments, UI strings) uses neutral, inclusive wording.
 - `docs/brand.md` is the source of every public text about Sleep Steward (website, README, app,
   App Store, GitHub, Homebrew tap, mach73.eu, directories): read it before writing one, and change
-  it first when the message changes. Surfaces not aligned yet are noted at its top.
+  it first when the message changes. Surfaces not aligned yet: `TODO.md`.
 - Public text does not promote the audio pause option (seen as a fix for unwanted behavior).
 - `README.md` opens with the lead and the summary of `docs/brand.md`; the ⓘ help popover
   (`LidHelpView` in `Sources/SleepSteward/SettingsView.swift`) opens with its lid explanation.
@@ -133,7 +134,7 @@ then. Details: `docs/app-store-edition.md`.
 - Every string change carries its translations (de, es, fr, ja, zh-Hans) in the same pull request:
   `scripts/localization.py` reports missing, unused or broken ones and CI fails on any. UI text
   shown from a plain `String` needs `String(localized:)`; never build a sentence from translated
-  pieces. No String Catalog (the Command Line Tools cannot compile one).
+  pieces.
 - Terms follow macOS and the glossary; German, Spanish and Chinese use the informal "you", French
   "vous". Docs other than the README translations, the diagnostics report and GitHub issues stay
   in English.
@@ -152,9 +153,8 @@ Everything is free (no Pro tier, no license). Keep in mind when changing them:
 - Features are voted on in GitHub Discussions "Ideas" (announcement 41; index in `TODO.md`): look
   at the votes before picking the next one. When one ships, edit or close its discussion only
   after showing the text to the owner (public; no date promised, no competing app named, English).
-- Manual test plans run only what changed since the last passing run on that machine (map in
-  `docs/test-plans/README.md` "Run only what changed"); never ask the owner to re-test an area the
-  diff did not touch (asked several times, written down 2026-12-17).
+- Manual test plans run only what changed since the last passing run on that machine:
+  `docs/test-plans/README.md` "Run only what changed".
 - Real-Mac tests: give the owner only what needs their eyes, ears or the lid (snapshots,
   `--dump-accessibility`, simulated hook events and the daemon log are yours). Machines:
   `docs/testing.md` "Test machines".

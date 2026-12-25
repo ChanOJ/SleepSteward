@@ -89,7 +89,7 @@ Flags: `--preview-settings --tab sessions`
 - **F-SES-2** MUST: "Stay awake while AI agents work" with an ⓘ button and a switch (on).
 - **F-SES-3** MUST: a "Claude Code" row with its icon and "Working now"; a "Codex" row with an
   orange warning sign after its name and "Idle"; an "Ollama" row ("Idle", no remove button); the
-  footnote on the hook. MUST NOT: "AI agent hooks", "Install Hooks…", "Remove Hooks".
+  footnote on the hook. MUST NOT: "AI agent hooks", "Install Hooks", "Remove Hooks".
 - **F-SES-4** MUST: footnote on heat and the Safety tab.
 - **F-SES-5** MUST: "Stay awake while these apps work" with "Add App…"; rows "HandBrake"
   ("Working now", remove button) and "ffmpeg" ("Not running", remove button), not Ollama; footnote
@@ -173,7 +173,7 @@ Flags: `--preview-settings --tab rules --edit-rule`
 
 Flags: `--preview-settings --tab safety`
 
-- **F-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets hot"
+- **F-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets too hot"
   (Recommended, on); "Sleep when the power adapter is unplugged"; "Longest time to stay awake"
   ("No limit").
 - **F-SAF-2** MUST: "Sleep when the battery falls below" (Recommended, "20%"); "Hibernate when the
@@ -209,10 +209,11 @@ Flags: `--preview-settings --tab diagnostics`
   "ClamStop is still installed" right after the Applications folder row, with "Open ClamStop" and
   the advice to click "Uninstall ClamStop…" in its App tab; the tab's badge turns red.
 - **F-DIA-2** MUST: "What keeps my Mac awake?" with "Show…"; "Sleep journal" (note mentions
-  hibernation) with "Show…"; "Sleep report" with a switch and no warning sign. With
-  `--notifications-denied`, turning it on leaves it off and shows the alert "Notifications are
-  turned off" (Open Notification Settings…, Cancel). Once the notifications are allowed after
-  "Open Notification Settings…", the report turns on by itself (manual test).
+  hibernation) with "Show…"; "Sleep report" with a picker on "Never" and no warning sign. With
+  `--notifications-denied`, choosing a duration leaves it on "Never" and shows the alert
+  "Notifications are turned off" (Open Notification Settings…, Cancel). Once the notifications are
+  allowed after "Open Notification Settings…", the picker takes the chosen duration by itself
+  (manual test).
 - **F-DIA-3** MUST: "Report a problem" (note mentions watched apps and commands), "GitHub needs an
   account, and its issues are public.", buttons "Report on GitHub…", "Report by Email…", "Copy
   Diagnostics".
@@ -326,9 +327,9 @@ Flags: `--preview-settings --welcome 3`
 
 ## Menu bar menu (text)
 
-An open menu cannot be captured without Screen Recording: `menu`, `menu-session` and `menu-blockers` write
-`<lang>/menu-light.txt` and `menu-session-light.txt` (`--preview-settings [--preview-session]
---dump-menu <file>`), one item per line: `[header]` lines, `---` separators, submenus indented,
+An open menu cannot be captured without Screen Recording: `menu`, `menu-session`, `menu-blockers` and
+`menu-desktop` write `<lang>/<shot>-<appearance>.txt` in place of an image (`--preview-settings
+[--preview-session | --preview-blockers] [--desktop] --dump-menu <file>`), one item per line: `[header]` lines, `---` separators, submenus indented,
 shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in every language.
 The icon itself is drawn by `--export-icons` and checked by eye in the menu bar (manual-full.md).
 
@@ -351,8 +352,8 @@ The icon itself is drawn by `--export-icons` and checked by eye in the menu bar 
 - **F-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **F-MNU-3** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
-  disabled with the service running, except in F-MNU-7.
-- **F-MNU-7** MUST (`--preview-settings --preview-disablesleep --dump-menu`): header "Sleep is
+  disabled with the service running, except in F-MNU-8.
+- **F-MNU-8** MUST (`--preview-settings --preview-disablesleep --dump-menu`): header "Sleep is
   disabled on this Mac (pmset disablesleep)"; "Sleep Now" and "Hibernate Now" disabled.
 
 ## Desktop Mac (`--desktop`)

@@ -134,7 +134,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // (App Review guideline 2.4.5(iii)).
             if Edition.current.hasBackgroundService { model.setLaunchAtLogin(true) }
             showWelcome()
-        } else if iconHidden, !Main.isDevelopmentRun, !launchedAsLoginItem(notification) {
+        } else if iconHidden, !Main.isDevelopmentRun, !launchedAsLoginItem() {
             showSettings()
         }
         snapshotIfRequested()
@@ -217,8 +217,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             settingsWindow = FittedWindow(title: String(localized: "Sleep Steward Settings"), model: model,
                                           rootView: SettingsRootView(model: model))
             settingsWindow?.onCommandDigit = { [model] digit in
-                guard SettingsTab.allCases.indices.contains(digit - 1) else { return false }
-                let tab = SettingsTab.allCases[digit - 1]
+                // The tabs shown, not every tab: a desktop Mac has no Rules or Safety tab.
+                let tabs = SettingsTab.shown
+                guard tabs.indices.contains(digit - 1) else { return false }
+                let tab = tabs[digit - 1]
                 model.settingsTab = tab
                 VoiceOver.say(String(localized: "\(tab.title) tab"))
                 return true
@@ -357,7 +359,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return window
     }
 
-    private func launchedAsLoginItem(_ notification: Notification) -> Bool {
+    private func launchedAsLoginItem() -> Bool {
         if let launchEvent = NSAppleEventManager.shared().currentAppleEvent,
            launchEvent.eventID == kAEOpenApplication,
            launchEvent.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem {

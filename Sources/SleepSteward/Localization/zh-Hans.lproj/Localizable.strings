@@ -95,7 +95,7 @@
 "Sleep Steward only works while it runs." = "Sleep Steward 仅在运行时起作用。";
 "Sleep Steward opens at login" = "Sleep Steward 会在登录时打开";
 "Sleep Steward quit" = "Sleep Steward 已退出";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward 会恢复默认睡眠设置，移除其后台服务和登录项，然后将自身移到废纸篓并退出。";
+"Sleep Steward restores the original sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward 会恢复原来的睡眠设置，移除其后台服务和登录项，然后将自身移到废纸篓并退出。";
 "Sleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Steward 也在这台 Mac 的另一个账户中打开。它也会在那里退出。";
 "Uninstalling…" = "正在卸载…";
 "Sleep Steward stopped responding" = "Sleep Steward 停止响应";
@@ -284,7 +284,7 @@
 "Sleep is turned off (\"disablesleep\")" = "睡眠已关闭（\"disablesleep\"）";
 "Sleep journal" = "睡眠日志";
 "Sleep report" = "睡眠报告";
-"Sleep when the Mac gets hot" = "Mac 过热时睡眠";
+"Sleep when the Mac gets too hot" = "Mac 过热时睡眠";
 "Sleep when the battery falls below" = "电量低于此值时睡眠";
 "Sleep when the power adapter is unplugged" = "断开电源适配器时睡眠";
 "Sleep, even when a screen is plugged in" = "睡眠，即使连接了显示器";
@@ -298,6 +298,8 @@
 "Sound" = "声音";
 "Source code" = "源代码";
 "Stay Awake" = "保持唤醒";
+"Sleep Steward no longer keeps your Mac awake" = "Sleep Steward 不再让你的 Mac 保持唤醒";
+"A task with no sign of work for 30 minutes counts as ended." = "30 分钟内没有任何活动迹象的任务将被视为已结束。";
 "Stay Awake ended" = "\"保持唤醒\"已结束";
 "Stay Awake ends at %@" = "\"保持唤醒\"将于 %@ 结束";
 "Stay Awake from the menu" = "菜单中的\"保持唤醒\"";
@@ -330,10 +332,10 @@
 "The background service removes it when it starts." = "后台服务启动时会将其移除。";
 "The background service sees the app" = "后台服务已检测到 App";
 "The battery fell below %lld %%." = "电量低于 %lld%%。";
-"The battery fell to %lld %%, so your Mac hibernated." = "电量降至 %lld%%，因此你的 Mac 已休眠。";
+"The battery was at %lld %% or below, so your Mac hibernated." = "电量为 %lld%% 或更低，因此你的 Mac 已休眠。";
 "The diagnostics are attached." = "诊断信息已作为附件添加。";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置（含所监视的 App 和命令名称）、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含你的设置、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含 Sleep Steward 和 macOS 的版本、你的 Mac 型号、睡眠与电池状态、你的设置（含所监视的 App 和命令名称）、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志的最近 50 个事件，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "诊断信息包含 Sleep Steward 和 macOS 的版本、你的 Mac 型号、睡眠与电池状态、你的设置、上述检查结果、阻止 Mac 睡眠的 App、睡眠日志的最近 50 个事件，以及 Sleep Steward 最近一小时的日志。Sleep Steward 不会自行发送任何内容：由你阅读报告后发送。";
 "The power adapter was disconnected while the lid was closed." = "合盖时电源适配器被断开。";
 "Then" = "则";
 "These stop your Mac from sleeping on its own." = "这些项目阻止你的 Mac 自动睡眠。";
@@ -486,7 +488,7 @@
 /* Battery warning */
 "Don't Sleep" = "不要睡眠";
 "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "电池电量接近 %lld%%：届时 Sleep Steward 会让你的 Mac 睡眠。选择\"不要睡眠\"可让它保持唤醒，直到你接上电源适配器。";
-"Your Mac will sleep soon (at %lld %% battery)" = "你的 Mac 即将睡眠（电量 %lld%% 时）";
+"Your Mac will sleep soon (below %lld %% battery)" = "你的 Mac 即将睡眠（电量低于 %lld%% 时）";
 "Menu bar" = "菜单栏";
 "Language" = "语言";
 "System Language" = "系统语言";
@@ -518,7 +520,7 @@
 "In use" = "正在使用";
 "About hibernation" = "关于休眠";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written." = "Sleep Steward 只会收到技术信息：事件（任务开始、结束等）、会话标识符、代理的进程号，以及其对话记录文件的位置（用于查看最后写入时间）。";
-"Your messages and the agent's answers are never sent or read, and nothing leaves your Mac." = "你的消息和代理的回答从不会被发送或读取，任何内容都不会离开你的 Mac。";
+"Your messages and the agent's answers are never kept or sent, and nothing leaves your Mac." = "你的消息和代理的回答从不会被保存或发送，任何内容都不会离开你的 Mac。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications." = "在 macOS 允许 Sleep Steward 的通知之前，Mac 因电量进入睡眠前不会提醒你，你也无法选择不睡眠。";
 "A disk was not mounted again" = "有磁盘未能重新装载";
 "Allow in the Background" = "允许在后台";
@@ -627,7 +629,7 @@
 "Change…" = "更改…";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward 每周检查一次 GitHub。不会发送这台 Mac 的任何信息。";
 "Uninstall…" = "卸载…";
-"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "移除 Sleep Steward 及其添加到你 Mac 上的所有内容，并恢复默认睡眠设置。仅将 App 移到废纸篓，其后台服务仍会保留。";
+"Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind." = "移除 Sleep Steward 及其添加到你 Mac 上的所有内容，并恢复原来的睡眠设置。仅将 App 移到废纸篓，其后台服务仍会保留。";
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "废纸篓中有一个旧版 Sleep Steward 副本，可能会导致 macOS 无法启动后台服务。在废纸篓中按住 Control 键点按或右键点按 SleepSteward.app，然后选取\"立即删除\"。";
 "The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "睡眠报告以通知形式显示。请在系统设置中允许 Sleep Steward 的通知，然后打开报告。";
 "Suggest an improvement" = "建议改进";

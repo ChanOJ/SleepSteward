@@ -23,8 +23,9 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
    (`IOPMSchedulePowerEvent`, root); on that scheduled dark wake it sets `hibernatemode 25` and
    sleeps again; on a user wake or after hibernation it restores the saved `hibernatemode` (3 by default on
    portables, 0 on desktops per `man pmset`; not read on a fresh desktop).
-   Not verified: the scheduled wake with the lid closed, and whether the re-sleep happens before
-   the display wakes.
+   The scheduled wake also comes with the lid closed (a 1 h 15 min sleep hibernated after 60 min,
+   MacBook, 2026-12-12, `test-plans/manual-runs.md`). Not verified there: whether the re-sleep
+   happens before the display wakes.
    With the lid open the scheduled wake lights the screen (MacBook, macOS 27, power adapter,
    2026-12-24): a full wake ("Wake from Deep Idle ... rtc/HID Activity"), the lock screen shows for
    about 1 s, then the display turns off and the Mac hibernates.
@@ -161,7 +162,8 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
    "Disk Not Ejected Properly: Eject “Photos CS” before disconnecting or turning it off." Seen on
    2026-12-02 and again on 2026-12-04 (APFS FileVault SSD on Thunderbolt, lid-close hibernation
    with the delay set to "Immediately").
-2. **Only "Hibernate Now" unmounts disks first** (architecture.md, "Hibernate Now"): a lid-close
+2. **Only "Hibernate Now" unmounts disks first**
+   ([architecture.md](architecture.md#hibernate-now-and-external-disks)): a lid-close
    or delayed hibernation still leaves them mounted, so the notification comes (to cover in a later
    version, decided 2026-12-04).
 3. **An unmounted FileVault volume locks at once**; `diskutil mount` cannot unlock it (macOS 15.8.3,
@@ -169,11 +171,8 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
 4. **When the power comes back, macOS mounts an encrypted volume again by itself** if its
    passphrase is in the keychain (macOS 27.2.1, 2026-12-04: `mount_apfs` about 9 s after the wake
    from hibernation, without a dialog).
-5. **A desktop Mac in `hibernatemode 25` wakes from memory when the power was not cut** (Mac mini
-   2018, macOS 15.8.3): the disk keeps its power, and `pmset -g log` says "Wake from Standby"
-   both ways. 2026-12-18 (macOS 15.8.4): not quite from memory: the kernel's "Hibernate read took"
-   line appears at every wake, so the Mac restores from the image each time, only fast (see "Hybrid
-   sleep on the Intel Mac mini" above).
+5. **A desktop Mac in `hibernatemode 25` keeps its disks powered when the power was not cut**: see
+   "Hybrid sleep on the Intel Mac mini" above.
 6. **Unmounting asks for the removable-volume permission once per designated requirement.** The
    first "Hibernate Now" with an external disk shows "Sleep Steward.app would like to access files
    on a removable volume" (Mac mini, macOS 15.8.4, 2026-12-17, 2.0.2-rc.4 after 2.0.1-rc.1).
@@ -187,8 +186,7 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
   without external display. It must be set before the lid closes: a Mac without display sleeps at
   once otherwise.
 - With `disablesleep 1`, macOS can still send "will sleep" (`kIOMessageSystemWillSleep`) and not
-  sleep: seen 2026-12-04 on a Mac mini 2018 (macOS 15.8.3) each time the display turned off, with
-  no Sleep or Wake line in `pmset -g log` (only the display and assertion lines).
+  sleep: see "Lid, sleep and hibernation" above.
 - `disablesleep 1` set during a dark wake keeps the Mac in it, display off, for as long as it
   is held: MacBook Pro M5 Pro, macOS 27.2, lid open on the adapter, 2026-12-12. After an idle
   sleep, Sleep Steward took it for Ollama at each maintenance dark wake; macOS ended five of them
@@ -313,8 +311,6 @@ second with the macOS lock after 5 s. Design: `docs/superpowers/specs/2026-12-18
   `/Applications` fails without asking anything: Uninstall shows the app in the Finder, and the
   Finder's Move to Trash then asks for an administrator's name and password (Mac mini, rc.3,
   2026-12-09).
-- With the Command Line Tools only, the SwiftUI `@State` macro is unavailable, SwiftPM does not
-  pass the Swift Testing macro plugin path, and String Catalogs cannot be compiled.
 - The Apps launcher (macOS 27) shows one app per bundle identifier: a development build in `dist/`
   registered with Launch Services hid the installed copy (MacBook, macOS 27.2, 2026-12-09).
   `scripts/build-app.sh` takes its build out of the register when it ends.

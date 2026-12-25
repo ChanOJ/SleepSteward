@@ -50,7 +50,7 @@ public struct SleepStewardSettings: Codable, Equatable, Sendable {
     /// On battery, sleep below this level (spec E1, default 20 %, minimum 5 %,
     /// `noBatteryFloor` = off).
     public var batteryFloorPercent: Int
-    /// Sleep when the Mac gets hot (spec E2).
+    /// Sleep when the Mac gets too hot (spec E2).
     public var heatGuard: Bool
     /// Stay awake with the lid closed only on power adapter (spec E3).
     public var onlyWhileCharging: Bool

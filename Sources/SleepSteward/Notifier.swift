@@ -163,9 +163,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     static func title(_ notice: Notice) -> String {
         switch notice.kind {
-        case .sessionEnded: String(localized: "Stay Awake ended")
+        // A guard that lets go without a sleep ends agents, apps or a rule too, not only a session.
+        case .sessionEnded: notice.reason == .timeUp ? String(localized: "Stay Awake ended")
+                                                     : String(localized: "Sleep Steward no longer keeps your Mac awake")
         case .safetyStop: String(localized: "Your Mac went to sleep")
-        case .batteryWarning: String(localized: "Your Mac will sleep soon (at \(notice.value ?? 0) % battery)")
+        case .batteryWarning: String(localized: "Your Mac will sleep soon (below \(notice.value ?? 0) % battery)")
         }
     }
 
@@ -186,7 +188,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         case .batteryFloor:
             return String(localized: "The battery fell below \(value) %.")
         case .lowBattery:
-            return String(localized: "The battery fell to \(value) %, so your Mac hibernated.")
+            return String(localized: "The battery was at \(value) % or below, so your Mac hibernated.")
         }
     }
 

@@ -57,7 +57,7 @@ with `scripts/variant-references.sh update`: [../testing.md](../testing.md#varia
    `dist/`; `--lang "en fr"` limits the languages. The images land in
    `<folder>/<lang>/<shot>-<appearance>.png`: every shot in English in light and dark, every shot
    in light in de, es, fr, ja and zh-Hans. The menu bar menu comes as text
-   (`menu-light.txt`, `menu-session-light.txt`): an open menu cannot be captured without Screen
+   (`<shot>-<appearance>.txt` for each `menu*` shot, such as `menu-light.txt`): an open menu cannot be captured without Screen
    Recording. The build holds this Mac's architecture only (`NATIVE_ARCH=1`), so that it also
    works where a universal build asks for Xcode (an Intel Mac with the Command Line Tools).
    `<folder>/run.txt` names the edition, commit and

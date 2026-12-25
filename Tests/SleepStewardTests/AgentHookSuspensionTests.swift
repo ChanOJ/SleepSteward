@@ -4,7 +4,6 @@ import Foundation
 import Testing
 
 @Suite struct AgentHookSuspensionTests {
-    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let fm = FileManager.default
 
     /// A home folder and preferences of its own.
@@ -37,21 +36,21 @@ import Testing
     }
 
     private func state(_ agent: AgentKind, in box: Sandbox) -> AgentHookSettings.State {
-        AgentHookFile.state(target(agent), at: file(agent, in: box), executable: executable)
+        AgentHookFile.state(target(agent), at: file(agent, in: box), executable: appExecutable)
     }
 
     /// The agent's folder, then Sleep Steward's hook in it.
     private func install(_ agent: AgentKind, in box: Sandbox, executable path: String? = nil) throws {
         try fm.createDirectory(at: file(agent, in: box).deletingLastPathComponent(), withIntermediateDirectories: true)
-        try AgentHookFile.install(target(agent), at: file(agent, in: box), executable: path ?? executable)
+        try AgentHookFile.install(target(agent), at: file(agent, in: box), executable: path ?? appExecutable)
     }
 
     private func suspend(_ box: Sandbox) -> [String] {
-        AgentHookSuspension.suspend(home: box.home, executable: executable, defaults: box.defaults)
+        AgentHookSuspension.suspend(home: box.home, executable: appExecutable, defaults: box.defaults)
     }
 
     private func restore(_ box: Sandbox) -> Set<AgentKind> {
-        AgentHookSuspension.restore(home: box.home, executable: executable, defaults: box.defaults)
+        AgentHookSuspension.restore(home: box.home, executable: appExecutable, defaults: box.defaults)
     }
 
     @Test func everyAgentsHookGoesAndComesBack() throws {

@@ -11,7 +11,7 @@ checks has changed, so that merges do not wait for nothing.
 | Code scanning | CodeQL: workflows, Python, Swift | `.github/workflows/codeql.yml` |
 | Website | in its own repository, ChanOJ/SleepSteward-site (its README: build check, deployment, smoke tests) | `release.yml` job "Update the website" starts its deployment |
 | UI test plans | every window, both editions, six languages, from screenshots | [test-plans/](test-plans/README.md) |
-| Manual tests | lid, sleep, hibernation, service, notifications, installs, updates; desktop Macs (no lid) for 2.0.0 | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md), [manual-desktop-mac-mini.md](test-plans/manual-desktop-mac-mini.md); last run of each step: [manual-runs.md](test-plans/manual-runs.md) |
+| Manual tests | lid, sleep, hibernation, service, notifications, installs, updates; desktop Macs (no lid) | [manual-full.md](test-plans/manual-full.md), [manual-lite.md](test-plans/manual-lite.md), [manual-desktop-mac-mini.md](test-plans/manual-desktop-mac-mini.md); last run of each step: [manual-runs.md](test-plans/manual-runs.md) |
 
 ## When each one runs
 
@@ -21,14 +21,14 @@ checks has changed, so that merges do not wait for nothing.
 | Pull request changing nothing the app build uses | skipped (reported as passing) | no | — | — |
 | Push to `main` | yes, when the app changed | no | — | — |
 | Weekly (Monday) | — | yes | — | — |
-| Release candidate tag (`v*-rc.*`) | yes (signed build) | — | both editions, before the tag | full edition, signed build: the assistant's checks, and the steps whose area changed since the last passing run ([test-plans/README.md](test-plans/README.md#run-only-what-changed)) |
-| Final release tag | yes | yes (findings read before approving the release) | if anything changed since the last candidate | changed areas only |
+| Release candidate tag (`v*-rc.*`) | unit tests, `build-app.sh` and `verify-app.sh` on the signed build (`release.yml`); not the translations check, the Store build or the variant references | — | both editions, before the tag | full edition, signed build: the assistant's checks, and the steps whose area changed since the last passing run ([test-plans/README.md](test-plans/README.md#run-only-what-changed)) |
+| Final release tag | as for a candidate | yes (findings read before approving the release) | if anything changed since the last candidate | changed areas only |
 | App Store upload | yes, plus Apple's validation | — | Lite | Lite, on a sandboxed build |
 | Daemon or `SleepStewardShared` change | yes | next weekly run | — | lid, sleep, staying awake, updates |
 
 The plans were audited on 2026-11-30 against every settings control, menu item, notification and
 feature: each maps to a unit test, a UI check or a manual step. Every change to what an edition
-shows has updated its plan in the same pull request since (last: #268, 2026-12-15); audit again
+shows has updated its plan in the same pull request since; audit again
 before a major release.
 
 ## Unit tests
@@ -42,8 +42,8 @@ Testing macros, and the script passes their path. Tests use fakes for macOS (`Fa
 `TestSupport.swift`, with the helpers the test files share): no sleep, no root, nothing changed
 on the Mac.
 
-Coverage, measured on 2026-12-10 (357 tests, some parameterized): lines of `SleepStewardShared`
-96 %, `SleepStewardAppCore` 91 %, `SleepStewardDaemon` 23 %. The SwiftUI app and the daemon's top-level code (`main.swift` after `DaemonService`) are not
+Coverage, measured on 2026-12-25 (584 tests, some parameterized): lines of `SleepStewardShared`
+98 %, `SleepStewardAppCore` 94 %, `SleepStewardDaemon` 24 %. The SwiftUI app and the daemon's top-level code (`main.swift` after `DaemonService`) are not
 covered: the UI plans and the manual tests cover them. Since 2026-12-10 the tests import the daemon
 target with `@testable` (`FileStore` with damaged files, the calls `XPCServer` refuses), and
 `AgentHookExitTests` runs the built `SleepSteward --agent-hook` for every agent (exit 0, only the
@@ -68,10 +68,14 @@ xcrun llvm-cov report .build/debug/SleepStewardTests.xctest/Contents/MacOS/Sleep
 ## CI build (`ci.yml`)
 
 The required check **Build, test, package** (do not rename it: the `main` ruleset names it) runs
-on a macOS runner: pinned dependencies, build, unit tests, translations
+on a macOS runner (`macos-26`, Apple silicon): pinned dependencies, build, unit tests, translations
 (`scripts/localization.py`), the Mac App Store edition (`build-appstore.sh`, including
 `verify-appstore.sh`), the full app (`build-app.sh`, `verify-app.sh`), the
 [variant references](#variant-references) and the DMG, kept 14 days as an artifact.
+
+The tests execute on Apple silicon runners only, in CI and in releases: `verify-app.sh` checks that
+the Intel slice is there with the right `minos`, and the Intel Mac mini exercises it by hand
+([Test machines](#test-machines)).
 
 The job "What changed" runs it only when a change touches a file of its inclusion list (in
 `ci.yml`): `Package.swift`, `Package.resolved`, `Sources/`, `Tests/`, `Resources/`,
@@ -117,7 +121,8 @@ than the sources.
   one makes it index all Shortcuts again (`siriactionsd` busy for minutes, seen 2026-12-24).
 - The texts are read by a small library loaded into the copies (`scripts/accessibility-text.m`), not
   by `--dump-accessibility`: the Lite binary does not have that flag, and must not
-  (`verify-appstore.sh`).
+  (`verify-appstore.sh` fails when the Store executable contains the string
+  `AXEnhancedUserInterface`, which only that flag's code uses).
 - Left out, because they vary: the app's version, images, scroll bars, class names and nesting. The
   preferences are fixed by `PREVIEW_PREFERENCES` (`scripts/lib.sh`).
 - Not covered: the choices inside a closed picker, the other windows (welcome, journal, help) and
@@ -179,7 +184,7 @@ What last ran on each one, step by step: [test-plans/manual-runs.md](test-plans/
   (Settings > Code) turned off: while any Code session works, a background wait included, the app
   holds a `NoIdleSleepAssertion` ("Electron") and the Mac never idle-sleeps (MacBook, 2026-12-13).
   macOS's own assertions can delay it too ("Address Book Source Sync" held 30 min, 2026-12-14).
-- A Mac mini (Intel 2018, macOS 15.8.3, `hibernatemode` 25 by the owner's choice, standard
+- A Mac mini (Intel 2018, macOS 15.8.4, `hibernatemode` 25 by the owner's choice, standard
   non-admin account: `log show` is refused) covers desktop Macs and Intel. Its external
   disk "Photos CS" is the owner's: ask before any disk test. Apple menu Sleep stays greyed for
   about 2 minutes after an agent turn (`SleepDisabled`); a display-off test needs about 11 minutes

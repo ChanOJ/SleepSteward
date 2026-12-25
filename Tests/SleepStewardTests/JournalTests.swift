@@ -4,12 +4,6 @@ import Foundation
 import Testing
 
 
-private var utc: Calendar {
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = TimeZone(identifier: "UTC")!
-    return calendar
-}
-
 private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: Int = 80,
                    detail: String? = nil) -> SleepEvent {
     SleepEvent(date: t0 + seconds, kind: kind, batteryPercent: battery, detail: detail)
@@ -168,8 +162,9 @@ private func event(_ seconds: TimeInterval, _ kind: SleepEvent.Kind, battery: In
     }
 
     @Test func capacity() {
-        var events: [SleepEvent] = []
-        for i in 0..<(SleepLog.capacity + 10) {
+        // Seeded just under the limit: appending one by one from nothing took over 5 s.
+        var events = (0..<(SleepLog.capacity - 1)).map { SleepEvent(date: t0 + Double($0), kind: .sleep) }
+        for i in (SleepLog.capacity - 1)..<(SleepLog.capacity + 10) {
             events = SleepLog.appending(SleepEvent(date: t0 + Double(i), kind: .sleep), to: events)
         }
         #expect(events.count == SleepLog.capacity)

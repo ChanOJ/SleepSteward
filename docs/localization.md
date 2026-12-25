@@ -5,10 +5,7 @@ Terms chosen for the app (`Sources/SleepSteward/Localization/<lang>.lproj`) and 
 once. Reasons for single entries live as `/* … */` comments above them in the `.strings` files
 (JSON has none: the reasons for the site are summed up here).
 
-From the translation reviews of 2026-11-30 (app: 57 fixes; site: 147 fixes). Rules that apply to
-every language are below and in `AGENTS.md` ("Localization"). Website review of 2026-12-10 (SEO
-terms, 104 fixes): search terms go in titles, meta descriptions, h1 and guide links; body text and
-interface names keep the app's terms.
+Rules that apply to every language are below and in `AGENTS.md` ("Localization").
 
 ## Format and tooling
 
@@ -28,7 +25,10 @@ interface names keep the app's terms.
 - Agent and app states (Idle, Working now, Finishing, Not running) are shared by AI agents and
   apps, and the watched list also holds commands: use invariable wording, no gender agreement.
 - Journal events are dated events: noun phrases or a past form, the same within one language.
-- Interface names go between straight quotes (characters: global agent rules).
+- Interface names go between straight quotes. Characters: straight `"` and `'`, `-` for dashes,
+  `...` for an ellipsis, except `…` in macOS menu and button names.
+- Website: search terms go in titles, meta descriptions, h1 and guide links; body text and
+  interface names keep the app's terms.
 - The maintainer is never named or gendered; donation texts speak in the first person ("Buy me a
   coffee", "my company"; `docs/brand.md` section 11).
 - Local second opinions (Ollama) often contradict macOS's own wording: macOS's term wins.

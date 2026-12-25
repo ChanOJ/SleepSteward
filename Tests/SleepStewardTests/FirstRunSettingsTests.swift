@@ -33,6 +33,17 @@ private func isAI(_ app: WatchedApp) -> Bool { app.name == "Ollama" }
         #expect(s.watchedApps == [ollama])
     }
 
+    @Test func turningTheAgentsOnAddsTheAIAppsNotWatchedYet() {
+        var s = settings(agents: false, watching: [handBrake])
+        FirstRunSettings.apply(keepAwakeForAgents: true, enabled: true, hibernateDelayMinutes: 10,
+                               screenRule: false, aiApps: [ollama], isAI: isAI, to: &s)
+        #expect(s.watchedApps == [handBrake, ollama])
+        var empty = settings(agents: false, watching: [])
+        FirstRunSettings.setKeepAwakeForAgents(true, aiApps: [ollama], isAI: isAI, in: &empty)
+        #expect(empty.keepAwakeForAgents)
+        #expect(empty.watchedApps == [ollama])
+    }
+
     @Test func theScreenChoiceAddsItsRuleAndTheAgentsStayOff() {
         var s = settings(agents: true, watching: [ollama])
         FirstRunSettings.apply(keepAwakeForAgents: false, enabled: true, hibernateDelayMinutes: 10,

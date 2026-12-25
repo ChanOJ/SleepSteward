@@ -5,5 +5,5 @@
 - [ ] `scripts/test.sh` and `python3 scripts/localization.py` pass
 - [ ] Every new or changed UI string carries its translations (de, es, fr, ja, zh-Hans)
 - [ ] `docs/architecture.md` updated for the feature changed, and any fact found in `docs/macos-behavior.md`
-- [ ] UI test plans in `docs/test-plans/` updated when what a window shows changes
+- [ ] UI test plans in `docs/test-plans/` updated when what a window shows changes, and the files CI compares (`scripts/variant-references.sh update`)
 - [ ] About tagline changed: noted for the website (ChanOJ/SleepSteward-site), rebuilt after the release

@@ -282,7 +282,7 @@ extension AppModel {
     }
 
     private static func writeAttachment(_ text: String) -> URL? {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("SleepSteward--diagnostics.txt")
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("SleepSteward-diagnostics.txt")
         do {
             try text.write(to: file, atomically: true, encoding: .utf8)
             return file

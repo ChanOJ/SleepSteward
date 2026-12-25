@@ -127,8 +127,7 @@ plugged in" chosen, and some audio playing (Music).
   Diagnostics > Reinstall Background Service (shown when the service needs it): same.
 - **Update** (Sparkle or daemon takeover changed): install the previous signed release, menu >
   Check for Updates…, install; the old daemon exits ("a new daemon build is installed") and the
-  new one starts without a switch. Verified v0.1.0 → v1.0.0 on 2026-11-30 (v0.1.0 has no takeover:
-  restart needed).
+  new one starts without a switch.
 - **Safety guards** (policy or guards changed): the assistant sets "Longest time" low and "Sleep
   when the power adapter is unplugged"; one lid-closed session on the adapter, then unplug: ends and
   sleeps. Battery warning near the floor: "Don't Sleep" keeps the Mac awake.
@@ -151,10 +150,7 @@ plugged in" chosen, and some audio playing (Music).
      once (`Interrupt`).
   6. Within 90 s, quit ChatGPT completely (⌘Q can leave it in the background): "session ended".
 
-  7. Once, when updating from 1.0.0 with the hooks installed: the app adds `Interrupt` to
-     `hooks.json` by itself, the sign appears, and Codex asks to trust the new hook.
-
-  **Due at the next release candidate.** Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook:
+  No record of a run ([manual-runs.md](manual-runs.md)). Seen on 2026-12-01 (ChatGPT 26.1120) with a test hook:
   untrusted hooks skipped, trust, and the events of steps 4 to 6. Never run with Sleep Steward's own
   hook; no subagent could be started.
 - **Mistral Vibe hooks** (Vibe hooks, agent tracking or process matching changed; Vibe 3.1.3 or
@@ -170,7 +166,7 @@ plugged in" chosen, and some audio playing (Music).
   5. `/exit`: "session ended" (or "process gone" for a session left by Esc).
   6. Turn the switch off: the block is gone, the rest of the file unchanged, no backup left.
 
-  **Due at the next release candidate.** Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the
+  No record of a run ([manual-runs.md](manual-runs.md)). Seen on 2026-12-01 (Vibe 3.1.5) with a test hook: the
   events of steps 2 to 5; Vibe's own loader accepts Sleep Steward's block. Never run with Sleep Steward's
   installed hook.
 - **Kiro CLI hooks** (Kiro hooks, agent tracking or process matching changed; Kiro CLI 3, free
@@ -187,7 +183,7 @@ plugged in" chosen, and some audio playing (Music).
      fails silently). Rename it back.
   7. Turn the switch off: the file is gone.
 
-  **Due at the next release candidate.** Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
+  No record of a run ([manual-runs.md](manual-runs.md)). Seen on 2026-12-01 (Kiro CLI 3.8.0) with a test hook: the
   events of steps 2 to 5. Never run with Sleep Steward's own hook; step 6 never run.
 - **Hooks around a Homebrew removal** (`AgentHookSuspension`, `Main.swift` or the cask changed;
   installed copy, hooks of at least one agent). The assistant does it all; the app restarts, which
@@ -199,9 +195,12 @@ plugged in" chosen, and some audio playing (Music).
   3. With the cask: `brew reinstall --cask sleep-steward` leaves the hooks installed once the app runs;
      `brew uninstall --cask sleep-steward` leaves none.
 
-  **Due at the next release candidate.** Never run on a real installation.
-- **Accounts** (XPC callers changed): a second account (fast user switching) reads the status but
-  cannot change settings.
+  Last run: `brew reinstall` only, on 1.1.0 (146), 2026-12-06; `brew uninstall` never run
+  ([manual-runs.md](manual-runs.md)).
+- **Accounts** (XPC callers changed): a second account (fast user switching) that runs Sleep
+  Steward reads the status and can change the settings, shared by every account
+  (`AppSessions.mayControl`: root, the console user or a user whose app runs; any other caller
+  only reads the status). The whole scenario is "Several accounts" below.
 - **Another app keeps the Mac awake** (badge or header changed): the assistant runs
   `caffeinate -i -t 60`; within 5 s the icon shows the raised hand (pulsing if the animation is
   on) and the menu header says "Kept awake by caffeinate"; both go within 5 s after it ends.
@@ -276,8 +275,8 @@ plugged in" chosen, and some audio playing (Music).
 
 ## D. Intel desktop Mac (before a final release with daemon or power changes)
 
-On the Mac mini 2018 (Intel, no lid, no battery, macOS 15.8.3), with an external disk plugged in.
-Never run there before. Note `pmset -g` first: a desktop's default `hibernatemode` may not be 3.
+On the Mac mini 2018 (Intel, no lid, no battery, macOS 15), with an external disk plugged in.
+Last run of each step: [manual-runs.md](manual-runs.md), D1 to D8. Note `pmset -g` first: a desktop's default `hibernatemode` may not be 3.
 
 1. Install the DMG, approve the background service; health check clean, `pmset -g` unchanged.
 2. Settings and menu: nothing broken without a lid or a battery; note the options that make no
@@ -291,7 +290,7 @@ Never run there before. Note `pmset -g` first: a desktop's default `hibernatemod
    wake it: the disk is back with no "Disk Not Ejected Properly" alert (without the power cut
    that alert proves nothing), `hibernatemode` as before.
 6. One AI agent with its hook, or `--simulate-agent`: no idle sleep while it works.
-7. Sleep journal, never checked on this Mac: the disk lines of step 5, "Mac started up" after a
+7. Sleep journal: the disk lines of step 5, "Mac started up" after a
    restart. Wake from memory or disk: `pmset -g log` says "Wake from Standby" both ways here, so
    the journal says neither. After a wake from memory (step 4) and one from disk (step 5, power
    cut), the assistant looks for another source that tells them apart, reading each time:

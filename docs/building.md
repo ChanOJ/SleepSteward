@@ -75,7 +75,7 @@ service again instead:
 
 1. Quit Sleep Steward (menu bar icon > **Quit Sleep Steward**) and quit System Settings.
 2. Replace `/Applications/SleepSteward.app` with the new version.
-3. Open Sleep Steward and register the service again: in **General**, click **Reinstall Background
+3. Open Sleep Steward and register the service again: in **Diagnostics**, click **Reinstall Background
    Service**, or start it from Terminal with:
 
    ```bash
@@ -88,7 +88,7 @@ service again instead:
    If the switch already looks on, System Settings shows an old state: quit it and open it again.
 5. If Sleep Steward does not quit and still shows "Waiting for approval" after 15 seconds, quit it and
    open it again.
-6. **General** shows "Background service running".
+6. **Diagnostics** shows "Background service running".
 
 To check the service from Terminal (`state = running`; `last exit code = 78: EX_CONFIG` means
 macOS refused the new build, start again at step 1):

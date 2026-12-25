@@ -13,6 +13,7 @@ import CryptoKit
 import Foundation
 
 let bundleID = "io.github.chanoj.clamstop.appstore"
+// The former address, kept while 1.0.0 is in review: its pages redirect to the website.
 let site = "https://chanoj.github.io/ClamStop/"
 let copyright = "2026 MACH 73"
 /// Headings of docs/app-store-metadata.md, App Store Connect locales, folders of the screenshots

@@ -140,4 +140,15 @@ import Testing
         let old = try decoder.decode(SleepEvent.self, from: Data(#"{"date":"2026-12-05T20:00:00Z","kind":"sleep"}"#.utf8))
         #expect(old.date == Date(timeIntervalSince1970: 1_796_500_800))  // 2026-12-05 21:00:00 +0100
     }
+
+    /// A date in another form fails the file's decoding (it is then read as damaged).
+    @Test func aDateThatIsNotISO8601IsRefused() {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = SavedDates.decoding
+        for date in [#""05/12/2026 20:00""#, #""2026-12-05""#, #""""#, "1796500800"] {
+            #expect(throws: DecodingError.self) {
+                try decoder.decode(SleepEvent.self, from: Data(#"{"date":\#(date),"kind":"sleep"}"#.utf8))
+            }
+        }
+    }
 }

@@ -36,6 +36,30 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         #expect(c.state.phase == .idle)
     }
 
+    /// Sleep Now, then the lid: a hibernation the sleep could not plan is planned when the lid
+    /// closes, never sooner than the minimum.
+    @Test func aLidClosedWhileGoingToSleepPlansTheHibernationTheSleepCouldNot() {
+        let (c, e, _) = makeController(delayMinutes: 0)
+        e.scheduleWakeFails = true
+        c.systemWillSleep()
+        #expect(c.state.phase == .idle)
+        e.scheduleWakeFails = false
+        closeLid(c, e)
+        #expect(e.scheduled == [e.clock.addingTimeInterval(PowerController.asleepHibernationMinimum)])
+        #expect(c.state.phase == .awaitingHibernation)
+        #expect(e.sleepRequests == 0)  // the sleep is already under way
+    }
+
+    /// The plan made when the sleep started stays as it is.
+    @Test func aLidClosedWhileGoingToSleepKeepsThePlanOfTheSleep() {
+        let (c, e, _) = makeController(delayMinutes: 10)
+        c.systemWillSleep()
+        let planned = e.scheduled
+        closeLid(c, e)
+        #expect(e.scheduled == planned)
+        #expect(planned.count == 1)
+    }
+
     @Test func lidAlreadyClosedAtStartDoesNotSleep() {
         let effects = FakeEffects()
         effects.lidClosed = true
@@ -467,6 +491,20 @@ private func closeLidAndSleep(_ c: PowerController, _ e: FakeEffects) {
         c.start()
         #expect(effects.hibernateMode == 25)
         #expect(effects.cancelAllCount == 1)
+    }
+
+    /// A damaged state (waiting for a wake that is not recorded), in a controller that was not
+    /// started: `start()` would have cleaned it up first.
+    @Test func aWakeWithoutItsRecordedDateGoesBackToIdle() {
+        let store = MemoryStore()
+        store.state.phase = .awaitingHibernation
+        let effects = FakeEffects()
+        let c = PowerController(settings: SleepStewardSettings(hibernateDelayMinutes: 10), effects: effects, store: store)
+        c.systemDidWake()
+        #expect(c.state.phase == .idle)
+        #expect(store.state.phase == .idle)
+        #expect(effects.scheduled.isEmpty)
+        #expect(effects.sleepRequests == 0)
     }
 
     @Test func stopCancelsPendingWake() {

@@ -125,7 +125,7 @@ Flags: `--preview-settings --tab rules --edit-rule`
 
 Flags: `--preview-settings --tab safety`
 
-- **L-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets hot"
+- **L-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets too hot"
   (Recommended, on); "Longest time to stay awake" ("No limit").
 - **L-SAF-2** MUST NOT: "Sleep when the power adapter is unplugged", "Sleep when the battery falls
   below", "Hibernate when the battery is low", the "Screen lock" section.
@@ -158,9 +158,9 @@ Flags: `--preview-settings --journal`
   low".
 - **L-JRN-3** MUST: an entry "Could not stay awake with the lid closed" with "Needs an external
   screen and the power adapter" (what Lite writes when a closed Mac is put to sleep by macOS).
-- **L-JRN-4** MUST: "Sleep Steward opened", "Power adapter plugged in", "Session locked", "Session
-  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in Sleep Steward"; MUST NOT: "Mac started up", "Disk …",
-  "Sleep prevented", "resumed from disk".
+- **L-JRN-4** MUST: "ClamStop Lite opened", "Power adapter plugged in", "Session locked", "Session
+  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in ClamStop Lite";
+  MUST NOT: "Mac started up", "Disk …", "Sleep prevented", "resumed from disk".
 - **L-JRN-5** MUST: ⚠️ before "Could not stay awake with the lid closed"; no sign on the other
   entries.
 
@@ -225,7 +225,7 @@ shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in e
 - **L-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **L-MNU-3** MUST NOT: Hibernate Now, Buy me a coffee…, Check for Updates… or Update Available…, AI agents
-  in the header, the name "Sleep Steward" without "Lite".
+  in the header, the name "Sleep Steward".
 - **L-MNU-4** MUST: every item translated (no English left in de, es, fr, ja, zh-Hans), no item
   disabled.
 

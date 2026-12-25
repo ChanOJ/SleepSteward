@@ -101,7 +101,7 @@
 "Sleep Steward only works while it runs." = "Sleep Steward funktioniert nur, solange es läuft.";
 "Sleep Steward opens at login" = "Sleep Steward wird bei der Anmeldung geöffnet";
 "Sleep Steward quit" = "Sleep Steward wurde beendet";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward stellt die Standardeinstellungen für den Ruhezustand wieder her, entfernt seinen Hintergrunddienst und das Anmeldeobjekt, legt sich dann in den Papierkorb und beendet sich.";
+"Sleep Steward restores the original sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward stellt die ursprünglichen Einstellungen für den Ruhezustand wieder her, entfernt seinen Hintergrunddienst und das Anmeldeobjekt, legt sich dann in den Papierkorb und beendet sich.";
 "Sleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Steward ist auch in einem anderen Benutzeraccount auf diesem Mac geöffnet. Es wird dort ebenfalls beendet.";
 "Uninstalling…" = "Wird deinstalliert …";
 "Sleep Steward stopped responding" = "Sleep Steward reagiert nicht mehr";
@@ -292,7 +292,7 @@
 /* Short form; \"Ruhezustandsprotokoll\" is too long for a title. */
 "Sleep journal" = "Ruheprotokoll";
 "Sleep report" = "Ruhezustandsbericht";
-"Sleep when the Mac gets hot" = "Ruhezustand, wenn der Mac heiß wird";
+"Sleep when the Mac gets too hot" = "Ruhezustand, wenn der Mac zu heiß wird";
 "Sleep when the battery falls below" = "Ruhezustand bei Batteriestand unter";
 "Sleep when the power adapter is unplugged" = "Ruhezustand beim Trennen des Netzteils";
 "Sleep, even when a screen is plugged in" = "Ruhezustand, auch mit angeschlossenem Bildschirm";
@@ -306,6 +306,8 @@
 "Sound" = "Ton";
 "Source code" = "Quellcode";
 "Stay Awake" = "Wach bleiben";
+"Sleep Steward no longer keeps your Mac awake" = "Sleep Steward hält deinen Mac nicht mehr wach";
+"A task with no sign of work for 30 minutes counts as ended." = "Eine Aufgabe ohne Anzeichen von Aktivität seit 30 Minuten gilt als beendet.";
 "Stay Awake ended" = "\"Wach bleiben\" beendet";
 "Stay Awake ends at %@" = "\"Wach bleiben\" endet um %@";
 "Stay Awake from the menu" = "\"Wach bleiben\" aus dem Menü";
@@ -338,10 +340,10 @@
 "The background service removes it when it starts." = "Der Hintergrunddienst entfernt es beim Start.";
 "The background service sees the app" = "Der Hintergrunddienst sieht die App";
 "The battery fell below %lld %%." = "Der Batteriestand ist unter %lld %% gefallen.";
-"The battery fell to %lld %%, so your Mac hibernated." = "Der Batteriestand ist auf %lld %% gefallen, daher ist dein Mac in den Tiefschlaf gewechselt.";
+"The battery was at %lld %% or below, so your Mac hibernated." = "Der Batteriestand lag bei %lld %% oder darunter, daher ist dein Mac in den Tiefschlaf gewechselt.";
 "The diagnostics are attached." = "Die Diagnosedaten sind angehängt.";
-"The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten deine Einstellungen (mit den Namen der überwachten Apps und Befehle), die Prüfungen oben, die Apps, die deinen Mac wach halten, das Ruheprotokoll und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
-"The diagnostics hold your settings, the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten deine Einstellungen, die Prüfungen oben, die Apps, die deinen Mac wach halten, das Ruheprotokoll und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten die Versionen von Sleep Steward und macOS, das Modell deines Mac, den Zustand von Ruhezustand und Batterie, deine Einstellungen (mit den Namen der überwachten Apps und Befehle), die Prüfungen oben, die Apps, die deinen Mac wach halten, die letzten 50 Ereignisse des Ruheprotokolls und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
+"The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it." = "Die Diagnosedaten enthalten die Versionen von Sleep Steward und macOS, das Modell deines Mac, den Zustand von Ruhezustand und Batterie, deine Einstellungen, die Prüfungen oben, die Apps, die deinen Mac wach halten, die letzten 50 Ereignisse des Ruheprotokolls und das Sleep-Steward-Log der letzten Stunde. Sleep Steward sendet nichts von selbst: Du liest den Bericht und schickst ihn ab.";
 "The power adapter was disconnected while the lid was closed." = "Das Netzteil wurde bei geschlossenem Deckel getrennt.";
 "Then" = "Dann";
 "These stop your Mac from sleeping on its own." = "Diese halten deinen Mac vom automatischen Ruhezustand ab.";
@@ -496,7 +498,7 @@
 /* \"Batterie\", as macOS and the rest of the app (not \"Akku\"). */
 "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "Der Batteriestand nähert sich %lld %%: Dann lässt Sleep Steward deinen Mac in den Ruhezustand wechseln. Wähle \"Nicht in den Ruhezustand\", um ihn wach zu halten, bis du das Netzteil anschließt.";
 /* \"Batterie\", as macOS and the rest of the app (not \"Akku\"). */
-"Your Mac will sleep soon (at %lld %% battery)" = "Dein Mac wechselt bald in den Ruhezustand (bei %lld %% Batterie)";
+"Your Mac will sleep soon (below %lld %% battery)" = "Dein Mac wechselt bald in den Ruhezustand (unter %lld %% Batterie)";
 "Menu bar" = "Menüleiste";
 "Language" = "Sprache";
 "System Language" = "Systemsprache";
@@ -526,7 +528,7 @@
 "In use" = "Wird verwendet";
 "About hibernation" = "Über den Tiefschlaf";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written." = "Bei Sleep Steward kommen nur technische Angaben an: das Ereignis (Aufgabe begonnen, beendet …), eine Sitzungskennung, die Prozessnummer des Agenten und der Speicherort seiner Protokolldatei, um zu sehen, wann sie zuletzt beschrieben wurde.";
-"Your messages and the agent's answers are never sent or read, and nothing leaves your Mac." = "Deine Nachrichten und die Antworten des Agenten werden nie gesendet oder gelesen, und nichts verlässt deinen Mac.";
+"Your messages and the agent's answers are never kept or sent, and nothing leaves your Mac." = "Deine Nachrichten und die Antworten des Agenten werden nie gespeichert oder gesendet, und nichts verlässt deinen Mac.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications." = "Solange macOS die Mitteilungen von Sleep Steward nicht erlaubt, wirst du nicht gewarnt, bevor dein Mac wegen der Batterie in den Ruhezustand wechselt, und kannst nicht \"Nicht in den Ruhezustand\" wählen.";
 "A disk was not mounted again" = "Ein Laufwerk wurde nicht wieder aktiviert";
 "Allow in the Background" = "Im Hintergrund erlauben";
@@ -634,7 +636,7 @@
 "Change…" = "Ändern …";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward prüft GitHub einmal pro Woche. Es werden keine Angaben über diesen Mac gesendet.";
 "Uninstall…" = "Deinstallieren …";
-"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Entfernt Sleep Steward und alles, was es deinem Mac hinzugefügt hat, und stellt die Standardeinstellungen für den Ruhezustand wieder her. Legst du die App nur in den Papierkorb, bleibt ihr Hintergrunddienst zurück.";
+"Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Entfernt Sleep Steward und alles, was es deinem Mac hinzugefügt hat, und stellt die ursprünglichen Einstellungen für den Ruhezustand wieder her. Legst du die App nur in den Papierkorb, bleibt ihr Hintergrunddienst zurück.";
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "Eine ältere Kopie von Sleep Steward liegt im Papierkorb und kann verhindern, dass macOS den Hintergrunddienst startet. Klicke im Papierkorb bei gedrückter Ctrl-Taste oder mit der rechten Maustaste auf SleepSteward.app und wähle dann \"Sofort löschen\".";
 "The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "Der Ruhezustandsbericht ist eine Mitteilung. Erlaube die Mitteilungen von Sleep Steward in den Systemeinstellungen und aktiviere dann den Bericht.";
 "Suggest an improvement" = "Verbesserung vorschlagen";

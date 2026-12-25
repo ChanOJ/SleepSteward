@@ -1,5 +1,6 @@
 /* English is the development language: the keys in the source code are the English strings, so
-   this table stays empty (plurals are in Localizable.stringsdict).
+   this table only gives the strings that carry numbers their non-breaking spaces (plurals are in
+   Localizable.stringsdict).
    The other languages are in the <lang>.lproj folders next to this one (scripts/build-app.sh
    copies every .lproj into the app). After adding or changing a string in the code, translate it
    in each of them: scripts/localization.py lists what is missing or unused. */
@@ -15,9 +16,9 @@
 "Sleep prevented for %lld h" = "Sleep prevented for %lld h";
 "Sleep prevented for %lld min" = "Sleep prevented for %lld min";
 "The battery fell below %lld %%." = "The battery fell below %lld %%.";
-"The battery fell to %lld %%, so your Mac hibernated." = "The battery fell to %lld %%, so your Mac hibernated.";
+"The battery was at %lld %% or below, so your Mac hibernated." = "The battery was at %lld %% or below, so your Mac hibernated.";
 "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter." = "The battery is close to %lld %%: Sleep Steward then lets your Mac sleep. Choose Don't Sleep to keep it awake until you plug in the power adapter.";
-"Your Mac will sleep soon (at %lld %% battery)" = "Your Mac will sleep soon (at %lld %% battery)";
+"Your Mac will sleep soon (below %lld %% battery)" = "Your Mac will sleep soon (below %lld %% battery)";
 "battery %lld %% → %lld %% (-%lld %%)" = "battery %lld %% → %lld %% (-%lld %%)";
 "battery %lld %% → %lld %%" = "battery %lld %% → %lld %%";
 "on power adapter, battery %lld %%" = "on power adapter, battery %lld %%";

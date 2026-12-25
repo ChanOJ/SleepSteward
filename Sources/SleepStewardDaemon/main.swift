@@ -363,7 +363,6 @@ final class DaemonService {
     }
 
     /// Uninstall: macOS defaults back, then delete the daemon's files.
-
     func restoreDefaults() {
         agents.reset()
         controller.agentsChanged(working: false)

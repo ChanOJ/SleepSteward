@@ -294,7 +294,7 @@ public enum SleepLog {
     public static let unexpected = "unexpected"
     /// `detail` of an app start with another version than the previous one.
     public static let updated = "updated"
-    /// `detail` of staying awake that the Mac App Store edition cannot do (`JournalDetail`).
+    /// `detail` of staying awake that the Mac App Store edition cannot do.
     public static let cannotStayAwake = "cannotStayAwake"
     /// `detail` of an encrypted volume's unmount.
     public static let locked = "locked"
@@ -304,7 +304,6 @@ public enum SleepLog {
         return Array(sorted(events.filter { $0.date >= oldest } + [event]).suffix(capacity))
     }
 
-    /// By date, to the millisecond; events of the same time keep the order they were recorded in.
     /// The app journaled "Sleep Now requested" or "Hibernate Now requested" when it was asked
     /// (before the screen lock, the confirmation and its countdown), and no other request, cancel,
     /// sleep or wake came since: the daemon does not journal it again when the app then calls
@@ -316,6 +315,7 @@ public enum SleepLog {
         return last.kind == kind && now.timeIntervalSince(last.date) < 600
     }
 
+    /// By date, to the millisecond; events of the same time keep the order they were recorded in.
     public static func sorted(_ events: [SleepEvent]) -> [SleepEvent] {
         events.enumerated().sorted { ($0.element.date, $0.offset) < ($1.element.date, $1.offset) }.map(\.element)
     }

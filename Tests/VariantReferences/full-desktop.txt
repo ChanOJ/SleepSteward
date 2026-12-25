@@ -82,7 +82,7 @@ button: Show the sleep journal
 text: Sleep report, After this time asleep, a notification says when and how long your Mac slept, and whether it hibernated.
 picker: Sleep report = Never
 heading: Report a problem
-text: The diagnostics hold your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it.
+text: The diagnostics hold the versions of Sleep Steward and macOS, your Mac's model, its sleep and battery state, your settings (with the names of watched apps and commands), the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward's log of the last hour. Sleep Steward sends nothing by itself: you read the report and send it.
 text: GitHub needs an account, and its issues are public.
 button: Report on GitHub…
 button: Report by Email…
@@ -117,7 +117,7 @@ text: Vote for the ideas in GitHub Discussions, or propose your own there or by 
 text: GitHub needs an account, and its discussions are public.
 button: Suggest on GitHub…
 button: Suggest by Email…
-text: Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind.
+text: Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind.
 button: Uninstall…
 text: Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.
 link: Buy me a coffee

@@ -22,8 +22,11 @@ kann danach in den Ruhezustand wechseln. Beim Zuklappen kann er in den Ruhezusta
 externem Bildschirm, und ein Mac im Ruhezustand kann in den Tiefschlaf wechseln, um die Batterie
 zu schonen. Regeln und Schutzfunktionen (Wärme, Netzteil, Batterie) erledigen den Rest.
 
-Eine App für das, wofür es sonst mehrere braucht. Kostenlos, mit allen Funktionen.
+Eine App für das, wofür es sonst mehrere braucht. Schlank, kostenlos mit allen Funktionen.
 Von Apple beglaubigt: Apple prüft sie auf Schadsoftware.
+
+Auf einem Mac mini, Mac Studio oder iMac bewahrt der hybride Ruhezustand deine Arbeit bei einem
+Stromausfall.
 
 Voraussetzung: macOS 14 Sonoma oder neuer (Apple Chip oder Intel).
 

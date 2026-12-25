@@ -128,21 +128,21 @@ committed.
    ```
 
 4. Once it is green (the account's first notarization took 33 minutes on 2026-11-28, the next
-   one less than a minute), download the `Sleep Steward-dry-run` artifact into a new folder:
+   one less than a minute), download the `SleepSteward-dry-run` artifact into a new folder:
 
    ```bash
-   gh run download --repo ChanOJ/SleepSteward --name Sleep Steward-dry-run --dir ~/Downloads/Sleep Steward-dry-run
+   gh run download --repo ChanOJ/SleepSteward --name SleepSteward-dry-run --dir ~/Downloads/SleepSteward-dry-run
    ```
 
 5. Check the DMG. The first command must succeed, the second answer
    `source=Notarized Developer ID`:
 
    ```bash
-   xcrun stapler validate ~/Downloads/Sleep Steward-dry-run/Sleep Steward-0.0.0.dmg
+   xcrun stapler validate ~/Downloads/SleepSteward-dry-run/SleepSteward-0.0.0.dmg
    ```
 
    ```bash
-   spctl -a -vv -t open --context context:primary-signature ~/Downloads/Sleep Steward-dry-run/Sleep Steward-0.0.0.dmg
+   spctl -a -vv -t open --context context:primary-signature ~/Downloads/SleepSteward-dry-run/SleepSteward-0.0.0.dmg
    ```
 
 ## 6. Publish a signed release
@@ -169,7 +169,7 @@ or deleted, nor a published release be changed: after a mistake, release the nex
 
 3. Follow the **Release** workflow under the repository's **Actions** tab and approve it
    (**Review deployments**). For a final release (`v1.0.0` and later, no suffix), a full CodeQL
-   Swift analysis runs first (about 20 minutes): read the findings in the summary of its
+   Swift analysis runs first (about 15 minutes): read the findings in the summary of its
    **CodeQL (full) / Analyze (swift)** job before approving. The release notes
    state whether the build is notarized. The DMG is uploaded twice, as `SleepSteward-<version>.dmg`
    and as `SleepSteward.dmg` (the website's direct download), each with its `.sha256`. A tag with a suffix (`v1.0.0-rc.1`) publishes a

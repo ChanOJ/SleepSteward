@@ -7,7 +7,6 @@ import Testing
 /// the error alert again): only when the file changes, or when the person asks.
 @Suite struct AgentHookRetryTests {
     private let claude = AgentHookTarget.all.first { $0.agent == .claude }!
-    private let executable = "/Applications/SleepSteward.app/Contents/MacOS/SleepSteward"
     private let fm = FileManager.default
 
     @Test func anEmptyFileIsTakenForAnEmptyObject() throws {
@@ -15,7 +14,7 @@ import Testing
         defer { try? fm.removeItem(at: home) }
         let file = home.appendingPathComponent("settings.json")
         try Data().write(to: file)
-        try AgentHookFile.install(claude, at: file, executable: executable)
+        try AgentHookFile.install(claude, at: file, executable: appExecutable)
         #expect(AgentHookFile.read(file)?["hooks"] != nil)
     }
 

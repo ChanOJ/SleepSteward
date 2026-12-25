@@ -71,7 +71,7 @@ tried). `notarytool` is not used: the Store does not notarize.
 
 ## CI
 
-- `ci.yml` builds and checks the Store edition (ad-hoc) on every pull request.
+- `ci.yml` builds and checks the Store edition (ad-hoc) on every pull request that changes the app.
 - `appstore.yml` (**Actions > App Store > Run workflow**) builds, signs and packages; it uploads
   only when **upload** is ticked. Secrets live in the `appstore` environment, which must require
   a reviewer: each run then waits for an approval. Without secrets the build is ad-hoc and the
@@ -262,7 +262,7 @@ To check the uploaded build as installed by Apple's tools:
    Run workflow** on `main`.
 3. Mention ClamStop Lite and its link on the publisher's site (repository `ChanOJ/mach73.eu`).
 
-A refusal is answered in **App Review** (see [App Review risks](#app-review-risks)); then upload a
+After a refusal (see [App Review risks](#app-review-risks)), upload a
 new build and run **App Store page** with its number.
 
 A submission stuck in "Waiting for Review" is reported to Apple through the App Review contact
@@ -300,7 +300,7 @@ The app is sandboxed with no other entitlement, runs as the logged-in user, inst
 | 2.2 trial versions | Low to moderate | A reviewer may read "Lite" as a demo. The app is complete on its own and names no other version: never describe it as limited |
 | 2.3.10, 3.1.1 | None | No donation, download, source code or other-edition mention in app or metadata. Keep it so in the web pages |
 | 4.2 minimum functionality | Low | Settings, rules, sessions, journal, diagnostics |
-| 5.1.1 privacy | Blocker until step 0 | Policy link in About and in App Store Connect; "Data Not Collected" |
+| 5.1.1 privacy | None | Policy link in About and in App Store Connect; "Data Not Collected" |
 | 5.2.5 Apple trademarks | Low | "Mac" only in descriptive text, not in name or keywords |
 
 A refusal is answered in **App Review** (Resolution Center), with the test steps above.

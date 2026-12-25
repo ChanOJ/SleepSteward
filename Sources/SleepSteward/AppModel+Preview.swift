@@ -149,7 +149,7 @@ extension AppModel {
                 event(99_000, .adapterConnected, 63),
                 event(41_000, .lidClosed, 79),
                 event(40_998, .screenLocked, 79),
-                event(40_995, .keptAwake, 79, JournalDetail.cannotStayAwake),
+                event(40_995, .keptAwake, 79, SleepLog.cannotStayAwake),
                 event(40_990, .sleep, 79),
                 event(6_660, .lidOpened, 76),
                 event(6_659, .wake, 76, SleepLog.wakeLidOpen, .lid),

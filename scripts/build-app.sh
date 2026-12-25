@@ -109,11 +109,10 @@ cp "$ROOT/Resources/PrivacyInfo.xcprivacy" "$CONTENTS/Resources/PrivacyInfo.xcpr
 cp "$ROOT/THIRD_PARTY_NOTICES.md" "$CONTENTS/Resources/THIRD_PARTY_NOTICES.md"
 printf 'APPL????' >"$CONTENTS/PkgInfo"
 
-# Localizations of the main bundle (app strings, then packaging ones such as
-# InfoPlist.strings), then any SwiftPM resource bundle, which Bundle.module looks up in
+# Localizations of the main bundle (app strings and InfoPlist.strings), then any SwiftPM resource bundle, which Bundle.module looks up in
 # Contents/Resources.
 shopt -s nullglob
-for lproj in "$ROOT/Sources/SleepSteward/Localization"/*.lproj "$ROOT"/Resources/*.lproj; do
+for lproj in "$ROOT/Sources/SleepSteward/Localization"/*.lproj; do
     ditto "$lproj" "$CONTENTS/Resources/$(basename "$lproj")"
 done
 for bundle in "$BIN"/*.bundle; do

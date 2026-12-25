@@ -359,6 +359,49 @@ import Testing
         #expect(e.sleepDisabled)
     }
 
+    /// The lid reads open without its message (it can come after the wake): nothing is kept
+    /// awake any more, and nothing sleeps.
+    @Test func aLidReadOpenAtACheckStopsKeepingAwake() {
+        let (c, e) = controller(SleepStewardSettings(keepAwakeForAgents: true))
+        c.agentsChanged(working: true)
+        closeLid(c, e)
+        #expect(c.keepingAwake)
+        e.lidClosed = false
+        c.reevaluate(trigger: "agent check")
+        #expect(!c.keepingAwake)
+        #expect(e.sleepRequests == 0)
+    }
+
+    /// Lid closed, slept, then an agent starts and a key on an external keyboard wakes the Mac.
+    @Test func aWakeWithTheLidStillClosedKeepsAwakeForWork() {
+        let (c, e) = controller(SleepStewardSettings(hibernateDelayMinutes: SleepStewardSettings.never,
+                                                     keepAwakeForAgents: true))
+        closeLid(c, e)
+        c.systemWillSleep()
+        c.agentsChanged(working: true)
+        #expect(!c.keepingAwake)
+        c.systemDidWake()
+        #expect(c.keepingAwake)
+        #expect(e.sleepDisabled)
+        #expect(e.sleepRequests == 1)  // the lid close only
+    }
+
+    @Test func hibernateNowWhileKeptAwakeWithTheLidClosed() {
+        let (c, e) = controller(SleepStewardSettings(keepAwakeForAgents: true))
+        c.agentsChanged(working: true)
+        closeLid(c, e)
+        #expect(c.keepingAwake)
+        c.hibernateNow()
+        #expect(!c.keepingAwake)
+        #expect(!e.sleepDisabled)
+        #expect(e.hibernateMode == HibernateMode.hibernate)
+        #expect(e.sleepDelays == [0])
+        // The agent still works: not held again before the lid opens.
+        c.reevaluate(trigger: "agent check")
+        #expect(!c.keepingAwake)
+        #expect(!e.sleepDisabled)
+    }
+
     @Test func hibernateNowWhileAgentsWork() {
         let (c, e) = controller()
         c.agentsChanged(working: true)

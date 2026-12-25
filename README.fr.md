@@ -23,9 +23,12 @@ capot peut le mettre en veille, même avec un écran externe, et un Mac en veill
 hibernation pour préserver la batterie. Des règles et des protections (chaleur, secteur,
 batterie) s'occupent du reste.
 
-Une seule app pour ce qui en demande d'habitude plusieurs. Gratuite, avec toutes ses fonctions.
-Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
+Une seule app pour ce qui en demande d'habitude plusieurs. Légère, gratuite avec toutes ses
+fonctions. Authentifiée par Apple, qui vérifie qu'elle ne contient pas de logiciel
 malveillant.
+
+Sur un Mac mini, un Mac Studio ou un iMac, la veille hybride conserve votre travail en cas de
+coupure de courant.
 
 Nécessite macOS 14 Sonoma ou version ultérieure (puce Apple ou Intel).
 

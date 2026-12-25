@@ -20,7 +20,7 @@ closes, 3. spare the battery and stay safe.
 - Plain words. "Clamshell" belongs in keywords and explanations, not in headlines.
 - No superlative, no "the only app", no competitor name.
 - No claim about macOS versions.
-- Staying awake with the lid closed is always bounded by safety guards (power adapter by default).
+- Staying awake with the lid closed is always bounded by safety guards (heat and a battery level by default; the power adapter in ClamStop Lite).
 - Neutral, inclusive wording; address the reader directly.
 - Say "notarized by Apple", never "approved" or "validated by Apple": notarization is an
   automated malware check, not a review. Translations use Apple's support wording
@@ -32,8 +32,7 @@ closes, 3. spare the battery and stay safe.
 
 ## 1. Browser tab title (website)
 
-Carries the words people search for ("keep awake", "lid closed"), awake first (changed on
-2026-12-10 for search engines; was "your MacBook awake or asleep, on your terms").
+Carries the words people search for ("keep awake", "lid closed"), awake first.
 
 - EN: `Sleep Steward: keep your MacBook awake, or asleep when the lid closes`
 - FR: `Sleep Steward : gardez votre MacBook allumé, ou en veille capot fermé`
@@ -368,8 +367,8 @@ For the in-app ⓘ help next to the lid setting and the website FAQ, never as th
 | Surface | Blocks |
 |---|---|
 | Website | tab title (1), slogan and headlines (2), lead (3), two lines (meta), summary in place of "Why Sleep Steward?" (5), feature order (6), keywords and search terms (7), social images (slogan), guides (7b) |
-| App | lead in About (already done), lid explanation in the ⓘ help (9) |
-| README | lead (3), short summary (5b), a short FAQ taken from the website's; no longer identical to the ⓘ help. `README.<lang>.md`: the same blocks in that language, the website's FAQ translations |
+| App | lead in About, lid explanation in the ⓘ help (9) |
+| README | lead (3), short summary (5b), a short FAQ taken from the website's. `README.<lang>.md`: the same blocks in that language, the website's FAQ translations |
 | GitHub | two lines (description), keywords and search terms (topics, 20 at most) |
 | Homebrew tap | one line (cask `desc`), two lines (tap README) |
 | mach73.eu | page title (tab title (1) with "free Mac app"), card heading "Sleep Steward" then the slogan and rotating headlines (2), short summary with its offer paragraph (5b, owner's choice of 2026-12-12: half as long), features (card); two lines (meta description, structured data) |

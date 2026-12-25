@@ -147,6 +147,18 @@ private let macMiniLog = """
         #expect(cause("Maintenance Sleep") == (.backToSleep, nil))
         #expect(cause("Sleep Service Back to Sleep") == (.backToSleep, nil))
     }
+
+    @Test func aSleepCauseNotRecognizedIsOther() {
+        let paths: [Int32: String] = [70: "/usr/bin/pmset", 71: "/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder"]
+        func cause(_ text: String) -> (SleepCause, String?) {
+            SleepCause.from(text, sleepStewardPIDs: []) { paths[$0] }
+        }
+        #expect(cause("Software Sleep pid=70") == (.other, nil))  // a command line tool, outside any app
+        #expect(cause("Software Sleep pid=71") == (.other, nil))  // macOS's own
+        #expect(cause("Software Sleep") == (.other, nil))  // no process named
+        #expect(cause("Low Power Sleep") == (.other, nil))
+        #expect(cause("") == (.other, nil))
+    }
 }
 
 @Suite struct PowerLogAnnotationTests {
