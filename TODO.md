@@ -7,7 +7,7 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
 
 - 2026-12-24, **2.1.1-rc.1 published** (build 305, tag on 178358d), signed build installed and
   healthy on the MacBook (record in `docs/test-plans/manual-runs.md`).
-- 2026-12-25, **2.1.1-rc.2 prepared** (tag `v2.1.1-rc.2` on `main` once the owner agrees): it adds
+- 2026-12-25, **2.1.1-rc.2 published** (build 308, tag on af1b8dd): it adds
   what the repository review of that day changed in the app (#325). On a desktop Mac, ⌘3 and ⌘4
   no longer open the hidden Rules and Safety tabs. Seven texts say what the code does (owner's
   choices, six languages; the de, es, ja and zh-Hans wordings have had no native-speaker reading):
@@ -17,10 +17,10 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
   Diagnostics footnote names all the report holds; the AI agents help says a task with no sign of
   work for 30 minutes counts as ended. The daemon's code is unchanged since rc.1.
 - Left before the tag `v2.1.1`:
-  - MacBook, rc.2: install over rc.1 by Sparkle or DMG, the checks of the installed build, then
-    only the changed texts (Safety, the AI agents help, Diagnostics, Uninstall). The notifications
-    ("Sleep Steward no longer keeps your Mac awake", the battery notices) have not been seen on a
-    Mac.
+  - MacBook: rc.2 (build 308) installed by DMG over rc.1 and healthy on 2026-12-25 (record in
+    `docs/test-plans/manual-runs.md`). Left: the changed texts by eye (Safety, the AI agents help,
+    Diagnostics, Uninstall); the notifications ("Sleep Steward no longer keeps your Mac awake",
+    the battery notices) have not been seen on a Mac.
   - Mac mini, once the owner is home (from 2027-01-03): the candidate by DMG over the installed
     build (takeover by the new daemon), then only what 2.1.1 changes on a desktop: ⌘1 to ⌘5 in
     Settings, its texts (quit alert, delayed hibernation, Safety); the heat guard, off on
