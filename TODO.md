@@ -6,27 +6,34 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
 ## Next release (2.1.1)
 
 - 2026-12-24, **2.1.1-rc.1 published** (build 305, tag on 178358d), signed build installed and
-  healthy on the MacBook (record in `docs/test-plans/manual-runs.md`); the release notes are final
-  (`docs/release-notes/2.1.1.md`). Left before the tag `v2.1.1`:
-  - Mac mini, once the owner is home (from 2027-01-03): rc.1 by DMG over the installed build
-    (takeover by the new daemon), then only what 2.1.1 changes on a desktop, its texts (quit alert,
-    delayed hibernation, Safety); the heat guard, off on desktops, is covered by unit tests.
-  - "Release rules" of `docs/signing.md`: the site's texts against the app, `scripts/screenshots.sh`.
+  healthy on the MacBook (record in `docs/test-plans/manual-runs.md`).
+- 2026-12-25, **2.1.1-rc.2 prepared** (tag `v2.1.1-rc.2` on `main` once the owner agrees): it adds
+  what the repository review of that day changed in the app (#325). On a desktop Mac, ⌘3 and ⌘4
+  no longer open the hidden Rules and Safety tabs. Seven texts say what the code does (owner's
+  choices, six languages; the de, es, ja and zh-Hans wordings have had no native-speaker reading):
+  uninstall "restores the original sleep settings"; "Sleep when the Mac gets too hot"; agent
+  messages "never kept or sent"; "Sleep Steward no longer keeps your Mac awake" when a guard lets
+  go without a session; the battery notices ("was at N % or below", "below N % battery"); the
+  Diagnostics footnote names all the report holds; the AI agents help says a task with no sign of
+  work for 30 minutes counts as ended. The daemon's code is unchanged since rc.1.
+- Left before the tag `v2.1.1`:
+  - MacBook, rc.2: install over rc.1 by Sparkle or DMG, the checks of the installed build, then
+    only the changed texts (Safety, the AI agents help, Diagnostics, Uninstall). The notifications
+    ("Sleep Steward no longer keeps your Mac awake", the battery notices) have not been seen on a
+    Mac.
+  - Mac mini, once the owner is home (from 2027-01-03): the candidate by DMG over the installed
+    build (takeover by the new daemon), then only what 2.1.1 changes on a desktop: ⌘1 to ⌘5 in
+    Settings, its texts (quit alert, delayed hibernation, Safety); the heat guard, off on
+    desktops, is covered by unit tests.
+  - "Release rules" of `docs/signing.md`: `scripts/screenshots.sh`, and the site's texts against
+    the app. Three website strings still carry the former wordings, in six languages
+    (ChanOJ/SleepSteward-site, `src/strings/`): `faq.service.a` and `faq.uninstall.step2_html`
+    ("default sleep settings"), `guide.lid-closed.shot.alt` ("Sleep when the Mac gets hot").
   - The owner's OK for the tag.
 
   Owner's choices of 2026-12-24: quitting asks for confirmation only while Sleep Steward keeps the
   Mac awake (sparkles, hourglass or cup in the menu bar); "Do what macOS does" keeps its behavior
   (no delayed hibernation); no delayed hibernation on a desktop Mac.
-- 2026-12-25, repository review after rc.1 (docs, tests, scripts). One app fix came out of it: on
-  a desktop Mac, ⌘3 and ⌘4 opened the hidden Rules and Safety tabs (the keys now follow the tabs
-  shown). It is not in rc.1: it needs a new candidate, or waits for the next release.
-- 2026-12-25, seven texts the review found looser than the code were changed that day (owner's
-  choices, six languages): uninstall "restores the original sleep settings"; "Sleep when the Mac
-  gets too hot"; agent messages "never kept or sent"; "Sleep Steward no longer keeps your Mac
-  awake" when a guard lets go without a session; the battery notices ("was at N % or below",
-  "below N % battery"); the Diagnostics footnote names all the report holds; the AI agents help
-  says a task with no sign of work for 30 minutes counts as ended. Not in rc.1 either. The de, es,
-  ja and zh-Hans wordings have had no native-speaker reading.
 
 ## Open work
 
