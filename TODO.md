@@ -64,6 +64,18 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
   `chanoj.github.io/SleepSteward/`: those pages redirect to the new host until 2.0.0 is gone.
 - 2026-12-09, left from the code review of that day (`docs/reviews/2026-12-09-code-review.md`,
   "Still disagreed"): `.task(id:)` in place of `readsHealthFacts`; a code of conduct.
+- 2026-12-25, owner's decisions the repository review left open:
+  - The four finished plans of `docs/superpowers/plans/` (587 lines, shipped in 2.1.0, linked from
+    nowhere, naming code that changed since): delete them (git keeps them) or keep them. Their
+    two rulings files would move next to the specs.
+  - `docs/reviews/2026-12-09-code-review.md` is linked only from the line above: keep it, or keep
+    only its "Rejected by both" list.
+  - `docs/user-guide.md` ("only in this edition", "on in ClamStop Lite") and the bug report
+    template name ClamStop Lite, which is not on sale: drop these until Lite ships, as
+    `SECURITY.md` does, or name the two editions at the top of the guide.
+  - Not looked into: on a desktop Mac, the development flag `--lid-macos` removes the menu header
+    "Hybrid sleep: survives a power cut" while General stays the same
+    (`Tests/VariantReferences/full-desktop.txt`); check whether a desktop can reach that state.
 
 ## Later
 
