@@ -100,7 +100,7 @@
 "Sleep Steward opens at login" = "Sleep Steward se abre al iniciar sesión";
 /* Journal event with Sleep Steward as the subject. */
 "Sleep Steward quit" = "Sleep Steward se cerró";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward restaura los ajustes de reposo por omisión, elimina su servicio en segundo plano y su ítem de inicio, y después se traslada a la Papelera y se cierra.";
+"Sleep Steward restores the original sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Steward restaura los ajustes de reposo originales, elimina su servicio en segundo plano y su ítem de inicio, y después se traslada a la Papelera y se cierra.";
 "Sleep Steward is also open for another account on this Mac. It will close there too." = "Sleep Steward también está abierto en otra cuenta de este Mac. También se cerrará allí.";
 "Uninstalling…" = "Desinstalando…";
 "Sleep Steward stopped responding" = "Sleep Steward dejó de responder";
@@ -291,7 +291,7 @@
 /* \"Registro\" is a log; \"diario\" is a personal diary. */
 "Sleep journal" = "Registro de reposo";
 "Sleep report" = "Informe de reposo";
-"Sleep when the Mac gets hot" = "Reposo si el Mac se calienta";
+"Sleep when the Mac gets too hot" = "Reposo si el Mac se calienta demasiado";
 "Sleep when the battery falls below" = "Reposo cuando la batería baje de";
 "Sleep when the power adapter is unplugged" = "Reposo al desconectar el adaptador";
 "Sleep, even when a screen is plugged in" = "Reposo, incluso con una pantalla conectada";
@@ -531,7 +531,7 @@
 "In use" = "En uso";
 "About hibernation" = "Acerca de la hibernación";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written." = "A Sleep Steward solo le llegan datos técnicos: el evento (tarea iniciada, terminada…), un identificador de sesión, el número de proceso del agente y la ubicación de su archivo de transcripción, para ver cuándo se escribió por última vez.";
-"Your messages and the agent's answers are never sent or read, and nothing leaves your Mac." = "Tus mensajes y las respuestas del agente nunca se envían ni se leen, y nada sale de tu Mac.";
+"Your messages and the agent's answers are never kept or sent, and nothing leaves your Mac." = "Tus mensajes y las respuestas del agente nunca se guardan ni se envían, y nada sale de tu Mac.";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications." = "Mientras macOS no permita las notificaciones de Sleep Steward, no se te avisa antes de que tu Mac entre en reposo por la batería ni puedes elegir que no lo haga.";
 "A disk was not mounted again" = "Un disco no se ha vuelto a activar";
 "Allow in the Background" = "Permitir en segundo plano";
@@ -639,7 +639,7 @@
 "Change…" = "Cambiar…";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Steward consulta GitHub una vez a la semana. No se envía nada sobre este Mac.";
 "Uninstall…" = "Desinstalar…";
-"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Elimina Sleep Steward y todo lo que añadió a tu Mac, y restaura los ajustes de reposo por omisión. Si solo mueves la app a la Papelera, su servicio en segundo plano se queda.";
+"Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Elimina Sleep Steward y todo lo que añadió a tu Mac, y restaura los ajustes de reposo originales. Si solo mueves la app a la Papelera, su servicio en segundo plano se queda.";
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "Hay una copia antigua de Sleep Steward en la Papelera que puede impedir que macOS inicie el servicio en segundo plano. En la Papelera, haz clic con la tecla Control pulsada o clic derecho en SleepSteward.app y elige \"Eliminar inmediatamente\".";
 "The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "El informe de reposo es una notificación. Permite las notificaciones de Sleep Steward en Ajustes del Sistema y activa después el informe.";
 "Suggest an improvement" = "Proponer una mejora";

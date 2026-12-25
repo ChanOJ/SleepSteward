@@ -80,8 +80,8 @@ button: Diagnostics
 button: App
 button: About
 heading: While staying awake with the lid closed
-text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
-switch: Sleep when the Mac gets hot = on
+text: Sleep when the Mac gets too hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets too hot = on
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
 picker: Longest time to stay awake = No limit
 
@@ -239,8 +239,8 @@ button: Diagnostics
 button: App
 button: About
 heading: While staying awake with the lid closed
-text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
-switch: Sleep when the Mac gets hot = on
+text: Sleep when the Mac gets too hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets too hot = on
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
 picker: Longest time to stay awake = No limit
 text: With "Do what macOS does", these settings only end staying awake: macOS then decides whether your Mac sleeps.
@@ -334,8 +334,8 @@ button: Diagnostics
 button: App
 button: About
 heading: While staying awake with the lid closed
-text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
-switch: Sleep when the Mac gets hot = on
+text: Sleep when the Mac gets too hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets too hot = on
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
 picker: Longest time to stay awake = No limit
 

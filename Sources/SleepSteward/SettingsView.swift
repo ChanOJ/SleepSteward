@@ -33,11 +33,11 @@ struct SettingsRootView: View {
         } message: {
             if model.status?.hasOtherApps == true {
                 // Two paragraphs; the warning sign makes the second one stand out (owner, 2026-12-20).
-                Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
+                Text("Sleep Steward restores the original sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
                     + Text(verbatim: "\n\n⚠️ ")
                     + Text("Sleep Steward is also open for another account on this Mac. It will close there too.")
             } else {
-                Text("Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
+                Text("Sleep Steward restores the original sleep settings, removes its background service and login item, then moves itself to the Trash and quits.")
             }
         }
         .alert("Sleep Steward could not restore the sleep settings", isPresented: $model.confirmUninstallWithoutRestore) {
@@ -462,7 +462,7 @@ private struct ServiceSection: View {
     var body: some View {
         Section {
             HStack(spacing: 16) {
-                Text("Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind.")
+                Text("Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

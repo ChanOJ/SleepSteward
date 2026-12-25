@@ -97,7 +97,7 @@
 "Sleep Steward opens at login" = "Sleep Stewardはログイン時に開きます";
 /* Journal events use the plain past た form. */
 "Sleep Steward quit" = "Sleep Stewardが終了した";
-"Sleep Steward restores the default sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Stewardはスリープ設定をデフォルトに戻し、バックグラウンドサービスとログイン項目を削除してから、自身をゴミ箱に入れて終了します。";
+"Sleep Steward restores the original sleep settings, removes its background service and login item, then moves itself to the Trash and quits." = "Sleep Stewardはスリープ設定を元に戻し、バックグラウンドサービスとログイン項目を削除してから、自身をゴミ箱に入れて終了します。";
 "Sleep Steward is also open for another account on this Mac. It will close there too." = "このMacの別のアカウントでもSleep Stewardが開いています。そちらでも終了します。";
 "Uninstalling…" = "アンインストール中…";
 /* Journal events use the plain past た form. */
@@ -283,7 +283,7 @@
 "Sleep is turned off (\"disablesleep\")" = "スリープはオフです（\"disablesleep\"）";
 "Sleep journal" = "スリープの履歴";
 "Sleep report" = "スリープレポート";
-"Sleep when the Mac gets hot" = "Macが熱くなったらスリープ";
+"Sleep when the Mac gets too hot" = "Macが熱くなりすぎたらスリープ";
 "Sleep when the battery falls below" = "バッテリー残量が次を下回ったらスリープ";
 "Sleep when the power adapter is unplugged" = "電源アダプタを外したらスリープ";
 "Sleep, even when a screen is plugged in" = "ディスプレイを接続していてもスリープ";
@@ -520,7 +520,7 @@
 "In use" = "使用中";
 "About hibernation" = "ハイバネーションについて";
 "Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written." = "Sleep Stewardに届くのは技術的な情報だけです。イベント（タスクの開始、終了など）、セッション識別子、エージェントのプロセス番号、そして最後に書き込まれた時刻を確認するためのトランスクリプトファイルの場所です。";
-"Your messages and the agent's answers are never sent or read, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が送信されたり読まれたりすることはなく、何もMacの外に出ません。";
+"Your messages and the agent's answers are never kept or sent, and nothing leaves your Mac." = "あなたのメッセージやエージェントの回答が保存されたり送信されたりすることはなく、何もMacの外に出ません。";
 "You are not warned before your Mac sleeps for its battery, and cannot choose Don't Sleep, until macOS allows Sleep Steward's notifications." = "macOSがSleep Stewardの通知を許可するまで、バッテリーのためにMacがスリープする前の警告はなく、スリープを止めることもできません。";
 "A disk was not mounted again" = "ディスクを再マウントできませんでした";
 "Allow in the Background" = "バックグラウンドでの実行を許可";
@@ -629,7 +629,7 @@
 "Change…" = "変更…";
 "Sleep Steward checks GitHub once a week. Nothing about this Mac is sent." = "Sleep Stewardは週に1回GitHubを確認します。このMacの情報は送信されません。";
 "Uninstall…" = "アンインストール…";
-"Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Sleep StewardとMacに追加したものをすべて削除し、スリープ設定をデフォルトに戻します。アプリをゴミ箱に入れるだけでは、バックグラウンドサービスが残ります。";
+"Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind." = "Sleep StewardとMacに追加したものをすべて削除し、スリープ設定を元に戻します。アプリをゴミ箱に入れるだけでは、バックグラウンドサービスが残ります。";
 "An older copy of Sleep Steward is in the Trash and can stop macOS from starting the background service. In the Trash, Control-click or right-click SleepSteward.app, then choose \"Delete Immediately\"." = "古いSleep Stewardのコピーがゴミ箱にあり、macOSがバックグラウンドサービスを起動できないことがあります。ゴミ箱でSleepSteward.appをControlキーを押しながらクリックするか右クリックし、「すぐに削除」を選択してください。";
 "The sleep report is a notification. Allow Sleep Steward's notifications in System Settings, then turn the report on." = "スリープレポートは通知として表示されます。システム設定でSleep Stewardの通知を許可してから、レポートをオンにしてください。";
 "Suggest an improvement" = "改善を提案";

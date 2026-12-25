@@ -261,7 +261,7 @@ The background service has one command of its own, `--restore-defaults`, run wit
 
 1. Open the Sleep Steward settings (menu bar icon > **Settings…**, or open the app again from the
    Applications folder).
-2. Click **Uninstall…**, then **Uninstall**. Sleep Steward restores the default sleep
+2. Click **Uninstall…**, then **Uninstall**. Sleep Steward restores the original sleep
    settings, deletes the files of its background service, removes that service and the login
    item, then quits. If Sleep Steward is also open for another account on this Mac, it closes
    there first and removes that account's agent hooks and login item too.

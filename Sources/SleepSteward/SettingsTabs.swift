@@ -116,7 +116,7 @@ struct SafetyTab: View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    ToggleRow(title: "Sleep when the Mac gets hot",
+                    ToggleRow(title: "Sleep when the Mac gets too hot",
                               note: "With the lid closed, a very hot Mac goes to sleep to cool down.",
                               recommended: true,
                               isOn: setting(model, \.heatGuard))
@@ -247,7 +247,7 @@ struct AgentHelpView: View {
             Text("With your agreement, Sleep Steward adds a small hook to each agent's settings: the agent tells Sleep Steward when a task starts and ends. Sleep Steward also checks that the agent is still busy, so a crashed agent does not keep your Mac awake.")
             Text("Aider, Ollama, LM Studio and other AI apps without a hook are watched like the apps below.")
             Text("Only technical details reach Sleep Steward: the event (task started, ended…), a session identifier, the agent's process number and the location of its transcript file, to see when it was last written.")
-            Text("Your messages and the agent's answers are never sent or read, and nothing leaves your Mac.")
+            Text("Your messages and the agent's answers are never kept or sent, and nothing leaves your Mac.")
             if Mac.hasLid {
                 Text("With the lid closed, the guards of the Safety tab apply: low battery, heat, power adapter unplugged, longest time.")
             }

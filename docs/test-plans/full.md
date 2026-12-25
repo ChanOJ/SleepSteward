@@ -173,7 +173,7 @@ Flags: `--preview-settings --tab rules --edit-rule`
 
 Flags: `--preview-settings --tab safety`
 
-- **F-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets hot"
+- **F-SAF-1** MUST: "While staying awake with the lid closed"; "Sleep when the Mac gets too hot"
   (Recommended, on); "Sleep when the power adapter is unplugged"; "Longest time to stay awake"
   ("No limit").
 - **F-SAF-2** MUST: "Sleep when the battery falls below" (Recommended, "20%"); "Hibernate when the

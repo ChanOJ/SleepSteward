@@ -107,8 +107,8 @@ button: Diagnostics
 button: App
 button: About
 heading: While staying awake with the lid closed
-text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
-switch: Sleep when the Mac gets hot = on
+text: Sleep when the Mac gets too hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets too hot = on
 text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
 switch: Sleep when the power adapter is unplugged = off
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
@@ -193,7 +193,7 @@ text: Vote for the ideas in GitHub Discussions, or propose your own there or by 
 text: GitHub needs an account, and its discussions are public.
 button: Suggest on GitHub…
 button: Suggest by Email…
-text: Removes Sleep Steward and everything it added to your Mac, and restores the default sleep settings. Moving the app to the Trash alone leaves its background service behind.
+text: Removes Sleep Steward and everything it added to your Mac, and restores the original sleep settings. Moving the app to the Trash alone leaves its background service behind.
 button: Uninstall…
 text: Sleep Steward is free. You can help pay for the Apple developer and AI accounts, and thank me for the time spent building it.
 link: Buy me a coffee
@@ -324,8 +324,8 @@ button: Diagnostics
 button: App
 button: About
 heading: While staying awake with the lid closed
-text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
-switch: Sleep when the Mac gets hot = on
+text: Sleep when the Mac gets too hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets too hot = on
 text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
 switch: Sleep when the power adapter is unplugged = off
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.
@@ -447,8 +447,8 @@ button: Diagnostics
 button: App
 button: About
 heading: While staying awake with the lid closed
-text: Sleep when the Mac gets hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
-switch: Sleep when the Mac gets hot = on
+text: Sleep when the Mac gets too hot, Recommended, With the lid closed, a very hot Mac goes to sleep to cool down.
+switch: Sleep when the Mac gets too hot = on
 text: Sleep when the power adapter is unplugged, Only while staying awake with the lid closed.
 switch: Sleep when the power adapter is unplugged = off
 text: Longest time to stay awake, Ends staying awake with the lid closed after this time.

@@ -21,12 +21,8 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
   a desktop Mac, ⌘3 and ⌘4 opened the hidden Rules and Safety tabs (the keys now follow the tabs
   shown). It is not in rc.1: it needs a new candidate, or waits for the next release.
 - 2026-12-25, texts the review found looser than the code, for the owner to decide (each is a
-  string in six languages):
-  - Uninstall "restores the default sleep settings": it puts back only what Sleep Steward changed.
-  - "Sleep when the Mac gets hot": the guard acts from "very hot"; the journal has a separate
-    "Mac hot" level.
-  - AI agents: "Your messages and the agent's answers are never sent or read": the hook reads its
-    input (the prompt is in it) and keeps only the event; "never kept or sent" is exact.
+  string in six languages; three were changed that day, owner's wording: "restores the original
+  sleep settings", "Sleep when the Mac gets too hot", messages "never kept or sent"):
   - The notification "Stay Awake ended" is also posted when a guard lets go of agents, apps or a
     rule, with no session.
   - "The battery fell to N %, so your Mac hibernated" gives the level set, not the level read;
