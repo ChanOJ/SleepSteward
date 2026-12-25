@@ -31,9 +31,9 @@ Machines ([../testing.md](../testing.md#test-machines)): **MacBook** = MacBook P
 
 | Step | MacBook | Mac mini | Note |
 |---|---|---|---|
-| A. Signed build | passed, 2.1.1-rc.1 (305), 2026-12-24 | no record | Downloaded DMG and app (`docs/signing.md`) |
-| A. Daemon running, same version | passed, 2.1.1-rc.1 (305), 2026-12-24 | partly, 2.1.0-rc.1 (280), 2026-12-20 | Mac mini: takeover by the new daemon seen; version comparison not recorded |
-| A. Diagnostics report | passed, 2.1.1-rc.1 (305), 2026-12-24 | see desktop plan, 3.3 | Exported from the installed copy, every health check OK |
+| A. Signed build | passed, 2.1.1-rc.2 (308), 2026-12-25 | no record | Downloaded DMG and app (`docs/signing.md`) |
+| A. Daemon running, same version | passed, 2.1.1-rc.2 (308), 2026-12-25 | partly, 2.1.0-rc.1 (280), 2026-12-20 | Mac mini: takeover by the new daemon seen; version comparison not recorded |
+| A. Diagnostics report | passed, 2.1.1-rc.2 (308), 2026-12-25 | see desktop plan, 3.3 | Exported from the installed copy, every health check OK |
 | A. Agent hooks in each file | partly, 1.1.0 (146), 2026-12-06 | see desktop plan, 3b | Hooks put back after `brew reinstall`; links and backups not recorded |
 | A. Watchdog | passed, dev #28, 2026-11-28 | no record | Let go after 35 s; lid closed, sleep asked after about 37 s |
 | B1. Lid with screen and adapter | partly, 2.0.1-rc.3 (229), 2026-12-12 | - | Lid-closed sleep and journal, screen and adapter not recorded; music pause: 2.0.1-rc.1, 2026-12-10, without a real sleep |
@@ -146,6 +146,13 @@ What each run showed beyond its line above, newest first.
 
 ### MacBook
 
+- **2026-12-25, 2.1.1-rc.2 (308)**, signed, by DMG over rc.1 (305): DMG checksum, Gatekeeper
+  ("Notarized Developer ID") and stapled ticket checked; app replaced in the Finder, opened from
+  the shell, service running at once with no approval asked. No takeover, as expected: the
+  daemon's code hash is the same in both candidates (its code did not change), so the rc.1
+  process kept running. Diagnostics exported from the installed copy: 2.1.1 (308), every health
+  check OK, `hibernatemode` 3, no Sleep Steward wake. Not run: the changed texts by eye (the
+  variant references cover the windows), the new notification texts.
 - **2026-12-24, 2.1.1-rc.1 (305)**, signed, over the ad-hoc build 303 (so no takeover, and no update
   from 2.1.0 tried):
   - Checksum, `codesign`, `spctl` ("Notarized Developer ID") and the stapled ticket checked.
