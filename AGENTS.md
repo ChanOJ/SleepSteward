@@ -107,9 +107,9 @@ the build and a reading. Anything with logic goes to `SleepStewardAppCore` and i
 bypass; details in `docs/testing.md`). That macOS build runs only for the files of the inclusion
 list in `.github/workflows/ci.yml` (job "What changed"): a change that adds a file or folder the
 build reads (a new script a build step calls, a new resource folder, a new package file) adds it
-to that list in the same pull request. Squash merge only; auto-merge is allowed. Stacked pull
-requests: auto-merge one at a time, in order, each after rebasing it on `main`. Start the next
-branch from `origin/main`.
+to that list in the same pull request. Squash merge only; auto-merge is allowed. Dependent
+work lands one pull request at a time, never stacked: start the next branch from `origin/main` once
+the previous one is merged.
 
 ## Releases and updates
 
