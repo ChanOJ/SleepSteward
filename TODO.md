@@ -227,8 +227,8 @@ Store workflow takes its version from the latest tag). Steps:
   free. Update the review notes when submitting.
 - Texts of the update: the description and keywords of [docs/brand.md](docs/brand.md) section 8;
   the Lite About tagline and the Lite subtitle (30 characters at most) should name both sides, e.g.
-  "Awake or asleep, your choice" / "Allumé ou en veille, au choix"; "What's New" in
-  `docs/app-store-metadata.md` only names the new name, add what changed since 1.0.0 (six languages).
+  "Awake or asleep, your choice" / "Allumé ou en veille, au choix". "What's New"
+  (`docs/app-store-metadata.md`) covers 1.0.0 to 2.1.1; its translations have had no native reading.
 - Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) with an external
   screen and the power adapter, before the upload.
 - Before submitting: the website's help and privacy pages say Sleep Steward Lite.

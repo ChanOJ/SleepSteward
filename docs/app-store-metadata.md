@@ -47,6 +47,17 @@ What's New:
 
 ```text
 New name: ClamStop Lite is now Sleep Steward Lite.
+
+NEW
+• Menu bar: a raised hand shows when another app keeps your Mac awake
+• Sleep Now: choose your own keyboard shortcut
+• Sleep report: after every sleep, or only those longer than a time you choose
+
+IMPROVED
+• Sleep journal: screens, session lock and power adapter are listed too, and sleeps that did not happen no longer appear
+• "Do what macOS does" now concerns only the lid: your rules and battery settings keep working
+• Settings open on the desktop when another app is full screen
+• Clearer texts and many fixes
 ```
 
 ## French
@@ -89,6 +100,17 @@ What's New:
 
 ```text
 Nouveau nom : ClamStop Lite s'appelle désormais Sleep Steward Lite.
+
+NOUVEAU
+• Barre des menus : une main levée signale qu'une autre app maintient votre Mac en éveil
+• Suspendre l'activité : choisissez votre propre raccourci clavier
+• Rapport de veille : après chaque veille, ou seulement après celles qui dépassent la durée de votre choix
+
+AMÉLIORÉ
+• Journal de veille : les écrans, le verrouillage de la session et l'adaptateur secteur y figurent aussi, et les veilles qui n'ont pas eu lieu n'y apparaissent plus
+• "Comme macOS" ne concerne plus que le capot : vos règles et vos réglages sur batterie restent actifs
+• Les réglages s'ouvrent sur le bureau quand une autre app est en plein écran
+• Des textes plus clairs et de nombreuses corrections
 ```
 
 ## German
@@ -131,6 +153,17 @@ What's New:
 
 ```text
 Neuer Name: ClamStop Lite heißt jetzt Sleep Steward Lite.
+
+NEU
+• Menüleiste: Eine erhobene Hand zeigt, dass eine andere App deinen Mac wach hält
+• "Jetzt in den Ruhezustand": Wähle deinen eigenen Kurzbefehl
+• Ruhezustandsbericht: nach jedem Ruhezustand oder nur, wenn er länger als die von dir gewählte Zeit dauert
+
+VERBESSERT
+• Ruheprotokoll: Auch Bildschirme, Sitzungssperre und Netzteil werden aufgeführt, und Ruhezustände, die nicht stattgefunden haben, erscheinen nicht mehr
+• "Wie macOS" betrifft nur noch den Deckel: Deine Regeln und Batterieeinstellungen gelten weiter
+• Die Einstellungen öffnen sich auf dem Schreibtisch, wenn eine andere App im Vollbildmodus ist
+• Klarere Texte und viele Fehlerbehebungen
 ```
 
 ## Spanish (Spain)
@@ -173,6 +206,17 @@ What's New:
 
 ```text
 Nuevo nombre: ClamStop Lite ahora se llama Sleep Steward Lite.
+
+NOVEDADES
+• Barra de menús: una mano levantada indica que otra app mantiene activo tu Mac
+• "Reposo ahora": elige tu propia función rápida de teclado
+• Informe de reposo: después de cada reposo, o solo de los que superen el tiempo que elijas
+
+MEJORAS
+• Registro de reposo: también aparecen las pantallas, el bloqueo de la sesión y el adaptador de corriente, y ya no figuran reposos que no se produjeron
+• "Como macOS" solo afecta a la tapa: tus reglas y ajustes con batería siguen funcionando
+• Los ajustes se abren en el escritorio cuando otra app está a pantalla completa
+• Textos más claros y muchas correcciones
 ```
 
 ## Japanese
@@ -215,6 +259,17 @@ What's New:
 
 ```text
 名称変更：ClamStop LiteはSleep Steward Liteになりました。
+
+新機能
+• メニューバー：ほかのアプリがMacのスリープを妨げているとき、挙げた手のマークを表示
+• 今すぐスリープ：キーボードショートカットを自由に設定
+• スリープレポート：毎回のスリープ後、または選んだ時間より長いスリープの後だけ通知
+
+改善
+• スリープの履歴：ディスプレイ、セッションのロック、電源アダプタも記録し、実際にはなかったスリープは表示しません
+• "macOSの動作に従う"はふたを閉じたときの動作だけに適用され、ルールとバッテリー使用時の設定は引き続き有効です
+• ほかのアプリがフルスクリーンのとき、設定はデスクトップに開きます
+• 説明文をわかりやすくし、多くの不具合を修正しました
 ```
 
 ## Chinese (Simplified)
@@ -257,4 +312,15 @@ What's New:
 
 ```text
 新名称：ClamStop Lite 现更名为 Sleep Steward Lite。
+
+新功能
+• 菜单栏：当其他 App 使 Mac 保持唤醒时，显示举手图标
+• 立即睡眠：可自定义键盘快捷键
+• 睡眠报告：每次睡眠后都显示，或仅在睡眠超过你选择的时长后显示
+
+改进
+• 睡眠日志：新增显示器、会话锁定和电源适配器记录，不再显示并未发生的睡眠
+• "按 macOS 默认行为"现在只影响合盖：你的规则和电池设置继续有效
+• 其他 App 全屏时，设置会在桌面上打开
+• 文字更清晰，并修复了许多问题
 ```
