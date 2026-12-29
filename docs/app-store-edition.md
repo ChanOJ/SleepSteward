@@ -122,7 +122,10 @@ executable, the preferences and the web addresses keep "Sleep Steward".
 signature; both can be installed and tested; Sparkle can never touch the Store copy. It cannot be
 changed after the first upload, so it keeps the former name. The data folder in the container was
 renamed from `ClamStop` to `Sleep Steward Lite` without a migration (owner's decision, 2026-12-29:
-1.0.0 is not announced, so it has no users to migrate).
+1.0.0 is not announced, so it has no users to migrate). A Mac updated from 1.0.0 starts from the
+first-launch settings, with nothing done on lid close, and without the welcome window (its
+`hasLaunchedBefore` preference survives): Settings > Diagnostics > Reset… opens it again (read in
+the code, not tried).
 
 With its own file name, a copy installed from the Store or TestFlight sits next to
 `/Applications/SleepSteward.app` (not tried).
@@ -137,7 +140,7 @@ in Proton Pass; commit none.
 1. Web pages (repository ChanOJ/SleepSteward-site, online since 2026-11-30; published at each final release or by
    hand): `https://chanoj.github.io/ClamStop/privacy/` (privacy policy, the app
    links to it: no data collected, no network use, e-mail reports sent by the user only) and
-   `https://chanoj.github.io/ClamStop/help/` (Sleep Steward Lite help with a contact address: the
+   `https://chanoj.github.io/ClamStop/help/` (help for the Store edition with a contact address: the
    support URL). Neither links to a download or donation page. Check that both answer before
    submitting. Since 2026-12-10 they live at `https://sleepsteward.mach73.eu/privacy/` and
    `.../help/` (custom domain, on bunny.net since 2026-12). The old
@@ -239,14 +242,15 @@ To check the uploaded build as installed by Apple's tools:
 
 ### 6. Product page and submission
 
-1. An update first needs its version: **+** next to **macOS App** in the left column, then the
-   number. The name becomes editable with it (**General > App Information**). Version page, once: add the localizations **German**, **French**, **Japanese**, **Chinese
-   (Simplified)**, **Spanish (Spain)** (language menu next to "Product Page Information").
-2. **Actions > App Store page > Run workflow** on `main` (build number of the upload, screenshots
+1. For an update, create its version: **+** next to **macOS App** in the left column, then the
+   number. The name becomes editable with it (**General > App Information**).
+2. Once, for the first version: on the version page, add the localizations **German**, **French**,
+   **Japanese**, **Chinese (Simplified)**, **Spanish (Spain)** (language menu next to "Product Page
+   Information").
+3. **Actions > App Store page > Run workflow** on `main` (build number of the upload, screenshots
    ticked), then approve it. `scripts/appstore-metadata.swift` fills, in every language, the
    name, subtitle and privacy policy URL, description, keywords, promotional text, "What's New"
-   and support URL
-   (texts of [app-store-metadata.md](app-store-metadata.md), website pages per language), uploads
+   and support URL (texts of [app-store-metadata.md](app-store-metadata.md), website pages per language), uploads
    the screenshots it takes (2880 × 1800, `scripts/screenshots.sh` then
    `scripts/appstore-frames.swift`), and sets the version string, copyright `2026 MACH 73`, manual
    release and the build. It needs a team key with the **App Manager** role (secrets
@@ -257,7 +261,7 @@ To check the uploaded build as installed by Apple's tools:
    swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md --version 2.1.1 --dry-run
    ```
 
-3. By hand in App Store Connect: **App Review Information** (contact, **Sign-in required** off,
+4. By hand in App Store Connect: **App Review Information** (contact, **Sign-in required** off,
    the notes below), a last look at every language, then **Add for Review** and **Submit for
    Review**. Marketing URL stays empty (the home page offers the full edition and donations).
 

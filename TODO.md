@@ -235,6 +235,7 @@ Store workflow takes its version from the latest tag). Steps:
 - Once the update is on sale: `APP_STORE_URL` and `LITE_ON_SALE` in ChanOJ/SleepSteward-site's
   `src/build.py`, `SECURITY.md` (commented out), the README under Install (first, with its badge),
   mach73.eu. Publishing the site also publishes what its `main` describes: check what is released.
+  The bug report template and `docs/user-guide.md` name Sleep Steward Lite already (short gap, accepted).
 - 2026-12-22, Sleep Steward Lite on a desktop, what the review found to do: the welcome asks the lid
   question with no card selected (`firstRunChoice` is `.agents` there); lid or MacBook wording in
   the Stay Awake footnote, the quit alert and the About tagline; General holds only the menu bar

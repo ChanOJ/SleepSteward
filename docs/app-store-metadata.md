@@ -88,7 +88,7 @@ Sleep Steward Lite agit tant qu’il est ouvert : activez « Ouvrir avec la sess
 What's New:
 
 ```text
-Nouveau nom : ClamStop Lite s'appelle désormais Sleep Steward Lite.
+Nouveau nom : ClamStop Lite s'appelle désormais Sleep Steward Lite.
 ```
 
 ## German

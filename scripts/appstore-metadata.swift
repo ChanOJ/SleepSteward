@@ -5,7 +5,7 @@
 // Idempotent: run it again after a change; the screenshots of each language are replaced.
 //
 // Usage: swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md
-//            --version 1.0.0 [--build 81] [--screenshots <folder>/<lang>/*.png] [--dry-run]
+//            --version 2.1.1 [--build 320] [--screenshots <folder>/<lang>/*.png] [--dry-run]
 // Environment (not with --dry-run): APPSTORE_API_KEY_P8_BASE64, APPSTORE_API_KEY_ID,
 // APPSTORE_API_ISSUER_ID: a team key with the App Manager role.
 

@@ -19,9 +19,10 @@ otherwise. The run checks that the app says so where it cannot.
   on the lid), open `dist/appstore/Sleep Steward Lite.app`:
 
   ```bash
-  VERSION=1.0.0 scripts/build-appstore.sh
+  scripts/build-appstore.sh
   ```
 
+  The version comes from the latest `v*` tag; put `VERSION=x.y.z` in front to build another one.
 - `scripts/verify-appstore.sh` passed in the build; no sandbox violation in the log at launch.
 - At the end: ask the tester to quit Lite from its menu (it asks to confirm), reopen Sleep Steward.
 
