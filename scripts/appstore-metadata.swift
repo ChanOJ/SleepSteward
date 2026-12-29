@@ -112,6 +112,11 @@ for language in languages {
           !texts.description.isEmpty, !texts.whatsNew.isEmpty else { fail("\(language.heading): a text is missing") }
     // App Store Connect limits.
     guard texts.subtitle.count <= 30 else { fail("\(language.heading): subtitle over 30 characters") }
+    // App Review refused "Mac" in the subtitle (guideline 5.2.5, 2026-12-18).
+    for (label, text) in [("subtitle", texts.subtitle), ("keywords", texts.keywords)]
+    where text.range(of: "mac", options: .caseInsensitive) != nil {
+        fail("\(language.heading): Apple trademark (Mac) in the \(label)")
+    }
     guard texts.promotionalText.count <= 170 else { fail("\(language.heading): promotional text over 170 characters") }
     guard texts.keywords.utf8.count <= 100 else { fail("\(language.heading): keywords over 100 bytes") }
     guard texts.description.count <= 4000 else { fail("\(language.heading): description over 4000 characters") }

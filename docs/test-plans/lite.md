@@ -191,7 +191,8 @@ Flags: `--preview-settings --tab app`
 Flags: `--preview-settings --tab about`
 
 - **L-ABT-1** MUST: app icon; "Sleep Steward Lite"; "Version x.y.z (n)"; tagline "Fine-tune how your
-  MacBook sleeps when you close the lid or plug in an external screen." (no long tasks); links
+  MacBook sleeps or stays awake when you close the lid or plug in an external screen." (no long
+  tasks); links
   "Help" and "Privacy Policy"; "© 2026 ChanOJ · MIT License".
 - **L-ABT-2** MUST NOT: "Website", "Source code", "Vote for features", donation text, the
   clamshut credit.

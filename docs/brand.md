@@ -20,7 +20,7 @@ closes, 3. spare the battery and stay safe.
 - Plain words. "Clamshell" belongs in keywords and explanations, not in headlines.
 - No superlative, no "the only app", no competitor name.
 - No claim about macOS versions.
-- Staying awake with the lid closed is always bounded by safety guards (heat and a battery level by default; the power adapter in Sleep Steward Lite).
+- Staying awake with the lid closed is always bounded by safety guards (heat and a battery level by default; in Sleep Steward Lite, heat, and only with the power adapter and an external screen).
 - Neutral, inclusive wording; address the reader directly.
 - Say "notarized by Apple", never "approved" or "validated by Apple": notarization is an
   automated malware check, not a review. Translations use Apple's support wording
@@ -67,7 +67,8 @@ card show them in turn, with a fade, the slogan first):
 - JA: ふたを閉じたとき、外部ディスプレイを接続したとき、時間のかかる処理を実行したままにするときに、MacBookをスリープさせるか、起動したままにするかを細かく設定できます。
 - ZH: 精细调整 MacBook 在合盖、连接外接显示器或让耗时任务持续运行时，是进入睡眠还是保持唤醒。
 
-Every language is also the app's About tagline (`WelcomeView.swift`): change both together.
+Every language is also the app's About tagline (`WelcomeView.swift`): change both together. Sleep
+Steward Lite's tagline is the same sentence without the long tasks (section 8).
 
 ## 4. Short descriptions
 
@@ -272,12 +273,21 @@ The full texts are the website's (ChanOJ/SleepSteward-site, `src/strings/`, keys
 Derived from the above by removing what Lite does not have: AI agents, watched apps and commands,
 hibernation, staying awake with the lid closed on battery or without a screen, screen lock,
 battery guard. App Review rules: no mention of the full edition, donations, source code or other
-platforms; no Apple trademark in the keywords.
+platforms; no Apple trademark in the name, the subtitle or the keywords ("Mac" in the subtitle was refused under guideline 5.2.5, 2026-12-18).
 
 ### Subtitle (30 characters)
 
-- EN: `Fine-tune how your Mac sleeps`
-- FR: `Réglez la veille de votre Mac`
+- EN: `Awake or asleep, your choice`
+- FR: `Allumé ou en veille, au choix`
+
+### About tagline (`WelcomeView.swift`, also the introduction of the website's Lite help page)
+
+The lead (section 3) without the long tasks:
+
+- EN: Fine-tune how your MacBook sleeps or stays awake when you close the lid or plug in an external
+  screen.
+- FR: Réglez finement comment votre MacBook se met en veille ou reste allumé quand vous fermez le
+  capot ou branchez un écran externe.
 
 ### Promotional text (170 characters)
 
@@ -303,14 +313,14 @@ SLEEP WHEN YOU CLOSE THE LID
 RULES
 • According to an external screen, the power source, the time and the day of the week
 
-SAFETY GUARDS
+SAFETY GUARDS WITH THE LID CLOSED
 • Sleep when the Mac gets very hot
 • A time limit for staying awake
 
 UNDERSTAND WHAT HAPPENS
-• What keeps my Mac awake, and since when
+• What keeps your Mac awake, and since when
 • A sleep journal: lid, sleep, wake and battery used
-• An optional report after a long sleep
+• An optional report after each sleep, or only the long ones
 
 PRIVATE
 No account, no tracking, no data collected, no network connection.
@@ -325,7 +335,7 @@ Quand vous avez terminé, fermer le capot peut le mettre en veille, même avec u
 
 ALLUMÉ QUAND VOUS EN AVEZ BESOIN
 • Depuis la barre des menus : quelques minutes, quelques heures, jusqu'à une heure précise ou jusqu'à nouvel ordre
-• Écrans laissés en veille ou gardés allumés
+• Laisser les écrans s'éteindre ou les garder allumés
 • Capot fermé, votre Mac ne reste allumé qu'avec l'adaptateur secteur et un écran externe branchés
 
 MISE EN VEILLE À LA FERMETURE DU CAPOT
@@ -335,14 +345,14 @@ MISE EN VEILLE À LA FERMETURE DU CAPOT
 RÈGLES
 • Selon l'écran externe, l'alimentation, l'heure et le jour de la semaine
 
-PROTECTIONS
+PROTECTIONS CAPOT FERMÉ
 • Mise en veille quand le Mac chauffe beaucoup
 • Une durée maximale pour rester allumé
 
 POUR COMPRENDRE CE QUI SE PASSE
 • Ce qui maintient votre Mac allumé, et depuis quand
 • Un journal de veille : capot, veille, réveil et batterie consommée
-• Un rapport facultatif après une longue veille
+• Un rapport facultatif après chaque veille, ou seulement après les longues
 
 VIE PRIVÉE
 Aucun compte, aucun pistage, aucune donnée collectée, aucune connexion au réseau.
@@ -352,8 +362,8 @@ Sleep Steward Lite agit tant qu'il est ouvert : activez "Ouvrir avec la session"
 
 ### Keywords (100 bytes; the name and subtitle are indexed already)
 
-- EN: `stay,prevent,awake,lid,closed,clamshell,display,monitor,screen,timer,battery,menu bar,dock,rules`
-- FR: `capot,fermé,clamshell,écran,moniteur,minuteur,batterie,barre des menus,dock,règles,éveil,allumé`
+- EN: `keep,stay,prevent,lid,closed,clamshell,external,display,monitor,screen,timer,battery,menu bar,rules`
+- FR: `capot,fermé,clamshell,écran,externe,moniteur,minuteur,batterie,barre des menus,règles,éveil`
 
 ## 9. The lid explanation (help and "Why" texts only)
 

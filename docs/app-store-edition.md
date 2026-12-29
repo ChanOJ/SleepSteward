@@ -145,8 +145,8 @@ in Proton Pass; commit none.
    submitting. Since 2026-12-10 they live at `https://sleepsteward.mach73.eu/privacy/` and
    `.../help/` (custom domain, on bunny.net since 2026-12). The old
    addresses, still in App Store Connect and in build 81, redirect there from the `ClamStop/`
-   folder of the `ChanOJ.github.io` repository. Both pages still say ClamStop Lite: they take the
-   new name before the update is submitted.
+   folder of the `ChanOJ.github.io` repository. Both pages take the name Sleep Steward Lite
+   at the next publication of the website (merged on 2026-12-29): check them before submitting.
 2. Store strings: translated (they ship in the same `.lproj` folders).
 
 ### 1. Identifier, certificates, profile (developer.apple.com/account)
@@ -312,7 +312,7 @@ The app is sandboxed with no other entitlement, runs as the logged-in user, inst
 | 2.3.10, 3.1.1 | None | No donation, download, source code or other-edition mention in app or metadata. Keep it so in the web pages |
 | 4.2 minimum functionality | Low | Settings, rules, sessions, journal, diagnostics |
 | 5.1.1 privacy | None | Policy link in About and in App Store Connect; "Data Not Collected" |
-| 5.2.5 Apple trademarks | Low | "Mac" only in descriptive text, not in name or keywords |
+| 5.2.5 Apple trademarks | **Refused once** | "Mac" in the subtitle was refused on 2026-12-18. Only in descriptive text (description, promotional text, "What's New"), never in the name, subtitle or keywords; `scripts/appstore-metadata.swift` checks the subtitle and keywords |
 
 A refusal is answered in **App Review** (Resolution Center), with the test steps above.
 
