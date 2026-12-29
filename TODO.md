@@ -226,10 +226,22 @@ Store workflow takes its version from the latest tag). Steps:
 - App Store Connect: version 2.1.1 created and the name "Sleep Steward Lite" accepted on 2026-12-29.
   The owner updates the review notes when submitting.
 - The texts of `docs/app-store-metadata.md` ("What's New" covers 1.0.0 to 2.1.1) and the Lite tagline
-  have had no native reading in German, Spanish, Japanese and Chinese.
+  have had no native reading in German, Spanish, Japanese and Chinese. The About tab was not looked
+  at with the longer tagline (2026-12-29): check it in six languages.
 - Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) with an external
-  screen and the power adapter, before the upload.
-- Before submitting: the website's help and privacy pages say Sleep Steward Lite.
+  screen and the power adapter, before the upload. The renamed edition has not run on a real Mac
+  yet (2026-12-29). Also look at what is new since 1.0.0: the raised hand, the Sleep Now shortcut,
+  the sleep report.
+- Website: the help and privacy pages say Sleep Steward Lite since 2026-12-29 (SleepSteward-site
+  pull request 14, merged, not published). The 2.1.1 release runs **Deploy**: check both pages
+  online before submitting, then rebuild and commit `site/` (the help introduction is the Lite
+  tagline of the latest release).
+- Order after the tag: "App Store" upload, then "App Store page" (it overwrites the texts of App
+  Store Connect with those of `docs/app-store-metadata.md`), review notes, submission by the owner.
+- Owner to decide (2026-12-29): keep or drop the line "ClamStop Lite is now Sleep Steward Lite" in
+  "What's New", and the former name kept for search engines (`alternateName` and `llms.txt` of the
+  website, mach73.eu). The `ClamStop/` redirects of ChanOJ.github.io stay at least until 2.1.1 is on
+  sale: build 81 opens them.
 - Once the update is on sale: `APP_STORE_URL` and `LITE_ON_SALE` in ChanOJ/SleepSteward-site's
   `src/build.py`, `SECURITY.md` (commented out), the README under Install (first, with its badge),
   mach73.eu. Publishing the site also publishes what its `main` describes: check what is released.

@@ -145,8 +145,8 @@ in Proton Pass; commit none.
    submitting. Since 2026-12-10 they live at `https://sleepsteward.mach73.eu/privacy/` and
    `.../help/` (custom domain, on bunny.net since 2026-12). The old
    addresses, still in App Store Connect and in build 81, redirect there from the `ClamStop/`
-   folder of the `ChanOJ.github.io` repository. Both pages still say ClamStop Lite: they take the
-   new name before the update is submitted.
+   folder of the `ChanOJ.github.io` repository. Both pages take the name Sleep Steward Lite
+   at the next publication of the website (merged on 2026-12-29): check them before submitting.
 2. Store strings: translated (they ship in the same `.lproj` folders).
 
 ### 1. Identifier, certificates, profile (developer.apple.com/account)
