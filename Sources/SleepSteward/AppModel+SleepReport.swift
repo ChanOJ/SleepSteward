@@ -38,7 +38,7 @@ extension AppModel {
             minimumSleep: SleepReportDelay.minimumSleep(storedMinutes: defaults.object(forKey: DefaultsKey.sleepReportMinimumMinutes) as? Int),
             // A desktop Mac has no battery: its report says neither adapter nor battery.
             portable: Mac.hasLid,
-            // ClamStop Lite cannot read the power log: its sleeps keep the time they were asked for.
+            // Sleep Steward Lite cannot read the power log: its sleeps keep the time they were asked for.
             waitForPowerLog: waitForPowerLog && Edition.current.hasBackgroundService) else { return false }
         defaults.set(report.end, forKey: DefaultsKey.lastSleepReport)
         logger.notice("sleep report: \(report.body, privacy: .public)")

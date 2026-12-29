@@ -4,12 +4,13 @@
     scripts/store-strings.py <Contents/Resources> <SwiftPM scratch folder>
     scripts/store-strings.py --check <Contents/Resources>
 
-The sources and the translations say "Sleep Steward" (full edition); the Store edition is still
-"ClamStop Lite" until Apple approves the rename. The first form rewrites the values of every
-.strings and .stringsdict file of the bundle, and adds an entry for each string of the code that
-names the app and has none (English has no table: its keys are the strings). The compiler lists
-those keys in the `.stringsdata` files of the scratch folder (`-emit-localized-strings`, see
-scripts/build-app.sh). The second form fails if a value still holds the full edition's name.
+The sources and the translations say "Sleep Steward" (full edition); the Store edition is
+"Sleep Steward Lite". The first form rewrites the values of every .strings and .stringsdict file
+of the bundle, and adds an entry for each string of the code that names the app and has none
+(English has no table: its keys are the strings). The compiler lists those keys in the
+`.stringsdata` files of the scratch folder (`-emit-localized-strings`, see scripts/build-app.sh).
+The second form fails if a value still holds the full edition's name, or if a string about
+ClamStop 1.x (full edition only) is left.
 """
 
 import json
@@ -19,12 +20,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+# The strings about ClamStop 1.x: full edition only, left out of the Store bundle.
+FORMER_NAME = "ClamStop"
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "Sources"
 
-# Not the executables nor the bundle's file name. A German compound ("Sleep-Steward-Menü") takes a
-# second hyphen ("ClamStop-Lite-Menü").
-OLD_NAME = re.compile(r"Sleep[ -]Steward(?!Daemon|\.app)(-(?=\w))?")
+# Not the executables, the bundle's file name nor a name already changed. A German compound
+# ("Sleep-Steward-Menü") takes one more hyphen ("Sleep-Steward-Lite-Menü").
+FULL_NAME = re.compile(r"Sleep[ -]Steward(?!Daemon|\.app|[ -]Lite)(-(?=\w))?")
 
 
 def fail(message):
@@ -34,7 +38,7 @@ def fail(message):
 def rename(value):
     """A string, or the strings of a plural entry, with the Store name."""
     if isinstance(value, str):
-        return OLD_NAME.sub(lambda match: "ClamStop-Lite-" if match.group(1) else "ClamStop Lite", value)
+        return FULL_NAME.sub(lambda match: "Sleep-Steward-Lite-" if match.group(1) else "Sleep Steward Lite", value)
 
     if isinstance(value, dict):
         return {key: rename(item) for key, item in value.items()}
@@ -61,7 +65,7 @@ def keys_naming_the_app(scratch):
         if not source.is_file() or SOURCES not in source.parents:
             continue
         for entry in data.get("tables", {}).get("Localizable", []):
-            if OLD_NAME.search(entry["key"]):
+            if FULL_NAME.search(entry["key"]):
                 keys.add(entry["key"])
     if not keys:
         fail(f"the compiler listed no string naming the app under {scratch} (remove it and build again)")
@@ -80,8 +84,10 @@ def main(arguments):
             fail("no English table: the app was not renamed")
         for path in tables(resources):
             for key, value in read(path).items():
+                if FORMER_NAME in key:
+                    fail(f"{path.relative_to(resources)}: former name in {key!r}")
                 if rename(value) != value:
-                    fail(f"{path.relative_to(resources)}: old name in the value of {key!r}")
+                    fail(f"{path.relative_to(resources)}: full edition's name in the value of {key!r}")
         return
     if len(arguments) != 2:
         fail("usage: store-strings.py <Resources> <scratch> | --check <Resources>")
@@ -95,7 +101,7 @@ def main(arguments):
             table.setdefault(key, key)
         write(strings, table)
     for path in tables(resources):
-        write(path, rename(read(path)))
+        write(path, {key: rename(value) for key, value in read(path).items() if FORMER_NAME not in key})
 
 
 if __name__ == "__main__":

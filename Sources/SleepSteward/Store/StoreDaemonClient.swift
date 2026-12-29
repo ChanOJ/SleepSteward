@@ -9,7 +9,7 @@ private let logger = Logger(subsystem: SleepStewardID.appBundleID, category: "po
 
 /// The Mac App Store edition has no background service: the daemon's state machine
 /// (`PowerController`) runs in the app, with `StoreEffects`. Same interface as the full
-/// edition's XPC client, so that the app model is shared. ClamStop only acts while it runs.
+/// edition's XPC client, so that the app model is shared. Sleep Steward Lite only acts while it runs.
 @MainActor
 final class DaemonClient {
     nonisolated static let timeout: TimeInterval = 8
@@ -232,7 +232,7 @@ struct BuiltInService {
 private final class StoreFiles: StateStore {
     private let directory = FileManager.default
         .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("ClamStop", isDirectory: true)
+        .appendingPathComponent("Sleep Steward Lite", isDirectory: true)
 
     func load() -> PersistedState { read(PersistedState.self, "state.json") ?? PersistedState() }
     func save(_ state: PersistedState) { write(state, "state.json") }

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that an assembled Mac App Store bundle holds nothing App Review refuses.
-# Usage: scripts/verify-appstore.sh ["path/to/ClamStop Lite.app"]
+# Usage: scripts/verify-appstore.sh ["path/to/Sleep Steward Lite.app"]
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
@@ -50,13 +50,13 @@ for arch in "${ARCHS[@]}"; do
     [ "$minos" = "$MIN_MACOS" ] || die "$arch: deployment target '$minos', expected $MIN_MACOS"
 done
 
-log "No private API, updater, command or donation link in the executable"
+log "No private API, updater, command, donation link or former name in the executable"
 linked=$(otool -L "$binary")
 if grep -E 'Sparkle|PrivateFrameworks' <<<"$linked"; then die "forbidden library linked"; fi
 text=$(strings -a "$binary")
 for forbidden in PrivateFrameworks MediaRemote DisplayServices SACLockScreenImmediate \
     SPUStandardUpdaterController buy.stripe.com /usr/bin/pmset /usr/bin/log \
-    github.com/ChanOJ AXEnhancedUserInterface LaunchDaemons responsibility_get_pid_responsible_for_pid; do
+    github.com/ChanOJ ClamStop AXEnhancedUserInterface LaunchDaemons responsibility_get_pid_responsible_for_pid; do
     # Not `grep -q` in a pipe: it would stop reading and fail the pipe.
     if grep -F -- "$forbidden" <<<"$text" >/dev/null; then die "the executable mentions $forbidden"; fi
 done

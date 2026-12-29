@@ -11,8 +11,8 @@
 #   SPARKLE_PUBLIC_ED_KEY   EdDSA public key for updates (default: Resources/sparkle-public-ed-key.txt;
 #                           without a key the app builds with updates turned off)
 #
-# With CLAMSTOP_EDITION=appstore (use scripts/build-appstore.sh, which also signs and packages),
-# assembles the Mac App Store edition unsigned into dist/appstore/ as "ClamStop Lite.app":
+# With SLEEPSTEWARD_EDITION=appstore (use scripts/build-appstore.sh, which also signs and packages),
+# assembles the Mac App Store edition unsigned into dist/appstore/ as "Sleep Steward Lite.app":
 # no daemon, no Sparkle.
 
 set -euo pipefail
@@ -36,7 +36,7 @@ build_flags=(-c release)
 for arch in "${ARCHS[@]}"; do build_flags+=(--arch "$arch"); done
 appstore=
 bundle_name=$APP_NAME
-if [ "${CLAMSTOP_EDITION:-}" = appstore ]; then
+if [ "${SLEEPSTEWARD_EDITION:-}" = appstore ]; then
     appstore=1
     DIST="$DIST/appstore"
     bundle_name=$STORE_NAME
@@ -128,7 +128,7 @@ plist="$CONTENTS/Info.plist"
 if [ -n "$appstore" ]; then
     plutil -replace CFBundleName -string "$bundle_name" "$plist"
     plutil -replace CFBundleDisplayName -string "$bundle_name" "$plist"
-    # The Store edition keeps its name as it is until Apple approves it.
+    # The Store edition has one name in every language.
     plutil -remove LSHasLocalizedDisplayName "$plist"
 fi
 # CFBundleShortVersionString only accepts numbers: drop any pre-release suffix.

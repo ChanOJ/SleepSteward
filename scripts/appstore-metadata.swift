@@ -1,11 +1,11 @@
-// Fills the App Store page of ClamStop Lite through the App Store Connect API: subtitle and
-// privacy policy URL, description, keywords, promotional text and support URL in every language
+// Fills the App Store page of Sleep Steward Lite through the App Store Connect API: name, subtitle
+// and privacy policy URL, description, keywords, promotional text, "What's New" and support URL in every language
 // of docs/app-store-metadata.md, the screenshots, the version string, copyright, manual release
 // and the build. It never submits for review (the person does, in App Store Connect).
 // Idempotent: run it again after a change; the screenshots of each language are replaced.
 //
 // Usage: swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md
-//            --version 1.0.0 [--build 81] [--screenshots <folder>/<lang>/*.png] [--dry-run]
+//            --version 2.1.1 [--build 320] [--screenshots <folder>/<lang>/*.png] [--dry-run]
 // Environment (not with --dry-run): APPSTORE_API_KEY_P8_BASE64, APPSTORE_API_KEY_ID,
 // APPSTORE_API_ISSUER_ID: a team key with the App Manager role.
 
@@ -13,8 +13,8 @@ import CryptoKit
 import Foundation
 
 let bundleID = "io.github.chanoj.clamstop.appstore"
-// The former address, kept while 1.0.0 is in review: its pages redirect to the website.
-let site = "https://chanoj.github.io/ClamStop/"
+let appName = "Sleep Steward Lite"
+let site = "https://sleepsteward.mach73.eu/"
 let copyright = "2026 MACH 73"
 /// Headings of docs/app-store-metadata.md, App Store Connect locales, folders of the screenshots
 /// (scripts/screenshots.sh) and of the website.
@@ -58,16 +58,17 @@ guard let metadataPath = options["metadata"], let version = options["version"] e
 }
 
 struct Texts {
-    var subtitle = "", promotionalText = "", keywords = "", description = ""
+    var subtitle = "", promotionalText = "", keywords = "", description = "", whatsNew = ""
 }
 
 /// Reads the sections of the metadata file: "Subtitle: `…`", "Promotional text: `…`",
-/// "Keywords: `…`" and the first ```text block (the description).
+/// "Keywords: `…`", the first ```text block (the description) and the one after "What's New:".
 func readMetadata(_ path: String) -> [String: Texts] {
     guard let content = try? String(contentsOfFile: path, encoding: .utf8) else { fail("cannot read \(path)") }
     var result: [String: Texts] = [:]
     var heading: String?
     var inBlock = false
+    var inWhatsNew = false
     var block: [String] = []
     func inline(_ line: String, _ label: String) -> String? {
         guard line.hasPrefix(label + ": `"), line.hasSuffix("`") else { return nil }
@@ -77,7 +78,10 @@ func readMetadata(_ path: String) -> [String: Texts] {
         if inBlock {
             if line == "```" {
                 inBlock = false
-                if let heading, result[heading]?.description.isEmpty == true {
+                if let heading, inWhatsNew {
+                    result[heading]?.whatsNew = block.joined(separator: "\n")
+                    inWhatsNew = false
+                } else if let heading, result[heading]?.description.isEmpty == true {
                     result[heading]?.description = block.joined(separator: "\n")
                 }
                 block = []
@@ -89,8 +93,10 @@ func readMetadata(_ path: String) -> [String: Texts] {
         if line.hasPrefix("## ") {
             heading = String(line.dropFirst(3))
             result[heading!] = Texts()
+            inWhatsNew = false
         } else if let heading {
             if line == "```text" { inBlock = true }
+            else if line == "What's New:" { inWhatsNew = true }
             else if let value = inline(line, "Subtitle") { result[heading]?.subtitle = value }
             else if let value = inline(line, "Promotional text") { result[heading]?.promotionalText = value }
             else if let value = inline(line, "Keywords") { result[heading]?.keywords = value }
@@ -103,12 +109,13 @@ let metadata = readMetadata(metadataPath)
 for language in languages {
     guard let texts = metadata[language.heading] else { fail("no section \"## \(language.heading)\"") }
     guard !texts.subtitle.isEmpty, !texts.promotionalText.isEmpty, !texts.keywords.isEmpty,
-          !texts.description.isEmpty else { fail("\(language.heading): a text is missing") }
+          !texts.description.isEmpty, !texts.whatsNew.isEmpty else { fail("\(language.heading): a text is missing") }
     // App Store Connect limits.
     guard texts.subtitle.count <= 30 else { fail("\(language.heading): subtitle over 30 characters") }
     guard texts.promotionalText.count <= 170 else { fail("\(language.heading): promotional text over 170 characters") }
     guard texts.keywords.utf8.count <= 100 else { fail("\(language.heading): keywords over 100 bytes") }
     guard texts.description.count <= 4000 else { fail("\(language.heading): description over 4000 characters") }
+    guard texts.whatsNew.count <= 4000 else { fail("\(language.heading): What's New over 4000 characters") }
 }
 
 /// The screenshots of each language, in page order.
@@ -125,7 +132,7 @@ if dryRun {
         let texts = metadata[language.heading]!
         print("\(language.locale): subtitle \(texts.subtitle.count) characters, promotional text "
               + "\(texts.promotionalText.count), keywords \(texts.keywords.utf8.count) bytes, description "
-              + "\(texts.description.count), screenshots \(screenshots(options["screenshots"], language.folder).count), "
+              + "\(texts.description.count), What's New \(texts.whatsNew.count), screenshots \(screenshots(options["screenshots"], language.folder).count), "
               + "privacy \(site)\(language.sitePath)privacy/, support \(site)\(language.sitePath)help/")
     }
     print("version \(version), build \(options["build"] ?? "not changed"), copyright \(copyright), manual release")
@@ -251,7 +258,7 @@ var versionLocalizationIDs: [String: String] = [:]
 
 for language in languages {
     let texts = metadata[language.heading]!
-    let info: JSON = ["name": "ClamStop Lite", "subtitle": texts.subtitle,
+    let info: JSON = ["name": appName, "subtitle": texts.subtitle,
                       "privacyPolicyUrl": "\(site)\(language.sitePath)privacy/"]
     if let existing = infoLocalizations.first(where: { attributes($0)["locale"] as? String == language.locale }) {
         request("PATCH", "/v1/appInfoLocalizations/\(id(existing))",
@@ -261,7 +268,8 @@ for language in languages {
                 info.merging(["locale": language.locale]) { $1 }, relation("appInfo", "appInfos", appInfoID)))
     }
     let page: JSON = ["description": texts.description, "keywords": texts.keywords,
-                      "promotionalText": texts.promotionalText, "supportUrl": "\(site)\(language.sitePath)help/"]
+                      "promotionalText": texts.promotionalText, "whatsNew": texts.whatsNew,
+                      "supportUrl": "\(site)\(language.sitePath)help/"]
     if let existing = versionLocalizations.first(where: { attributes($0)["locale"] as? String == language.locale }) {
         request("PATCH", "/v1/appStoreVersionLocalizations/\(id(existing))",
                 resource("appStoreVersionLocalizations", id(existing), page))

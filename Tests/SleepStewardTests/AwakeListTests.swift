@@ -22,7 +22,7 @@ private let processes: [Int32: ProcessIdentity] = [
     12: ProcessIdentity(name: "Web App", path: "/System/Volumes/Preboot/Cryptexes/App/System/Library/CoreServices/Web App.app/Contents/MacOS/Web App", appName: "YT Music"),
     13: ProcessIdentity(name: "Web App", path: "/System/Volumes/Preboot/Cryptexes/App/System/Library/CoreServices/Web App.app/Contents/MacOS/Web App", appName: "Mail Web"),
     // The app holds its own assertions in the Mac App Store edition; its executable has no space.
-    14: ProcessIdentity(name: "SleepSteward", path: "/Applications/ClamStop Lite.app/Contents/MacOS/SleepSteward"),
+    14: ProcessIdentity(name: "SleepSteward", path: "/Applications/Sleep Steward Lite.app/Contents/MacOS/SleepSteward"),
 ]
 
 private func assertion(_ pid: Int32, _ type: String = "PreventUserIdleSystemSleep", _ name: String = "",

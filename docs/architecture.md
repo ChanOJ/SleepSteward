@@ -25,8 +25,8 @@ App bundle (assembled by `scripts/build-app.sh`, templates in `Resources/`):
 The daemon does not link `SleepStewardAppCore`: app-only code goes there, so that changing it leaves
 the daemon unchanged (a new daemon needs the user's approval again on ad-hoc builds).
 
-The Mac App Store edition (ClamStop Lite) is the same package built with
-`CLAMSTOP_EDITION=appstore`: no daemon, no Sparkle ([app-store-edition.md](app-store-edition.md)).
+The Mac App Store edition (Sleep Steward Lite) is the same package built with
+`SLEEPSTEWARD_EDITION=appstore`: no daemon, no Sparkle ([app-store-edition.md](app-store-edition.md)).
 
 ## Decisions: `SleepPolicy` and `PowerController`
 
@@ -452,7 +452,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     (the app's screen notifications came up to a second early). A wake dated after a "screens
     on" or "session unlocked" that followed its sleep moves just before them
     (`PowerLogAnnotation.wakesFirst`): with the power button macOS tells of the wake about 5 s
-    after "Display is turned on". ClamStop Lite cannot run
+    after "Display is turned on". Sleep Steward Lite cannot run
     `pmset`: its sleeps keep the "will sleep" time and have no cause.
   - "Sleep Now requested in Sleep Steward" / "Hibernate Now requested in Sleep Steward": the XPC
     `sleepNow` / `hibernateNow` (menu or shortcut; Lite: its own `sleepNow`). Since 2.0 the app
@@ -479,7 +479,7 @@ with the lid closed, and the heat guard looks again after the 5 s settle delay.
     2026-12-05), and "Hibernate Now" cancelled in its confirmation. Each carries the time the app
     saw it (`AppJournalEvent.date`, used when within the last 10 minutes). Nothing while the app
     is not running.
-  - ClamStop Lite records the app's events, the adapter, its starts and quits itself; no boot,
+  - Sleep Steward Lite records the app's events, the adapter, its starts and quits itself; no boot,
     disk, `hibernatemode`, dark wake or sleep-prevented events.
 - "Mac warm", "hot" or "very hot" follow only sleep, wake, hibernation and staying-awake lines,
   where heat counts (the level is stored with every event). The Diagnostics description of the
@@ -551,7 +551,8 @@ its update (decided 2026-12-08), so both could run, each with its own root daemo
 sleep. A ClamStop copy (bundle id `io.github.chanoj.clamstop`) in an Applications folder adds a
 red row "ClamStop is still installed" with "Open ClamStop", and an alert at each launch says to
 uninstall it from ClamStop's App tab. Copies in the Trash or a build folder do not count; the Mac
-App Store edition (`.appstore`) is not ClamStop 1.x. Preview: `--former-app`.
+App Store edition (`.appstore`) is not ClamStop 1.x. Preview: `--former-app`. The Store build leaves
+this code and its strings out (`#if APPSTORE`, `store-strings.py`; `verify-appstore.sh` checks it).
 
 ### Notifications (spec H5)
 
@@ -664,7 +665,7 @@ reset).
   a delay (owner, 2026-12-24).
 - Development runs: `--desktop` shows the desktop variant (name "Mac mini"); other previews show a
   laptop ("MacBook"). `--export-diagnostics` reads the real Mac.
-- Not done yet: ClamStop Lite on a desktop (after Apple approves Lite).
+- Not done yet: Sleep Steward Lite on a desktop (`TODO.md`).
 - The keychain warning for the lid lock is posted when its switch is turned on, not at the lock
   (the Mac sleeps at once, so nobody saw it on the Mac mini); the other cases are under
   "Hibernate Now and external disks".

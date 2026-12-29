@@ -1,5 +1,5 @@
 === settings, general
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -11,7 +11,7 @@ button: About
 text: A rule applies now. When you close the lid, your Mac stays awake. Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in.
 text: When I close the lid
 picker: Sleep, even with a screen plugged in
-button: Why ClamStop Lite?
+button: Why Sleep Steward Lite?
 text: Like a MacBook with nothing connected: close the lid and it sleeps.
 heading: On battery
 text: Different settings on battery, Choose another lid action when unplugged.
@@ -22,14 +22,14 @@ heading: Menu bar
 text: Show in the menu bar, Recommended
 switch: = on
 text: Menu bar icon
-picker: ClamStop Lite
+picker: Sleep Steward Lite
 text: Show the time left of Stay Awake
 switch: = off
 text: Animate the icon while staying awake
 switch: = off
 
 === settings, sessions
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -43,7 +43,7 @@ picker: Screens while staying awake = Let them sleep
 text: With the lid closed, your Mac can stay awake only with the power adapter and an external screen plugged in.
 
 === settings, rules
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -70,7 +70,7 @@ button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
 
 === settings, safety
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -86,7 +86,7 @@ text: Longest time to stay awake, Ends staying awake with the lid closed after t
 picker: Longest time to stay awake = No limit
 
 === settings, diagnostics
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -95,11 +95,11 @@ button: Safety
 button: Diagnostics
 button: App
 button: About
-text: Health check, What could stop ClamStop Lite from working on this Mac.
+text: Health check, What could stop Sleep Steward Lite from working on this Mac.
 button: Check Again
 text: OK, No leftover setting blocks sleep
 text: OK, Notifications allowed
-text: OK, ClamStop Lite opens at login
+text: OK, Sleep Steward Lite opens at login
 text: OK, Menu bar icon shown
 text: What keeps my Mac awake?, The apps and services that stop your Mac from sleeping on its own, and since when.
 button: Show what keeps my Mac awake
@@ -108,14 +108,14 @@ button: Show the sleep journal
 text: Sleep report, After this time asleep, a notification says how long your Mac slept and the battery used.
 picker: Sleep report = Never
 heading: Report a problem
-text: The diagnostics hold the versions of ClamStop Lite and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and ClamStop Lite's log of the last hour. ClamStop Lite sends nothing by itself: you read the report and send it.
+text: The diagnostics hold the versions of Sleep Steward Lite and macOS, your Mac's model, its sleep and battery state, your settings, the checks above, the apps keeping your Mac awake, the last 50 events of the sleep journal and Sleep Steward Lite's log of the last hour. Sleep Steward Lite sends nothing by itself: you read the report and send it.
 button: Report by Email…
 button: Copy Diagnostics
 text: Reset settings, Go back to the settings of a new installation.
 button: Reset…
 
 === settings, app
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -134,7 +134,7 @@ button: Sleep Now shortcut
 text: In every app. Click a shortcut, then type the new keys: Delete removes it, Escape cancels.
 
 === settings, about
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -143,7 +143,7 @@ button: Safety
 button: Diagnostics
 button: App
 button: About
-text: ClamStop Lite
+text: Sleep Steward Lite
 text: Version <version>
 text: Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.
 link: Help
@@ -169,10 +169,10 @@ Stay Awake
 Sleep Now  [⌃⌘S]
 ---
 Settings…  [⌘,]
-Quit ClamStop Lite  [⌘Q]
+Quit Sleep Steward Lite  [⌘Q]
 
 === settings, general, --lid-macos
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -184,7 +184,7 @@ button: About
 text: A rule applies now. When you close the lid, your Mac stays awake. Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in.
 text: When I close the lid
 picker: Do what macOS does
-button: Why ClamStop Lite?
+button: Why Sleep Steward Lite?
 text: macOS decides when you close the lid. Stay Awake still keeps your Mac awake.
 heading: On battery
 text: Different settings on battery, Choose another lid action when unplugged.
@@ -195,14 +195,14 @@ heading: Menu bar
 text: Show in the menu bar, Recommended
 switch: = on
 text: Menu bar icon
-picker: ClamStop Lite
+picker: Sleep Steward Lite
 text: Show the time left of Stay Awake
 switch: = off
 text: Animate the icon while staying awake
 switch: = off
 
 === settings, rules, --lid-macos
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -229,7 +229,7 @@ button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
 
 === settings, safety, --lid-macos
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -264,10 +264,10 @@ Stay Awake
 Sleep Now  [⌃⌘S]
 ---
 Settings…  [⌘,]
-Quit ClamStop Lite  [⌘Q]
+Quit Sleep Steward Lite  [⌘Q]
 
 === settings, general, --on-battery
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -279,7 +279,7 @@ button: About
 text: On battery, when you close the lid, your Mac goes to sleep, even with a screen plugged in. Stay Awake and rules keep it awake with the lid closed only with the power adapter and an external screen plugged in.
 text: When I close the lid
 picker: Sleep, even with a screen plugged in
-button: Why ClamStop Lite?
+button: Why Sleep Steward Lite?
 text: Like a MacBook with nothing connected: close the lid and it sleeps.
 heading: On battery
 text: Different settings on battery, Choose another lid action when unplugged.
@@ -290,14 +290,14 @@ heading: Menu bar
 text: Show in the menu bar, Recommended
 switch: = on
 text: Menu bar icon
-picker: ClamStop Lite
+picker: Sleep Steward Lite
 text: Show the time left of Stay Awake
 switch: = off
 text: Animate the icon while staying awake
 switch: = off
 
 === settings, rules, --on-battery
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -324,7 +324,7 @@ button: Delete rule: Every day 11:00 PM-7:00 AM (help: Delete rule)
 text: When no rule matches, the settings of the General tab apply.
 
 === settings, safety, --on-battery
-window: ClamStop Lite Settings
+window: Sleep Steward Lite Settings
 group: Settings tabs
 button: General
 button: Stay Awake
@@ -358,5 +358,5 @@ Stay Awake
 Sleep Now  [⌃⌘S]
 ---
 Settings…  [⌘,]
-Quit ClamStop Lite  [⌘Q]
+Quit Sleep Steward Lite  [⌘Q]
 

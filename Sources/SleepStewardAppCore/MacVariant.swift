@@ -1,5 +1,5 @@
 /// The edition and the kind of Mac, which decide what the app says and shows: Sleep Steward or
-/// ClamStop Lite, on a portable or a desktop.
+/// Sleep Steward Lite, on a portable or a desktop.
 public struct MacVariant: Equatable, Sendable {
     /// A portable; a desktop Mac has no lid.
     public var hasLid: Bool

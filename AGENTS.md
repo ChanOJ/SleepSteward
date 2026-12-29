@@ -3,8 +3,8 @@
 Open source (MIT) macOS menu bar app: on lid close, force sleep even in clamshell mode, then
 hibernate after a configurable delay, counted from any sleep (a desktop Mac has hybrid sleep
 instead); stay awake while AI agents or chosen apps work. GitHub: `ChanOJ/SleepSteward` (public). Minimum macOS 14 Sonoma.
-Two editions: Sleep Steward (Developer ID, root daemon) and ClamStop Lite (Mac App Store,
-sandboxed, keeps its name until Apple approves it). Renamed from ClamStop on 2026-12-08 as a
+Two editions: Sleep Steward (Developer ID, root daemon) and Sleep Steward Lite (Mac App Store,
+sandboxed, on the Store as ClamStop Lite 1.0.0 until its first update). Renamed from ClamStop on 2026-12-08 as a
 separate app: no migration from ClamStop 1.1.0 (other bundle id, daemon, preferences, hooks); a
 Mac must not run both (two root daemons).
 
@@ -77,7 +77,7 @@ verified fact in `docs/macos-behavior.md`) in the same pull request.
 
 This Mac has only the Command Line Tools: run the tests with `scripts/test.sh`, not plain
 `swift test`. The SwiftUI `@State` macro is unavailable: keep view state in `AppModel`. No String
-Catalog either (see "Localization"). A plain `CLAMSTOP_EDITION=appstore swift build` rewrites
+Catalog either (see "Localization"). A plain `SLEEPSTEWARD_EDITION=appstore swift build` rewrites
 `Package.resolved` without Sparkle: build the Store edition with `scripts/build-app.sh` (which
 puts it back), or restore the file before committing.
 
@@ -120,8 +120,8 @@ the previous one is merged.
 
 ## Mac App Store edition
 
-Named "ClamStop Lite" until Apple approves it; do not change its name, build or listing before
-then. Details: `docs/app-store-edition.md`.
+Named "Sleep Steward Lite" from its first update (1.0.0 was "ClamStop Lite"); its bundle id
+`io.github.chanoj.clamstop.appstore` can never change. Details: `docs/app-store-edition.md`.
 
 - Code and translations write "Sleep Steward"; a name shown from a plain `String` or
   `Text(verbatim:)` uses `Edition.current.appName`.

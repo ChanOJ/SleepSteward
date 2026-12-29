@@ -1,4 +1,4 @@
-# UI test plan: ClamStop Lite (Mac App Store edition)
+# UI test plan: Sleep Steward Lite (Mac App Store edition)
 
 How to run and report: [README.md](README.md). Capture:
 
@@ -10,7 +10,7 @@ Each section names its shot. The image is `<folder>/<lang>/<shot>-<appearance>.p
 alone is captured with:
 
 ```bash
-scripts/screenshots.sh --app "dist/appstore/ClamStop Lite.app" --all tmp/ui-test/lite --lang en --appearance light --shots general
+scripts/screenshots.sh --app "dist/appstore/Sleep Steward Lite.app" --all tmp/ui-test/lite --lang en --appearance light --shots general
 ```
 
 The flags under each shot are what `scripts/screenshots.sh` passes to the app (with
@@ -25,14 +25,14 @@ wherever it offers to stay awake.
 ## Global checks (every image, every language)
 
 - **L-G-1** Wherever the app's name shows (window titles, texts, menu bar icon name, health
-  check, help), it is "ClamStop Lite", never "Sleep Steward" alone. Exception: the clamshut credit is
+  check, help), it is "Sleep Steward Lite", never "Sleep Steward" alone. Exception: the clamshut credit is
   absent anyway; "© 2026 ChanOJ · MIT License" stays.
 - **L-G-2** No text cut short: no label, value, button or note ending in "…" where the English
   text has none, no text clipped at a window or card edge. Buttons that open a dialog end in "…"
   by design ("Add Rule…", "Report by Email…").
 - **L-G-3** Nothing overlaps: texts, switches, pop-up buttons and icons each keep their own space.
 - **L-G-4** In de, es, fr, ja and zh-Hans every interface text is translated. English stays only
-  in names: ClamStop Lite, ChanOJ, Music, Safari, Time Machine, Handoff, caffeinate, macOS, MacBook,
+  in names: Sleep Steward Lite, ChanOJ, Music, Safari, Time Machine, Handoff, caffeinate, macOS, MacBook,
   MIT License, the "©" line, and the sample sleep reasons ("Playing audio", "Video playing",
   "caffeinate command-line tool").
 - **L-G-5** Dark images (English): every text readable on its background, no white card left on a
@@ -49,7 +49,7 @@ wherever it offers to stay awake.
 
 Flags: `--preview-settings --on-battery --tab general`
 
-- **L-GEN-1** MUST: title "ClamStop Lite Settings"; seven tabs: General, Stay Awake, Rules, Safety,
+- **L-GEN-1** MUST: title "Sleep Steward Lite Settings"; seven tabs: General, Stay Awake, Rules, Safety,
   Diagnostics, App, About.
 - **L-GEN-2** MUST: summary says that on battery the lid puts the Mac to sleep even with a screen,
   then the lid-closed limit: Stay Awake and rules keep it awake with the lid closed only with the
@@ -59,7 +59,7 @@ Flags: `--preview-settings --on-battery --tab general`
 - **L-GEN-4** MUST: "On battery": "Different settings on battery" whose note does not mention
   hibernation ("Choose another lid action when unplugged."), "On battery, when I close the lid";
   no "Hibernate on battery".
-- **L-GEN-5** MUST: "Menu bar" section with "Menu bar icon" showing "ClamStop Lite".
+- **L-GEN-5** MUST: "Menu bar" section with "Menu bar icon" showing "Sleep Steward Lite".
 
 ### L-GENA: `general-adapter` (on power adapter, external screen)
 
@@ -72,8 +72,8 @@ Flags: `--preview-settings --tab general`
 
 Flags: `--preview-settings --tab general --show-help`
 
-- **L-LID-1** MUST: window title "ClamStop Lite"; heading "Why ClamStop Lite?"; two paragraphs:
-  clamshell mode with no option in System Settings, and ClamStop Lite can put the Mac to sleep.
+- **L-LID-1** MUST: window title "Sleep Steward Lite"; heading "Why Sleep Steward Lite?"; two paragraphs:
+  clamshell mode with no option in System Settings, and Sleep Steward Lite can put the Mac to sleep.
 - **L-LID-2** MUST NOT: the hibernation paragraph; a mention of a macOS version.
 
 ## Stay Awake tab
@@ -109,7 +109,7 @@ Flags: `--preview-settings --tab rules`
 
 Flags: `--preview-settings --tab rules --edit-rule`
 
-- **L-RED-1** MUST: window title "ClamStop Lite"; "New Rule"; Time "Between two times", From, To,
+- **L-RED-1** MUST: window title "Sleep Steward Lite"; "New Rule"; Time "Between two times", From, To,
   the seven day buttons; "Then": "When I close the lid" set to "Stay awake".
 - **L-RED-2** MUST: Power shows "Power adapter" and External screen shows "Plugged in", both
   greyed out (locked) because the action is "Stay awake".
@@ -137,14 +137,14 @@ Flags: `--preview-settings --tab safety`
 
 Flags: `--preview-settings --tab diagnostics`
 
-- **L-DIA-1** MUST: "Health check" ("What could stop ClamStop Lite from working on this Mac.") with
-  "Check Again"; rows "No leftover setting blocks sleep", "Notifications allowed", "ClamStop Lite
+- **L-DIA-1** MUST: "Health check" ("What could stop Sleep Steward Lite from working on this Mac.") with
+  "Check Again"; rows "No leftover setting blocks sleep", "Notifications allowed", "Sleep Steward Lite
   opens at login", "Menu bar icon shown".
 - **L-DIA-2** MUST NOT: "Applications folder", "Background service running", "Hibernation mode",
   "No leftover wake-up", "AI agents without … hook", "Install Hooks".
 - **L-DIA-3** MUST: "What keeps my Mac awake?" and "Sleep journal" (note without hibernation), each
   with "Show…"; "Sleep report".
-- **L-DIA-4** MUST: "Report a problem" (note names ClamStop Lite, no watched apps), "Report by
+- **L-DIA-4** MUST: "Report a problem" (note names Sleep Steward Lite, no watched apps), "Report by
   Email…" and "Copy Diagnostics"; MUST NOT: "Report on GitHub…", the GitHub account note.
 - **L-DIA-5** MUST: "Reset settings" with "Reset…".
 
@@ -158,8 +158,8 @@ Flags: `--preview-settings --journal`
   low".
 - **L-JRN-3** MUST: an entry "Could not stay awake with the lid closed" with "Needs an external
   screen and the power adapter" (what Lite writes when a closed Mac is put to sleep by macOS).
-- **L-JRN-4** MUST: "ClamStop Lite opened", "Power adapter plugged in", "Session locked", "Session
-  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in ClamStop Lite";
+- **L-JRN-4** MUST: "Sleep Steward Lite opened", "Power adapter plugged in", "Session locked", "Session
+  unlocked", "Screens turned off", "Screens turned on", "Sleep Now requested in Sleep Steward Lite";
   MUST NOT: "Mac started up", "Disk …", "Sleep prevented", "resumed from disk".
 - **L-JRN-5** MUST: ⚠️ before "Could not stay awake with the lid closed"; no sign on the other
   entries.
@@ -168,8 +168,8 @@ Flags: `--preview-settings --journal`
 
 Flags: `--preview-settings --awake`
 
-- **L-AWK-1** MUST: title "What Keeps My Mac Awake?"; intro naming "your ClamStop Lite settings";
-  section "ClamStop Lite" with "Stay Awake from the menu"; "Apps" with Music, Safari, caffeinate;
+- **L-AWK-1** MUST: title "What Keeps My Mac Awake?"; intro naming "your Sleep Steward Lite settings";
+  section "Sleep Steward Lite" with "Stay Awake from the menu"; "Apps" with Music, Safari, caffeinate;
   a collapsed "macOS (2)" row.
 - **L-AWK-2** MUST NOT: "AI agents working".
 
@@ -190,7 +190,7 @@ Flags: `--preview-settings --tab app`
 
 Flags: `--preview-settings --tab about`
 
-- **L-ABT-1** MUST: app icon; "ClamStop Lite"; "Version x.y.z (n)"; tagline "Fine-tune how your
+- **L-ABT-1** MUST: app icon; "Sleep Steward Lite"; "Version x.y.z (n)"; tagline "Fine-tune how your
   MacBook sleeps when you close the lid or plug in an external screen." (no long tasks); links
   "Help" and "Privacy Policy"; "© 2026 ChanOJ · MIT License".
 - **L-ABT-2** MUST NOT: "Website", "Source code", "Vote for features", donation text, the
@@ -202,10 +202,10 @@ Flags: `--preview-settings --tab about`
 
 Flags: `--preview-settings --welcome 1`
 
-- **L-WEL-1** MUST: title "Welcome to ClamStop Lite"; no "Step 1 of …"; "What should happen when
+- **L-WEL-1** MUST: title "Welcome to Sleep Steward Lite"; no "Step 1 of …"; "What should happen when
   you close the lid?"; two choices: "Sleep, even when a screen is plugged in" (selected) and "Do
   what macOS does" ("macOS decides when you close the lid. Stay Awake still keeps your Mac
-  awake.", no AI agents or chosen apps); note that ClamStop Lite
+  awake.", no AI agents or chosen apps); note that Sleep Steward Lite
   works while it runs, with its icon in the menu bar; "Done".
 - **L-WEL-2** MUST NOT: the AI agents choice, a background service approval step, a hibernation
   step.
@@ -221,7 +221,7 @@ shortcuts in brackets, "(disabled)" when greyed. Read them like the images, in e
 
 - **L-MNU-1** MUST: a bold header then items in this order: Stay Awake (submenu: Until I Turn It
   Off, durations from 5 minutes to 8 hours, Until…), Sleep Now [⌃⌘S], Settings… [⌘,],
-  "Quit ClamStop Lite" [⌘Q].
+  "Quit Sleep Steward Lite" [⌘Q].
 - **L-MNU-2** MUST (`menu-session`): "Turn Off Stay Awake" and "Add 30 Minutes" after Stay Awake;
   the header says until when it stays awake.
 - **L-MNU-3** MUST NOT: Hibernate Now, Buy me a coffee…, Check for Updates… or Update Available…, AI agents

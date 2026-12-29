@@ -1,8 +1,8 @@
 # App Store metadata
 
 Texts for App Store Connect ([app-store-edition.md](app-store-edition.md), step 6). Limits: name
-and subtitle 30 characters, promotional text 170, keywords 100 bytes, description 4000. The name
-is `ClamStop Lite` in every language. Say nothing about the full edition, donations, source code or
+and subtitle 30 characters, promotional text 170, keywords 100 bytes, description and "What's New" 4000. The name
+is `Sleep Steward Lite` in every language. Say nothing about the full edition, donations, source code or
 other platforms, and put no Apple trademark in the keywords. To be read by someone who speaks each
 language before submission. Subtitle and promotional text say what the app does in a few words, without repeating each
 other (the subtitle shows under the name, the promotional text above the description).
@@ -16,7 +16,7 @@ Promotional text: `Choose what your MacBook does when you close the lid or plug 
 Keywords: `lid,sleep,clamshell,display,monitor,screen,awake,battery,menu bar,dock,rules`
 
 ```text
-With an external display plugged in, a MacBook stays awake when you close its lid. ClamStop Lite puts it to sleep, as when nothing is connected.
+With an external display plugged in, a MacBook stays awake when you close its lid. Sleep Steward Lite puts it to sleep, as when nothing is connected.
 
 SLEEP WHEN YOU CLOSE THE LID
 • Even with a screen, keyboard and power adapter plugged in
@@ -40,7 +40,24 @@ UNDERSTAND WHAT HAPPENS
 PRIVATE
 No account, no tracking, no data collected, no network connection.
 
-ClamStop Lite works while it runs: turn on "Open at login" to keep it ready. Requires macOS 14 or later.
+Sleep Steward Lite works while it runs: turn on "Open at login" to keep it ready. Requires macOS 14 or later.
+```
+
+What's New:
+
+```text
+New name: ClamStop Lite is now Sleep Steward Lite.
+
+NEW
+• Menu bar: a raised hand shows when another app keeps your Mac awake
+• Sleep Now: choose your own keyboard shortcut
+• Sleep report: after every sleep, or only those longer than a time you choose
+
+IMPROVED
+• Sleep journal: screens, session lock and power adapter are listed too, and sleeps that did not happen no longer appear
+• "Do what macOS does" now concerns only the lid: your rules and battery settings keep working
+• Settings open on the desktop when another app is full screen
+• Clearer texts and many fixes
 ```
 
 ## French
@@ -52,7 +69,7 @@ Promotional text: `Choisissez ce que fait votre MacBook quand vous fermez le cap
 Keywords: `capot,veille,clamshell,écran,moniteur,éveil,batterie,barre des menus,dock,règles`
 
 ```text
-Avec un écran externe branché, un MacBook reste en éveil quand vous fermez le capot. ClamStop Lite le met en veille, comme lorsque rien n’est branché.
+Avec un écran externe branché, un MacBook reste en éveil quand vous fermez le capot. Sleep Steward Lite le met en veille, comme lorsque rien n’est branché.
 
 MISE EN VEILLE À LA FERMETURE DU CAPOT
 • Même avec un écran, un clavier et l’adaptateur secteur branchés
@@ -76,7 +93,24 @@ POUR COMPRENDRE CE QUI SE PASSE
 VIE PRIVÉE
 Aucun compte, aucun pistage, aucune donnée collectée, aucune connexion au réseau.
 
-ClamStop Lite agit tant qu’il est ouvert : activez « Ouvrir avec la session » pour l’avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
+Sleep Steward Lite agit tant qu’il est ouvert : activez « Ouvrir avec la session » pour l’avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
+```
+
+What's New:
+
+```text
+Nouveau nom : ClamStop Lite s'appelle désormais Sleep Steward Lite.
+
+NOUVEAU
+• Barre des menus : une main levée signale qu'une autre app maintient votre Mac en éveil
+• Suspendre l'activité : choisissez votre propre raccourci clavier
+• Rapport de veille : après chaque veille, ou seulement après celles qui dépassent la durée de votre choix
+
+AMÉLIORÉ
+• Journal de veille : les écrans, le verrouillage de la session et l'adaptateur secteur y figurent aussi, et les veilles qui n'ont pas eu lieu n'y apparaissent plus
+• "Comme macOS" ne concerne plus que le capot : vos règles et vos réglages sur batterie restent actifs
+• Les réglages s'ouvrent sur le bureau quand une autre app est en plein écran
+• Des textes plus clairs et de nombreuses corrections
 ```
 
 ## German
@@ -88,7 +122,7 @@ Promotional text: `Lege fest, was dein MacBook tut, wenn du den Deckel schließt
 Keywords: `deckel,ruhezustand,clamshell,display,monitor,bildschirm,wach,batterie,menüleiste,dock,regeln`
 
 ```text
-Mit angeschlossenem externem Bildschirm bleibt ein MacBook wach, wenn du den Deckel schließt. ClamStop Lite versetzt es in den Ruhezustand, wie ohne angeschlossene Geräte.
+Mit angeschlossenem externem Bildschirm bleibt ein MacBook wach, wenn du den Deckel schließt. Sleep Steward Lite versetzt es in den Ruhezustand, wie ohne angeschlossene Geräte.
 
 DECKEL ZU, RUHEZUSTAND
 • Auch mit Bildschirm, Tastatur und Netzteil
@@ -112,7 +146,24 @@ VERSTEHEN, WAS PASSIERT
 DATENSCHUTZ
 Kein Konto, kein Tracking, keine Datenerfassung, keine Netzwerkverbindung.
 
-ClamStop Lite wirkt, solange es läuft: Aktiviere „Bei der Anmeldung öffnen“, damit es immer bereit ist. Erfordert macOS 14 oder neuer.
+Sleep Steward Lite wirkt, solange es läuft: Aktiviere „Bei der Anmeldung öffnen“, damit es immer bereit ist. Erfordert macOS 14 oder neuer.
+```
+
+What's New:
+
+```text
+Neuer Name: ClamStop Lite heißt jetzt Sleep Steward Lite.
+
+NEU
+• Menüleiste: Eine erhobene Hand zeigt, dass eine andere App deinen Mac wach hält
+• "Jetzt in den Ruhezustand": Wähle deinen eigenen Kurzbefehl
+• Ruhezustandsbericht: nach jedem Ruhezustand oder nur, wenn er länger als die von dir gewählte Zeit dauert
+
+VERBESSERT
+• Ruheprotokoll: Auch Bildschirme, Sitzungssperre und Netzteil werden aufgeführt, und Ruhezustände, die nicht stattgefunden haben, erscheinen nicht mehr
+• "Wie macOS" betrifft nur noch den Deckel: Deine Regeln und Batterieeinstellungen gelten weiter
+• Die Einstellungen öffnen sich auf dem Schreibtisch, wenn eine andere App im Vollbildmodus ist
+• Klarere Texte und viele Fehlerbehebungen
 ```
 
 ## Spanish (Spain)
@@ -124,7 +175,7 @@ Promotional text: `Elige qué hace tu MacBook al cerrar la tapa o conectar una p
 Keywords: `tapa,reposo,clamshell,pantalla,monitor,activo,batería,barra de menús,dock,reglas`
 
 ```text
-Con una pantalla externa conectada, un MacBook sigue activo al cerrar la tapa. ClamStop Lite lo pone en reposo, como cuando no hay nada conectado.
+Con una pantalla externa conectada, un MacBook sigue activo al cerrar la tapa. Sleep Steward Lite lo pone en reposo, como cuando no hay nada conectado.
 
 REPOSO AL CERRAR LA TAPA
 • Incluso con pantalla, teclado y adaptador de corriente conectados
@@ -148,7 +199,24 @@ ENTIENDE LO QUE PASA
 PRIVACIDAD
 Sin cuenta, sin rastreo, sin recopilación de datos, sin conexión a la red.
 
-ClamStop Lite actúa mientras está abierto: activa “Abrir al iniciar sesión” para tenerlo siempre a punto. Requiere macOS 14 o posterior.
+Sleep Steward Lite actúa mientras está abierto: activa “Abrir al iniciar sesión” para tenerlo siempre a punto. Requiere macOS 14 o posterior.
+```
+
+What's New:
+
+```text
+Nuevo nombre: ClamStop Lite ahora se llama Sleep Steward Lite.
+
+NOVEDADES
+• Barra de menús: una mano levantada indica que otra app mantiene activo tu Mac
+• "Reposo ahora": elige tu propia función rápida de teclado
+• Informe de reposo: después de cada reposo, o solo de los que superen el tiempo que elijas
+
+MEJORAS
+• Registro de reposo: también aparecen las pantallas, el bloqueo de la sesión y el adaptador de corriente, y ya no figuran reposos que no se produjeron
+• "Como macOS" solo afecta a la tapa: tus reglas y ajustes con batería siguen funcionando
+• Los ajustes se abren en el escritorio cuando otra app está a pantalla completa
+• Textos más claros y muchas correcciones
 ```
 
 ## Japanese
@@ -160,7 +228,7 @@ Promotional text: `ふたを閉じたときや外部ディスプレイを接続�
 Keywords: `ふた,スリープ,クラムシェル,ディスプレイ,バッテリー,ルール`
 
 ```text
-外部ディスプレイを接続したMacBookは、ふたを閉じてもスリープしません。ClamStop Liteは、何も接続していないときと同じようにスリープさせます。
+外部ディスプレイを接続したMacBookは、ふたを閉じてもスリープしません。Sleep Steward Liteは、何も接続していないときと同じようにスリープさせます。
 
 ふたを閉じてスリープ
 • ディスプレイ、キーボード、電源アダプタを接続していても
@@ -184,7 +252,24 @@ Keywords: `ふた,スリープ,クラムシェル,ディスプレイ,バッテ�
 プライバシー
 アカウント不要。トラッキングなし、データ収集なし、ネットワーク接続なし。
 
-ClamStop Liteは起動中に動作します。“ログイン時に開く”をオンにすると、いつでも使えます。macOS 14以降が必要です。
+Sleep Steward Liteは起動中に動作します。“ログイン時に開く”をオンにすると、いつでも使えます。macOS 14以降が必要です。
+```
+
+What's New:
+
+```text
+名称変更：ClamStop LiteはSleep Steward Liteになりました。
+
+新機能
+• メニューバー：ほかのアプリがMacのスリープを妨げているとき、挙げた手のマークを表示
+• 今すぐスリープ：キーボードショートカットを自由に設定
+• スリープレポート：毎回のスリープ後、または選んだ時間より長いスリープの後だけ通知
+
+改善
+• スリープの履歴：ディスプレイ、セッションのロック、電源アダプタも記録し、実際にはなかったスリープは表示しません
+• "macOSの動作に従う"はふたを閉じたときの動作だけに適用され、ルールとバッテリー使用時の設定は引き続き有効です
+• ほかのアプリがフルスクリーンのとき、設定はデスクトップに開きます
+• 説明文をわかりやすくし、多くの不具合を修正しました
 ```
 
 ## Chinese (Simplified)
@@ -196,7 +281,7 @@ Promotional text: `选择合盖或连接外接显示器时 MacBook 的行为。`
 Keywords: `合盖,睡眠,合盖模式,显示器,唤醒,电池,菜单栏,规则`
 
 ```text
-连接外接显示器后，MacBook 合盖仍会保持唤醒。ClamStop Lite 让它进入睡眠，如同未连接任何设备。
+连接外接显示器后，MacBook 合盖仍会保持唤醒。Sleep Steward Lite 让它进入睡眠，如同未连接任何设备。
 
 合盖即睡眠
 • 即使连接了显示器、键盘和电源适配器
@@ -220,5 +305,22 @@ Keywords: `合盖,睡眠,合盖模式,显示器,唤醒,电池,菜单栏,规则`
 保护隐私
 无需账户，不跟踪，不收集数据，不连接网络。
 
-ClamStop Lite 仅在运行时生效：开启“登录时打开”即可随时就绪。需要 macOS 14 或更高版本。
+Sleep Steward Lite 仅在运行时生效：开启“登录时打开”即可随时就绪。需要 macOS 14 或更高版本。
+```
+
+What's New:
+
+```text
+新名称：ClamStop Lite 现更名为 Sleep Steward Lite。
+
+新功能
+• 菜单栏：当其他 App 使 Mac 保持唤醒时，显示举手图标
+• 立即睡眠：可自定义键盘快捷键
+• 睡眠报告：每次睡眠后都显示，或仅在睡眠超过你选择的时长后显示
+
+改进
+• 睡眠日志：新增显示器、会话锁定和电源适配器记录，不再显示并未发生的睡眠
+• "按 macOS 默认行为"现在只影响合盖：你的规则和电池设置继续有效
+• 其他 App 全屏时，设置会在桌面上打开
+• 文字更清晰，并修复了许多问题
 ```

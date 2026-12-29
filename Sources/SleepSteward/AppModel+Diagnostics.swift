@@ -20,10 +20,16 @@ extension AppModel {
             formerAppInstalled: formerAppURL != nil)
     }
 
-    /// ClamStop 1.x installed in an Applications folder (`FormerApp`); full edition only.
+    #if APPSTORE
+    /// ClamStop 1.x and its texts concern the full edition only (two root daemons):
+    /// `verify-appstore.sh` checks that the Store binary does not name it.
+    var formerAppURL: URL? { nil }
+    static let formerAppTitle = "", formerAppAdvice = ""
+    func warnAboutFormerAppIfNeeded() {}
+    #else
+    /// ClamStop 1.x installed in an Applications folder (`FormerApp`).
     /// Development aid: `--former-app` shows the check in previews.
     var formerAppURL: URL? {
-        guard Edition.current.hasBackgroundService else { return nil }
         if Self.previewSettings {
             return CommandLine.arguments.contains("--former-app") ? URL(fileURLWithPath: "/Applications/ClamStop.app") : nil
         }
@@ -31,6 +37,8 @@ extension AppModel {
             among: NSWorkspace.shared.urlsForApplications(withBundleIdentifier: FormerApp.bundleID),
             home: FileManager.default.homeDirectoryForCurrentUser.path)
     }
+
+    static var formerAppTitle: String { String(localized: "ClamStop is still installed") }
 
     /// What to do about ClamStop 1.x, in the health check and the alert at launch.
     static var formerAppAdvice: String {
@@ -48,12 +56,13 @@ extension AppModel {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = String(localized: "ClamStop is still installed")
+        alert.messageText = Self.formerAppTitle
         alert.informativeText = Self.formerAppAdvice
         alert.addButton(withTitle: String(localized: "Open ClamStop"))
         alert.addButton(withTitle: String(localized: "Not Now"))
         if alert.runModal() == .alertFirstButtonReturn { openFormerApp() }
     }
+    #endif
 
     var healthChecks: [HealthCheck] {
         let checks = HealthCheck.evaluate(healthFacts)

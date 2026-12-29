@@ -20,7 +20,7 @@ closes, 3. spare the battery and stay safe.
 - Plain words. "Clamshell" belongs in keywords and explanations, not in headlines.
 - No superlative, no "the only app", no competitor name.
 - No claim about macOS versions.
-- Staying awake with the lid closed is always bounded by safety guards (heat and a battery level by default; the power adapter in ClamStop Lite).
+- Staying awake with the lid closed is always bounded by safety guards (heat and a battery level by default; the power adapter in Sleep Steward Lite).
 - Neutral, inclusive wording; address the reader directly.
 - Say "notarized by Apple", never "approved" or "validated by Apple": notarization is an
   automated malware check, not a review. Translations use Apple's support wording
@@ -267,7 +267,7 @@ Local search terms for the translations: French "capot fermé", "écran externe"
 "zugeklappt", "externer Monitor"; Japanese "クラムシェル"; Chinese "合盖", "外接显示器".
 The full texts are the website's (ChanOJ/SleepSteward-site, `src/strings/`, keys `guide.*`).
 
-## 8. ClamStop Lite (Mac App Store)
+## 8. Sleep Steward Lite (Mac App Store)
 
 Derived from the above by removing what Lite does not have: AI agents, watched apps and commands,
 hibernation, staying awake with the lid closed on battery or without a screen, screen lock,
@@ -315,7 +315,7 @@ UNDERSTAND WHAT HAPPENS
 PRIVATE
 No account, no tracking, no data collected, no network connection.
 
-ClamStop Lite works while it runs: turn on "Open at login" to keep it ready. Requires macOS 14 or later.
+Sleep Steward Lite works while it runs: turn on "Open at login" to keep it ready. Requires macOS 14 or later.
 ```
 
 ```text
@@ -347,7 +347,7 @@ POUR COMPRENDRE CE QUI SE PASSE
 VIE PRIVÉE
 Aucun compte, aucun pistage, aucune donnée collectée, aucune connexion au réseau.
 
-ClamStop Lite agit tant qu'il est ouvert : activez "Ouvrir avec la session" pour l'avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
+Sleep Steward Lite agit tant qu'il est ouvert : activez "Ouvrir avec la session" pour l'avoir toujours prêt. Nécessite macOS 14 ou version ultérieure.
 ```
 
 ### Keywords (100 bytes; the name and subtitle are indexed already)

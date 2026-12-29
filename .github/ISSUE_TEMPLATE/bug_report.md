@@ -19,7 +19,7 @@ labels: bug
 **Your Mac**
 - macOS version:
 - Mac: Apple silicon or Intel, laptop or desktop:
-- Edition: Sleep Steward (website, Homebrew) or ClamStop Lite (Mac App Store):
+- Edition: Sleep Steward (website, Homebrew) or Sleep Steward Lite (Mac App Store):
 - Sleep Steward version (Settings > About):
 
 **Diagnostics report**
