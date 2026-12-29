@@ -105,7 +105,7 @@ Mac mini only.
 | 7. Clean uninstall | passed, 2.1.0-rc.1 (280), 2026-12-20 | Back to the original 25; preferences gone, with two accounts: 2.1.0-rc.3 (287), 2026-12-21 |
 | 8. On a portable | see the full plan | |
 
-## ClamStop Lite ([manual-lite.md](manual-lite.md))
+## Sleep Steward Lite ([manual-lite.md](manual-lite.md))
 
 MacBook only, on local sandboxed builds. The run of build 79 had no external screen that day
 (`docs/app-store-edition.md`); build 81, submitted to Apple, has no run of its own on record.

@@ -1,7 +1,7 @@
 # Updates (Sparkle)
 
 The full edition updates itself with [Sparkle 2](https://sparkle-project.org) (pinned in
-`Package.swift`). The Mac App Store edition is built without it (`CLAMSTOP_EDITION=appstore`).
+`Package.swift`). The Mac App Store edition is built without it (`SLEEPSTEWARD_EDITION=appstore`).
 
 ## How it works
 

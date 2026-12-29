@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the sandboxed Mac App Store edition into dist/appstore/"ClamStop Lite.app" (universal), signs
+# Builds the sandboxed Mac App Store edition into dist/appstore/"Sleep Steward Lite.app" (universal), signs
 # it and packages it as a .pkg. Never uploads anything (see scripts/upload-appstore.sh).
 # Works with the Command Line Tools alone; docs/app-store-edition.md says what needs more.
 #
@@ -31,7 +31,7 @@ elif [ -n "$installer$profile" ]; then
     die "APPSTORE_INSTALLER_IDENTITY and APPSTORE_PROFILE need APPSTORE_IDENTITY"
 fi
 
-CLAMSTOP_EDITION=appstore "$ROOT/scripts/build-app.sh"
+SLEEPSTEWARD_EDITION=appstore "$ROOT/scripts/build-app.sh"
 
 OUT="$DIST/appstore"
 APP="$OUT/$STORE_NAME.app"
@@ -59,7 +59,7 @@ fi
 
 work=$(mktemp -d)
 entitlements="$work/entitlements.plist"
-cp "$ROOT/Resources/AppStore/ClamStop.entitlements" "$entitlements"
+cp "$ROOT/Resources/AppStore/SleepStewardLite.entitlements" "$entitlements"
 
 if [ -n "$identity" ]; then
     security cms -D -i "$profile" >"$work/profile.plist" || die "cannot read $profile"

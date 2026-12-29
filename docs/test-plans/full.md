@@ -18,7 +18,7 @@ The flags under each shot are what `scripts/screenshots.sh` passes to the app (w
 
 ## Global checks (every image, every language)
 
-- **F-G-1** Window titles and texts name the app "Sleep Steward", never "ClamStop Lite".
+- **F-G-1** Window titles and texts name the app "Sleep Steward", never "Sleep Steward Lite".
 - **F-G-2** No text cut short: no label, value, button or note ending in "…" where the English
   text has none, no text clipped at a window or card edge. Buttons that open a dialog end in "…"
   by design ("Add Rule…", "Add App…").

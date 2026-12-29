@@ -157,7 +157,7 @@ own idle delay, unless an app holds it off), but Apple menu > Sleep does nothing
 Guards that end staying awake with the lid closed:
 
 - heat (from "very hot");
-- power adapter unplugged (off by default; on in ClamStop Lite);
+- power adapter unplugged (off by default; on in Sleep Steward Lite);
 - longest time (no limit by default);
 - battery below a level (20 % by default, can be disabled). Five points above it, with an external
   screen plugged in, a notification warns that the Mac will sleep soon; its **Don't Sleep** button

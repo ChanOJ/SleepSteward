@@ -34,7 +34,7 @@ whose area was not touched.
 Screenshot-based checks of every window, one plan per edition:
 
 - [full.md](full.md): Sleep Steward, the Developer ID edition (website, background service).
-- [lite.md](lite.md): ClamStop Lite, the Mac App Store edition (sandboxed, no background service).
+- [lite.md](lite.md): Sleep Steward Lite, the Mac App Store edition (sandboxed, no background service).
 
 Run them before a release, after a change to the UI or its texts, and after any change that
 touches what one edition shows (`Edition.current`, `#if APPSTORE`). They catch texts that do not

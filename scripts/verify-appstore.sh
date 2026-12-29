@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks that an assembled Mac App Store bundle holds nothing App Review refuses.
-# Usage: scripts/verify-appstore.sh ["path/to/ClamStop Lite.app"]
+# Usage: scripts/verify-appstore.sh ["path/to/Sleep Steward Lite.app"]
 
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"

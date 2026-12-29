@@ -1,7 +1,8 @@
 # Mac App Store edition
 
-**ClamStop Lite**: a reduced, sandboxed edition built from the same sources as Sleep Steward. Version 1.0.0 (build 81) was
-submitted for review on 2026-11-30, with manual release. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
+**Sleep Steward Lite**: a reduced, sandboxed edition built from the same sources as Sleep Steward. Version 1.0.0 (build 81),
+named ClamStop Lite, was submitted on 2026-11-30 and released on 2026-12-29; the new name comes with
+its first update. Both editions are free (decided 2026-11-26): the Store edition brings discovery and
 trust (Store search, no download warning), not more features.
 
 ## What it does
@@ -20,10 +21,10 @@ sandbox-safe effects (`Sources/SleepSteward/Store/`).
 | Help and privacy policy links | Updates (the Store does them), uninstall button, donation and source code links |
 
 - With the lid closed, "stay awake" works only where macOS does it by itself (power adapter and
-  external screen): ClamStop Lite then does not force sleep. The interface says so.
+  external screen): Sleep Steward Lite then does not force sleep. The interface says so.
 - The first-run window is one screen. Nothing is forced until the user chooses "Sleep" there or
   in the settings (`SleepStewardSettings.storeEditionFirstLaunch`).
-- ClamStop Lite acts only while it runs. macOS releases its assertions if it quits or crashes.
+- Sleep Steward Lite acts only while it runs. macOS releases its assertions if it quits or crashes.
 - Settings, state and journal are JSON files in the app's container.
 
 ## Build
@@ -32,7 +33,7 @@ sandbox-safe effects (`Sources/SleepSteward/Store/`).
 scripts/build-appstore.sh
 ```
 
-It writes `dist/appstore/ClamStop Lite.app` (universal) and a `.pkg`, ad-hoc signed and sandboxed
+It writes `dist/appstore/Sleep Steward Lite.app` (universal) and a `.pkg`, ad-hoc signed and sandboxed
 without certificates, then runs `scripts/verify-appstore.sh`: one executable, no daemon, no
 framework, no Sparkle keys, no private framework or command in the binary, sandbox entitlement
 only. `dist/SleepSteward.app` (full edition) is left alone, and nothing needs installing: open the
@@ -107,7 +108,8 @@ steps are in [test-plans/manual-lite.md](test-plans/manual-lite.md) (passed on 2
 
 ## Name
 
-The Store edition is **ClamStop Lite**; the full edition stays **Sleep Steward** (decided 2026-11-29).
+The Store edition is **Sleep Steward Lite**; the full edition stays **Sleep Steward**
+(renamed in the sources on 2026-12-29; 1.0.0 was "ClamStop Lite").
 Bundle, Finder and menu names come from `STORE_NAME` (`scripts/lib.sh`) and `Edition.appName`. The
 strings of the code and the translations keep saying "Sleep Steward": `scripts/store-strings.py`
 renames them in the assembled bundle, English included, and `verify-appstore.sh` checks it. The
@@ -118,7 +120,9 @@ executable, the preferences and the web addresses keep "Sleep Steward".
 **`io.github.chanoj.clamstop.appstore`**, distinct from the full edition's
 `io.github.chanoj.sleepsteward` (the default of the build script). Separate preferences, login item and
 signature; both can be installed and tested; Sparkle can never touch the Store copy. It cannot be
-changed after the first upload.
+changed after the first upload, so it keeps the former name. The data folder in the container was
+renamed from `ClamStop` to `Sleep Steward Lite` without a migration (owner's decision, 2026-12-29:
+1.0.0 is not announced, so it has no users to migrate).
 
 With its own file name, a copy installed from the Store or TestFlight sits next to
 `/Applications/SleepSteward.app` (not tried).
@@ -133,18 +137,19 @@ in Proton Pass; commit none.
 1. Web pages (repository ChanOJ/SleepSteward-site, online since 2026-11-30; published at each final release or by
    hand): `https://chanoj.github.io/ClamStop/privacy/` (privacy policy, the app
    links to it: no data collected, no network use, e-mail reports sent by the user only) and
-   `https://chanoj.github.io/ClamStop/help/` (ClamStop Lite help with a contact address: the
+   `https://chanoj.github.io/ClamStop/help/` (Sleep Steward Lite help with a contact address: the
    support URL). Neither links to a download or donation page. Check that both answer before
    submitting. Since 2026-12-10 they live at `https://sleepsteward.mach73.eu/privacy/` and
    `.../help/` (custom domain, on bunny.net since 2026-12). The old
    addresses, still in App Store Connect and in build 81, redirect there from the `ClamStop/`
-   folder of the `ChanOJ.github.io` repository. Both pages keep the name ClamStop Lite until Apple approves it.
+   folder of the `ChanOJ.github.io` repository. Both pages still say ClamStop Lite: they take the
+   new name before the update is submitted.
 2. Store strings: translated (they ship in the same `.lproj` folders).
 
 ### 1. Identifier, certificates, profile (developer.apple.com/account)
 
 1. **Certificates, IDs & Profiles > Identifiers > +** > App IDs > App. Description
-   `ClamStop App Store`, Explicit bundle ID `io.github.chanoj.clamstop.appstore`, no capability.
+   `ClamStop App Store` (the name it was given), Explicit bundle ID `io.github.chanoj.clamstop.appstore`, no capability.
    **Register**.
 2. Keychain Access: **Certificate Assistant > Request a Certificate From a Certificate
    Authority…**, **Saved to disk** (as in [signing.md](signing.md)).
@@ -162,7 +167,7 @@ in Proton Pass; commit none.
 2. **Business > Compliance** (Digital Services Act): the account is a company selling under its
    name, so declare **trader**. Apple then shows an address, phone number and e-mail on the EU
    product page (confirm the phone number to use; ask the accountant or a lawyer if in doubt).
-3. **Apps > + > New App**: platform **macOS**; name `ClamStop Lite` (if taken: `ClamStop Lite: Lid Sleep`);
+3. **Apps > + > New App**: platform **macOS**; name `ClamStop Lite` (that of 1.0.0);
    primary language **English (U.S.)**; the bundle ID above; SKU `clamstop-mac`; **Full Access**.
 4. **App Information**: category **Utilities**; content rights: no third-party content; **Age
    Rating**: answer "None" / "No" to every question (result: 4+).
@@ -234,11 +239,13 @@ To check the uploaded build as installed by Apple's tools:
 
 ### 6. Product page and submission
 
-1. Version page, once: add the localizations **German**, **French**, **Japanese**, **Chinese
+1. An update first needs its version: **+** next to **macOS App** in the left column, then the
+   number. The name becomes editable with it (**General > App Information**). Version page, once: add the localizations **German**, **French**, **Japanese**, **Chinese
    (Simplified)**, **Spanish (Spain)** (language menu next to "Product Page Information").
 2. **Actions > App Store page > Run workflow** on `main` (build number of the upload, screenshots
    ticked), then approve it. `scripts/appstore-metadata.swift` fills, in every language, the
-   subtitle and privacy policy URL, description, keywords, promotional text and support URL
+   name, subtitle and privacy policy URL, description, keywords, promotional text, "What's New"
+   and support URL
    (texts of [app-store-metadata.md](app-store-metadata.md), website pages per language), uploads
    the screenshots it takes (2880 × 1800, `scripts/screenshots.sh` then
    `scripts/appstore-frames.swift`), and sets the version string, copyright `2026 MACH 73`, manual
@@ -247,7 +254,7 @@ To check the uploaded build as installed by Apple's tools:
    locally first:
 
    ```bash
-   swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md --version 1.0.0 --dry-run
+   swift scripts/appstore-metadata.swift --metadata docs/app-store-metadata.md --version 2.1.1 --dry-run
    ```
 
 3. By hand in App Store Connect: **App Review Information** (contact, **Sign-in required** off,
@@ -260,7 +267,7 @@ To check the uploaded build as installed by Apple's tools:
 2. In ChanOJ/SleepSteward-site, set `APP_STORE_URL` and `LITE_ON_SALE` in `src/build.py` (a
    placeholder leading to the App Store's home until then), build, merge, then **Actions > Deploy >
    Run workflow** on `main`.
-3. Mention ClamStop Lite and its link on the publisher's site (repository `ChanOJ/mach73.eu`).
+3. Mention Sleep Steward Lite and its link on the publisher's site (repository `ChanOJ/mach73.eu`).
 
 After a refusal (see [App Review risks](#app-review-risks)), upload a
 new build and run **App Store page** with its number.
@@ -273,13 +280,13 @@ form: <https://developer.apple.com/contact/topic/SC1103/subtopic/select> (noted 
 Paste into "Notes" (under 4000 bytes; one line per paragraph, App Store Connect keeps line breaks):
 
 ```text
-ClamStop Lite is a menu bar app (no Dock icon). Its icon appears at the top right of the screen.
+Sleep Steward Lite is a menu bar app (no Dock icon). Its icon appears at the top right of the screen.
 
-Purpose: a MacBook connected to an external display stays awake after its lid is closed ("clamshell mode"). People who close the lid expecting sleep find it awake, warm, with a drained battery. ClamStop Lite puts the Mac to sleep when the lid closes.
+Purpose: a MacBook connected to an external display stays awake after its lid is closed ("clamshell mode"). People who close the lid expecting sleep find it awake, warm, with a drained battery. Sleep Steward Lite puts the Mac to sleep when the lid closes.
 
 User consent: at first launch the user chooses "Sleep, even when a screen is plugged in" or "Do what macOS does". Nothing is done before that choice, and it can be changed at any time in Settings. Quitting the app ends its effect.
 
-How to test (a Mac laptop with an external display and power adapter): open ClamStop Lite, choose "Sleep", close the lid. The Mac goes to sleep within a few seconds. Open the lid or press a key to wake it. "Stay Awake" in the menu keeps the Mac from sleeping on its own, for a chosen time. With the lid closed, it can keep the Mac awake only with the power adapter and an external display plugged in; otherwise macOS puts the Mac to sleep, and the sleep journal says so.
+How to test (a Mac laptop with an external display and power adapter): open Sleep Steward Lite, choose "Sleep", close the lid. The Mac goes to sleep within a few seconds. Open the lid or press a key to wake it. "Stay Awake" in the menu keeps the Mac from sleeping on its own, for a chosen time. With the lid closed, it can keep the Mac awake only with the power adapter and an external display plugged in; otherwise macOS puts the Mac to sleep, and the sleep journal says so.
 
 APIs: public IOKit only. Lid state: IOServiceAddInterestNotification on IOPMrootDomain (kIOPMMessageClamshellStateChange). Sleep: IOPMSleepSystem. Staying awake: IOPMAssertion. "What Keeps My Mac Awake" reads IOPMCopyAssertionsByProcess.
 

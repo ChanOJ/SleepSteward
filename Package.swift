@@ -4,9 +4,9 @@ import PackageDescription
 
 // Two editions from one codebase (see docs/app-store-edition.md):
 // - full (default): Developer ID, root daemon, Sparkle updates;
-// - Mac App Store: `CLAMSTOP_EDITION=appstore swift build`, compiled with `-D APPSTORE`,
+// - Mac App Store: `SLEEPSTEWARD_EDITION=appstore swift build`, compiled with `-D APPSTORE`,
 //   without Sparkle (App Review rejects self-updating apps).
-let appStore = ProcessInfo.processInfo.environment["CLAMSTOP_EDITION"] == "appstore"
+let appStore = ProcessInfo.processInfo.environment["SLEEPSTEWARD_EDITION"] == "appstore"
 
 var appDependencies: [Target.Dependency] = ["SleepStewardShared", "SleepStewardAppCore"]
 var packageDependencies: [Package.Dependency] = []

@@ -1,6 +1,6 @@
 name: App Store page
 
-# "Run workflow" fills the App Store page of ClamStop Lite (scripts/appstore-metadata.swift): texts
+# "Run workflow" fills the App Store page of Sleep Steward Lite (scripts/appstore-metadata.swift): texts
 # of docs/app-store-metadata.md in every language, screenshots taken here, version, copyright,
 # manual release and, when given, the build. It never submits for review: the person does that
 # in App Store Connect. Secrets: the "appstore" environment (an App Manager key).
@@ -51,7 +51,7 @@ jobs:
         run: |
           swift package --force-resolved-versions resolve
           APPSTORE_SANDBOX=0 scripts/build-appstore.sh
-          scripts/screenshots.sh --app "dist/appstore/ClamStop Lite.app" --all tmp/store-windows \
+          scripts/screenshots.sh --app "dist/appstore/Sleep Steward Lite.app" --all tmp/store-windows \
             --appearance light --shots "general rules safety awake journal welcome-1"
           for l in en de es fr ja zh-Hans; do
             swift scripts/appstore-frames.swift "tmp/store-screenshots/$l" tmp/store-windows/$l/*.png

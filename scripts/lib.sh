@@ -7,7 +7,7 @@ DIST="$ROOT/dist"
 # App and executable name of the full edition (Sources/ keeps its folder name).
 APP_NAME=SleepSteward
 # Bundle and display name of the Mac App Store edition (the executable keeps APP_NAME).
-STORE_NAME="ClamStop Lite"
+STORE_NAME="Sleep Steward Lite"
 DAEMON_NAME=SleepStewardDaemon
 # Sparkle feed asset of each GitHub Release (SUFeedURL in Resources/Info.plist). Not ClamStop's
 # "appcast.xml": ClamStop 1.x reads that name, and Sleep Steward is a separate app, not its update.

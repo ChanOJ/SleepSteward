@@ -1,4 +1,4 @@
-# Manual tests: ClamStop Lite (Mac App Store edition)
+# Manual tests: Sleep Steward Lite (Mac App Store edition)
 
 What screenshots ([lite.md](lite.md)) and unit tests cannot check. Built to take little of the
 tester's time: the assistant (the coding agent running the test with the tester) does everything
@@ -16,7 +16,7 @@ otherwise. The run checks that the app says so where it cannot.
 ## A. The assistant alone (no hands)
 
 - Build the sandboxed app (not the screenshot build), quit Sleep Steward (full edition: both would act
-  on the lid), open `dist/appstore/ClamStop Lite.app`:
+  on the lid), open `dist/appstore/Sleep Steward Lite.app`:
 
   ```bash
   VERSION=1.0.0 scripts/build-appstore.sh
@@ -33,7 +33,7 @@ Start with the power adapter and the external screen plugged in.
    preselected; click Done.
    Checks: reset, welcome, nothing forced before Done, then "Sleep" chosen.
 2. **Lid with screen and adapter.** Close the lid 30 s, then open it.
-   Checks: ClamStop Lite requests sleep ("sleep requested: 0x00000000"), one wake, journal lines.
+   Checks: Sleep Steward Lite requests sleep ("sleep requested: 0x00000000"), one wake, journal lines.
 3. **Stay Awake.** Menu > Stay Awake > For 15 minutes; close the lid 30 s; open it.
    Checks: stays awake with screen and adapter.
 4. **Unplug the screen.** Keep the session; close the lid 30 s; open it. Open the sleep journal.
@@ -45,7 +45,7 @@ Start with the power adapter and the external screen plugged in.
    Checks: locked conditions, "Applies now" appears and disappears.
 6. **Diagnostics.** Copy Diagnostics (paste it to the assistant); Report by Email… (do not send);
    the Help and Privacy Policy links.
-   Checks: "ClamStop Lite" in the report with journal and log, prefilled mail, pages open.
+   Checks: "Sleep Steward Lite" in the report with journal and log, prefilled mail, pages open.
 
 ## C. Extra modules (only when the area changed)
 

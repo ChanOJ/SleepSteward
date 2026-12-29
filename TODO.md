@@ -77,9 +77,6 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
     two rulings files would move next to the specs.
   - `docs/reviews/2026-12-09-code-review.md` is linked only from the line above: keep it, or keep
     only its "Rejected by both" list.
-  - `docs/user-guide.md` ("only in this edition", "on in ClamStop Lite") and the bug report
-    template name ClamStop Lite, which is not on sale: drop these until Lite ships, as
-    `SECURITY.md` does, or name the two editions at the top of the guide.
   - Not looked into: on a desktop Mac, the development flag `--lid-macos` removes the menu header
     "Hybrid sleep: survives a power cut" while General stays the same
     (`Tests/VariantReferences/full-desktop.txt`); check whether a desktop can reach that state.
@@ -219,24 +216,26 @@ Records of manual runs (Mac, build, date, result) and the steps with no record:
 - Any Mac, added 2026-12-24: the "Sleep when inactive" row with macOS's "Prevent automatic
   sleeping" on (`sleep 0`), not checked on a Mac.
 
-## After Lite's approval
+## Mac App Store edition (Sleep Steward Lite)
 
-ClamStop Lite 1.0.0 (build 81) was submitted on 2026-11-30 with manual release; still "Waiting for
-Review" on 2026-12-14 (cases with Apple App Review support: 103036158995, then 103042876467; no
-reply). Do not cancel the submission: it would go back to the end of the queue. Check App Store
-Connect before acting. Steps once approved: "After approval" in
-[docs/app-store-edition.md](docs/app-store-edition.md). Publishing the site for the App Store link
-also publishes what `main` describes: check what is released first.
+ClamStop Lite 1.0.0 (build 81) was approved and released on 2026-12-29, not announced. Its first update
+carries the new name and the version of the full edition: 2.1.1, after the tag `v2.1.1` (the App
+Store workflow takes its version from the latest tag). Steps:
+[docs/app-store-edition.md](docs/app-store-edition.md), "Publication plan" from 4.
 
-- Rename: its name, `CLAMSTOP_EDITION`, `Resources/AppStore/ClamStop.entitlements`, the site
-  address in `scripts/appstore-metadata.swift` (the former `chanoj.github.io/ClamStop/`, which
-  redirects); show it again on the website (`LITE_ON_SALE` in ChanOJ/SleepSteward-site's
-  `src/build.py`), in `SECURITY.md` (commented out) and in the README under Install (first, with
-  its badge).
-- Next build: the description and keywords of [docs/brand.md](docs/brand.md) section 8 (locked
-  while 1.0.0 is in review); the Lite About tagline and the Lite subtitle (30 characters at most)
-  should name both sides, e.g. "Awake or asleep, your choice" / "Allumé ou en veille, au choix".
-- 2026-12-22, ClamStop Lite on a desktop, what the review found to do: the welcome asks the lid
+- App Store Connect (owner): create the version 2.1.1 and check that the name "Sleep Steward Lite" is
+  free. Update the review notes when submitting.
+- Texts of the update: the description and keywords of [docs/brand.md](docs/brand.md) section 8;
+  the Lite About tagline and the Lite subtitle (30 characters at most) should name both sides, e.g.
+  "Awake or asleep, your choice" / "Allumé ou en veille, au choix"; "What's New" in
+  `docs/app-store-metadata.md` only names the new name, add what changed since 1.0.0 (six languages).
+- Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) with an external
+  screen and the power adapter, before the upload.
+- Before submitting: the website's help and privacy pages say Sleep Steward Lite.
+- Once the update is on sale: `APP_STORE_URL` and `LITE_ON_SALE` in ChanOJ/SleepSteward-site's
+  `src/build.py`, `SECURITY.md` (commented out), the README under Install (first, with its badge),
+  mach73.eu. Publishing the site also publishes what its `main` describes: check what is released.
+- 2026-12-22, Sleep Steward Lite on a desktop, what the review found to do: the welcome asks the lid
   question with no card selected (`firstRunChoice` is `.agents` there); lid or MacBook wording in
   the Stay Awake footnote, the quit alert and the About tagline; General holds only the menu bar
   section; `StoreEffects` does not override `hasLid`; no `--desktop` shots in
