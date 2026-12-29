@@ -83,7 +83,7 @@ button: App
 button: About
 text: Sleep Steward Lite
 text: Version <version>
-text: Fine-tune how your MacBook sleeps when you close the lid or plug in an external screen.
+text: Fine-tune how your MacBook sleeps or stays awake when you close the lid or plug in an external screen.
 link: Help
 link: Privacy Policy
 text: © 2026 ChanOJ · MIT License

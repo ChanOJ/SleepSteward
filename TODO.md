@@ -223,11 +223,10 @@ carries the new name and the version of the full edition: 2.1.1, after the tag `
 Store workflow takes its version from the latest tag). Steps:
 [docs/app-store-edition.md](docs/app-store-edition.md), "Publication plan" from 4.
 
-- App Store Connect (owner): create the version 2.1.1 and check that the name "Sleep Steward Lite" is
-  free. Update the review notes when submitting.
-- Texts of the update: the description and keywords of [docs/brand.md](docs/brand.md) section 8;
-  the Lite About tagline should name both sides, as the subtitle does. "What's New"
-  (`docs/app-store-metadata.md`) covers 1.0.0 to 2.1.1; its translations have had no native reading.
+- App Store Connect: version 2.1.1 created and the name "Sleep Steward Lite" accepted on 2026-12-29.
+  The owner updates the review notes when submitting.
+- The texts of `docs/app-store-metadata.md` ("What's New" covers 1.0.0 to 2.1.1) and the Lite tagline
+  have had no native reading in German, Spanish, Japanese and Chinese.
 - Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) with an external
   screen and the power adapter, before the upload.
 - Before submitting: the website's help and privacy pages say Sleep Steward Lite.
