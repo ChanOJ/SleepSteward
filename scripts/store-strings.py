@@ -9,7 +9,8 @@ The sources and the translations say "Sleep Steward" (full edition); the Store e
 of the bundle, and adds an entry for each string of the code that names the app and has none
 (English has no table: its keys are the strings). The compiler lists those keys in the
 `.stringsdata` files of the scratch folder (`-emit-localized-strings`, see scripts/build-app.sh).
-The second form fails if a value still holds the full edition's name.
+The second form fails if a value still holds the full edition's name, or if a string about
+ClamStop 1.x (full edition only) is left.
 """
 
 import json
@@ -18,6 +19,9 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+# The strings about ClamStop 1.x: full edition only, left out of the Store bundle.
+FORMER_NAME = "ClamStop"
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "Sources"
@@ -80,6 +84,8 @@ def main(arguments):
             fail("no English table: the app was not renamed")
         for path in tables(resources):
             for key, value in read(path).items():
+                if FORMER_NAME in key:
+                    fail(f"{path.relative_to(resources)}: former name in {key!r}")
                 if rename(value) != value:
                     fail(f"{path.relative_to(resources)}: full edition's name in the value of {key!r}")
         return
@@ -95,7 +101,7 @@ def main(arguments):
             table.setdefault(key, key)
         write(strings, table)
     for path in tables(resources):
-        write(path, rename(read(path)))
+        write(path, {key: rename(value) for key, value in read(path).items() if FORMER_NAME not in key})
 
 
 if __name__ == "__main__":

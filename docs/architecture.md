@@ -551,7 +551,8 @@ its update (decided 2026-12-08), so both could run, each with its own root daemo
 sleep. A ClamStop copy (bundle id `io.github.chanoj.clamstop`) in an Applications folder adds a
 red row "ClamStop is still installed" with "Open ClamStop", and an alert at each launch says to
 uninstall it from ClamStop's App tab. Copies in the Trash or a build folder do not count; the Mac
-App Store edition (`.appstore`) is not ClamStop 1.x. Preview: `--former-app`.
+App Store edition (`.appstore`) is not ClamStop 1.x. Preview: `--former-app`. The Store build leaves
+this code and its strings out (`#if APPSTORE`, `store-strings.py`; `verify-appstore.sh` checks it).
 
 ### Notifications (spec H5)
 
