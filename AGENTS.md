@@ -155,6 +155,9 @@ Everything is free (no Pro tier, no license). Keep in mind when changing them:
   after showing the text to the owner (public; no date promised, no competing app named, English).
 - Manual test plans run only what changed since the last passing run on that machine:
   `docs/test-plans/README.md` "Run only what changed".
+- A manual step takes the owner 3 minutes at most, waits included (asked many times): before
+  proposing it, find the shortest trigger of the same code path (`docs/test-plans/README.md`
+  "Keep manual steps short").
 - Real-Mac tests: give the owner only what needs their eyes, ears or the lid (snapshots,
   `--dump-accessibility`, simulated hook events and the daemon log are yours). Machines:
   `docs/testing.md` "Test machines".
