@@ -1,5 +1,5 @@
 #if APPSTORE
-import Foundation
+import AppKit
 import IOKit
 import IOKit.ps
 import IOKit.pwr_mgt
@@ -19,7 +19,10 @@ private let kMsgSystemHasPoweredOn: UInt32 = 0xE000_0300
 final class StoreEventMonitor {
     var onLidChange: (Bool) -> Void = { _ in }
     var onWillSleep: () -> Void = {}
+    /// "Has powered on": may come before macOS says that the screen is available (`WakeSignals`).
     var onDidWake: () -> Void = {}
+    /// A full wake, as AppKit reports it.
+    var onWorkspaceDidWake: () -> Void = {}
     var onPowerSourceChange: () -> Void = {}
     var onThermalChange: () -> Void = {}
 
@@ -30,6 +33,7 @@ final class StoreEventMonitor {
     private var powerSourceToken: Int32 = 0
     private var thermalToken: Int32 = 0
     private var thermalObserver: NSObjectProtocol?
+    private var wakeObserver: NSObjectProtocol?
 
     func start() {
         lid.onChange = { [weak self] closed in self?.onLidChange(closed) }
@@ -55,6 +59,11 @@ final class StoreEventMonitor {
             IONotificationPortSetDispatchQueue(powerPort, .main)
         } else {
             logger.error("IORegisterForSystemPower failed")
+        }
+
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.onWorkspaceDidWake()
         }
 
         notify_register_dispatch(kIOPSNotifyPowerSource, &powerSourceToken, .main) { [weak self] _ in
