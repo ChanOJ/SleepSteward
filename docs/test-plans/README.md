@@ -43,11 +43,16 @@ If no short way exists, say so and ask before planning the wait; never hand over
 **Safety guards in 2 minutes instead of 1 hour** ("Longest time to stay awake" is 1 hour at least).
 The heat guard ends staying awake through the same code: with a Stay Awake session running, the
 owner starts this command, closes the lid within 40 s and opens it 2 minutes later. It publishes
-"very hot" for 45 s, then "normal" again; every app that follows the thermal level sees it.
+"very hot" for 45 s, then the level read at the start again, also after Ctrl-C or a closed Terminal
+window; every app that follows the thermal level sees it.
 
 ```bash
-sudo sh -c 'sleep 40; notifyutil -s com.apple.system.thermalpressurelevel 3 -p com.apple.system.thermalpressurelevel; sleep 45; notifyutil -s com.apple.system.thermalpressurelevel 0 -p com.apple.system.thermalpressurelevel'
+sudo sh -c 'k=com.apple.system.thermalpressurelevel; l=$(notifyutil -g $k | cut -d" " -f2); trap "notifyutil -s $k $l -p $k" EXIT; trap "exit 130" INT TERM HUP; sleep 40; notifyutil -s $k 3 -p $k; sleep 45'
 ```
+
+Conditions: external screen, power adapter, and "When you close the lid" on "Do what macOS does".
+Otherwise the Mac sleeps when the guard ends, and the 45 s may wait until it wakes. Check after the
+test that the level is back: `notifyutil -g com.apple.system.thermalpressurelevel`.
 
 ## UI test plans
 

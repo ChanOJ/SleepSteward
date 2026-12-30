@@ -227,7 +227,12 @@ Store workflow takes its version from the latest tag). Steps:
   have had no native reading in German, Spanish, Japanese and Chinese.
 - Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) done on 2026-12-30
   with an external screen (record in `docs/test-plans/manual-runs.md`): it found the missed wakes,
-  so the upload needs that fix (`WakeSignals`).
+  so the upload needs that fix (`WakeSignals`). Before the upload, on a build with both fixes of
+  2026-12-30 (2 min): B2 again (lid with screen and adapter, 30 s), and the sleep report chosen
+  with the notifications off (module "Notifications").
+- 2026-12-30: two steps of `docs/test-plans/manual-full.md` are longer than the 3-minute rule: B6
+  (reminder of a 15-minute session) and "Hibernation with the lid open". Shorten them before their
+  next run.
 - Website: the help and privacy pages say Sleep Steward Lite since 2026-12-29 (SleepSteward-site
   pull request 14, merged, not published). The 2.1.1 release runs **Deploy**: check both pages
   online before submitting, then rebuild and commit `site/` (the help introduction is the Lite

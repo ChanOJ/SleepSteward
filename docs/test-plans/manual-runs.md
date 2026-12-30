@@ -114,7 +114,7 @@ MacBook only, on local sandboxed builds. The run of build 79 had no external scr
 |---|---|---|
 | A. The assistant alone | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | |
 | B1. Reset | passed, 2.1.1 ad-hoc (315), 2026-12-30 | Before the wake fix |
-| B2. Lid with screen and adapter | passed, 2.1.1 ad-hoc (315), 2026-12-30 | Before the wake fix |
+| B2. Lid with screen and adapter | partly, 2.1.1 ad-hoc (315), 2026-12-30 | Asleep, one wake; the wake was missing from the journal. To run again with the fix |
 | B3. Stay Awake | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | After a first sleep; failed on 315 |
 | B4. Unplug the screen | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | Failed on 315 |
 | B5. Rule | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | |
@@ -156,7 +156,8 @@ What each run showed beyond its line above, newest first.
   - With the fix: awake 18 s with the lid closed after a first sleep, wakes journaled. Two later
     wakes read 9 at first and were completed by `didWakeNotification`.
   - Sleep report: 5 s after the wake. It had stayed off once, the app's window not active again
-    after the notifications were allowed (`TODO.md`).
+    after the notifications were allowed: fixed the same day (`SleepReportWait`), not yet tried
+    on a real Mac.
   - About read in six languages: nothing cut off.
   - 316 (the fix as committed), beside the full edition: mail prefilled for "Sleep Steward Lite",
     report with journal and log. Its "sleepDisabled (problem)" came from the full edition holding
