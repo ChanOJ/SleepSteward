@@ -156,8 +156,8 @@ What each run showed beyond its line above, newest first.
   - With the fix: awake 18 s with the lid closed after a first sleep, wakes journaled. Two later
     wakes read 9 at first and were completed by `didWakeNotification`.
   - Sleep report: 5 s after the wake. It had stayed off once, the app's window not active again
-    after the notifications were allowed: fixed the same day (`SleepReportWait`), not yet tried
-    on a real Mac.
+    after the notifications were allowed. Fix: branch
+    `sleep-report-permission`, not yet tried on a real Mac.
   - About read in six languages: nothing cut off.
   - 316 (the fix as committed), beside the full edition: mail prefilled for "Sleep Steward Lite",
     report with journal and log. Its "sleepDisabled (problem)" came from the full edition holding
