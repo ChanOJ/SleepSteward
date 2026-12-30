@@ -20,10 +20,8 @@ open to votes are on GitHub Discussions. Done work is in the release notes and t
   - MacBook: rc.2 (build 308) installed by DMG over rc.1 and healthy on 2026-12-25 (record in
     `docs/test-plans/manual-runs.md`); changed texts read in six languages, except the end of the
     Diagnostics footnote and the uninstall confirmation. Left:
-    - "Sleep Steward no longer keeps your Mac awake", never seen on a Mac: postponed on 2026-12-25
-      until an external screen is at hand. Adapter and screen connected, "Do what macOS does",
-      "Longest time to stay awake" 1 hour, a Stay Awake session until turned off, lid closed for a
-      little over 1 hour; then put the settings back.
+    - Done on 2026-12-30: "Sleep Steward no longer keeps your Mac awake" seen, through the heat
+      guard (record in `docs/test-plans/manual-runs.md`).
     - Optional (rewordings only, they do not hold the release): the low-battery hibernation notice
       (battery at 30 % or below, lid closed on the adapter, then unplug) and the warning before
       sleep (lid closed, a screen that does not power the Mac, battery less than 5 points above the
@@ -282,5 +280,4 @@ Pinning the announcement is manual; not confirmed done.
 - PrivacyInfo.xcprivacy: left as is (file timestamps are read only by the daemon, absent from
   Lite); revisit only if Apple flags it (ITMS-91053).
 - Not confirmed by a test: the short webmail message in Gmail; sleep on a very hot Mac; a sleep
-  report after a real 4 h sleep; the screen lock that must not happen with an
-  external screen.
+  report after a real 4 h sleep.

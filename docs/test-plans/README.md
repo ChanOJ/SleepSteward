@@ -29,6 +29,26 @@ whose area was not touched.
 | Updates (`SelfUpdate`, Sparkle, signing) | Install and update steps |
 | `AppSessions`, `DaemonService` app set, `closeOtherApps`, `AgentHookSync` | Several accounts (two accounts, fast user switching) |
 
+## Keep manual steps short
+
+A step takes the owner 3 minutes at most, waits included. The owner has asked for this many times.
+Before proposing a step, read the code it checks and look for the shortest way into the same path:
+
+- another trigger that ends in the same code (a guard, a setting, a shorter delay);
+- a simulated input: a hook event, or the thermal level below;
+- what unit tests already cover (durations, clocks) is not timed again on a real Mac.
+
+If no short way exists, say so and ask before planning the wait; never hand over a long wait as is.
+
+**Safety guards in 2 minutes instead of 1 hour** ("Longest time to stay awake" is 1 hour at least).
+The heat guard ends staying awake through the same code: with a Stay Awake session running, the
+owner starts this command, closes the lid within 40 s and opens it 2 minutes later. It publishes
+"very hot" for 45 s, then "normal" again; every app that follows the thermal level sees it.
+
+```bash
+sudo sh -c 'sleep 40; notifyutil -s com.apple.system.thermalpressurelevel 3 -p com.apple.system.thermalpressurelevel; sleep 45; notifyutil -s com.apple.system.thermalpressurelevel 0 -p com.apple.system.thermalpressurelevel'
+```
+
 ## UI test plans
 
 Screenshot-based checks of every window, one plan per edition:

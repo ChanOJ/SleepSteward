@@ -48,7 +48,7 @@ Machines ([../testing.md](../testing.md#test-machines)): **MacBook** = MacBook P
 | C. External disks and Hibernate Now | failed, 1.1.0-rc.2 (130), 2026-12-04 | partly, 2.0.2-rc.4 (264), 2026-12-17 | MacBook: the app aborted, fixed in #151. Mac mini: encrypted disk, no "Disk Not Ejected Properly"; disk in use, Cancel and Deny not recorded |
 | C. Install and approval | partly, 2.1.1-rc.1 (305), 2026-12-24 | see desktop plan, 1 | Service running about 5 s after the approval; Reinstall Background Service button not recorded |
 | C. Update | passed, 2.0.1 (230), 2026-12-12 | partly, 2.1.0-rc.1 (280), 2026-12-20 | MacBook: by Sparkle, same daemon; takeover by DMG: 2.1.0-rc.2 (286). Mac mini: by DMG with takeover; by Sparkle: no record |
-| C. Safety guards | no record | - | |
+| C. Safety guards | partly, 2.1.1-rc.2 (308), 2026-12-30 | - | Heat guard, simulated level, "Do what macOS does" with screen and adapter; the time limit itself, the unplug guard and the battery warning: no record |
 | C. Rules | partly, dev #22, 2026-11-27 | - | Screen, adapter and time window; "Applies now" and turning off not recorded |
 | C. Watched apps | partly, 2.0.2-rc.5 (269), 2026-12-18 | no record | Ollama, lid open; lid closed: dev #23 (HandBrake); GPU as the reason never seen |
 | C. Codex hooks | no record | no record | Test hook only, 2026-12-01 |
@@ -146,6 +146,19 @@ What each run showed beyond its line above, newest first.
 
 ### MacBook
 
+- **2026-12-30, 2.1.1-rc.2 (308)**, power adapter and a TV (Philips, 1080p) as the external screen,
+  "Do what macOS does", a Stay Awake session until turned off, lid closed for 1 min 23 s:
+  - The "very hot" level was simulated ([README.md](README.md#keep-manual-steps-short)) instead of
+    waiting 1 hour for "Longest time to stay awake"; both guards end in the same code.
+  - 3 s after the level changed: `disablesleep 0`, session ended, notice `sessionEnded (heat)`; the
+    notification "Sleep Steward no longer keeps your Mac awake", "It was getting too hot with the lid
+    closed." was posted 3 s later. The owner missed the banner and read it, uncut, in Notification
+    Center.
+  - The Mac stayed awake for the 53 s left with the lid closed, with a `caffeinate -d` running (to
+    keep the TV on), so this says nothing about a later idle sleep.
+  - The session stayed unlocked with the lid closed, with "Lock the screen when the lid closes" on:
+    as designed with an external screen (five readings, 15 s apart).
+  - Not run: the time limit's own notice text and the battery warning.
 - **2026-12-25, 2.1.1-rc.2 (308)**, signed, by DMG over rc.1 (305): DMG checksum, Gatekeeper
   ("Notarized Developer ID") and stapled ticket checked; app replaced in the Finder, opened from
   the shell, service running at once with no approval asked. No takeover, as expected: the
