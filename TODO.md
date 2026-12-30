@@ -227,7 +227,7 @@ Store workflow takes its version from the latest tag). Steps:
   have had no native reading in German, Spanish, Japanese and Chinese.
 - Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) done on 2026-12-30
   with an external screen (record in `docs/test-plans/manual-runs.md`): it found the missed wakes,
-  so the upload needs that fix (`WakeSignals`). Not run: B6 (mail, copy, links).
+  so the upload needs that fix (`WakeSignals`).
 - Website: the help and privacy pages say Sleep Steward Lite since 2026-12-29 (SleepSteward-site
   pull request 14, merged, not published). The 2.1.1 release runs **Deploy**: check both pages
   online before submitting, then rebuild and commit `site/` (the help introduction is the Lite

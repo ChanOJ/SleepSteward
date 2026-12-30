@@ -118,7 +118,7 @@ MacBook only, on local sandboxed builds. The run of build 79 had no external scr
 | B3. Stay Awake | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | After a first sleep; failed on 315 |
 | B4. Unplug the screen | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | Failed on 315 |
 | B5. Rule | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | |
-| B6. Diagnostics | passed, 1.0.0 (79), 2026-11-30 | 2.1.1: the tab only; mail, copy and links not run |
+| B6. Diagnostics | passed, 2.1.1 ad-hoc (316), 2026-12-30 | Links: the pages answer (checked by address, not clicked) |
 | C. Keyboard and menu | partly, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | ⌃⌘S from another app, raised hand; menu content and light mode: no record |
 | C. Notifications | partly, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | Sleep report; session reminder and "+30 min": no record |
 | C. Open at login | no record | |
@@ -158,6 +158,9 @@ What each run showed beyond its line above, newest first.
   - Sleep report: 5 s after the wake. It had stayed off once, the app's window not active again
     after the notifications were allowed (`TODO.md`).
   - About read in six languages: nothing cut off.
+  - 316 (the fix as committed), beside the full edition: mail prefilled for "Sleep Steward Lite",
+    report with journal and log. Its "sleepDisabled (problem)" came from the full edition holding
+    `disablesleep` for an agent, "appLocation" from the app running outside Applications.
 - **2026-12-30, 2.1.1-rc.2 (308)**, power adapter and a TV (Philips, 1080p) as the external screen,
   "Do what macOS does", a Stay Awake session until turned off, lid closed for 1 min 23 s:
   - The "very hot" level was simulated ([README.md](README.md#keep-manual-steps-short)) instead of
