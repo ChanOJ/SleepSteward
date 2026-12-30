@@ -19,6 +19,7 @@ final class DaemonClient {
     private let effects = StoreEffects()
     private let monitor = StoreEventMonitor()
     private var controller: PowerController?
+    private var wakeSignals = WakeSignals()
     private var settings: SleepStewardSettings
     private var sleepEvents: [SleepEvent]
     private var externalDisplay = false
@@ -140,14 +141,23 @@ final class DaemonClient {
             logger.notice("lid \(closed ? "closed" : "open", privacy: .public)")
             controller.lidChanged(closed: closed)
         }
-        monitor.onWillSleep = {
+        monitor.onWillSleep = { [weak self] in
             logger.notice("will sleep")
+            MainActor.assumeIsolated { self?.wakeSignals.willSleep() }
             controller.systemWillSleep()
         }
-        monitor.onDidWake = {
+        monitor.onDidWake = { [weak self] in
             // Bit 1 of "System Capabilities" (graphics): set on a full wake, clear on a dark wake.
             let capabilities = StoreEffects.rootDomainProperty("System Capabilities") as? Int
-            controller.systemDidWake(fullWake: capabilities.map { $0 & 0x2 != 0 } ?? true)
+            let full = capabilities.map { $0 & 0x2 != 0 } ?? true
+            logger.notice("has powered on, capabilities \(capabilities ?? -1)")
+            guard let report = MainActor.assumeIsolated({ self?.wakeSignals.poweredOn(fullWake: full) }) else { return }
+            controller.systemDidWake(fullWake: report)
+        }
+        monitor.onWorkspaceDidWake = { [weak self] in
+            guard let report = MainActor.assumeIsolated({ self?.wakeSignals.workspaceDidWake() }) else { return }
+            logger.notice("full wake")
+            controller.systemDidWake(fullWake: report)
         }
         lastOnPowerAdapter = StoreEffects.battery().onPowerAdapter
         monitor.onPowerSourceChange = { [weak self] in

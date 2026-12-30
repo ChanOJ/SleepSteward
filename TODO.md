@@ -252,6 +252,13 @@ Store workflow takes its version from the latest tag). Steps:
   section; `StoreEffects` does not override `hasLid`; no `--desktop` shots in
   `docs/test-plans/lite.md`.
 
+- 2026-12-30, "Sleep report" with notifications off (both editions): after "Open Notification
+  Settings…", the report turns on only once the app's window is active again. Allowing them and
+  not coming back leaves it off without a word: read the permission again while waiting for it.
+- 2026-12-30, after 2.1.1 (it changes the daemon): the daemon tells a full wake from one reading of
+  "System Capabilities", which can come too early (`docs/macos-behavior.md`, "Lid, sleep and
+  hibernation"). Never seen wrong there; Lite missed its wakes that way until 2.1.1.
+
 ## AI agents (monthly check, [docs/routines/](docs/routines/))
 
 - State after 2026-12-01: Codex, Mistral Vibe and Kiro CLI merged; Qoder CLI dropped by the owner.

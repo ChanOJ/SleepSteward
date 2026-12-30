@@ -12,6 +12,12 @@ The probes are in [`spike/`](../spike/README.md). Facts about one feature's desi
    clamshell causes sleep. It fires at once on close; a wake brings two "open" messages and no
    spurious close: react only to the open -> closed transition. The IOKit `iokit_common_msg`
    macros are not imported into Swift: define the constants by hand.
+   **"Has powered on" can come before the screen**: `kIOMessageSystemHasPoweredOn` is sent once,
+   and "System Capabilities" can still read 9 (dark wake) then; it reads 15 about 100 ms later,
+   when `NSWorkspace.didWakeNotification` arrives (macOS 27.3, 2026-12-30, same inside and outside
+   the sandbox). A dark wake sends no `didWakeNotification`. Sleep Steward Lite waits for either
+   (`WakeSignals`). The daemon reads the capabilities once: it handled the message about 300 ms
+   later and read 15 at each of 19 wakes (2026-12-25 to 30), by timing, not by design.
 2. **`pmset sleepnow`**, even as a normal user, puts the Mac to sleep in clamshell mode despite
    `caffeinate -i`, audio and Electron assertions ("Software Sleep" in `pmset -g log`). No need to
    kill or release assertions. No re-sleep loop after the wake.
