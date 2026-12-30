@@ -224,12 +224,10 @@ Store workflow takes its version from the latest tag). Steps:
 - App Store Connect: version 2.1.1 created and the name "Sleep Steward Lite" accepted on 2026-12-29.
   The owner updates the review notes when submitting.
 - The texts of `docs/app-store-metadata.md` ("What's New" covers 1.0.0 to 2.1.1) and the Lite tagline
-  have had no native reading in German, Spanish, Japanese and Chinese. The About tab was not looked
-  at with the longer tagline (2026-12-29): check it in six languages.
-- Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) with an external
-  screen and the power adapter, before the upload. The renamed edition has not run on a real Mac
-  yet (2026-12-29). Also look at what is new since 1.0.0: the raised hand, the Sleep Now shortcut,
-  the sleep report.
+  have had no native reading in German, Spanish, Japanese and Chinese.
+- Core run of [docs/test-plans/manual-lite.md](docs/test-plans/manual-lite.md) done on 2026-12-30
+  with an external screen (record in `docs/test-plans/manual-runs.md`): it found the missed wakes,
+  so the upload needs that fix (`WakeSignals`). Not run: B6 (mail, copy, links).
 - Website: the help and privacy pages say Sleep Steward Lite since 2026-12-29 (SleepSteward-site
   pull request 14, merged, not published). The 2.1.1 release runs **Deploy**: check both pages
   online before submitting, then rebuild and commit `site/` (the help introduction is the Lite

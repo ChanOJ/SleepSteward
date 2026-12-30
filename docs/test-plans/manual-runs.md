@@ -36,7 +36,7 @@ Machines ([../testing.md](../testing.md#test-machines)): **MacBook** = MacBook P
 | A. Diagnostics report | passed, 2.1.1-rc.2 (308), 2026-12-25 | see desktop plan, 3.3 | Exported from the installed copy, every health check OK |
 | A. Agent hooks in each file | partly, 1.1.0 (146), 2026-12-06 | see desktop plan, 3b | Hooks put back after `brew reinstall`; links and backups not recorded |
 | A. Watchdog | passed, dev #28, 2026-11-28 | no record | Let go after 35 s; lid closed, sleep asked after about 37 s |
-| B1. Lid with screen and adapter | partly, 2.0.1-rc.3 (229), 2026-12-12 | - | Lid-closed sleep and journal, screen and adapter not recorded; music pause: 2.0.1-rc.1, 2026-12-10, without a real sleep |
+| B1. Lid with screen and adapter | partly, 2.1.1-rc.2 (308), 2026-12-30 | - | Sleep, lock, one wake, journal; no audio playing; music pause: 2.0.1-rc.1, 2026-12-10, without a real sleep |
 | B2. Stay Awake | partly, dev #25, 2026-11-28 | - | Built-in screen dark, then back on open; sessions and Turn Off: dev #15 |
 | B3. Unplug everything | partly, 2.1.1 ad-hoc (298), 2026-12-24 | - | On the adapter: awake for the agent, asleep about 100 s after; on battery: no record |
 | B4. Keyboard | partly, 2.1.0-rc.2 (286), 2026-12-20 | see D4, D5 | Sleep Now by a custom shortcut; Hibernate Now failed on 1.1.0-rc.2 (#151), no full run recorded since |
@@ -112,15 +112,15 @@ MacBook only, on local sandboxed builds. The run of build 79 had no external scr
 
 | Step | Last run | Note |
 |---|---|---|
-| A. The assistant alone | passed, 1.0.0 (79), 2026-11-30 | `verify-appstore.sh` alone: 2026-12-20 |
-| B1. Reset | passed, 1.0.0 (79), 2026-11-30 | |
-| B2. Lid with screen and adapter | partly, 1.0.0 (79), 2026-11-30 | With the screen: ad-hoc build, 2026-11-29 |
-| B3. Stay Awake | partly, 1.0.0 (79), 2026-11-30 | Awake with a screen: no record |
-| B4. Unplug the screen | partly, 1.0.0 (79), 2026-11-30 | Lid closed without a screen; none to unplug that day |
-| B5. Rule | partly, 1.0.0 (79), 2026-11-30 | The locked conditions came in build 80 (#92) |
-| B6. Diagnostics | passed, 1.0.0 (79), 2026-11-30 | |
-| C. Keyboard and menu | no record | |
-| C. Notifications | no record | |
+| A. The assistant alone | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | |
+| B1. Reset | passed, 2.1.1 ad-hoc (315), 2026-12-30 | Before the wake fix |
+| B2. Lid with screen and adapter | passed, 2.1.1 ad-hoc (315), 2026-12-30 | Before the wake fix |
+| B3. Stay Awake | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | After a first sleep; failed on 315 |
+| B4. Unplug the screen | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | Failed on 315 |
+| B5. Rule | passed, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | |
+| B6. Diagnostics | passed, 1.0.0 (79), 2026-11-30 | 2.1.1: the tab only; mail, copy and links not run |
+| C. Keyboard and menu | partly, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | ⌃⌘S from another app, raised hand; menu content and light mode: no record |
+| C. Notifications | partly, 2.1.1 ad-hoc (314 + fix), 2026-12-30 | Sleep report; session reminder and "+30 min": no record |
 | C. Open at login | no record | |
 | C. Idle (App Nap) | no record | |
 
@@ -146,6 +146,18 @@ What each run showed beyond its line above, newest first.
 
 ### MacBook
 
+- **2026-12-30, Sleep Steward Lite 2.1.1, local sandboxed builds** (315, then 314 with the wake fix),
+  macOS 27.3, power adapter, the same TV; first run of the renamed edition on a real Mac:
+  - 315, failed: after a first sleep, Lite took every wake for a dark wake. The journal had no
+    "Woke up", and the next lid close logged "lid closed while going to sleep": the Stay Awake hold
+    was dropped and "Could not stay awake with the lid closed" not written. The 1.0.0 journal of
+    2026-11-29 and 30 has no wake either. Cause: `docs/macos-behavior.md`, "Lid, sleep and
+    hibernation".
+  - With the fix: awake 18 s with the lid closed after a first sleep, wakes journaled. Two later
+    wakes read 9 at first and were completed by `didWakeNotification`.
+  - Sleep report: 5 s after the wake. It had stayed off once, the app's window not active again
+    after the notifications were allowed (`TODO.md`).
+  - About read in six languages: nothing cut off.
 - **2026-12-30, 2.1.1-rc.2 (308)**, power adapter and a TV (Philips, 1080p) as the external screen,
   "Do what macOS does", a Stay Awake session until turned off, lid closed for 1 min 23 s:
   - The "very hot" level was simulated ([README.md](README.md#keep-manual-steps-short)) instead of
@@ -159,6 +171,8 @@ What each run showed beyond its line above, newest first.
   - The session stayed unlocked with the lid closed, with "Lock the screen when the lid closes" on:
     as designed with an external screen (five readings, 15 s apart).
   - Not run: the time limit's own notice text and the battery warning.
+  - Then "Sleep, even with a screen plugged in", same screen and adapter: lid closed 30 s, asleep
+    after 6 s, one wake, no scheduled wake left.
 - **2026-12-25, 2.1.1-rc.2 (308)**, signed, by DMG over rc.1 (305): DMG checksum, Gatekeeper
   ("Notarized Developer ID") and stapled ticket checked; app replaced in the Finder, opened from
   the shell, service running at once with no approval asked. No takeover, as expected: the
